@@ -58,16 +58,17 @@
         <div class="cta">
           <a
             class="btn"
-            href="https://github.com/ananthakula9/Zensai-Client/archive/refs/tags/v0.1.0.zip"
+            href="https://github.com/ananthakula9/Zensai-Client/releases/download/zensai-v0.37.2/Zensai.Launcher_0.37.1_x64-setup.exe"
             rel="noopener"
-            >Download source (.zip)</a
+            >Download for Windows</a
           >
-          <a class="btn btn-ghost" href="#download">Build &amp; install steps</a>
+          <a class="btn btn-ghost" href="#download">Other platforms &amp; checksums</a>
         </div>
         <p class="hint">
-          Free and open source under the GPL-3.0. Windows 10/11 and Linux (AppImage, .deb). That button
-          downloads the launcher's <strong>source code</strong> straight from the GitHub release — no
-          compiled installer exists yet, so you build it with two commands.
+          Windows 10/11 installer, 165 MB, from the
+          <a href="https://github.com/ananthakula9/Zensai-Client/releases/tag/zensai-v0.37.2"
+            >v0.37.2 release</a
+          >. Linux packages are not built yet. Free and open source under the GPL-3.0.
         </p>
 
         <ul class="badges">
@@ -274,34 +275,39 @@
         <div class="dl-row">
           <a
             class="btn btn-dl"
-            href="https://github.com/ananthakula9/Zensai-Client/archive/refs/tags/v0.1.0.zip"
+            href="https://github.com/ananthakula9/Zensai-Client/releases/download/zensai-v0.37.2/Zensai.Launcher_0.37.1_x64-setup.exe"
             rel="noopener"
           >
-            <span class="dl-name">Source code (.zip)</span>
-            <span class="dl-meta">v0.1.0 · Windows &amp; Linux</span>
+            <span class="dl-name">Windows installer (.exe)</span>
+            <span class="dl-meta">v0.37.1 · 165 MB · Windows 10 / 11</span>
           </a>
-          <a
-            class="btn btn-ghost btn-dl"
-            href="https://github.com/ananthakula9/Zensai-Client/archive/refs/tags/v0.1.0.tar.gz"
-            rel="noopener"
-          >
-            <span class="dl-name">Source code (.tar.gz)</span>
-            <span class="dl-meta">v0.1.0 · Linux / macOS</span>
-          </a>
+          <span class="btn btn-ghost btn-dl is-off">
+            <span class="dl-name">Linux (AppImage, .deb)</span>
+            <span class="dl-meta">not built yet</span>
+          </span>
         </div>
         <div class="notice">
-          <span class="notice-tag">Source, not an installer</span>
+          <span class="notice-tag">Unsigned installer</span>
           <p>
-            Clicking either button downloads a file immediately — they are the real archives of the
-            <a href="https://github.com/ananthakula9/Zensai-Client/releases/tag/v0.1.0"
-              >v0.1.0 release</a
-            >
-            on GitHub. There is <strong>no <code>.exe</code>, <code>.AppImage</code> or
-            <code>.deb</code> yet</strong>, because no build has been made. So the download is the
-            source, and you build it with the two commands below.
+            The download is the real setup program from the
+            <a href="https://github.com/ananthakula9/Zensai-Client/releases/tag/zensai-v0.37.2"
+              >v0.37.2 release</a
+            >. It is <strong>not code-signed</strong>, so Windows SmartScreen shows a warning — pick
+            "More info → Run anyway". It installs per user, needs the WebView2 runtime (built into
+            Windows 10/11) and keeps the original TRS author notice under Settings → About. Checksum:
+            <code>34654e82…7caeefca</code> in
+            <a
+              href="https://github.com/ananthakula9/Zensai-Client/releases/download/zensai-v0.37.2/SHA256SUMS-windows.txt"
+              >SHA256SUMS-windows.txt</a
+            >.
           </p>
         </div>
-        <p class="lead-small">Building it takes Node, Rust and the Tauri prerequisites.</p>
+        <p class="lead-small">
+          Prefer to build it? Takes Node, Rust and the Tauri prerequisites — or grab the
+          <a href="https://github.com/ananthakula9/Zensai-Client/archive/refs/tags/zensai-v0.37.2.zip"
+            >source archive</a
+          >.
+        </p>
         <div class="grid three">
           <article class="card">
             <h3>Build on Windows</h3>
@@ -320,8 +326,8 @@ pnpm app:build</code></pre>
           <article class="card">
             <h3>Follow along</h3>
             <p>
-              The v0.1.0 source snapshot is on the releases page, and the first compiled installers
-              will be attached there. There is no mailing list to sign up to.
+              The Windows installer and its checksum are on the v0.37.2 release; a Linux build will
+              be attached the same way. There is no mailing list to sign up to.
             </p>
             <p>
               <a href="https://github.com/ananthakula9/Zensai-Client/releases"
@@ -346,8 +352,10 @@ pnpm app:build</code></pre>
       <p>
         <a href="https://github.com/ananthakula9/Zensai-Client">Source</a> ·
         <a href="https://github.com/ananthakula9/Zensai-Client/issues">Issues</a> ·
-        <a href="https://github.com/ananthakula9/Zensai-Client/releases/tag/v0.1.0">v0.1.0 source</a>
-        published; no compiled installer yet.
+        <a href="https://github.com/ananthakula9/Zensai-Client/releases/tag/zensai-v0.37.2"
+          >v0.37.2 release</a
+        >
+        (Windows installer).
       </p>
     </footer>
   </body>

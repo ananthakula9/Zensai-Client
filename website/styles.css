@@ -991,6 +991,19 @@ pre code {
   color: var(--muted);
 }
 
+.btn-dl.is-off {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn-dl.is-off:hover {
+  filter: none;
+  transform: none;
+  box-shadow: none;
+  border-color: var(--line);
+  color: var(--text);
+}
+
 .dl-row + .notice {
   margin-top: 0;
 }
