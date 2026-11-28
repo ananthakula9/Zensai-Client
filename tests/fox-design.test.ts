@@ -58,8 +58,8 @@ describe('Design „Fuchsbau“: Einstellung', () => {
     expect([parsed.design, parsed.accent]).toEqual(['fox', 'fox'])
   })
 
-  it('keine eigene Start-Animation: mit Fuchsbau läuft die Redstone-Fassung', () => {
-    expect(pickIntroDesign({ design: 'fox' }).id).toBe('redstone')
+  it('keine eigene Start-Animation: mit Fuchsbau läuft die Zensai-Fassung', () => {
+    expect(pickIntroDesign({ design: 'fox' }).id).toBe('zensai')
     expect(INTRO_DESIGNS.some((d) => d.id === 'fox' || d.design === 'fox')).toBe(false)
     // Ein Event geht weiter vor.
     expect(pickIntroDesign({ design: 'fox', events: ['halloween'] }).id).toBe('halloween')

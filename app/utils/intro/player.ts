@@ -26,6 +26,8 @@ export interface IntroPlayOptions {
   logo?: string | null
   /** Handy: kleinere Leinwand. */
   mobile?: boolean
+  /** Schwache Hardware: kleinere Leinwand, DPR 1, weniger Effekte. */
+  lowEnd?: boolean
   /** Einmal, wenn die Übergabe beginnen darf (`fadeOut` erreicht). */
   onReady?: () => void
 }
@@ -72,8 +74,9 @@ export class IntroPlayer {
     const made = createIntroScene(o.canvas, o.design, o.length, {
       reduced: !!o.reduced,
       calm: !!o.calm,
-      maxPixels: o.mobile ? 1280 * 720 : 2560 * 1440,
-      dprCap: o.mobile ? 1.5 : 2,
+      maxPixels: o.mobile || o.lowEnd ? 1280 * 720 : 2560 * 1440,
+      dprCap: o.mobile ? 1.5 : o.lowEnd ? 1 : 2,
+      lowEnd: !!o.lowEnd,
     })
     this.scene = made.scene
     this.duration = this.scene.duration

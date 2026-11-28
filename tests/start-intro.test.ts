@@ -6,6 +6,7 @@ import { colonyAt, HOMES } from '../app/utils/intro/penguins'
 import {
   introDay,
   introReduced,
+  isLowEndDevice,
   parseIntroMemory,
   parseIntroPrefs,
   pickIntroLength,
@@ -68,6 +69,15 @@ describe('Start-Animation: welche Länge', () => {
     expect(shouldShowIntroHint({ loaded: false, seen: false, playedThisSession: true })).toBe(false)
   })
 
+  it('schwache Hardware wird erkannt (Handy, ≤ 4 Kerne, ≤ 4 GB)', () => {
+    expect(isLowEndDevice({})).toBe(false)
+    expect(isLowEndDevice({ cores: 16, memory: 16 })).toBe(false)
+    expect(isLowEndDevice({ cores: 4 })).toBe(true)
+    expect(isLowEndDevice({ memory: 4 })).toBe(true)
+    expect(isLowEndDevice({ cores: 8, memory: 2 })).toBe(true)
+    expect(isLowEndDevice({ mobile: true, cores: 12, memory: 12 })).toBe(true)
+  })
+
   it('lokaler Kalendertag und reduzierte Bewegung', () => {
     expect(introDay(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
     expect(introReduced('reduced', false)).toBe(true)
@@ -78,18 +88,23 @@ describe('Start-Animation: welche Länge', () => {
 })
 
 describe('Start-Animation: Design-Registry', () => {
-  it('Event hat Vorrang vor dem Design, Redstone ist der Rückfall', () => {
+  it('Event hat Vorrang vor dem Design, Zensai ist der Rückfall', () => {
     expect(pickIntroDesign({ events: ['halloween'], design: 'winter' }).id).toBe('halloween')
     expect(pickIntroDesign({ events: [], design: 'winter' }).id).toBe('winter')
     expect(pickIntroDesign({ events: ['unbekannt'], design: 'redstone' }).id).toBe('redstone')
     expect(pickIntroDesign({}).id).toBe(DEFAULT_INTRO_DESIGN.id)
-    expect(introDesignById('gibt-es-nicht').id).toBe('redstone')
+    expect(introDesignById('gibt-es-nicht').id).toBe('zensai')
   })
 
   it('jede Variante hat eine eindeutige ID und ein eigenes Szenen-Set', () => {
     const ids = INTRO_DESIGNS.map((d) => d.id)
     expect(new Set(ids).size).toBe(ids.length)
-    expect(Object.fromEntries(INTRO_DESIGNS.map((d) => [d.id, d.scene]))).toEqual({ halloween: 'graveyard', winter: 'frost', redstone: 'dungeon' })
+    expect(Object.fromEntries(INTRO_DESIGNS.map((d) => [d.id, d.scene]))).toEqual({
+      zensai: 'dungeon',
+      halloween: 'graveyard',
+      winter: 'frost',
+      redstone: 'dungeon',
+    })
     for (const d of INTRO_DESIGNS) expect(d.audio.jingleHit).toBeGreaterThan(0)
   })
 })

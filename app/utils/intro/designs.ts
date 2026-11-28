@@ -89,6 +89,7 @@ export interface IntroDesign {
 const redstone: IntroDesign = {
   id: 'redstone',
   scene: 'dungeon',
+  design: 'redstone',
   palette: {
     void: '#050508',
     sky: ['#07070c', '#0e0d14'],
@@ -193,16 +194,52 @@ const winter: IntroDesign = {
   audio: { mood: 'frost', jingleHit: 2.7 },
 }
 
-/** Reihenfolge = Vorrang: Events zuerst, dann Designs, Redstone ist der Rückfall. */
-export const INTRO_DESIGNS: readonly IntroDesign[] = [halloween, winter, redstone]
+/** Zensai: violetter Dungeon, Standard beim Start. */
+const zensai: IntroDesign = {
+  id: 'zensai',
+  scene: 'dungeon',
+  palette: {
+    void: '#0b0610',
+    sky: ['#0d0715', '#1c0d2c'],
+    abyss: '#9d4edd',
+    ambient: '#4a3a6e',
+    stone: ['#1a1226', '#2a1b3d', '#3d2a56', '#5b4180'],
+    mortar: '#120b1c',
+    moss: '#6a3fa0',
+    frost: '',
+    door: ['#2a1d3d', '#3a2a52', '#533d73'],
+    doorBand: '#b79ad8',
+    wireOff: '#3a1358',
+    wireOn: '#a855f7',
+    wireHot: '#f3e8ff',
+    wireLight: '#c77dff',
+    lampOff: ['#2e1f45', '#4a3468'],
+    lampOn: ['#c77dff', '#eac9ff', '#ffffff'],
+    light: '#c77dff',
+    flame: ['#ffffff', '#dcb6ff', '#9d4edd'],
+    fog: '#8a6bb0',
+    wood: ['#3a2a2a', '#55403c'],
+    iron: '#ded3ef',
+    flash: '#f6ecff',
+    logoGlow: '#9d4edd',
+    ray: '#c77dff',
+    wordmark: '#f5f0fb',
+    cold: '#9d8bff',
+  },
+  props: { light: 'torch', cameo: 'creeper', sky: 'cave', fog: 0.3, snow: false, bats: false, banners: false, cobwebs: false },
+  audio: { mood: 'redstone', jingleHit: 7.9 },
+}
 
-export const DEFAULT_INTRO_DESIGN = redstone
+/** Reihenfolge = Vorrang: Events zuerst, dann Designs, Zensai ist der Rückfall. */
+export const INTRO_DESIGNS: readonly IntroDesign[] = [zensai, halloween, winter, redstone]
+
+export const DEFAULT_INTRO_DESIGN = zensai
 
 export function introDesignById(id: string | null | undefined): IntroDesign {
   return INTRO_DESIGNS.find((d) => d.id === id) ?? DEFAULT_INTRO_DESIGN
 }
 
-/** Wählt die Variante: erst ein laufendes Event, dann das eingestellte Design, sonst Redstone. */
+/** Wählt die Variante: erst ein laufendes Event, dann das eingestellte Design, sonst Zensai. */
 export function pickIntroDesign(state: { events?: readonly string[]; design?: string | null }): IntroDesign {
   const events = state.events ?? []
   const byEvent = INTRO_DESIGNS.find((d) => d.event && events.includes(d.event))

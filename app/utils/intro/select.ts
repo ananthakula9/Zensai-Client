@@ -100,6 +100,25 @@ export function shouldShowIntroHint(o: { loaded: boolean; seen: boolean | undefi
   return o.loaded && o.seen !== true && o.playedThisSession
 }
 
+/**
+ * Schwache Hardware (Handy, wenige Kerne, wenig Arbeitsspeicher): kleinere Leinwand, weniger Effekte.
+ * Reine Funktion, damit die Entscheidung testbar bleibt.
+ */
+export interface DeviceProfile {
+  /** navigator.hardwareConcurrency */
+  cores?: number
+  /** navigator.deviceMemory (GB, nicht überall vorhanden) */
+  memory?: number
+  mobile?: boolean
+}
+
+export function isLowEndDevice(p: DeviceProfile): boolean {
+  if (p.mobile) return true
+  if (typeof p.cores === 'number' && p.cores > 0 && p.cores <= 4) return true
+  if (typeof p.memory === 'number' && p.memory > 0 && p.memory <= 4) return true
+  return false
+}
+
 /** Reduzierte Bewegung aus Einstellung + System (wie `isReducedMotion`). */
 export function introReduced(motion: string, systemReduced: boolean): boolean {
   return motion === 'reduced' || (motion === 'system' && systemReduced)

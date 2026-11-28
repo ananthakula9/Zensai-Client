@@ -6,10 +6,16 @@
 import { getVersion } from '@tauri-apps/api/app'
 import { isTauri } from '@tauri-apps/api/core'
 import { IntroPlayer } from '~/utils/intro/player'
-import { introDay, introReduced, introVolume, pickIntroLength, shouldPlayIntro } from '~/utils/intro/select'
+import { introDay, introReduced, introVolume, isLowEndDevice, pickIntroLength, shouldPlayIntro } from '~/utils/intro/select'
 import type { IntroLength } from '~/utils/intro/timeline'
 
 const settings = useSettingsStore()
+// Schwache Hardware (wenige Kerne, wenig RAM): Animation in halber Auflösung und ohne Extra-Effekte.
+const lowEnd = isLowEndDevice({
+  cores: typeof navigator === 'undefined' ? undefined : navigator.hardwareConcurrency,
+  memory: typeof navigator === 'undefined' ? undefined : (navigator as { deviceMemory?: number }).deviceMemory,
+  mobile: isMobile,
+})
 const show = ref(false)
 const leaving = ref(false)
 const skipHint = ref(false)
@@ -76,8 +82,9 @@ function play(len: IntroLength, sound: boolean, volumePct: number = prefs.volume
     sound: sound && volumePct > 0,
     volume: 0.8 * (introVolume(volumePct) / 100),
     jingle: introJingleUrl(design.id),
-    logo: '/icon.png',
+    logo: '/logo.png',
     mobile: isMobile,
+    lowEnd,
     onReady: () => {
       animDone = true
       tryLeave()

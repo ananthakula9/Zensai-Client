@@ -9,10 +9,7 @@
       content="Zensai Launcher runs every Minecraft: Java Edition version from 1.5.2 to the latest, installs Fabric, Quilt, Forge and NeoForge, supports offline accounts and comes with the Zensai Client for HUD, PvP and minimap."
     />
     <meta name="theme-color" content="#0b0610" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a2be2'/%3E%3Cpath d='M9 9h14v4l-8 6h8v4H9v-4l8-6H9z' fill='%23f5f0fb'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/png" href="logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,21 +21,13 @@
   <body>
     <header class="nav">
       <a class="brand" href="#top">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <defs>
-            <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c77dff" />
-              <stop offset="1" stop-color="#6a1fb0" />
-            </linearGradient>
-          </defs>
-          <rect width="32" height="32" rx="7" fill="url(#mark)" />
-          <path d="M9 9h14v4l-8 6h8v4H9v-4l8-6H9z" fill="#0b0610" />
-        </svg>
+        <img class="brand-logo" src="logo.png" alt="" width="28" height="28" />
         <span>Zensai</span>
       </a>
       <nav>
         <a href="#features">Features</a>
         <a href="#client">Client</a>
+        <a href="#familiar">Launcher UI</a>
         <a href="#download">Download</a>
       </nav>
       <a class="btn btn-small" href="#download">Install</a>
@@ -186,6 +175,56 @@
             <p class="hint">Screens are illustrations of the launcher's own interface.</p>
           </div>
         </div>
+      </section>
+
+      <section id="familiar" class="section look">
+        <h2>The layout you already know</h2>
+        <p class="lead-small">
+          If you have used the Minecraft Launcher you can use Zensai on the first try: tabs along the
+          top, news on the left, the version you are about to start on the right, and one big Play
+          button. This one also has offline accounts, modpacks and the Zensai Client.
+        </p>
+
+        <figure class="shot">
+          <div class="mc-top">
+            <span class="mc-tab on">Home</span>
+            <span class="mc-tab">Installations</span>
+            <span class="mc-tab">Skins</span>
+            <span class="mc-tab">Settings</span>
+          </div>
+          <div class="mc-shell">
+            <div class="mc-news">
+              <article class="mc-lead">
+                <span class="mc-tag">News</span>
+                <h4>Zensai Client 0.37.1 is out</h4>
+                <p>New HUD widgets, a faster minimap and quieter chat — installed for you.</p>
+              </article>
+              <div class="mc-mini">
+                <article>
+                  <h5>Offline accounts</h5>
+                  <p>Pick a name, get a stable UUID, play.</p>
+                </article>
+                <article>
+                  <h5>Modpacks by code</h5>
+                  <p>Share a pack with six characters.</p>
+                </article>
+              </div>
+            </div>
+            <div class="mc-side-panel">
+              <span class="mc-version">1.21.4 &middot; Fabric <em>Change</em></span>
+              <span class="mc-version">zen-smp <em>Server</em></span>
+              <span class="mc-play">Play</span>
+              <span class="mc-meta"><span>Steve &middot; Offline</span><span>ready</span></span>
+            </div>
+          </div>
+          <figcaption>Home — news, the version picker and Play, right where you expect them.</figcaption>
+        </figure>
+
+        <ul class="list mc-list">
+          <li><strong>Same muscle memory</strong> — Home, Installations, Skins, Settings.</li>
+          <li><strong>Choose once</strong> — pick a version or loader in the list, change it any time.</li>
+          <li><strong>One button</strong> — Play starts the selected instance; nothing else to set up.</li>
+        </ul>
       </section>
 
       <section id="features" class="section">

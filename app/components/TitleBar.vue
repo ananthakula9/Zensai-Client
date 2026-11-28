@@ -46,7 +46,7 @@ async function toggleMaximize() {
       </g>
     </svg>
     <div data-tauri-drag-region class="relative z-[1] flex items-center gap-2 text-base-200">
-      <img src="/icon.png" alt="" class="pointer-events-none size-4 [image-rendering:pixelated]" />
+      <img src="/logo.png" alt="" class="pointer-events-none size-4 rounded-[3px]" />
       <PixelSnowflake v-if="design === 'winter'" />
       <PixelFoxMark v-else-if="design === 'fox'" />
       <span data-tauri-drag-region class="display text-[13px] leading-none">Zensai Launcher</span>

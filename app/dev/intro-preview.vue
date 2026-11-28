@@ -34,7 +34,7 @@ function play() {
     sound: sound.value,
     volume: 0.85,
     jingle: introJingleUrl(d.id),
-    logo: '/icon.png',
+    logo: '/logo.png',
     onReady: () => {
       gone.value = true
       const cur = player

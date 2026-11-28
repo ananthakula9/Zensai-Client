@@ -19,6 +19,8 @@ export interface IntroStageOptions {
   maxPixels?: number
   /** Obergrenze für devicePixelRatio. */
   dprCap?: number
+  /** Schwache Hardware: weniger Funken, keine Strahlen hinter dem Logo. */
+  lowEnd?: boolean
   /** Schriftzug unter dem Logo. */
   wordmark?: string
   font?: string
@@ -90,6 +92,7 @@ export abstract class IntroStage implements IntroScene {
       calm: options.calm ?? false,
       maxPixels: options.maxPixels ?? 2560 * 1440,
       dprCap: options.dprCap ?? 2,
+      lowEnd: options.lowEnd ?? false,
       wordmark: options.wordmark ?? 'Zensai LAUNCHER',
       font: options.font ?? INTRO_FONT,
     }
@@ -331,7 +334,7 @@ export abstract class IntroStage implements IntroScene {
       g.globalAlpha = a * bg * 0.75
       const gr = 16 * L * 1.7 * breathe
       g.drawImage(this.glowSprite(p.logoGlow), cx - gr, cy - gr, gr * 2, gr * 2)
-      if (!reduced) {
+      if (!reduced && !this.opts.lowEnd) {
         const rays = 14
         const R = Math.hypot(this.W, this.H) * 0.6
         for (let i = 0; i < rays; i++) {
@@ -355,7 +358,8 @@ export abstract class IntroStage implements IntroScene {
     // Funken nach dem Schlag
     if (!reduced && age > 0 && age < 2.4) {
       g.globalCompositeOperation = 'lighter'
-      for (let i = 0; i < 70; i++) {
+      const sparks = this.opts.lowEnd ? 22 : 70
+      for (let i = 0; i < sparks; i++) {
         const ang = hash(i * 3) * Math.PI * 2
         const sp = (0.25 + hash(i * 3 + 1) * 0.6) * Math.min(this.W, this.H)
         const k = 1 - Math.exp(-age * 2.2)
