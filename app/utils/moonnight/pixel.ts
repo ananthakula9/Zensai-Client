@@ -1,6 +1,6 @@
 // Halloween 2026 „Nacht der langen Schatten“: kleine Pixel-Helfer der Mondnacht.
 // Werte 1:1 aus dem freigegebenen Entwurf (halloween-2026-mockup) – nicht „verbessern“,
-// Website und TRS Client rechnen mit denselben Zahlen.
+// Website und Zensai Client rechnen mit denselben Zahlen.
 
 export type Rgb = [number, number, number]
 

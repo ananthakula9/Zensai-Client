@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { currentLocale, intlLocale, t } from './i18n'
 import type { IconName } from './icons'
 
-// Launcher-Erfolge (TRS API §31): Katalog mit Kategorien, Fortschritt, Punkten und
+// Launcher-Erfolge (Zensai API §31): Katalog mit Kategorien, Fortschritt, Punkten und
 // Belohnungen. Der Kern säubert alles; hier nur Schema, Gruppierung, Texte und
 // die Entscheidung, was ein „Jetzt tragen“ bei einer Belohnung bedeutet.
 // Getestet in tests/achievements.test.ts.
@@ -274,7 +274,7 @@ export function achievementRewardName(reward: Pick<AchievementReward, 'id' | 'na
 
 /**
  * Was „Jetzt tragen“ bei einer Belohnung tut: Umhang anlegen, Kopf-Kosmetik
- * aufsetzen, beim Emote nur ein Hinweis (Emote-Rad im TRS Client). Fehlt das
+ * aufsetzen, beim Emote nur ein Hinweis (Emote-Rad im Zensai Client). Fehlt das
  * Ding noch in meiner Liste (z. B. noch nicht auf dem Server), gibt es keinen Knopf.
  */
 export type AchievementRewardAction = 'cape' | 'hat' | 'emote' | null

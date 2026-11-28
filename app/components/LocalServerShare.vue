@@ -2,7 +2,7 @@
 import type { LocalServer, ServerAddresses } from '~/utils/serverExport'
 
 // „Mit Freunden spielen“ für einen laufenden lokalen Server: Adressen (PC, Heimnetz,
-// Internet mit Portfreigabe-Hinweis und Erreichbarkeits-Test), TRS Relay (ohne
+// Internet mit Portfreigabe-Hinweis und Erreichbarkeits-Test), Zensai Relay (ohne
 // Portfreigabe, nur eingeladene TRS-Freunde), öffentlicher e4mc-Link und „Freunde einladen“.
 const props = defineProps<{ server: LocalServer }>()
 
@@ -149,7 +149,7 @@ const reachTone: Record<Reach, string> = {
     </dl>
     <p class="mt-1.5 leading-relaxed text-base-500">{{ t('localServers.share.portHint', { port: server.port }) }}</p>
 
-    <!-- TRS Relay -->
+    <!-- Zensai Relay -->
     <div class="mt-3 flex items-start gap-3 border-t border-base-800 pt-3">
       <div class="min-w-0 flex-1">
         <p class="font-medium text-base-100">{{ t('localServers.share.relayTitle') }}</p>

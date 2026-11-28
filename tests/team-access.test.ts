@@ -115,7 +115,7 @@ describe('Sichtbarkeit nach Rechten', () => {
     expect(site(t)).toEqual([])
     for (const lang of ['en', 'de', 'es', 'fr', 'nl', 'pl', 'pt-BR', 'tr']) {
       const locale = JSON.parse(readFileSync(new URL(`../app/locales/${lang}.json`, import.meta.url), 'utf8')) as { team: { permissions: Record<string, string> } }
-      expect(locale.team.permissions.serverrules_bypass, lang).toMatch(/TRS/)
+      expect(locale.team.permissions.serverrules_bypass, lang).toMatch(/Zensai/)
     }
     await setLocale('en')
     expect(permissionLabel('serverrules.bypass')).toContain('server-locked')

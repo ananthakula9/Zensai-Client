@@ -7,9 +7,13 @@ export const useAccountsStore = defineStore('accounts', () => {
   const items = ref<Account[]>([])
   const loaded = ref(false)
   const active = computed(() => items.value.find((a) => a.active) ?? null)
+  /** Aktives Konto ist ein Offline-Konto: TRS-Dienste (Cloud, Freunde, Umhänge) bleiben aus. */
+  const isOffline = computed(() => active.value?.accountType === 'offline')
+  /** Mindestens ein Offline-Konto vorhanden (für Hinweise in den Einstellungen). */
+  const hasOffline = computed(() => items.value.some((a) => a.accountType === 'offline'))
   let listening = false
 
-  /** Accounts, die im Spiel (TRS Client) hinzugefügt wurden, sofort zeigen. */
+  /** Accounts, die im Spiel (Zensai Client) hinzugefügt wurden, sofort zeigen. */
   async function listenChanges() {
     if (listening || !isTauri()) return
     listening = true
@@ -29,6 +33,12 @@ export const useAccountsStore = defineStore('accounts', () => {
     await load()
   }
 
+  /** Offline-Konto anlegen und aktivieren (Name wird im Kern geprüft). */
+  async function addOffline(name: string) {
+    await backend.addOfflineAccount(name.trim())
+    await load()
+  }
+
   async function loginDeviceCode(onCode: (code: DeviceCode) => void) {
     await backend.loginDeviceCode(onCode)
     await load()
@@ -44,5 +54,5 @@ export const useAccountsStore = defineStore('accounts', () => {
     await load()
   }
 
-  return { items, loaded, active, load, loginBrowser, loginDeviceCode, setActive, remove }
+  return { items, loaded, active, isOffline, hasOffline, load, loginBrowser, addOffline, loginDeviceCode, setActive, remove }
 })

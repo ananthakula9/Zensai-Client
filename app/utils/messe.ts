@@ -1,4 +1,4 @@
-// Messe-Build („TRS Launcher Messe“): Präsentation im Leerlauf, Rückkehr nach Untätigkeit, Personal-PIN und
+// Messe-Build („Zensai Launcher Messe“): Präsentation im Leerlauf, Rückkehr nach Untätigkeit, Personal-PIN und
 // gesperrte Aktionen für Besucher. Nur aktiv, wenn beim Bauen TRS_MESSE=1 gesetzt war (nuxt.config.ts) –
 // in normalen Builds ist MESSE fest `false` und alles hier fällt beim Bündeln weg.
 // Relativ importiert (kein Nuxt-Kontext), damit tests/messe.test.ts die Logik direkt laden kann.

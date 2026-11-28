@@ -39,7 +39,7 @@ const o = inst.value.overrides
 const name = ref(inst.value.name)
 const channel = ref<UpdateChannel>(o.updateChannel ?? 'release')
 const trsClient = ref(o.trsClient !== false)
-// Grafik-Modus des TRS Clients (eigene Datei in der Instanz, sofort gespeichert; null = noch nicht gewählt).
+// Grafik-Modus des Zensai Clients (eigene Datei in der Instanz, sofort gespeichert; null = noch nicht gewählt).
 const fpsMode = ref<FpsMode | ''>('')
 async function loadFpsMode() {
   try {
@@ -531,7 +531,7 @@ const loaderLine = computed(() => {
         <button class="btn btn-primary shrink-0" :disabled="running" @click="changingVersion = true">{{ t('common.actions.edit') }}</button>
       </div>
 
-      <h3 class="section-heading mt-6">TRS</h3>
+      <h3 class="section-heading mt-6">Zensai</h3>
       <SettingRow
         v-if="inst.loader.kind === 'vanilla'"
         :title="t('instanceSettings.installation.boostTitle')"
@@ -539,8 +539,8 @@ const loaderLine = computed(() => {
       >
         <ToggleSwitch v-model="boost" :label="t('instanceSettings.installation.boostTitle')" />
       </SettingRow>
-      <SettingRow title="TRS Client" :description="t('instanceSettings.installation.clientDescription')">
-        <ToggleSwitch v-model="trsClient" label="TRS Client" />
+      <SettingRow title="Zensai Client" :description="t('instanceSettings.installation.clientDescription')">
+        <ToggleSwitch v-model="trsClient" label="Zensai Client" />
       </SettingRow>
       <SettingRow v-if="trsClient" :title="t('instanceSettings.installation.fpsModeTitle')" :description="t('instanceSettings.installation.fpsModeDescription')">
         <select v-model="fpsMode" class="field w-44 py-1.5" :aria-label="t('instanceSettings.installation.fpsModeTitle')" @change="saveFpsMode">

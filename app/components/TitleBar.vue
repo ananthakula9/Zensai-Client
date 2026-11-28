@@ -49,7 +49,7 @@ async function toggleMaximize() {
       <img src="/icon.png" alt="" class="pointer-events-none size-4 [image-rendering:pixelated]" />
       <PixelSnowflake v-if="design === 'winter'" />
       <PixelFoxMark v-else-if="design === 'fox'" />
-      <span data-tauri-drag-region class="display text-[13px] leading-none">TRS Launcher</span>
+      <span data-tauri-drag-region class="display text-[13px] leading-none">Zensai Launcher</span>
     </div>
 
     <div class="ml-2 flex items-center gap-0.5">

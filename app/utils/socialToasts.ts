@@ -56,7 +56,7 @@ export interface Situation {
   /** Diese Unterhaltung ist stummgeschaltet. */
   muted: boolean
   /**
-   * Ein Spiel mit verbundenem TRS Client läuft – der zeigt Sozial-Hinweise
+   * Ein Spiel mit verbundenem Zensai Client läuft – der zeigt Sozial-Hinweise
    * selbst im Spiel, der Launcher schweigt dann (kein Hinweis, kein Ton, keine
    * Windows-Benachrichtigung; nichts wird nachgeholt, ungelesen bleibt ungelesen).
    */

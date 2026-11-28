@@ -32,7 +32,7 @@ function offerPackPage(e: unknown) {
 }
 
 /**
- * Modpack installieren – mit der Frage „mit oder ohne TRS Client“ im
+ * Modpack installieren – mit der Frage „mit oder ohne Zensai Client“ im
  * Installations-Dialog. Mit „immer mit/ohne“ in den Einstellungen (oder wenn
  * das Pack schon installiert wird) geht es ohne Dialog direkt los.
  */
@@ -48,7 +48,7 @@ export function requestModpackInstall(pack: { projectId: string; title: string; 
 
 /**
  * Modpack als neue Instanz installieren (abbrechbar, pausierbar).
- * `choice`: Version aus der Vorschau und Wahl „mit/ohne TRS Client“ (`null` = Einstellung bzw. Vorauswahl).
+ * `choice`: Version aus der Vorschau und Wahl „mit/ohne Zensai Client“ (`null` = Einstellung bzw. Vorauswahl).
  */
 export function installModpackTask(
   pack: { projectId: string; title: string; iconUrl: string | null },

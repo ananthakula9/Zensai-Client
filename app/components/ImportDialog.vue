@@ -29,7 +29,7 @@ const source = ref<ImportSource | 'all'>('all')
 /** Bei selbst gewählten Ordnern: Version und Loader vor dem Import anpassbar. */
 const overrides = ref<Record<string, { gameVersion: string; loader: LoaderKind }>>({})
 const highlighted = ref<Set<string>>(new Set())
-/** „Mit oder ohne TRS Client“: eine Wahl für alle, Ausnahmen je Instanz. */
+/** „Mit oder ohne Zensai Client“: eine Wahl für alle, Ausnahmen je Instanz. */
 const bulk = ref<TrsBulkState>({ all: true, exceptions: new Set() })
 const asking = computed(() => trsBulkAsking(candidates.value.filter((c) => !done.value.has(c.id))))
 const bulkAll = computed({
@@ -152,7 +152,7 @@ watch(
 const PACK_FILE_KEY = 'mrpack-file'
 const packTask = computed(() => tasks.get(PACK_FILE_KEY))
 const packing = computed(() => (packTask.value?.status === 'running' ? (packTask.value.percent ?? 0) : null))
-/** Gewählte Pack-Datei, die noch auf „mit oder ohne TRS Client“ wartet. */
+/** Gewählte Pack-Datei, die noch auf „mit oder ohne Zensai Client“ wartet. */
 const picked = ref<PickedPack | null>(null)
 const pickedChoice = ref(true)
 const pickingPack = ref(false)
@@ -298,7 +298,7 @@ function loaderText(c: ImportCandidate) {
       </button>
     </div>
 
-    <!-- Gewählte Pack-Datei: mit oder ohne TRS Client? -->
+    <!-- Gewählte Pack-Datei: mit oder ohne Zensai Client? -->
     <section v-if="picked" class="mb-3 rounded-md border border-lamp-400/40 bg-base-900 p-3" :aria-label="t('trsChoice.import.pack', { name: picked.preview.name })">
       <p class="truncate text-sm font-medium">{{ t('trsChoice.import.pack', { name: picked.preview.name || picked.fileName }) }}</p>
       <p class="mb-2 truncate text-xs text-base-400">
@@ -368,7 +368,7 @@ function loaderText(c: ImportCandidate) {
           </select>
         </div>
 
-        <!-- TRS Client: Ausnahme von der Wahl für alle bzw. warum es keinen gibt. -->
+        <!-- Zensai Client: Ausnahme von der Wahl für alle bzw. warum es keinen gibt. -->
         <div v-if="c.trsClient && trsShowsChoice(c.trsClient) && !done.has(c.id)" class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
           <label v-if="trsAsks(c.trsClient)" class="flex cursor-pointer items-center gap-1.5 text-base-200">
             <input

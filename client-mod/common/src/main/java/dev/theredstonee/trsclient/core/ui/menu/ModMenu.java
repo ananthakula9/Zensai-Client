@@ -480,16 +480,16 @@ public final class ModMenu extends UiScreen {
 		Theme t = Theme.get();
 		c.fill(px + 1, py + 2, px + pw - 1, py + HEADER_H, t.surfaceHigh);
 		c.fill(px + 1, py + HEADER_H - 1, px + pw - 1, py + HEADER_H, t.border);
-		// Schriftzug: "TRS" in Pixelschrift mit Leuchten, daneben "Client"
+		// Schriftzug: "ZENSAI" in Pixelschrift mit Leuchten, daneben "Client"
 		int lx = px + PAD;
 		int ly = py + (HEADER_H - PixelFont.HEIGHT * 2) / 2;
-		List<int[]> rects = PixelFont.rects("TRS");
+		List<int[]> rects = PixelFont.rects("ZENSAI");
 		int glow = ColorMath.withAlpha(t.glow, 40);
 		for (int[] r : rects) c.fill(lx + r[0] * 2 - 1, ly + r[1] * 2 - 1, lx + r[2] * 2 + 1, ly + r[3] * 2 + 1, glow);
 		int light = ColorMath.lerp(t.accent, 0xFFFFFFFF, 0.3f);
 		for (int[] r : rects) c.fill(lx + r[0] * 2, ly + r[1] * 2, lx + r[2] * 2, ly + r[3] * 2, r[1] == 0 ? light : t.accent);
 		String client = I18n.tr("menu.client");
-		int clientX = lx + PixelFont.width("TRS") * 2 + 5;
+		int clientX = lx + PixelFont.width("ZENSAI") * 2 + 5;
 		c.text(client, clientX, py + (HEADER_H - 8) / 2, t.textDim, false);
 		if (t.halloween) {
 			// Halloween: Spinnennetz in der Ecke, Blutstropfen an der Kopfkante, Kürbislaterne neben dem Schriftzug.
@@ -579,7 +579,7 @@ public final class ModMenu extends UiScreen {
 
 		// „Hilfe“ ohne Browser: Adresse zwischen Schriftzug und Suchfeld zeigen (zum Abtippen).
 		if (docsFailed != null && System.currentTimeMillis() < docsFailedUntil) {
-			int nx = lx + PixelFont.width("TRS") * 2 + 5 + c.textWidth(I18n.tr("menu.client")) + 10;
+			int nx = lx + PixelFont.width("ZENSAI") * 2 + 5 + c.textWidth(I18n.tr("menu.client")) + 10;
 			if (searchX - 8 - nx > 24) {
 				Paint.textClipped(c, I18n.tr("bugreport.done.openFailed", docsFailed), nx, py + (HEADER_H - 8) / 2,
 						searchX - 8 - nx, DOCS_WARN, false);

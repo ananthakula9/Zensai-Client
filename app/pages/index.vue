@@ -208,7 +208,7 @@ function play(instance: Instance) {
       <!-- Neuestes Update als Blog-Karte (Banner aus der Redstone-Szene). -->
       <UpdateNewsCard />
 
-      <!-- Empfohlene Modpacks des TRS-Teams (Karussell, live von der TRS API; leer = unsichtbar). -->
+      <!-- Empfohlene Modpacks des TRS-Teams (Karussell, live von der Zensai API; leer = unsichtbar). -->
       <FeaturedPacks ref="featuredPacks" />
 
       <!-- Weiterspielen: breite Banner-Kacheln, am Ende die Kachel für Neues. -->
@@ -342,6 +342,49 @@ function play(instance: Instance) {
 
 <style scoped>
 @reference "~/assets/css/main.css";
+
+/*
+ * Zensai-Feinschliff für die Startseite – Violett nur als Licht (Glühen, Kante),
+ * nie als Fläche. Gilt ausschließlich hier, nicht in den übrigen Seiten.
+ */
+:root:not([data-theme="light"]) .hero-title {
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--color-redstone-500) 45%, transparent));
+}
+/* Abschnittstitel bekommen einen schmalen Lavendel-Strich davor. */
+.heading {
+  position: relative;
+  padding-left: 0.7rem;
+}
+.heading::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 3px;
+  height: 1.05em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--color-redstone-300), var(--color-redstone-600));
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--color-redstone-400) 85%, transparent);
+}
+/* Spielen-Knopf der Bühne: Verlauf statt flacher Fläche. */
+:root:not([data-theme="light"]):not([data-event]) :deep(.btn-primary) {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-redstone-400) 92%, white),
+    var(--color-redstone-600)
+  );
+}
+/* Kacheln und Instanz-Bild glimmen beim Drüberfahren violett. */
+.icon-frame:hover {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--color-redstone-400) 75%, transparent),
+    0 14px 34px -12px color-mix(in srgb, var(--color-redstone-500) 85%, transparent);
+}
+.tile:hover {
+  border-color: color-mix(in srgb, var(--color-redstone-500) 50%, transparent);
+  box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--color-redstone-500) 95%, transparent);
+}
 
 .hero {
   height: 22rem;

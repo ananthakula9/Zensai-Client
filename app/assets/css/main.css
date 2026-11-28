@@ -2,30 +2,31 @@
 @import "@fontsource-variable/pixelify-sans";
 
 /*
- * Redstone-Look: Deepslate-Grau (leicht violett, wie der Block) als Grund,
- * Redstone-Rot für Aktionen, Lampen-Bernstein für alles, was "unter Strom"
- * steht (laufendes Spiel, geladene Leitung).
+ * Zensai-Look: tiefes Mittelnacht-Violett als Grund, Blue Violet (#8A2BE2) für
+ * Aktionen, Lavendel (#C77DFF) für alles, was „unter Strom“ steht (laufendes
+ * Spiel, geladene Leitung). Die Variablennamen (redstone/lamp) bleiben, damit
+ * jede Stelle im Code weiter funktioniert – nur die Werte sind Zensai.
  */
 @theme {
-  --color-base-950: #111116;
-  --color-base-900: #17171e;
-  --color-base-850: #1d1d26;
-  --color-base-800: #252531;
-  --color-base-700: #333343;
-  --color-base-600: #4a4a5e;
-  --color-base-400: #8b8ba2;
-  --color-base-200: #c8c8d8;
-  --color-base-50: #f3f3f8;
+  --color-base-950: #0b0610;
+  --color-base-900: #140c1c;
+  --color-base-850: #1a1024;
+  --color-base-800: #221630;
+  --color-base-700: #2f1f42;
+  --color-base-600: #43305c;
+  --color-base-400: #9b8ab5;
+  --color-base-200: #d6c9ea;
+  --color-base-50: #f5f0fb;
 
-  --color-redstone-300: #ff8f85;
-  --color-redstone-400: #ff5a4d;
-  --color-redstone-500: #e0281e;
-  --color-redstone-600: #b31a12;
-  --color-redstone-900: #3a0d09;
+  --color-redstone-300: #c77dff;
+  --color-redstone-400: #9d4edd;
+  --color-redstone-500: #8a2be2;
+  --color-redstone-600: #6a1fb0;
+  --color-redstone-900: #24102f;
 
-  --color-lamp-300: #ffd48a;
-  --color-lamp-400: #ffb84d;
-  --color-lamp-900: #3d2a0c;
+  --color-lamp-300: #e4ccff;
+  --color-lamp-400: #c77dff;
+  --color-lamp-900: #2a1440;
 
   --color-ok: #5ee08a;
   --color-warn: #ffb84d;
@@ -90,27 +91,27 @@
  */
 :root[data-theme="oled"] {
   --color-base-950: #000000;
-  --color-base-900: #060608;
-  --color-base-850: #0c0c10;
-  --color-base-800: #15151b;
-  --color-base-700: #24242e;
-  --color-base-600: #3c3c4c;
+  --color-base-900: #050308;
+  --color-base-850: #0a0611;
+  --color-base-800: #120b1b;
+  --color-base-700: #1e142b;
+  --color-base-600: #2e2142;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-base-950: #eeeef3;
+  --color-base-950: #efebf5;
   --color-base-900: #ffffff;
-  --color-base-850: #f6f6fa;
-  --color-base-800: #e6e6ee;
-  --color-base-700: #d4d4df;
-  --color-base-600: #a9a9bb;
-  --color-base-400: #5f5f75;
-  --color-base-200: #30303c;
-  --color-base-50: #101015;
-  --color-redstone-300: #c81e14;
-  --color-lamp-300: #9a5a00;
-  --color-lamp-900: #fdf0d8;
-  --color-redstone-900: #fde4e1;
+  --color-base-850: #f7f3fc;
+  --color-base-800: #e9e1f3;
+  --color-base-700: #d8cce8;
+  --color-base-600: #a99bc0;
+  --color-base-400: #5f5175;
+  --color-base-200: #302440;
+  --color-base-50: #14091f;
+  --color-redstone-300: #7a1fb8;
+  --color-lamp-300: #6b3fa0;
+  --color-lamp-900: #f3e8ff;
+  --color-redstone-900: #f0e2fb;
 }
 
 /*
@@ -147,11 +148,12 @@
   --color-redstone-900: #0f1c42;
 }
 :root[data-accent="amethyst"] {
-  --color-redstone-300: #dcbcff;
-  --color-redstone-400: #c38cfb;
-  --color-redstone-500: #9b4ddf;
-  --color-redstone-600: #7a2fc0;
-  --color-redstone-900: #2b1442;
+  /* Zensai-Violett: Blue Violet, Lavendel-Glühen, dunkles Mittelnacht-Violett. */
+  --color-redstone-300: #c77dff;
+  --color-redstone-400: #9d4edd;
+  --color-redstone-500: #8a2be2;
+  --color-redstone-600: #6a1fb0;
+  --color-redstone-900: #24102f;
 }
 :root[data-accent="ice"] {
   --color-redstone-300: #b8e7ff;

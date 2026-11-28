@@ -40,7 +40,7 @@ export interface IntroCoreCues {
   impact: number
   /** Das Logo steht scharf in der Mitte. */
   logo: number
-  /** Schriftzug „TRS Launcher“ erscheint. */
+  /** Schriftzug „Zensai Launcher“ erscheint. */
   wordmark: number
   /** Übergabe an den Launcher beginnt (Ausblenden bis `duration`). */
   fadeOut: number

@@ -235,7 +235,7 @@ async function start() {
                         :class="sideTone[mod.side]"
                         :title="mod.locked ? t('serverExport.mods.trsLocked') : modSourceLabel(mod.source)"
                       >
-                        {{ mod.locked ? 'TRS' : modSideLabel(mod.side) }}
+                        {{ mod.locked ? 'Zensai' : modSideLabel(mod.side) }}
                       </span>
                       <span class="w-14 shrink-0 text-right text-[11px] text-base-500 tabular-nums">{{ formatBytes(mod.size) }}</span>
                     </label>

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Kleine 5×7-Pixelschrift für den "TRS Client"-Schriftzug des Startbildschirms
+ * Kleine 5×7-Pixelschrift für den "Zensai Client"-Schriftzug des Startbildschirms
  * (im Code gezeichnet, keine fremden Grafiken). Liefert Rechtecke in Pixel-Einheiten.
  */
 public final class PixelFont {
@@ -27,6 +27,8 @@ public final class PixelFont {
 			case 'I': return new String[]{"###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"};
 			case 'E': return new String[]{"#####", "#....", "#....", "####.", "#....", "#....", "#####"};
 			case 'N': return new String[]{"#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"};
+			case 'Z': return new String[]{"#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"};
+			case 'A': return new String[]{".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"};
 			default: return null;
 		}
 	}

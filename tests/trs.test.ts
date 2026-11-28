@@ -306,11 +306,11 @@ describe('TRS-Synchronisation', () => {
   it('zeigt einen dezenten Hinweis – nur wenn aktiv', () => {
     expect(trsSyncLabel(null)).toBeNull()
     expect(trsSyncLabel({ ...status, active: false, lastSyncAt: '2026-09-25T10:00:00Z' })).toBeNull()
-    expect(trsSyncLabel({ ...status, syncing: true })).toBe('Synchronisiere mit deinem TRS-Konto …')
+    expect(trsSyncLabel({ ...status, syncing: true })).toBe('Synchronisiere mit deinem Zensai-Konto …')
     expect(trsSyncLabel({ ...status, problem: 'offline' })).toContain('nicht erreichbar')
-    expect(trsSyncLabel(status)).toBe('Wird gleich mit deinem TRS-Konto synchronisiert')
+    expect(trsSyncLabel(status)).toBe('Wird gleich mit deinem Zensai-Konto synchronisiert')
     const twoMinutesAgo = new Date(Date.now() - 2 * 60_000).toISOString()
-    expect(trsSyncLabel({ ...status, lastSyncAt: twoMinutesAgo })).toBe('Mit TRS-Konto synchronisiert · vor 2 Minuten')
+    expect(trsSyncLabel({ ...status, lastSyncAt: twoMinutesAgo })).toBe('Mit Zensai-Konto synchronisiert · vor 2 Minuten')
   })
 })
 

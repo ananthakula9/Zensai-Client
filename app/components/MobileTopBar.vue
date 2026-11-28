@@ -26,7 +26,7 @@ function back() {
         <img src="/icon.png" alt="" class="pointer-events-none size-5 [image-rendering:pixelated]" />
         <PixelSnowflake v-if="design === 'winter' && !events.lookHalloween" />
         <PixelFoxMark v-else-if="design === 'fox' && !events.lookHalloween" />
-        <span class="display text-[15px] leading-none">TRS Launcher</span>
+        <span class="display text-[15px] leading-none">Zensai Launcher</span>
       </NuxtLink>
 
       <div class="min-w-0 flex-1" />

@@ -9,7 +9,7 @@ export const MOD_CONFLICT_CODE = 'launcher.modVersionsConflict'
 const text = (max: number) => z.string().max(max)
 
 export const conflictPartySchema = z.object({
-  /** `mod` (Datei), `game` (Minecraft), `loader`, `bundled` (kommt mit dem TRS Client) */
+  /** `mod` (Datei), `game` (Minecraft), `loader`, `bundled` (kommt mit dem Zensai Client) */
   kind: z.enum(['mod', 'game', 'loader', 'bundled']),
   modId: text(128),
   name: text(256),

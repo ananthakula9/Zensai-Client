@@ -9,7 +9,7 @@ import type { LogLevel, LogLine } from '../types'
 
 /** Stufen-Gruppen der Filterknöpfe (Trace zählt zu Debug, Fatal zu Fehler). */
 export type LevelKey = 'error' | 'warn' | 'info' | 'debug'
-/** Herkunft: Zeilen des TRS Client bzw. Chat-Nachrichten. */
+/** Herkunft: Zeilen des Zensai Client bzw. Chat-Nachrichten. */
 export type SourceKey = 'trs' | 'chat'
 export const LEVEL_KEYS: readonly LevelKey[] = ['error', 'warn', 'info', 'debug']
 export const SOURCE_KEYS: readonly SourceKey[] = ['trs', 'chat']
@@ -55,7 +55,7 @@ export interface LogEntry {
   logger?: string | null
   /** Kleingeschriebener Suchtext – erst bei der ersten Suche berechnet. */
   lower?: string
-  /** Herkunft (TRS/Chat) – erst bei Bedarf berechnet. */
+  /** Herkunft (Zensai/Chat) – erst bei Bedarf berechnet. */
   source?: SourceKey | null
 }
 
@@ -126,9 +126,10 @@ export function levelGroup(level: LogLevel): LevelKey {
   return 'info'
 }
 
-// Feste Muster: TRS Client (Logger „TRS Client“, Forge-Paketname, Fabric-Präfix „(TRS Client)“) und
-// Minecraft-Chat („[CHAT] …“, auch „[System] [CHAT] …“ oder „[Not Secure] [CHAT] …“).
-const TRS_MESSAGE = /^\((?:TRS Client|trsclient)\)|^\[TRS[ \]]/
+// Feste Muster: Zensai Client (Logger „Zensai Client“, Forge-Paketname, Fabric-Präfix „(Zensai Client)“) und
+// Minecraft-Chat („[CHAT] …“, auch „[System] [CHAT] …“ oder „[Not Secure] [CHAT] …“). Der alte Name
+// „TRS Client“ bleibt gültig, damit ältere Protokolle weiter erkannt werden.
+const TRS_MESSAGE = /^\((?:Zensai Client|TRS Client|trsclient)\)|^\[(?:Zensai|TRS)[ \]]/
 const CHAT_MESSAGE = /^(?:\[[^\]]{1,20}\] )?\[CHAT\] /
 
 /** Herkunft eines Eintrags: `trs`, `chat` oder `null`. */
@@ -136,7 +137,7 @@ export function entrySource(entry: LogEntry): SourceKey | null {
   if (entry.source !== undefined) return entry.source
   const logger = entry.logger ?? ''
   let src: SourceKey | null = null
-  if (logger === 'TRS Client' || logger.startsWith('dev.theredstonee.trsclient') || TRS_MESSAGE.test(entry.message)) src = 'trs'
+  if (logger === 'Zensai Client' || logger === 'TRS Client' || logger.startsWith('dev.theredstonee.trsclient') || TRS_MESSAGE.test(entry.message)) src = 'trs'
   else if (CHAT_MESSAGE.test(entry.message)) src = 'chat'
   entry.source = src
   return src

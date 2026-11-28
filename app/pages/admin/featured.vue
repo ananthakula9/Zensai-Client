@@ -17,7 +17,7 @@ import {
 
 // Team-Bereich „Empfohlene Modpacks“ (Recht featured.manage): Modrinth-/CurseForge-Link einfügen, je Eintrag
 // eigene Texte (EN/DE), Abzeichen, Anheften und Zeitraum, Reihenfolge per Ziehen (oder Pfeile/Alt+↑↓), neu laden
-// und entfernen. Die Liste liegt auf der TRS API – Änderungen sind sofort auf allen Startseiten (ohne Update).
+// und entfernen. Die Liste liegt auf der Zensai API – Änderungen sind sofort auf allen Startseiten (ohne Update).
 // Der Server prüft das Recht selbst – hier nur die Oberfläche.
 const toasts = useToasts()
 const team = useTeam()

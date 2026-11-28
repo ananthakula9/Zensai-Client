@@ -173,20 +173,20 @@
       "socialToasts": "Meldingen: duur 3 tot 10 seconden, hoek boven/onder links/rechts."
     },
     "trs": {
-      "offline": "De TRS-server is op dit moment niet bereikbaar.",
-      "disabled": "TRS-diensten zijn uitgeschakeld (Instellingen → Privacy).",
+      "offline": "De Zensai-server is op dit moment niet bereikbaar.",
+      "disabled": "Zensai-diensten zijn uitgeschakeld (Instellingen → Privacy).",
       "noAccount": "Log eerst in met je Minecraft-account onder “Accounts”.",
-      "badResponse": "De TRS-API gaf een onverwacht antwoord.",
-      "banned": "Je account is verbannen van TRS-diensten.",
+      "badResponse": "De Zensai-API gaf een onverwacht antwoord.",
+      "banned": "Je account is verbannen van Zensai-diensten.",
       "rateLimited": "Te veel verzoeken – probeer het over {seconds} s opnieuw.",
       "notJoined": "Mojang heeft het inloggen niet bevestigd – probeer het later opnieuw.",
       "challengeExpired": "Inloggen duurde te lang – probeer het opnieuw.",
-      "sessionExpired": "Je TRS-sessie is verlopen – probeer het opnieuw.",
+      "sessionExpired": "Je Zensai-sessie is verlopen – probeer het opnieuw.",
       "forbidden": "Je hebt geen toestemming om dat te doen.",
-      "loginRejected": "Het inloggen bij TRS is geweigerd – probeer het later opnieuw.",
-      "badChallenge": "De TRS-API stuurde een ongeldige inlog-challenge.",
-      "badToken": "De TRS-API stuurde een ongeldige token.",
-      "wrongAccount": "De TRS-login hoort bij een ander account.",
+      "loginRejected": "Het inloggen bij Zensai is geweigerd – probeer het later opnieuw.",
+      "badChallenge": "De Zensai-API stuurde een ongeldige inlog-challenge.",
+      "badToken": "De Zensai-API stuurde een ongeldige token.",
+      "wrongAccount": "De Zensai-login hoort bij een ander account.",
       "mojangRejected": "Mojang heeft het inloggen geweigerd – log opnieuw in bij je account onder “Accounts”.",
       "mojangRateLimited": "Mojang beperkt het inloggen op dit moment – probeer het over een minuut opnieuw.",
       "mojangFailed": "Inloggen bij Mojang is mislukt – probeer het later opnieuw.",
@@ -198,7 +198,7 @@
       "invalid_code": "Deze code is ongeldig.",
       "code_expired": "Deze code is verlopen.",
       "code_used_up": "Deze code is al te vaak ingewisseld.",
-      "player_not_found": "Speler niet gevonden – die moet de TRS Launcher minstens één keer hebben gebruikt.",
+      "player_not_found": "Speler niet gevonden – die moet de Zensai Launcher minstens één keer hebben gebruikt.",
       "cannot_target_self": "Dat ben jij.",
       "blocked": "Je hebt deze speler geblokkeerd – deblokkeer hem eerst.",
       "already_friends": "Jullie zijn al vrienden.",
@@ -219,7 +219,7 @@
       "duplicate_cape": "Je hebt deze cape al geüpload.",
       "payload_too_large": "Het bestand is te groot.",
       "unsupported_media_type": "Dit bestandsformaat wordt niet ondersteund.",
-      "user_not_found": "Deze speler heeft nooit TRS-diensten gebruikt.",
+      "user_not_found": "Deze speler heeft nooit Zensai-diensten gebruikt.",
       "builtin_cape": "Standaardcapes kunnen niet worden verwijderd.",
       "cape_is_free": "Gratis capes hebben geen code nodig.",
       "grant_not_found": "Deze speler heeft de cape niet.",
@@ -227,7 +227,7 @@
       "not_banned": "Deze speler is niet verbannen.",
       "invalid_request": "Het verzoek was ongeldig.",
       "not_found": "Niet gevonden.",
-      "rejected": "De TRS-API heeft het verzoek geweigerd.",
+      "rejected": "De Zensai-API heeft het verzoek geweigerd.",
       "frame_time_required": "Geanimeerde capes hebben een snelheid nodig.",
       "cape_not_approved": "Je kunt de cape delen zodra het team hem heeft goedgekeurd.",
       "cape_not_shareable": "Alleen je eigen geüploade capes kunnen worden gedeeld.",
@@ -263,7 +263,7 @@
       "invalid_image": "De afbeelding is beschadigd.",
       "too_many_pending_attachments": "Er wachten te veel afbeeldingen om verstuurd te worden – verstuur eerst de vorige.",
       "storage_quota": "Je opslag voor chatafbeeldingen is vol – verwijder een paar oude afbeeldingen.",
-      "storage_full": "De TRS-server accepteert nu geen afbeeldingen – probeer het later opnieuw.",
+      "storage_full": "De Zensai-server accepteert nu geen afbeeldingen – probeer het later opnieuw.",
       "already_reported": "Je hebt dit al gemeld – we kijken ernaar.",
       "too_many_open_reports": "Je hebt al veel open meldingen – wacht op de beoordeling.",
       "not_reportable": "Dit kan niet worden gemeld.",
@@ -282,7 +282,7 @@
       "room_full": "Deze wereld is vol.",
       "cannot_join_own_world": "Dit is je eigen wereld.",
       "not_accepted": "De host heeft je (nog) niet binnengelaten.",
-      "hosting_unavailable": "Werelden hosten is nu niet beschikbaar op de TRS-server.",
+      "hosting_unavailable": "Werelden hosten is nu niet beschikbaar op de Zensai-server.",
       "world_too_many_requests": "Er wachten te veel aanvragen voor deze wereld – probeer het later opnieuw.",
       "sanctioned": "Dit is voor je account geblokkeerd vanwege een straf.",
       "sanction_not_found": "Deze straf bestaat niet (meer).",
@@ -307,7 +307,7 @@
       "application_closed": "Deze sollicitatie is al afgesloten.",
       "application_not_found": "Deze sollicitatie bestaat niet (meer).",
       "event_inactive": "Dit evenement staat nu niet voor je aan.",
-      "push_unavailable": "De TRS-server kan op dit moment geen pushmeldingen versturen.",
+      "push_unavailable": "De Zensai-server kan op dit moment geen pushmeldingen versturen.",
       "too_many_devices": "Er krijgen al 10 apparaten meldingen voor je account – verwijder er eerst een.",
       "endpoint_not_allowed": "Het adres van je push-app wordt niet geaccepteerd – kies in de push-app een openbare server.",
       "invalid_keys": "De sleutels voor meldingen zijn ongeldig – zet meldingen opnieuw aan.",
@@ -316,7 +316,7 @@
       "project_not_found": "Dit project bestaat niet op Modrinth of CurseForge.",
       "not_a_modpack": "Dit project is geen modpack.",
       "already_featured": "Dit modpack is al uitgelicht.",
-      "curseforge_unavailable": "CurseForge is nu niet beschikbaar op de TRS-server.",
+      "curseforge_unavailable": "CurseForge is nu niet beschikbaar op de Zensai-server.",
       "upstream_failed": "Modrinth of CurseForge reageert nu niet – probeer het later opnieuw.",
       "invalid_window": "De periode klopt niet: het einde moet na het begin liggen.",
       "invalid_order": "De volgorde klopt niet – herlaad de lijst.",
@@ -328,7 +328,7 @@
       "code_not_found": "Deze code bestaat niet (meer).",
       "creator_not_found": "Deze creator bestaat niet (meer).",
       "creator_team_forbidden": "Alleen de creator kan dit doen – ook niet in teammodus.",
-      "craftinghosting_unavailable": "Gratis servers zijn op de TRS-server momenteel niet beschikbaar.",
+      "craftinghosting_unavailable": "Gratis servers zijn op de Zensai-server momenteel niet beschikbaar.",
       "craftinghosting_maintenance": "CraftingHosting is in onderhoud – probeer het later opnieuw.",
       "craftinghosting_upstream": "CraftingHosting reageert momenteel niet – probeer het zo opnieuw.",
       "craftinghosting_full": "Alle gratis serverplekken zijn momenteel bezet.",
@@ -351,14 +351,14 @@
       "invalid_subdomain": "Dit adres werkt niet – 3 tot 24 tekens uit a–z, 0–9 en -.",
       "subdomain_taken": "Dit adres is al bezet – kies een ander.",
       "subdomain_reserved": "Dit adres is gereserveerd – kies een ander.",
-      "dns_unavailable": "Eigen adressen zijn op de TRS-server nu niet beschikbaar.",
+      "dns_unavailable": "Eigen adressen zijn op de Zensai-server nu niet beschikbaar.",
       "file_not_text": "Dit is geen tekstbestand – het kan hier niet worden bewerkt.",
       "file_too_large": "Het bestand is te groot voor de editor (hoogstens 1 MB).",
-      "file_protected": "TRS beheert dit bestand – het kan niet worden gewijzigd of verwijderd.",
+      "file_protected": "Zensai beheert dit bestand – het kan niet worden gewijzigd of verwijderd.",
       "property_locked": "Deze instelling ligt vast en kan niet worden gewijzigd.",
       "feature_unavailable": "Dit is nog niet beschikbaar – het komt binnenkort.",
       "hosting_maintenance": "Hosting is in onderhoud – probeer het later opnieuw.",
-      "server_blocked": "Je server is door het TRS-team geblokkeerd.",
+      "server_blocked": "Je server is door het Zensai-team geblokkeerd.",
       "feature_disabled": "Deze functie is op dit moment uitgeschakeld.",
       "partner_code_used": "Deze eenmalige code is al ingewisseld of geblokkeerd.",
       "partner_not_found": "Deze partner bestaat niet (meer)."
@@ -388,10 +388,10 @@
       "xboxRegionBlocked": "Xbox Live is niet beschikbaar in jouw land."
     },
     "clientModUpdate": {
-      "invalidVersion": "Ongeldige TRS Client-versie",
-      "manifestUnreadable": "Het TRS Client-manifest kan niet worden gelezen",
-      "manifestWithoutVersion": "Het TRS Client-manifest heeft geen geldige versie",
-      "missingChecksum": "TRS Client-build zonder checksum",
+      "invalidVersion": "Ongeldige Zensai Client-versie",
+      "manifestUnreadable": "Het Zensai Client-manifest kan niet worden gelezen",
+      "manifestWithoutVersion": "Het Zensai Client-manifest heeft geen geldige versie",
+      "missingChecksum": "Zensai Client-build zonder checksum",
       "signatureBadFormat": "Ongeldige handtekening (formaat)",
       "signatureBadKey": "Ongeldige handtekening (sleutel)",
       "signatureMismatch": "Ongeldige handtekening (verificatie)",
@@ -729,7 +729,7 @@
       "invalidProject": "Ongeldig project in de preset.",
       "tooManyItems": "Een preset kan hoogstens {max} items hebben.",
       "notFound": "Deze preset bestaat niet meer.",
-      "builtinReadOnly": "TRS-presets kunnen niet worden gewijzigd of verwijderd.",
+      "builtinReadOnly": "Zensai-presets kunnen niet worden gewijzigd of verwijderd.",
       "tooMany": "Meer dan {max} eigen presets worden niet ondersteund.",
       "invalidOrder": "De volgorde past niet bij de presetlijst.",
       "invalidFile": "Dit is geen geldig presetbestand.",
@@ -755,13 +755,13 @@
       "clipboardFailed": "De clip kon niet naar het klembord worden gekopieerd."
     },
     "trsCapeImport": {
-      "unsupported": "‘{name}’ is geen ondersteunde afbeelding (PNG, APNG, JPEG, WebP, GIF of TRS Studio-JSON).",
+      "unsupported": "‘{name}’ is geen ondersteunde afbeelding (PNG, APNG, JPEG, WebP, GIF of Zensai Studio-JSON).",
       "imageTooLarge": "‘{name}’ is te groot. Afbeeldingen mogen maximaal 4096×4096 pixels zijn, GIF/APNG maximaal 2048×2048; kant-en-klare capestroken (tot 1024×512 per frame, 32 frames) tot 1024×16384.",
       "broken": "“{name}” kon niet worden gelezen.",
       "tooManyFiles": "Kies maximaal {max} bestanden tegelijk.",
       "fileTooLarge": "“{name}” is te groot (max. 20 MB per bestand).",
       "totalTooLarge": "Samen zijn de bestanden te groot (max. 64 MB).",
-      "studioInvalid": "“{name}” is geen cape-export uit TRS Studio.",
+      "studioInvalid": "“{name}” is geen cape-export uit Zensai Studio.",
       "gifTooLong": "“{name}” heeft te veel frames (max. {max})."
     },
     "files": {
@@ -802,9 +802,9 @@
     "hosting": {
       "invalidRoom": "Ongeldige wereld.",
       "invalidCode": "Een deelnamecode heeft 6 tekens, bijv. K7Q-M2X.",
-      "needsClient": "Deze instantie start zonder TRS Client – alleen een spel met TRS Client kan deelnemen aan gedeelde werelden.",
+      "needsClient": "Deze instantie start zonder Zensai Client – alleen een spel met Zensai Client kan deelnemen aan gedeelde werelden.",
       "gameNotLinked": "Dit spel is niet verbonden met de launcher – sluit het en start het opnieuw vanuit de launcher.",
-      "clientTooOld": "De TRS Client van deze instantie is te oud voor gedeelde werelden – start hem één keer normaal zodat hij bijwerkt.",
+      "clientTooOld": "De Zensai Client van deze instantie is te oud voor gedeelde werelden – start hem één keer normaal zodat hij bijwerkt.",
       "wrongInstance": "Deze wereld draait op Minecraft {version} ({loader}) – kies een passende instantie.",
       "trustRequired": "Deze mods komen direct van de host en zijn niet gecontroleerd. Een mod is uitvoerbare code – installeer ze alleen als je de host vertrouwt. Vink eerst \"Ik vertrouw deze host\" aan.",
       "hostFilesTooLarge": "De bestanden van de host zijn te groot (max. 512 MB).",
@@ -872,7 +872,7 @@
     "shareLink": {
       "limit": "Je hebt al 50 gedeelde afbeeldingen – verwijder eerst een oude onder “Mijn gedeelde afbeeldingen”.",
       "dailyLimit": "Je hebt vandaag al 20 afbeeldingen gedeeld – probeer het morgen opnieuw.",
-      "storageFull": "De TRS-server heeft nu geen ruimte – probeer het later opnieuw.",
+      "storageFull": "De Zensai-server heeft nu geen ruimte – probeer het later opnieuw.",
       "notFound": "Deze gedeelde afbeelding bestaat niet (meer).",
       "invalidId": "Ongeldige link."
     },
@@ -887,7 +887,7 @@
       "invalidCode": "Dat is geen geldige modpack-code (zoals TRS-XXXX-XXXX).",
       "limit": "Je deelt al 10 modpacks – verwijder er eerst een bij „Mijn modpacks”.",
       "dailyLimit": "Je hebt vandaag al 30 modpacks geüpload – probeer het morgen opnieuw.",
-      "storageFull": "De TRS-server heeft nu geen ruimte – probeer het later opnieuw.",
+      "storageFull": "De Zensai-server heeft nu geen ruimte – probeer het later opnieuw.",
       "unchanged": "Er is niets veranderd sinds de vorige versie.",
       "invalidPack": "De server heeft het modpack geweigerd – het is geen geldig Modrinth-pack.",
       "invalidPackReason": "De server heeft het modpack geweigerd: {reason}",
@@ -904,7 +904,7 @@
       "startFailed": "Minecraft Bedrock kon niet worden gestart."
     },
     "bisect": {
-      "tooFewMods": "Voor het zoeken zijn minstens twee ingeschakelde mods nodig (naast de TRS Client en bibliotheken).",
+      "tooFewMods": "Voor het zoeken zijn minstens twee ingeschakelde mods nodig (naast de Zensai Client en bibliotheken).",
       "notRunning": "Voor deze instantie loopt geen zoektocht.",
       "staleRound": "Deze ronde is al beantwoord – laad opnieuw.",
       "applyFailed": "{count} mods konden niet worden omgezet. Draait het spel nog?",
@@ -954,9 +954,9 @@
       "installerFailed": "De installer van de modloader is mislukt. Controleer je internetverbinding en probeer het opnieuw."
     },
     "serverRules": {
-      "manifestUnreadable": "Het manifest van TRS Server Rules is onleesbaar.",
-      "unavailable": "TRS Server Rules is niet beschikbaar voor deze server (Minecraft {version}) – vink de optie uit.",
-      "channelUnavailable": "TRS Server Rules kon nu niet worden geladen – probeer het later opnieuw of vink de optie uit."
+      "manifestUnreadable": "Het manifest van Zensai Server Rules is onleesbaar.",
+      "unavailable": "Zensai Server Rules is niet beschikbaar voor deze server (Minecraft {version}) – vink de optie uit.",
+      "channelUnavailable": "Zensai Server Rules kon nu niet worden geladen – probeer het later opnieuw of vink de optie uit."
     },
     "localServer": {
       "notFound": "Deze server bestaat niet (meer).",
@@ -967,7 +967,7 @@
       "notRunning": "De server draait niet.",
       "stopTimeout": "De server stopte niet op tijd.",
       "stillRunning": "Stop eerst de server.",
-      "relayOff": "Zet eerst „Via TRS Relay” aan."
+      "relayOff": "Zet eerst „Via Zensai Relay” aan."
     },
     "game": {
       "engineFailed": "De game-engine kon niet worden gestart.",
@@ -999,7 +999,7 @@
       "invalidCode": "Dat is geen geldige koppelcode (vorm: XXX-XXX).",
       "invalidCommand": "Deze opdracht is ongeldig.",
       "deviceInvalid": "Dit apparaat is niet (meer) aangemeld voor de afstandsbediening – koppel opnieuw.",
-      "wrongAccount": "De pc is aangemeld met een ander TRS-account – gebruik op beide apparaten hetzelfde account.",
+      "wrongAccount": "De pc is aangemeld met een ander Zensai-account – gebruik op beide apparaten hetzelfde account.",
       "codeExpired": "Deze koppelcode bestaat niet (meer) – laat op de pc een nieuwe zien.",
       "pairingLimit": "Er zijn al 10 telefoons aan deze pc gekoppeld – verwijder er eerst een.",
       "peerNotFound": "Dit apparaat is niet (meer) gekoppeld.",
@@ -1243,7 +1243,7 @@
       "noInstance": "Nog geen instanties",
       "installed": "{version} geïnstalleerd",
       "updateTo": "Bijwerken naar {version}",
-      "modsBlocked": "Bij deze vanilla-instantie staat TRS-optimalisatie uit en worden geen mods geladen – zet het aan in de instantie-instellingen of kies een instantie met een modloader.",
+      "modsBlocked": "Bij deze vanilla-instantie staat Zensai-optimalisatie uit en worden geen mods geladen – zet het aan in de instantie-instellingen of kies een instantie met een modloader.",
       "noVersion": "Geen versie voor {version} ({loader}).",
       "switchVersion": "Versie wijzigen",
       "otherVersion": "Andere versie kiezen"
@@ -1365,8 +1365,8 @@
       "updates": "Updates eerst",
       "kind": "Op type"
     },
-    "boostOff": "TRS-optimalisatie staat uit – deze instantie start als puur vanilla en laadt geen mods.",
-    "boostOn": "TRS-optimalisatie: de instantie start met Fabric, de TRS Client en prestatiemods.",
+    "boostOff": "Zensai-optimalisatie staat uit – deze instantie start als puur vanilla en laadt geen mods.",
+    "boostOn": "Zensai-optimalisatie: de instantie start met Fabric, de Zensai Client en prestatiemods.",
     "selection": {
       "selectAll": "Alles selecteren",
       "selected": "{n} geselecteerd | {n} geselecteerd",
@@ -1468,7 +1468,7 @@
       "unreachable": "Onbereikbaar",
       "join": "Joinen",
       "fastConnect": "Vooraf opgezocht · {family} · {ms} ms",
-      "fastConnectHint": "Snel verbinden: de launcher heeft deze server al opgezocht en de snelste verbinding gemeten (bekende adressen: {n}). TRS Client gebruikt dit wanneer je joint."
+      "fastConnectHint": "Snel verbinden: de launcher heeft deze server al opgezocht en de snelste verbinding gemeten (bekende adressen: {n}). Zensai Client gebruikt dit wanneer je joint."
     },
     "ping": {
       "test": "Pingtest",
@@ -1630,8 +1630,8 @@
       "latestStable": "Nieuwste stabiele",
       "currently": "(momenteel {version})",
       "changeHint": "Werelden en instellingen blijven behouden bij het wisselen; mods van Modrinth of CurseForge kunnen daarna naar compatibele versies worden bijgewerkt. Werelden worden bij de eerste start omgezet – dupliceer voor de zekerheid eerst de instantie.",
-      "boostTitle": "TRS-optimalisatie",
-      "boostDescription": "Draait de instantie onder de motorkap met Fabric, de TRS Client en prestatiemods zoals Sodium – een stuk meer FPS. Uit = puur vanilla.",
+      "boostTitle": "Zensai-optimalisatie",
+      "boostDescription": "Draait de instantie onder de motorkap met Fabric, de Zensai Client en prestatiemods zoals Sodium – een stuk meer FPS. Uit = puur vanilla.",
       "clientDescription": "HUD met FPS, CPS, toetsaanslagen en ping, zoom (V) en fullbright. Open het menu in het spel met Rechter Shift.",
       "maintenance": "Onderhoud",
       "repairTitle": "Repareren",
@@ -1646,7 +1646,7 @@
       "tuningOn": "Aan",
       "tuningOff": "Uit",
       "fpsModeTitle": "Grafische modus",
-      "fpsModeDescription": "Hoe de TRS Client video-instellingen en prestatiemods instelt. Mooi houdt het uiterlijk en gebruikt alleen prestatieschakelaars; Max FPS zet wolken, vloeiende belichting en mooi gebladerte uit. Geldt vanaf de volgende start; je eigen wijzigingen blijven.",
+      "fpsModeDescription": "Hoe de Zensai Client video-instellingen en prestatiemods instelt. Mooi houdt het uiterlijk en gebruikt alleen prestatieschakelaars; Max FPS zet wolken, vloeiende belichting en mooi gebladerte uit. Geldt vanaf de volgende start; je eigen wijzigingen blijven.",
       "fpsModePretty": "Mooi",
       "fpsModeMax": "Max FPS",
       "fpsModeUnset": "In het spel kiezen"
@@ -1749,7 +1749,7 @@
     "tabs": {
       "pixel": "Pixel-editor",
       "mc": "Items en blokken",
-      "trs": "TRS-pictogrammen",
+      "trs": "Zensai-pictogrammen",
       "upload": "Eigen afbeelding"
     },
     "preview": {
@@ -1790,7 +1790,7 @@
       "exported": "PNG opgeslagen.",
       "palette": {
         "custom": "Eigen kleur",
-        "trs": "TRS-kleuren",
+        "trs": "Zensai-kleuren",
         "mc": "Minecraft-kleuren",
         "recent": "Recent gebruikt"
       },
@@ -1815,7 +1815,7 @@
       "more": "Meer tonen ({n})"
     },
     "trs": {
-      "search": "TRS-pictogrammen zoeken …",
+      "search": "Zensai-pictogrammen zoeken …",
       "names": {
         "rocket": "Raket",
         "castle": "Kasteel",
@@ -1870,7 +1870,7 @@
       "palette": {
         "auto16": "Automatisch (16 kleuren)",
         "auto8": "Automatisch (8 kleuren)",
-        "trs": "TRS-kleuren",
+        "trs": "Zensai-kleuren",
         "mc": "Minecraft-kleuren"
       },
       "apply": "Als motief gebruiken"
@@ -2132,7 +2132,7 @@
       "lowerMemory": "RAM instellen op {to}",
       "useJava": "Java {major} gebruiken",
       "autoJava": "Java automatisch kiezen",
-      "updateTrsClient": "TRS Client bijwerken"
+      "updateTrsClient": "Zensai Client bijwerken"
     },
     "confirm": {
       "disable": "{name} wordt uitgeschakeld (het bestand krijgt de extensie .disabled). Je kunt dit altijd hier of in het tabblad Content terugdraaien.",
@@ -2141,7 +2141,7 @@
       "memory": "Het geheugen van deze instantie gaat van {from} naar {to}.",
       "java": "Java {major} wordt zo nodig gedownload en voor deze instantie ingesteld.",
       "autoJava": "Het eigen Java-pad van deze instantie wordt verwijderd – de launcher kiest dan zelf de juiste Java-versie.",
-      "updateTrsClient": "De launcher haalt de nieuwste TRS Client uit het updatekanaal en zet hem in deze instantie.",
+      "updateTrsClient": "De launcher haalt de nieuwste Zensai Client uit het updatekanaal en zet hem in deze instantie.",
       "fixConflict": "De launcher zoekt een passende versie van {name} en wisselt die om.",
       "repair": "De launcher controleert alle spelbestanden en downloadt beschadigde opnieuw."
     },
@@ -2151,8 +2151,8 @@
       "memory": "Geheugen ingesteld op {to}",
       "java": "Java {major} is nu ingesteld voor deze instantie",
       "autoJava": "Java wordt nu automatisch gekozen",
-      "trsClient": "TRS Client {version} is geïnstalleerd – start opnieuw.",
-      "trsClientNone": "Er is nog geen nieuwere TRS Client. Schakel Essential voorlopig uit."
+      "trsClient": "Zensai Client {version} is geïnstalleerd – start opnieuw.",
+      "trsClientNone": "Er is nog geen nieuwere Zensai Client. Schakel Essential voorlopig uit."
     },
     "progress": {
       "java": "Java {major} instellen …"
@@ -2164,8 +2164,8 @@
           "text": "Deze combinatie van mods staat erom bekend te crashen."
         },
         "trsclient_essential": {
-          "title": "TRS Client {version} botst met Essential",
-          "text": "TRS Client {version} en Essential (met MixinExtras 0.5) passen hetzelfde deel van het spel aan – de singleplayer-server – en het spel crasht bij het openen van een wereld. TRS Client {fixed} lost dit op: werk hem bij of schakel Essential voorlopig uit."
+          "title": "Zensai Client {version} botst met Essential",
+          "text": "Zensai Client {version} en Essential (met MixinExtras 0.5) passen hetzelfde deel van het spel aan – de singleplayer-server – en het spel crasht bij het openen van een wereld. Zensai Client {fixed} lost dit op: werk hem bij of schakel Essential voorlopig uit."
         },
         "sodium_optifine": {
           "title": "{name} en OptiFine werken niet samen",
@@ -2402,9 +2402,9 @@
       "never": "Nooit gekopieerd: inloggegevens, caches, logs en bestanden van de launcher zelf."
     },
     "notes": {
-      "clientModsSkipped": "De ingebouwde mods van de client zijn niet vrij en blijven achter – TRS Client neemt hun plaats in. Je werelden, packs, instellingen en eigen mods gaan mee.",
+      "clientModsSkipped": "De ingebouwde mods van de client zijn niet vrij en blijven achter – Zensai Client neemt hun plaats in. Je werelden, packs, instellingen en eigen mods gaan mee.",
       "sharedGameDir": "Dit profiel deelt zijn spelmap met andere profielen – alle werelden, packs en instellingen daarin gaan mee.",
-      "loaderMapped": "Deze modloader bestaat niet in TRS, dus de instantie gebruikt Fabric. Sommige mods hebben misschien een vervanger nodig.",
+      "loaderMapped": "Deze modloader bestaat niet in Zensai, dus de instantie gebruikt Fabric. Sommige mods hebben misschien een vervanger nodig.",
       "curseForgeDownloads": "Bestanden die de maker alleen binnen CurseForge aanbiedt, moet je daarna zelf downloaden."
     }
   },
@@ -2428,8 +2428,8 @@
   "settings": {
     "title": "Instellingen",
     "footer": {
-      "clientModUpdate": "TRS Client: update naar {version} gedownload",
-      "clientModCurrent": "TRS Client: versie {version} (up-to-date)",
+      "clientModUpdate": "Zensai Client: update naar {version} gedownload",
+      "clientModCurrent": "Zensai Client: versie {version} (up-to-date)",
       "updatesPackage": "Updates komen via je pakketbeheerder",
       "updatesFlatpak": "Updates komen via Flatpak",
       "updatesPortable": "Draagbare versie – updates staan op de downloadpagina"
@@ -2438,7 +2438,7 @@
       "designTitle": "Ontwerp",
       "designDescription": "Het totale uiterlijk van de launcher: achtergrondscène, patroon en kleuren. Accentkleur en kleurthema kies je nog steeds zelf.",
       "designs": {
-        "redstone": "Redstone",
+        "redstone": "Zensai",
         "winter": "Winternacht",
         "fox": "Vossenhol"
       },
@@ -2456,7 +2456,7 @@
         "system": "Systeem"
       },
       "accents": {
-        "redstone": "Redstone",
+        "redstone": "Zensai Violet",
         "lamp": "Lamp",
         "emerald": "Smaragd",
         "lapis": "Lapis",
@@ -2536,9 +2536,9 @@
       "logUploadTitle": "Logs delen toestaan",
       "logUploadDescription": "“Log delen” uploadt het spellog naar mclo.gs – inloggegevens en gebruikersnaam worden eerst weggelaten. Als dit uit staat, werkt de knop niet.",
       "discordTitle": "Discord-status tonen",
-      "discordDescription": "Je Discord-profiel toont ‘Speelt TRS Launcher’ – tijdens het spelen ook de Minecraft-versie, modloader en speeltijd. Nooit serveradressen, instantie- of spelersnamen. De launcher praat alleen met de Discord-app op deze pc.",
+      "discordDescription": "Je Discord-profiel toont ‘Speelt Zensai Launcher’ – tijdens het spelen ook de Minecraft-versie, modloader en speeltijd. Nooit serveradressen, instantie- of spelersnamen. De launcher praat alleen met de Discord-app op deze pc.",
       "telemetryTitle": "Telemetrie",
-      "telemetryDescription": "TRS Launcher verzamelt geen gebruiks- of crashgegevens. Er valt niets in te schakelen."
+      "telemetryDescription": "Zensai Launcher verzamelt geen gebruiks- of crashgegevens. Er valt niets in te schakelen."
     },
     "defaults": {
       "title": "Standaarden voor alle instanties",
@@ -2632,10 +2632,10 @@
       "sourceDefault": "Standaardmap",
       "sourceCustom": "Eigen map",
       "sourcePortable": "Draagbaar",
-      "sourceEnv": "Ingesteld via TRS_LAUNCHER_HOME",
+      "sourceEnv": "Ingesteld via Zensai_LAUNCHER_HOME",
       "missingDataDir": "De gekozen datamap {path} is niet gevonden (schijf losgekoppeld?). De launcher gebruikt zolang de standaardmap.",
       "portableHint": "Draagbare modus: de gegevens staan naast de launcher in de map ‘data’.",
-      "envHint": "De datamap is ingesteld via de omgevingsvariabele TRS_LAUNCHER_HOME.",
+      "envHint": "De datamap is ingesteld via de omgevingsvariabele Zensai_LAUNCHER_HOME.",
       "moveDataDir": "Datamap verplaatsen…",
       "downloadPage": "Downloadpagina"
     },
@@ -2699,8 +2699,8 @@
       "folderReset": "Standaard gebruiken",
       "limitTitle": "Opslaglimiet",
       "limitDescription": "Boven deze grootte gaan de oudste clips naar de prullenbak.",
-      "keysTitle": "Toetsen in het spel (TRS Client)",
-      "keysText": "F9 slaat een clip op, F10 start en stopt een opname. Wijzig ze in de Minecraft-besturing onder \"TRS Client\".",
+      "keysTitle": "Toetsen in het spel (Zensai Client)",
+      "keysText": "F9 slaat een clip op, F10 start en stopt een opname. Wijzig ze in de Minecraft-besturing onder \"Zensai Client\".",
       "privacy": "Niets verlaat je pc: geen upload, geen account; de recorder draait alleen als er een spel van deze launcher open is."
     },
     "notifications": {
@@ -2738,7 +2738,7 @@
         "achievements": "Ontgrendelde prestaties"
       },
       "preview": "Testmelding tonen",
-      "previewTitle": "TRS Launcher",
+      "previewTitle": "Zensai Launcher",
       "previewBody": "Zo zien meldingen eruit."
     },
     "bigPicture": {
@@ -2762,7 +2762,7 @@
       "enabled": "Meldingen op deze telefoon",
       "enabledHint": "Zolang de app open is, zie je alles direct in de app.",
       "allow": "Meldingen toestaan",
-      "permissionHint": "Verschijnt er geen vraag, sta dan meldingen voor TRS Launcher toe in de systeeminstellingen.",
+      "permissionHint": "Verschijnt er geen vraag, sta dan meldingen voor Zensai Launcher toe in de systeeminstellingen.",
       "ntfyFdroid": "ntfy downloaden via F-Droid",
       "ntfyPlay": "ntfy downloaden via Google Play",
       "afterInstall": "Open deze pagina na de installatie opnieuw – de app maakt dan zelf verbinding met ntfy.",
@@ -2772,10 +2772,10 @@
       "useDistributor": "{name} gebruiken",
       "state": {
         "off": "Meldingen staan uit op deze telefoon.",
-        "signedOut": "Log in met je Minecraft-account en zet de TRS-diensten aan om meldingen te krijgen.",
-        "permission": "TRS Launcher mag nog geen meldingen tonen.",
+        "signedOut": "Log in met je Minecraft-account en zet de Zensai-diensten aan om meldingen te krijgen.",
+        "permission": "Zensai Launcher mag nog geen meldingen tonen.",
         "noDistributor": "Zonder Google-diensten bezorgt Android pushmeldingen via een UnifiedPush-app zoals ntfy. Installeer er een – dat duurt een minuut en helpt ook andere apps.",
-        "chooseDistributor": "Je hebt meerdere push-apps. Kies welke de TRS-meldingen moet bezorgen:",
+        "chooseDistributor": "Je hebt meerdere push-apps. Kies welke de Zensai-meldingen moet bezorgen:",
         "waiting": "Wachten op de push-app …",
         "waitingFor": "Wachten op {name} …",
         "registered": "Actief – bezorgd via {name}.",
@@ -2800,7 +2800,7 @@
       "previewTitle": "Berichttekst tonen",
       "previewHint": "Chatmeldingen tonen het begin van het bericht en de groepsnaam. Uit: alleen de afzender en „Nieuw bericht”.",
       "whilePlayingTitle": "Ook tijdens het spelen op de pc",
-      "whilePlayingHint": "Uit: geen meldingen op de telefoon terwijl je met de TRS Client op je pc speelt – daar toont het spel ze.",
+      "whilePlayingHint": "Uit: geen meldingen op de telefoon terwijl je met de Zensai Client op je pc speelt – daar toont het spel ze.",
       "devicesTitle": "Apparaten met meldingen",
       "thisDevice": "Deze telefoon",
       "kindUnifiedpush": "Push via {host}",
@@ -2912,7 +2912,7 @@
     "previewLabel": "Preview en concept",
     "previewHint": "Sleep om te draaien · Scroll om te zoomen",
     "unapplied": "Niet toegepast",
-    "endTrsPreview": "TRS-preview beëindigen",
+    "endTrsPreview": "Zensai-preview beëindigen",
     "endHeadPreview": "Preview van hoofdcosmetica beëindigen",
     "animation": {
       "walk": "Lopen",
@@ -2978,7 +2978,7 @@
       "showBody": "Hele lichaam tonen",
       "resetCamera": "Camera resetten"
     },
-    "trsCape": "TRS-cape",
+    "trsCape": "Zensai-cape",
     "headCosmetic": "Hoofdcosmetica",
     "import": {
       "fromFiles": "Bestanden kiezen",
@@ -3060,7 +3060,7 @@
     "defaultsFrom": "Uit Minecraft {version}",
     "defaultsMissing": "Installeer een willekeurige Minecraft-versie om uit alle standaardskins te kiezen.",
     "packsSource": "Gratis skins van minecraft.net",
-    "redeemNeedsTrs": "Codes inwisselen vereist de TRS-diensten – zet ze aan bij Instellingen → Privacy."
+    "redeemNeedsTrs": "Codes inwisselen vereist de Zensai-diensten – zet ze aan bij Instellingen → Privacy."
   },
   "validation": {
     "invalidCharacters": "Bevat ongeldige tekens",
@@ -3321,10 +3321,10 @@
     "restartToUpdate": "Herstarten om bij te werken",
     "installing": "Bijwerken …",
     "retry": "Update opnieuw proberen",
-    "downloading": "TRS Launcher {version} downloaden … {percent}%",
+    "downloading": "Zensai Launcher {version} downloaden … {percent}%",
     "failed": "Update mislukt: {reason}",
-    "ready": "TRS Launcher {version} is klaar.",
-    "readyRunning": "TRS Launcher {version} is klaar. Actieve games blijven draaien.",
+    "ready": "Zensai Launcher {version} is klaar.",
+    "readyRunning": "Zensai Launcher {version} is klaar. Actieve games blijven draaien.",
     "downloadInstaller": "Installatieprogramma downloaden",
     "splash": "Bijwerken – zo meteen herstarten …",
     "availableExternal": "Update {version} beschikbaar",
@@ -3351,7 +3351,7 @@
       "noAccounts": "Geen accounts – demomodus",
       "sameAccount": "Met dit account wordt al gespeeld. Servers accepteren hetzelfde account meestal niet twee keer.",
       "worldHint": "Beide spellen gebruiken dezelfde opslagmap. Open dezelfde singleplayerwereld niet in allebei – dat kan de wereld beschadigen.",
-      "noLink": "Het tweede spel draait zonder TRS Link-functies (accountwissel, clips, online-status) – die blijven bij het eerste.",
+      "noLink": "Het tweede spel draait zonder Zensai Link-functies (accountwissel, clips, online-status) – die blijven bij het eerste.",
       "start": "Starten",
       "unknownAccount": "Onbekend account"
     },
@@ -3435,8 +3435,8 @@
     "readPatchNotes": "Patchnotes lezen",
     "openInBrowser": "Openen in browser",
     "launcherReleased": "{title} is uit",
-    "sourceTrs": "TRS-nieuws",
-    "trsTeam": "TRS-team",
+    "sourceTrs": "Zensai-nieuws",
+    "trsTeam": "Zensai-team",
     "onlyEnglish": "Dit bericht is alleen in het Engels beschikbaar."
   },
   "game": {
@@ -3476,7 +3476,7 @@
     }
   },
   "trs": {
-    "invalidData": "De TRS-gegevens zijn ongeldig.",
+    "invalidData": "De Zensai-gegevens zijn ongeldig.",
     "validation": {
       "playerName": "Minecraft-namen hebben 1–16 tekens (A–Z, 0–9, _).",
       "target": "Voer een Minecraft-naam in (1–16 tekens: A–Z, 0–9, _).",
@@ -3518,15 +3518,15 @@
   },
   "trsGate": {
     "consent": {
-      "title": "TRS-diensten zijn uitgeschakeld",
-      "friends": "Om je vriendenlijst te tonen, logt de launcher in bij de TRS-server. Dat gebeurt pas als je akkoord gaat.",
-      "capes": "Om TRS-capes te tonen, logt de launcher in bij de TRS-server. Dat gebeurt pas als je akkoord gaat.",
+      "title": "Zensai-diensten zijn uitgeschakeld",
+      "friends": "Om je vriendenlijst te tonen, logt de launcher in bij de Zensai-server. Dat gebeurt pas als je akkoord gaat.",
+      "capes": "Om Zensai-capes te tonen, logt de launcher in bij de Zensai-server. Dat gebeurt pas als je akkoord gaat.",
       "button": "Meer info & inschakelen",
-      "shares": "Om screenshots als link te delen, meldt de launcher zich aan bij de TRS-server. Dat gebeurt pas als je toestemming geeft.",
-      "achievements": "Om je prestaties te tonen, meldt de launcher zich aan bij de TRS-server. Dat gebeurt pas als je akkoord gaat.",
-      "cosmetics": "Om TRS-hoofdcosmetica te tonen, logt de launcher in bij de TRS-server. Dat gebeurt pas als je akkoord gaat.",
-      "remote": "Om je pc vanaf deze telefoon te bedienen, meldt de launcher zich aan bij de TRS-server. Dat gebeurt pas als je toestemming geeft.",
-      "hosting": "Je gratis server bij CraftingHosting loopt via je TRS-account. Daarvoor zijn de TRS-diensten nodig."
+      "shares": "Om screenshots als link te delen, meldt de launcher zich aan bij de Zensai-server. Dat gebeurt pas als je toestemming geeft.",
+      "achievements": "Om je prestaties te tonen, meldt de launcher zich aan bij de Zensai-server. Dat gebeurt pas als je akkoord gaat.",
+      "cosmetics": "Om Zensai-hoofdcosmetica te tonen, logt de launcher in bij de Zensai-server. Dat gebeurt pas als je akkoord gaat.",
+      "remote": "Om je pc vanaf deze telefoon te bedienen, meldt de launcher zich aan bij de Zensai-server. Dat gebeurt pas als je toestemming geeft.",
+      "hosting": "Je gratis server bij CraftingHosting loopt via je Zensai-account. Daarvoor zijn de Zensai-diensten nodig."
     },
     "account": {
       "title": "Geen account ingelogd",
@@ -3534,14 +3534,14 @@
       "button": "Naar accounts"
     },
     "banned": {
-      "title": "Je account is verbannen van TRS-diensten",
+      "title": "Je account is verbannen van Zensai-diensten",
       "text": "Daarom zijn capes en vrienden niet beschikbaar."
     }
   },
   "trsConsent": {
-    "title": "TRS-diensten gebruiken?",
-    "intro": "Met TRS-diensten krijg je {capes}, een {friendsList} met onlinestatus en kun je vrienden naar hun server volgen. Daarvoor logt de launcher met je Minecraft-account in bij de TRS-server ({host}) – net zoals wanneer je een Minecraft-server joint. De server krijgt nooit je wachtwoord of je Minecraft-token.",
-    "capes": "TRS-capes",
+    "title": "Zensai-diensten gebruiken?",
+    "intro": "Met Zensai-diensten krijg je {capes}, een {friendsList} met onlinestatus en kun je vrienden naar hun server volgen. Daarvoor logt de launcher met je Minecraft-account in bij de Zensai-server ({host}) – net zoals wanneer je een Minecraft-server joint. De server krijgt nooit je wachtwoord of je Minecraft-token.",
+    "capes": "Zensai-capes",
     "friendsList": "vriendenlijst",
     "storedTitle": "Wat wordt opgeslagen",
     "stored": {
@@ -3550,42 +3550,42 @@
       "friends": "vrienden, verzoeken en blokkeringen",
       "chat": "chatberichten, afbeeldingen die je verstuurt en meldingen – versleuteld op de server bewaard tot ze worden verwijderd; gemelde inhoud wordt bewaard voor moderatie",
       "settings": "je privacy-instellingen en tijdstempels (inloggen, aanmaken)",
-      "sync": "als synchroniseren aan staat: je eigen skins (afbeeldingen en namen), je eigen presets en je thema, accentkleur en taal – zodat ze op al je pc’s gelijk zijn; de TRS Client synchroniseert zijn modules, HUD-indelingen en toetsen op dezelfde manier (schakelaar in het TRS-menu)",
+      "sync": "als synchroniseren aan staat: je eigen skins (afbeeldingen en namen), je eigen presets en je thema, accentkleur en taal – zodat ze op al je pc’s gelijk zijn; de Zensai Client synchroniseert zijn modules, HUD-indelingen en toetsen op dezelfde manier (schakelaar in het Zensai-menu)",
       "presence": "je onlinestatus (launcher open / in het spel, versie en, als je dat wilt, de server) – alleen in het geheugen bewaard, verloopt na 3 minuten",
       "shares": "screenshots die je als link deelt – openbaar voor iedereen met de link, na 30 dagen automatisch verwijderd"
     },
-    "footer": "Je kunt de diensten altijd uitschakelen onder {path} en daar al je TRS-gegevens verwijderen. Zonder jouw toestemming stuurt de launcher niets naar de TRS-server.",
+    "footer": "Je kunt de diensten altijd uitschakelen onder {path} en daar al je Zensai-gegevens verwijderen. Zonder jouw toestemming stuurt de launcher niets naar de Zensai-server.",
     "settingsPath": "Instellingen → Privacy",
     "readPolicy": "Privacybeleid lezen",
     "decline": "Nee, bedankt",
     "wait": "Even geduld …",
-    "accept": "TRS-diensten gebruiken",
-    "enabled": "TRS-diensten zijn ingeschakeld."
+    "accept": "Zensai-diensten gebruiken",
+    "enabled": "Zensai-diensten zijn ingeschakeld."
   },
   "trsPrivacy": {
-    "heading": "TRS-diensten",
-    "intro": "Capes, vrienden en onlinestatus via de TRS-server.",
+    "heading": "Zensai-diensten",
+    "intro": "Capes, vrienden en onlinestatus via de Zensai-server.",
     "whatStored": "Wat wordt opgeslagen?",
     "services": {
-      "title": "TRS-diensten gebruiken",
-      "description": "Uit = de launcher stuurt niets naar de TRS-server en logt je daar uit. Ook de TRS Client gebruikt de diensten dan niet in het spel."
+      "title": "Zensai-diensten gebruiken",
+      "description": "Uit = de launcher stuurt niets naar de Zensai-server en logt je daar uit. Ook de Zensai Client gebruikt de diensten dan niet in het spel."
     },
     "sync": {
-      "title": "Synchroniseren met TRS-account",
-      "description": "Houdt je eigen skins („Mijn skins”), je eigen presets, thema, accentkleur en taal gelijk op elke pc waarop je dit Minecraft-account gebruikt. Java- en geheugeninstellingen blijven op deze pc. De TRS Client synchroniseert zijn eigen instellingen (modules, HUD, toetsen) met een eigen schakelaar in het TRS-menu."
+      "title": "Synchroniseren met Zensai-account",
+      "description": "Houdt je eigen skins („Mijn skins”), je eigen presets, thema, accentkleur en taal gelijk op elke pc waarop je dit Minecraft-account gebruikt. Java- en geheugeninstellingen blijven op deze pc. De Zensai Client synchroniseert zijn eigen instellingen (modules, HUD, toetsen) met een eigen schakelaar in het Zensai-menu."
     },
-    "turnedOff": "TRS-diensten uitgeschakeld – de launcher stuurt niets meer naar de TRS-server.",
+    "turnedOff": "Zensai-diensten uitgeschakeld – de launcher stuurt niets meer naar de Zensai-server.",
     "noAccount": "Log in met een Minecraft-account om deze instellingen te wijzigen.",
-    "offline": "De TRS-server is op dit moment niet bereikbaar.",
+    "offline": "De Zensai-server is op dit moment niet bereikbaar.",
     "loading": "Instellingen laden …",
     "perAccount": "Geldt voor {name} – elk account heeft eigen instellingen.",
     "badge": {
-      "title": "TRS-badge tonen",
-      "description": "Zolang je met TRS speelt, zien andere TRS-spelers in hetzelfde spel de badge naast je naam."
+      "title": "Zensai-badge tonen",
+      "description": "Zolang je met Zensai speelt, zien andere Zensai-spelers in hetzelfde spel de badge naast je naam."
     },
     "cape": {
       "title": "Cape zichtbaar voor anderen",
-      "description": "Uit = alleen jij ziet je TRS-cape."
+      "description": "Uit = alleen jij ziet je Zensai-cape."
     },
     "presence": {
       "title": "Onlinestatus",
@@ -3599,13 +3599,13 @@
       "description": "Vrienden zien op welke server je speelt en kunnen je volgen."
     },
     "delete": {
-      "title": "Alle TRS-gegevens verwijderen",
-      "description": "Verwijdert je TRS-account met capes, uploads, codes, vrienden, onlinestatus en gesynchroniseerde skins, presets en instellingen direct van de server. Daarna worden de TRS-diensten uitgeschakeld. De skins en presets op deze pc blijven bewaard.",
-      "button": "Alle TRS-gegevens verwijderen …",
+      "title": "Alle Zensai-gegevens verwijderen",
+      "description": "Verwijdert je Zensai-account met capes, uploads, codes, vrienden, onlinestatus en gesynchroniseerde skins, presets en instellingen direct van de server. Daarna worden de Zensai-diensten uitgeschakeld. De skins en presets op deze pc blijven bewaard.",
+      "button": "Alle Zensai-gegevens verwijderen …",
       "confirm": "Echt alles van {name} verwijderen? Ontgrendelde capes en vrienden zijn dan weg – dit kan niet ongedaan worden gemaakt.",
       "deleting": "Verwijderen …",
       "confirmButton": "Ja, definitief verwijderen",
-      "done": "Alle TRS-gegevens van dit account zijn verwijderd. TRS-diensten staan nu uit."
+      "done": "Alle Zensai-gegevens van dit account zijn verwijderd. Zensai-diensten staan nu uit."
     },
     "chat": {
       "heading": "Chat",
@@ -3619,30 +3619,30 @@
     }
   },
   "trsSync": {
-    "syncing": "Synchroniseren met je TRS-account …",
-    "offline": "TRS-account nu niet bereikbaar – wordt later gesynchroniseerd",
-    "synced": "Gesynchroniseerd met je TRS-account · {time}",
-    "pending": "Wordt zo met je TRS-account gesynchroniseerd"
+    "syncing": "Synchroniseren met je Zensai-account …",
+    "offline": "Zensai-account nu niet bereikbaar – wordt later gesynchroniseerd",
+    "synced": "Gesynchroniseerd met je Zensai-account · {time}",
+    "pending": "Wordt zo met je Zensai-account gesynchroniseerd"
   },
   "capes": {
-    "title": "TRS-capes",
+    "title": "Zensai-capes",
     "wearing": "Draagt: {name}",
     "redeem": "Code inwisselen",
     "upload": "Eigen cape uploaden",
-    "intro": "TRS-capes staan los van je Mojang-capes: iedereen die met de TRS Client speelt, kan ze zien. Je Mojang-cape wijzig je hierboven – de twee blijven gescheiden.",
-    "offline": "De TRS-server is op dit moment niet bereikbaar.",
+    "intro": "Zensai-capes staan los van je Mojang-capes: iedereen die met de Zensai Client speelt, kan ze zien. Je Mojang-cape wijzig je hierboven – de twee blijven gescheiden.",
+    "offline": "De Zensai-server is op dit moment niet bereikbaar.",
     "tryOn": "{name} passen",
     "tryOnLocked": "{name} – nog vergrendeld (je kunt hem toch passen)",
     "locked": "vergrendeld",
     "animated": "geanimeerd",
     "worn": "gedragen",
-    "empty": "Er zijn op dit moment geen TRS-capes.",
+    "empty": "Er zijn op dit moment geen Zensai-capes.",
     "selected": {
       "pending": "Wacht op goedkeuring door het team – tot die tijd zie alleen jij hem.",
       "rejected": "Afgewezen.",
       "rejectedReason": "Afgewezen: {reason}.",
       "lockedCode": "Vergrendeld – te ontgrendelen met een code.",
-      "lockedTeam": "Vergrendeld – alleen voor het TRS-team of via een code.",
+      "lockedTeam": "Vergrendeld – alleen voor het Zensai-team of via een code.",
       "event": "Gratis zolang Halloween voor jou aan staat. Daarna hou je de cape.",
       "active": "Je draagt deze cape.",
       "free": "Vrij beschikbaar – doe hem om zodat anderen hem zien.",
@@ -3672,7 +3672,7 @@
     },
     "toasts": {
       "worn": "“{name}” omgedaan",
-      "removed": "TRS-cape afgedaan",
+      "removed": "Zensai-cape afgedaan",
       "alreadyOwned": "Je had “{name}” al.",
       "unlocked": "“{name}” ontgrendeld!",
       "uploaded": "Geüpload – je cape wacht op goedkeuring.",
@@ -3689,7 +3689,7 @@
         "gif": "Geanimeerde GIF of APNG – de frames worden overgenomen",
         "frames": "Meerdere afbeeldingen tegelijk – worden frames, op volgorde van naam",
         "sheet": "Een kant-en-klare cape-textuur of spritesheet (frames onder elkaar)",
-        "studio": "TRS Studio-exports – kies de PNG samen met de .json",
+        "studio": "Zensai Studio-exports – kies de PNG samen met de .json",
         "choose": "Bestanden kiezen",
         "loading": "Laden …"
       },
@@ -3880,11 +3880,11 @@
     },
     "hatDialog": {
       "title": "„{name}” vrijgespeeld!",
-      "text": "Nu opzetten? Je ziet het op je hoofd in de TRS Client (derde persoon), net als andere TRS-spelers.",
+      "text": "Nu opzetten? Je ziet het op je hoofd in de Zensai Client (derde persoon), net als andere Zensai-spelers.",
       "wear": "Opzetten",
       "later": "Later",
-      "textPet": "Nu meenemen? Hij loopt in TRS Client naast je mee, andere TRS-spelers zien hem ook.",
-      "textOther": "Nu aandoen? Je ziet het in TRS Client (derde persoon), andere TRS-spelers ook."
+      "textPet": "Nu meenemen? Hij loopt in Zensai Client naast je mee, andere Zensai-spelers zien hem ook.",
+      "textOther": "Nu aandoen? Je ziet het in Zensai Client (derde persoon), andere Zensai-spelers ook."
     },
     "filter": {
       "search": "Capes zoeken op naam",
@@ -3924,15 +3924,15 @@
         "upload": "Upload van een speler",
         "event": "Eventcape",
         "code": "Codecape (acties, partners)",
-        "team": "TRS-teamcape",
-        "free": "TRS-cape voor iedereen",
-        "other": "TRS-cape"
+        "team": "Zensai-teamcape",
+        "free": "Zensai-cape voor iedereen",
+        "other": "Zensai-cape"
       }
     }
   },
   "headCosmetics": {
     "title": "Hoofdcosmetica",
-    "intro": "3D-items voor je hoofd – iedereen met de TRS Client ziet ze. Klik op een item om het bovenaan in de preview te passen.",
+    "intro": "3D-items voor je hoofd – iedereen met de Zensai Client ziet ze. Klik op een item om het bovenaan in de preview te passen.",
     "wearing": "Op: {name}",
     "worn": "Op",
     "locked": "Vergrendeld",
@@ -3941,21 +3941,21 @@
     "tryOn": "{name} passen",
     "tryOnLocked": "{name} passen (vergrendeld)",
     "empty": "Nog geen hoofdcosmetica beschikbaar.",
-    "offline": "De TRS-server is op dit moment niet bereikbaar.",
+    "offline": "De Zensai-server is op dit moment niet bereikbaar.",
     "previewFailed": "De 3D-preview van dit item kon niet worden geladen.",
     "how": {
       "title": "Zo krijg je het",
       "code": "Wissel een code in – die zijn er bijvoorbeeld bij events en winacties.",
       "achievement": "Ontgrendel de prestatie „{name}”.",
       "achievementAny": "Ontgrendel de bijbehorende prestatie.",
-      "team": "Alleen voor het TRS-team.",
+      "team": "Alleen voor het Zensai-team.",
       "event": "Gratis zolang het evenement voor jou aan staat. Daarna hou je het.",
       "eventEnded": "Het evenement is voorbij – dit item is nu niet gratis.",
       "other": "Momenteel niet verkrijgbaar."
     },
     "selected": {
       "owned": "Ontgrendeld – zet het op zodat anderen het in het spel zien.",
-      "worn": "Staat op je hoofd – iedereen met de TRS Client ziet het.",
+      "worn": "Staat op je hoofd – iedereen met de Zensai Client ziet het.",
       "noPreview": "De 3D-preview is alleen in het spel beschikbaar."
     },
     "actions": {
@@ -3975,7 +3975,7 @@
       "intro": "Vliegt om je hoofd, naast een hoed. De preview toont hoed, metgezel en cape samen.",
       "empty": "Nog geen metgezellen.",
       "wearing": "Metgezel: {name}",
-      "selectedWorn": "Vliegt mee – iedereen met de TRS Client ziet het.",
+      "selectedWorn": "Vliegt mee – iedereen met de Zensai Client ziet het.",
       "toasts": {
         "on": "„{name}” vliegt mee",
         "off": "Metgezel afgezet"
@@ -3983,11 +3983,11 @@
     },
     "pet": {
       "title": "Metgezellen op de grond",
-      "intro": "Loopt naast je mee – iedereen met TRS Client ziet hem. De voorbeeldweergave toont hem naast je personage.",
+      "intro": "Loopt naast je mee – iedereen met Zensai Client ziet hem. De voorbeeldweergave toont hem naast je personage.",
       "creatorHint": "Creator-huisdier: fans krijgen het met de codes van de creator, de creator zelf loopt met meer naargelang de fans (twee vanaf 10, drie vanaf 100, vier vanaf 1000).",
       "empty": "Nog geen metgezellen op de grond.",
       "wearing": "Naast je: {name}",
-      "selectedWorn": "Loopt naast je mee – iedereen met TRS Client ziet hem.",
+      "selectedWorn": "Loopt naast je mee – iedereen met Zensai Client ziet hem.",
       "toasts": {
         "on": "„{name}” loopt nu naast je",
         "off": "Metgezel op de grond weggestuurd"
@@ -4052,7 +4052,7 @@
       "share": "Delen",
       "sharing": "Delen…",
       "allHaveIt": "Al je vrienden hebben deze cape al of een aanbod ervoor.",
-      "noFriends": "Je hebt nog geen TRS-vrienden.",
+      "noFriends": "Je hebt nog geen Zensai-vrienden.",
       "full": "Deze cape is al gedeeld met het maximum van {limit} spelers.",
       "holders": "Gedeeld met",
       "cascade": "Neem je een cape terug, dan verliest iedereen aan wie deze speler hem doorgaf hem ook."
@@ -4094,8 +4094,8 @@
   },
   "friends": {
     "list": {
-      "usesTrs": "Gebruikt TRS",
-      "capeOf": "TRS-cape van {name}",
+      "usesTrs": "Gebruikt Zensai",
+      "capeOf": "Zensai-cape van {name}",
       "moreActions": "Meer acties voor {name}",
       "block": "Blokkeren",
       "reportCape": "Cape melden"
@@ -4112,7 +4112,7 @@
       "withdraw": "Intrekken"
     },
     "blocked": {
-      "hint": "Geblokkeerde spelers kunnen je niet vinden, je geen verzoeken sturen en zien je TRS-badge en cape niet. Ze krijgen hier geen melding van.",
+      "hint": "Geblokkeerde spelers kunnen je niet vinden, je geen verzoeken sturen en zien je Zensai-badge en cape niet. Ze krijgen hier geen melding van.",
       "since": "sinds {date}",
       "unblock": "Deblokkeren",
       "empty": "Niemand geblokkeerd"
@@ -4120,7 +4120,7 @@
     "addDialog": {
       "nameLabel": "Minecraft-naam",
       "placeholder": "bijv. Theredstonee",
-      "hint": "Je vriend moet de TRS Launcher minstens één keer met TRS-diensten hebben gebruikt.",
+      "hint": "Je vriend moet de Zensai Launcher minstens één keer met Zensai-diensten hebben gebruikt.",
       "sending": "Versturen …",
       "send": "Verzoek sturen"
     },
@@ -4130,7 +4130,7 @@
     },
     "report": {
       "title": "Cape melden",
-      "text": "De geüploade cape van {name} wordt gemeld bij het TRS-team.",
+      "text": "De geüploade cape van {name} wordt gemeld bij het Zensai-team.",
       "reason": "Reden",
       "reasons": {
         "inappropriate": "Ongepast",
@@ -4501,7 +4501,7 @@
     "picker": {
       "title": "Presets",
       "manage": "Presets beheren",
-      "vanillaBoost": "Vanilla krijgt dit al via de TRS-optimalisatie",
+      "vanillaBoost": "Vanilla krijgt dit al via de Zensai-optimalisatie",
       "needsLoader": "Mods hebben een modloader nodig – in een vanilla-instantie worden alleen resourcepacks en shaders geïnstalleerd.",
       "useFabric": "Fabric gebruiken",
       "nvidiumShaders": "Niet te combineren met shaders"
@@ -4542,7 +4542,7 @@
       "needsLoader": "{title} heeft een modloader nodig",
       "failed": "{title} kon niet worden gedownload",
       "swapped": "Vervangen door een versie die werkt met {other}",
-      "bundled": "Ingebouwd in de TRS Client – wordt niet apart geïnstalleerd"
+      "bundled": "Ingebouwd in de Zensai Client – wordt niet apart geïnstalleerd"
     },
     "status": {
       "installed": "Geïnstalleerd",
@@ -4550,7 +4550,7 @@
       "duplicate": "Inbegrepen",
       "skipped": "Overgeslagen",
       "swapped": "Vervangen",
-      "bundled": "In TRS Client"
+      "bundled": "In Zensai Client"
     },
     "task": {
       "title": "Presets voor {name}",
@@ -4586,7 +4586,7 @@
         "zoom": "{a} en {b} zoomen allebei met dezelfde toets.",
         "nvidium": "{a} en {b} werken niet samen – Nvidium kan niet met shaders.",
         "declared": "{a} werkt niet samen met {b} (volgens de mod zelf).",
-        "trsClient": "{a} werkt niet samen met de TRS Client."
+        "trsClient": "{a} werkt niet samen met de Zensai Client."
       },
       "loadMore": "Meer laden",
       "saved": "‘{name}’ opgeslagen",
@@ -4600,7 +4600,7 @@
       "deleted": "‘{name}’ verwijderd",
       "imported": "‘{name}’ geïmporteerd",
       "emptyPreset": "Nog geen projecten",
-      "builtinHint": "De launcher houdt TRS-presets actueel. Je kunt ze altijd aan- of uitzetten voor nieuwe instanties.",
+      "builtinHint": "De launcher houdt Zensai-presets actueel. Je kunt ze altijd aan- of uitzetten voor nieuwe instanties.",
       "confirmDelete": "Echt verwijderen?",
       "moveUp": "Omhoog",
       "moveDown": "Omlaag",
@@ -4661,7 +4661,7 @@
       "icon": "Pictogram",
       "color": "Kleur",
       "colors": {
-        "redstone": "Redstone",
+        "redstone": "Zensai",
         "amber": "Amber",
         "lime": "Limoen",
         "emerald": "Smaragd",
@@ -4702,12 +4702,12 @@
       "source": {
         "instance": "Mijn instantie",
         "modpack": "Modpack",
-        "code": "TRS-code"
+        "code": "Zensai-code"
       },
       "instanceHint": "Kies een instantie – de mods, resourcepacks en shaders worden opgesomd.",
       "searchPack": "Modpacks zoeken",
       "packHint": "Alleen de modlijst van de nieuwste versie wordt gelezen – er wordt niets geïnstalleerd.",
-      "codeHint": "Voer de code in van een pack dat met de TRS Launcher is gedeeld.",
+      "codeHint": "Voer de code in van een pack dat met de Zensai Launcher is gedeeld.",
       "codeLabel": "Packcode",
       "read": "Lezen",
       "reading": "Inhoud wordt gelezen …",
@@ -4933,7 +4933,7 @@
       "warn": "Waarschuwingen",
       "info": "Info",
       "debug": "Debug",
-      "trs": "TRS",
+      "trs": "Zensai",
       "chat": "Chat"
     },
     "expandAll": "Alle stacktraces uitklappen",
@@ -4957,7 +4957,7 @@
     "loading": "Laden …",
     "shortcut": "Ctrl+F om te zoeken",
     "sourceFilter": "Alleen regels van",
-    "trsHint": "Alleen regels van de TRS Client",
+    "trsHint": "Alleen regels van de Zensai Client",
     "chatHint": "Alleen chatberichten",
     "allHint": "Weer alles tonen",
     "nothingSelected": "Geen niveau gekozen – klik hierboven op een van de knoppen."
@@ -5338,7 +5338,7 @@
       "address": "Serveradres",
       "name": "Label (optioneel)",
       "namePlaceholder": "bijv. Survival",
-      "hint": "De TRS-server controleert zelf het icoon en het aantal spelers van de server – de IP-adressen van je vrienden blijven ervoor verborgen.",
+      "hint": "De Zensai-server controleert zelf het icoon en het aantal spelers van de server – de IP-adressen van je vrienden blijven ervoor verborgen.",
       "invalidAddress": "Voer een geldig serveradres in (hostnaam of IPv4, eventueel met :poort).",
       "failed": "De uitnodiging kon niet worden verstuurd.",
       "send": "Uitnodiging versturen",
@@ -5380,7 +5380,7 @@
       "alreadyStarting": "{instance} start al.",
       "starting": "{instance} start en neemt deel aan “{world}” …",
       "handedOver": "Het spel neemt deel aan “{world}”.",
-      "clientTooOld": "De TRS Client van deze instantie is te oud voor gedeelde werelden. Start hem één keer normaal zodat hij bijwerkt en neem dan opnieuw deel.",
+      "clientTooOld": "De Zensai Client van deze instantie is te oud voor gedeelde werelden. Start hem één keer normaal zodat hij bijwerkt en neem dan opnieuw deel.",
       "notPickedUp": "Het spel heeft de wereld niet op tijd overgenomen. Neem opnieuw deel.",
       "inviteTitle": "{name} nodigt je uit in zijn wereld",
       "accepted": "{host} heeft je binnengelaten – het spel start …",
@@ -5390,9 +5390,9 @@
       "banned": "Je bent uit {world} verbannen.",
       "chooseTitle": "Met welke instantie deelnemen?",
       "chooseText": "“{world}” draait op Minecraft {version}. De instantie start en neemt meteen deel aan de wereld.",
-      "noMatch": "Geen van je instanties draait {version} met de TRS Client. Maak er een – dat gaat snel.",
+      "noMatch": "Geen van je instanties draait {version} met de Zensai Client. Maak er een – dat gaat snel.",
       "createInstance": "Nieuwe instantie",
-      "withClient": "met TRS Client",
+      "withClient": "met Zensai Client",
       "createAndJoin": "Aanmaken en deelnemen",
       "friendsWorlds": "Werelden van vrienden",
       "refresh": "Vernieuwen",
@@ -5410,7 +5410,7 @@
         "spectator": "Toeschouwer"
       },
       "emptyTitle": "Geen open werelden",
-      "emptyText": "Als een vriend zijn singleplayerwereld opent in de TRS Client, verschijnt die hier – live.",
+      "emptyText": "Als een vriend zijn singleplayerwereld opent in de Zensai Client, verschijnt die hier – live.",
       "joinWithCode": "Deelnemen met code",
       "codeHint": "Heb je een code zoals K7Q-M2X? De host beslist of je binnenkomt.",
       "players": "Spelers",
@@ -5421,14 +5421,14 @@
       },
       "manageInGame": "Spelers uitnodigen, binnenlaten en verwijderen doe je in het spel: pauzemenu → Wereld hosten.",
       "howTitle": "Samen spelen",
-      "howHost": "Om te hosten open je je wereld in de TRS Client: pauzemenu → Wereld hosten. Uitgenodigde vrienden komen meteen binnen, anderen vragen aan met je code.",
-      "privacyNote": "Bij een directe verbinding zien jij en de andere spelers elkaars IP-adres. Werkt dat niet, dan gaan de spelgegevens via de TRS-relay.",
+      "howHost": "Om te hosten open je je wereld in de Zensai Client: pauzemenu → Wereld hosten. Uitgenodigde vrienden komen meteen binnen, anderen vragen aan met je code.",
+      "privacyNote": "Bij een directe verbinding zien jij en de andere spelers elkaars IP-adres. Werkt dat niet, dan gaan de spelgegevens via de Zensai-relay.",
       "mods": {
         "title": "Meedoen met \"{world}\"",
         "intro": "{host} deelt {count} mods ({required} verplicht) voor {version}. Kies hoe je wilt meedoen.",
         "loading": "Modlijst laden…",
         "modeNew": "Nieuwe instantie maken",
-        "modeNewHint": "{version} met TRS Client en de mods van deze wereld.",
+        "modeNewHint": "{version} met Zensai Client en de mods van deze wereld.",
         "modeCopy": "Bestaande instantie aanvullen (als kopie, het origineel blijft)",
         "modeCopyHint": "Kopieert de instantie en voegt alleen de ontbrekende mods toe.",
         "modeNone": "Meedoen zonder mods",
@@ -5516,7 +5516,7 @@
         "share": "Gedeelde afbeelding melden",
         "pack": "Modpack melden"
       },
-      "intro": "Je meldt {name}. Het TRS-team bekijkt elke melding.",
+      "intro": "Je meldt {name}. Het Zensai-team bekijkt elke melding.",
       "reason": "Reden",
       "reasons": {
         "insult_hate": "Belediging / haat",
@@ -5604,7 +5604,7 @@
       "social_ban": "Geen vriendschapsverzoeken, nieuwe groepen, uitnodigingen, wereldkaarten of cape-aanbiedingen. Bestaande vrienden en chats blijven.",
       "upload_ban": "Je kunt geen capes of cosmetica uploaden. Bestaande uploads blijven.",
       "hosting_ban": "Je kunt geen werelden met vrienden openen of betreden.",
-      "account_ban": "Alle onlinefuncties van TRS zijn geblokkeerd: chat, vrienden, capes, badge en werelden."
+      "account_ban": "Alle onlinefuncties van Zensai zijn geblokkeerd: chat, vrienden, capes, badge en werelden."
     },
     "reasons": {
       "spam": "Spam",
@@ -5636,7 +5636,7 @@
       "social_ban": "Sociale functies zijn voor jou geblokkeerd",
       "upload_ban": "Uploads zijn voor jou geblokkeerd",
       "hosting_ban": "Werelden hosten is voor jou geblokkeerd",
-      "account_ban": "Je account is verbannen van de TRS-diensten",
+      "account_ban": "Je account is verbannen van de Zensai-diensten",
       "reason": "Reden: {reason}"
     },
     "banner": {
@@ -5647,12 +5647,12 @@
     },
     "dialog": {
       "title": "Mijn straffen",
-      "subtitle": "TRS-account {name}",
+      "subtitle": "Zensai-account {name}",
       "active": "Actief",
       "past": "Verlopen",
       "noneActive": "Je hebt geen actieve straffen.",
       "nonePast": "Geen eerdere straffen.",
-      "noneHint": "Alles in orde – bedankt dat je de TRS-community vriendelijk houdt.",
+      "noneHint": "Alles in orde – bedankt dat je de Zensai-community vriendelijk houdt.",
       "reason": "Reden",
       "since": "Sinds",
       "footer": "Afgelopen straffen worden twee jaar na hun einde verwijderd. Tegen elke actieve straf kun je één keer bezwaar maken – het team antwoordt hier."
@@ -5692,8 +5692,8 @@
   },
   "team": {
     "title": "Moderatie",
-    "subtitle": "Teamgedeelte van de TRS-diensten",
-    "notStaff": "Dit gedeelte is alleen voor het TRS-team.",
+    "subtitle": "Teamgedeelte van de Zensai-diensten",
+    "notStaff": "Dit gedeelte is alleen voor het Zensai-team.",
     "roles": {
       "admin": "Admin",
       "moderator": "Moderator",
@@ -5823,7 +5823,7 @@
       "until": "tot {date}",
       "confirmLead": "Controleer alles voordat {name} wordt gestraft:",
       "playerSees": "De speler krijgt een melding “{kind}” met het einde en de openbare reden – nooit de interne notitie of je naam – en kan één keer bezwaar maken.",
-      "banWarning": "Een accountverbanning beëindigt meteen alle sessies en blokkeert alle onlinefuncties van TRS.",
+      "banWarning": "Een accountverbanning beëindigt meteen alle sessies en blokkeert alle onlinefuncties van Zensai.",
       "review": "Controleren",
       "submit": "Straf geven",
       "created": "Straf gegeven.",
@@ -5977,7 +5977,7 @@
       "title": "Spelersdossier",
       "back": "Alle spelers",
       "unknown": "Onbekende speler",
-      "unknownHint": "Deze speler heeft de TRS-diensten nooit gebruikt. Je kunt toch alvast een straf geven.",
+      "unknownHint": "Deze speler heeft de Zensai-diensten nooit gebruikt. Je kunt toch alvast een straf geven.",
       "newSanction": "Nieuwe straf",
       "banned": "Verbannen",
       "firstLogin": "Eerste aanmelding",
@@ -6130,8 +6130,8 @@
       "blog_publish": "Blogberichten publiceren, inplannen en terugtrekken",
       "events_manage": "Evenementen beheren",
       "featured_manage": "Uitgelichte modpacks beheren",
-      "serverrules_bypass": "Door de server geblokkeerde TRS Client-functies toch gebruiken (na bevestiging in het spel)",
-      "previews_access": "Testversies: Testversies van launcher en TRS Client downloaden, net als Partner-creators"
+      "serverrules_bypass": "Door de server geblokkeerde Zensai Client-functies toch gebruiken (na bevestiging in het spel)",
+      "previews_access": "Testversies: Testversies van launcher en Zensai Client downloaden, net als Partner-creators"
     },
     "creators": {
       "pets": {
@@ -6183,8 +6183,8 @@
       "generated": "Stand: {time}",
       "definitions": "Zo tellen we",
       "defFans": "Nieuwe fans: steun die op die dag (UTC) begon. Fans in totaal: huidige supporters.",
-      "defNewPlayers": "Nieuwe spelers: fans van wie het TRS-account hoogstens {hours} uur vóór hun eerste ingewisselde code van deze creator is aangemaakt.",
-      "defActivity": "Online: TRS Launcher open of spel actief; Gespeeld: in het spel. Geteld worden huidige fans met activiteit in de laatste 7 of 30 dagen.",
+      "defNewPlayers": "Nieuwe spelers: fans van wie het Zensai-account hoogstens {hours} uur vóór hun eerste ingewisselde code van deze creator is aangemaakt.",
+      "defActivity": "Online: Zensai Launcher open of spel actief; Gespeeld: in het spel. Geteld worden huidige fans met activiteit in de laatste 7 of 30 dagen.",
       "activitySince": "Activiteit per dag wordt sinds {date} vastgelegd – eerdere dagen blijven leeg.",
       "activityNever": "Activiteit per dag wordt nog niet vastgelegd.",
       "noPet": "Nog geen eigen huisdier.",
@@ -6230,37 +6230,37 @@
     }
   },
   "trsChoice": {
-    "title": "TRS Client",
-    "with": "Met TRS Client",
+    "title": "Zensai Client",
+    "with": "Met Zensai Client",
     "withHint": "HUD, zoom, minimap, capes en vrienden in het spel.",
-    "without": "Zonder TRS Client",
+    "without": "Zonder Zensai Client",
     "withoutHint": "Het pack blijft precies zoals de maker het heeft gebouwd.",
     "recommended": "Aanbevolen",
     "later": "Je kunt dit altijd wijzigen in de instantie-instellingen.",
     "checking": "Pack wordt gecontroleerd …",
     "previewFailed": "Het pack kon niet vooraf worden gecontroleerd – je kunt toch kiezen.",
-    "unsupported": "Er is geen TRS Client voor {loader} {version} – de instantie start zonder.",
-    "conflicts": "Bevat {list} – overlapt met de TRS Client (andere client, eigen minimap of HUD). Daarom is „Zonder” voorgeselecteerd.",
-    "zoom": "{list} heeft een eigen zoom – de TRS-zoom kun je in het spel uitschakelen.",
+    "unsupported": "Er is geen Zensai Client voor {loader} {version} – de instantie start zonder.",
+    "conflicts": "Bevat {list} – overlapt met de Zensai Client (andere client, eigen minimap of HUD). Daarom is „Zonder” voorgeselecteerd.",
+    "zoom": "{list} heeft een eigen zoom – de Zensai-zoom kun je in het spel uitschakelen.",
     "install": {
       "title": "Modpack installeren",
       "details": "Minecraft {version} · {loader}"
     },
     "import": {
-      "title": "TRS Client bij instanties met mods",
+      "title": "Zensai Client bij instanties met mods",
       "intro": "Geldt voor elke import hieronder – uitzonderingen per instantie mogelijk.",
-      "exceptWithout": "Deze zonder TRS Client importeren",
-      "exceptWith": "Deze met TRS Client importeren",
+      "exceptWithout": "Deze zonder Zensai Client importeren",
+      "exceptWith": "Deze met Zensai Client importeren",
       "found": "{list} gevonden",
-      "unsupported": "Geen TRS Client voor {loader} {version}",
+      "unsupported": "Geen Zensai Client voor {loader} {version}",
       "pack": "„{name}” importeren"
     },
     "settings": {
-      "label": "TRS Client bij modpacks",
+      "label": "Zensai Client bij modpacks",
       "hint": "Bij het installeren of importeren van een modpack of een instantie met mods. Nieuwe instanties zonder pack worden niet beïnvloed.",
       "ask": "Altijd vragen",
-      "always": "Altijd met TRS Client",
-      "never": "Altijd zonder TRS Client"
+      "always": "Altijd met Zensai Client",
+      "never": "Altijd zonder Zensai Client"
     }
   },
   "shareLink": {
@@ -6268,7 +6268,7 @@
     "shareTitle": "Uploadt deze screenshot en kopieert een openbare link (30 dagen geldig)",
     "sharing": "Bezig met delen …",
     "myShares": "Mijn gedeelde afbeeldingen",
-    "needConsent": "Links delen heeft de TRS-diensten nodig – die staan uit.",
+    "needConsent": "Links delen heeft de Zensai-diensten nodig – die staan uit.",
     "turnOn": "Inschakelen",
     "needAccount": "Meld je eerst aan met je Minecraft-account om links te delen.",
     "open": "Openen",
@@ -6291,14 +6291,14 @@
     },
     "deleteDialog": {
       "title": "Link verwijderen?",
-      "text": "De afbeelding wordt van de TRS-server verwijderd en de link werkt niet meer. Je screenshot op deze pc blijft."
+      "text": "De afbeelding wordt van de Zensai-server verwijderd en de link werkt niet meer. Je screenshot op deze pc blijft."
     }
   },
   "websiteLogin": {
     "title": "Website",
-    "description": "Op {host} log je in met je TRS Launcher (bevestig hier een code) of met Microsoft – voor sollicitaties en, als teamlid, het volledige teamgedeelte.",
+    "description": "Op {host} log je in met je Zensai Launcher (bevestig hier een code) of met Microsoft – voor sollicitaties en, als teamlid, het volledige teamgedeelte.",
     "button": "Inloggen op de website",
-    "hint": "Kies op de website „TRS Launcher” en bevestig de code hier.",
+    "hint": "Kies op de website „Zensai Launcher” en bevestig de code hier.",
     "open": "Website openen"
   },
   "applications": {
@@ -6333,7 +6333,7 @@
     },
     "dialog": {
       "title": "Mijn sollicitaties",
-      "subtitle": "Sollicitaties voor het TRS-team met status en antwoord",
+      "subtitle": "Sollicitaties voor het Zensai-team met status en antwoord",
       "none": "Je hebt nog niet gesolliciteerd.",
       "noneHint": "Openstaande functies en het formulier staan op de website.",
       "sent": "verzonden {date}",
@@ -6352,7 +6352,7 @@
     }
   },
   "packs": {
-    "needsTrs": "Voor het delen van modpacks heb je de TRS-diensten nodig – zet ze aan bij Instellingen → Privacy.",
+    "needsTrs": "Voor het delen van modpacks heb je de Zensai-diensten nodig – zet ze aan bij Instellingen → Privacy.",
     "expiry": {
       "never": "Verloopt niet",
       "until": "Geldig tot {date}"
@@ -6382,7 +6382,7 @@
     },
     "send": {
       "title": "Naar vrienden sturen",
-      "noFriends": "Je hebt nog geen TRS-vrienden.",
+      "noFriends": "Je hebt nog geen Zensai-vrienden.",
       "search": "Vrienden zoeken",
       "sent": "Verstuurd",
       "sending": "Versturen …",
@@ -6421,7 +6421,7 @@
       "modeUpdateHint": "De code blijft hetzelfde – iedereen die het heeft geïnstalleerd, krijgt een update.",
       "modeNew": "Als nieuw pack delen (nieuwe code)",
       "included": "Gaat mee (modlijst en instellingen)",
-      "hint": "Mods die op Modrinth staan, gaan alleen als lijst mee; de rest wordt gekopieerd ({size}). Werelden, logs en je TRS Client-bestanden gaan nooit mee. Maximaal 1 GB.",
+      "hint": "Mods die op Modrinth staan, gaan alleen als lijst mee; de rest wordt gekopieerd ({size}). Werelden, logs en je Zensai Client-bestanden gaan nooit mee. Maximaal 1 GB.",
       "ownJarsIntro": "Dit bestand staat niet op Modrinth en zou in het pack worden gekopieerd: | Deze bestanden staan niet op Modrinth en zouden in het pack worden gekopieerd:",
       "ownJarsHint": "Deel alleen mods die je mag doorgeven. Wie het pack installeert, ziet een waarschuwing.",
       "ownJarsConfirm": "Met deze bestanden delen",
@@ -6473,20 +6473,20 @@
       "fixed": "Opgelost in versie {version}",
       "teamComment": "{name} van het team heeft gereageerd",
       "teamCommentText": "{name} (team): {text}",
-      "team": "TRS-team",
+      "team": "Zensai-team",
       "merged": "Samengevoegd met #{number} {title}",
       "view": "Bekijken"
     }
   },
   "webLogin": {
     "title": "Inloggen op de website",
-    "needsServices": "Inloggen op de website gebruikt de TRS-diensten. Zet ze eerst aan – zonder jouw toestemming stuurt de launcher niets naar de TRS-server.",
-    "enableServices": "TRS-diensten aanzetten",
-    "codeIntro": "Kies op {host} „TRS Launcher” – de website toont een code. Typ die hier in:",
+    "needsServices": "Inloggen op de website gebruikt de Zensai-diensten. Zet ze eerst aan – zonder jouw toestemming stuurt de launcher niets naar de Zensai-server.",
+    "enableServices": "Zensai-diensten aanzetten",
+    "codeIntro": "Kies op {host} „Zensai Launcher” – de website toont een code. Typ die hier in:",
     "codeLabel": "Code van de website",
     "invalidCode": "Voer de code van 6 tekens van de website in (bijv. K7Q-2MX).",
     "openWebsite": "{host} openen in de browser",
-    "question": "Iemand wil op {site} inloggen met jouw TRS-account.",
+    "question": "Iemand wil op {site} inloggen met jouw Zensai-account.",
     "codeHeading": "Code",
     "compare": "Toont je browser precies deze code?",
     "site": "Website",
@@ -6496,8 +6496,8 @@
     "expires": "verloopt over {time}",
     "account": "Inloggen als",
     "activeAccount": "actief",
-    "otherAccounts": "Alleen accounts die bij de TRS-diensten zijn ingelogd staan in de lijst.",
-    "warning": "Bevestig alleen als je zelf net op {site} „Inloggen met TRS Launcher” hebt gekozen en daar dezelfde code staat. Bevestig nooit een code die iemand je heeft gestuurd.",
+    "otherAccounts": "Alleen accounts die bij de Zensai-diensten zijn ingelogd staan in de lijst.",
+    "warning": "Bevestig alleen als je zelf net op {site} „Inloggen met Zensai Launcher” hebt gekozen en daar dezelfde code staat. Bevestig nooit een code die iemand je heeft gestuurd.",
     "done": "Bevestigd – {name} is nu ingelogd op de website.",
     "doneToast": "Ingelogd op {site}",
     "doneHint": "Je kunt terug naar je browser.",
@@ -6559,7 +6559,7 @@
       "emote": "Beloning: emote ‘{name}’",
       "wearNow": "Nu dragen",
       "whereEmote": "Waar vind ik het?",
-      "emoteHint": "‘{name}’ staat in je emote-wiel in de TRS Client (standaardtoets G)."
+      "emoteHint": "‘{name}’ staat in je emote-wiel in de Zensai Client (standaardtoets G)."
     },
     "toast": {
       "title": "Prestatie ontgrendeld!",
@@ -6571,7 +6571,7 @@
       "title": "Prestaties van {name}",
       "subtitle": "Wat je vriend heeft ontgrendeld – geheime prestaties blijven verborgen tot jij ze ook hebt.",
       "back": "Terug naar vrienden",
-      "unavailable": "Alleen vrienden kunnen prestaties zien – of de TRS-server is nu niet bereikbaar.",
+      "unavailable": "Alleen vrienden kunnen prestaties zien – of de Zensai-server is nu niet bereikbaar.",
       "unlockedCount": "{n} prestatie | {n} prestaties",
       "none": "{name} heeft nog geen prestaties ontgrendeld.",
       "viewAll": "Alle prestaties bekijken",
@@ -6588,7 +6588,7 @@
   },
   "docs": {
     "open": "Hulp & docs",
-    "paletteSubtitle": "Handleidingen voor de launcher en de TRS Client op de website",
+    "paletteSubtitle": "Handleidingen voor de launcher en de Zensai Client op de website",
     "moreHelp": "Meer hulp",
     "logs": "Hulp bij logs",
     "java": "Java-handleiding",
@@ -6699,7 +6699,7 @@
     "start": {
       "title": "Schuldige mod vinden",
       "intro": "De launcher zoekt in {name} naar de mod achter je probleem:",
-      "stepHalf": "Elke ronde gaat ongeveer de helft van de verdachte mods uit. Mods en de bibliotheken die ze nodig hebben blijven samen; de TRS Client en loader-bibliotheken worden nooit aangeraakt.",
+      "stepHalf": "Elke ronde gaat ongeveer de helft van de verdachte mods uit. Mods en de bibliotheken die ze nodig hebben blijven samen; de Zensai Client en loader-bibliotheken worden nooit aangeraakt.",
       "stepAsk": "Jij start het spel en zegt of het probleem er nog is. Een crash wordt automatisch herkend.",
       "stepKeep": "Na een paar rondes blijft er één mod over – je kunt hem uitschakelen of verder zoeken.",
       "stepRestore": "Aan het eind of bij annuleren worden alle mods precies zoals eerst hersteld – ook als de launcher tussendoor sluit.",
@@ -6757,8 +6757,8 @@
     "friends": {
       "title": "Vrienden online",
       "offline": "{count} vriend offline | {count} vrienden offline",
-      "offTitle": "TRS-diensten staan uit",
-      "offText": "Zet de TRS-diensten aan in de normale weergave om je vrienden hier te zien.",
+      "offTitle": "Zensai-diensten staan uit",
+      "offText": "Zet de Zensai-diensten aan in de normale weergave om je vrienden hier te zien.",
       "noneOnline": "Er zijn nu geen vrienden van je online.",
       "joinNamed": "{name} joinen op {server}"
     },
@@ -6800,7 +6800,7 @@
     "pickFirst": "Kies eerst een map.",
     "currentFolder": "Huidige map",
     "newFolder": "Nieuwe map",
-    "newFolderPlaceholder": "bijv. D:\\Games\\TRS-Launcher",
+    "newFolderPlaceholder": "bijv. D:\\Games\\Zensai-Launcher",
     "browse": "Bladeren…",
     "emptyHint": "Kies een lege of nieuwe map. Staan er al bestanden in, dan wordt er een submap in aangemaakt.",
     "size": "Grootte",
@@ -6858,7 +6858,7 @@
     "analyzing": "Controleren welke mods op een server horen …",
     "unsupported": "Er is geen officiële server voor Minecraft {version}.",
     "offline": "Modrinth en CurseForge waren niet bereikbaar – de mods zijn alleen ingedeeld op basis van hun bestanden. Controleer de lijst voor het exporteren.",
-    "defaultMotd": "{name} – een TRS Launcher-server",
+    "defaultMotd": "{name} – een Zensai Launcher-server",
     "mods": {
       "title": "Mods",
       "summary": "{on} op de server · {off} weggelaten",
@@ -6868,7 +6868,7 @@
       "server": "Op de server ({count})",
       "leftOut": "Weggelaten ({count})",
       "empty": "Geen",
-      "trsLocked": "De TRS Client werkt alleen in het spel en komt nooit op een server.",
+      "trsLocked": "De Zensai Client werkt alleen in het spel en komt nooit op een server.",
       "unknownHint": "{count} mods zeggen niet waar ze draaien (gemarkeerd met \"?\"). Ze gaan voor de zekerheid mee – haal ze weg als de server niet start."
     },
     "side": {
@@ -6925,15 +6925,15 @@
     "localCreated": "Server \"{name}\" is aangemaakt.",
     "openConsole": "Console openen",
     "serverRules": {
-      "label": "TRS Server Rules (TRS Client-modules op de server vergrendelen)",
-      "info": "Zet de serverplugin van TRS op de server. Daarmee bepaal je welke TRS Client-functies (bijv. minimap, zoom, fullbright) spelers op je server mogen gebruiken – voor iedereen of per wereld. De config wordt bij de eerste start aangemaakt in config/trs-server-rules.yml.",
+      "label": "Zensai Server Rules (Zensai Client-modules op de server vergrendelen)",
+      "info": "Zet de serverplugin van Zensai op de server. Daarmee bepaal je welke Zensai Client-functies (bijv. minimap, zoom, fullbright) spelers op je server mogen gebruiken – voor iedereen of per wereld. De config wordt bij de eerste start aangemaakt in config/trs-server-rules.yml.",
       "link": "Meer informatie",
       "version": "Versie {version}",
-      "teamNote": "Openlijk gedocumenteerd: leden van het TRS-team kunnen een vergrendeling in hun eigen client na een bevestiging opheffen.",
+      "teamNote": "Openlijk gedocumenteerd: leden van het Zensai-team kunnen een vergrendeling in hun eigen client na een bevestiging opheffen.",
       "unavailable": {
         "vanilla": "Alleen beschikbaar voor servers met Fabric, Quilt, Forge of NeoForge – een vanilla-server laadt geen mods.",
-        "version": "TRS Server Rules is (nog) niet beschikbaar voor Minecraft {version} met {loader}.",
-        "offline": "De download van TRS Server Rules was niet bereikbaar – open het venster later opnieuw."
+        "version": "Zensai Server Rules is (nog) niet beschikbaar voor Minecraft {version} met {loader}.",
+        "offline": "De download van Zensai Server Rules was niet bereikbaar – open het venster later opnieuw."
       },
       "fabricApiIncluded": "Heeft Fabric API op de server nodig – is geselecteerd.",
       "fabricApiMissing": "Heeft Fabric API op de server nodig – deze instantie heeft het niet. Zet Fabric API na het exporteren in de mods-map van de server.",
@@ -6992,11 +6992,11 @@
         "unreachable": "Van buitenaf niet bereikbaar – ontbreekt port forwarding?",
         "failed": "Kon niet worden getest"
       },
-      "portHint": "Het openbare adres werkt alleen met port forwarding: stuur poort {port} (TCP) in je router door naar deze pc. Zonder port forwarding: TRS Relay of e4mc.",
-      "relayTitle": "Via TRS Relay (zonder port forwarding)",
-      "relayText": "Alleen TRS-vrienden die je uitnodigt kunnen meedoen. Hun TRS Launcher start de juiste versie met de TRS Client en verbindt via de TRS Relay. Eén server tegelijk.",
+      "portHint": "Het openbare adres werkt alleen met port forwarding: stuur poort {port} (TCP) in je router door naar deze pc. Zonder port forwarding: Zensai Relay of e4mc.",
+      "relayTitle": "Via Zensai Relay (zonder port forwarding)",
+      "relayText": "Alleen Zensai-vrienden die je uitnodigt kunnen meedoen. Hun Zensai Launcher start de juiste versie met de Zensai Client en verbindt via de Zensai Relay. Eén server tegelijk.",
       "e4mcTitle": "Openbare link (e4mc)",
-      "e4mcText": "Een adres zoals naam.e4mc.link waarmee iedereen kan meedoen – ook zonder TRS. Loopt via de externe dienst e4mc.",
+      "e4mcText": "Een adres zoals naam.e4mc.link waarmee iedereen kan meedoen – ook zonder Zensai. Loopt via de externe dienst e4mc.",
       "e4mcActive": "Iedereen met de link kan meedoen.",
       "state": {
         "connecting": "Verbinden …",
@@ -7011,9 +7011,9 @@
       "error": {
         "room_closed": "De relay-ruimte is gesloten.",
         "replaced": "Een ander apparaat of spel host nu met je account.",
-        "hosting_unavailable": "De TRS Relay is nu niet beschikbaar.",
-        "relay_unreachable": "De TRS Relay is niet bereikbaar.",
-        "relay_timeout": "De TRS Relay antwoordt niet.",
+        "hosting_unavailable": "De Zensai Relay is nu niet beschikbaar.",
+        "relay_unreachable": "De Zensai Relay is niet bereikbaar.",
+        "relay_timeout": "De Zensai Relay antwoordt niet.",
         "broker": "e4mc is nu niet bereikbaar.",
         "unreachable": "De e4mc-server is niet bereikbaar.",
         "timeout": "Time-out.",
@@ -7026,13 +7026,13 @@
       "title": "Vrienden uitnodigen voor „{name}”",
       "how": "Hoe?",
       "method": {
-        "relay": "Via TRS Relay (aanbevolen)",
+        "relay": "Via Zensai Relay (aanbevolen)",
         "e4mc": "e4mc-link {address}",
         "public": "Openbaar adres {address}"
       },
       "relayHint": "Je vrienden krijgen een uitnodiging met „Meedoen”: hun launcher start de juiste versie (of maakt die aan) en verbindt via de relay – zonder port forwarding. De relay wordt daarvoor aangezet.",
       "cardHint": "Je vrienden krijgen een serverkaart met dit adres in de chat.",
-      "noFriends": "Je hebt nog geen TRS-vrienden.",
+      "noFriends": "Je hebt nog geen Zensai-vrienden.",
       "search": "Vrienden zoeken",
       "sent": "Uitgenodigd",
       "sending": "Uitnodigen …",
@@ -7068,7 +7068,7 @@
       "redstone": "Redstone",
       "pvpHint": "Grote aanval- en gebruikknoppen, sprinten vastzetten, tikken om te slaan.",
       "buildHint": "Tikken plaatst, vasthouden breekt, omhoog/omlaag vliegen, blok kiezen.",
-      "redstoneHint": "Sluipend plaatsen, F3-sneltoetsen en de TRS-signaallaag (F6/F8)."
+      "redstoneHint": "Sluipend plaatsen, F3-sneltoetsen en de Zensai-signaallaag (F6/F8)."
     },
     "keys": {
       "space": "Spatie",
@@ -7096,7 +7096,7 @@
     "special": {
       "keyboard": "Toetsenbord",
       "menu": "Pauzemenu",
-      "trsMenu": "TRS-menu",
+      "trsMenu": "Zensai-menu",
       "emoteWheel": "Emote-wiel",
       "chat": "Chat",
       "hotbarSwipe": "Hotbar (tikken/vegen)",
@@ -7117,7 +7117,7 @@
     },
     "page": {
       "title": "Touchbediening",
-      "subtitle": "Knopindelingen voor de mobiele TRS-app – hier of in het spel bewerken",
+      "subtitle": "Knopindelingen voor de mobiele Zensai-app – hier of in het spel bewerken",
       "importCode": "Code plakken",
       "importFile": "Bestand importeren",
       "edit": "Bewerken",
@@ -7197,8 +7197,8 @@
   "remote": {
     "settings": {
       "title": "Afstandsbediening vanaf je telefoon",
-      "intro": "Start games op deze pc, zie wat er draait en installeer modpacks met een code – vanuit de TRS Launcher op je telefoon. Beide apparaten moeten hetzelfde TRS-account gebruiken. Er gebeurt niets zolang je het hier niet aanzet.",
-      "needsTrs": "De afstandsbediening gebruikt de TRS-diensten. Zet die eerst aan.",
+      "intro": "Start games op deze pc, zie wat er draait en installeer modpacks met een code – vanuit de Zensai Launcher op je telefoon. Beide apparaten moeten hetzelfde Zensai-account gebruiken. Er gebeurt niets zolang je het hier niet aanzet.",
+      "needsTrs": "De afstandsbediening gebruikt de Zensai-diensten. Zet die eerst aan.",
       "enabled": "Afstandsbediening toestaan",
       "enabledHint": "Standaard uit. Zolang ze aanstaat, meldt deze pc zijn instanties en lopende taken aan je gekoppelde telefoons.",
       "allowLaunch": "Games starten en stoppen",
@@ -7206,7 +7206,7 @@
       "allowInstall": "Modpacks met een code installeren",
       "allowInstallHint": "Je telefoon mag een gedeeld modpack (TRS-XXXX-XXXX) installeren. Packs met eigen modbestanden moet je hier toch bevestigen.",
       "pairTitle": "Telefoon koppelen",
-      "pairSteps": "Open op je telefoon de TRS Launcher → „PC” en scan deze QR-code, of typ de code in.",
+      "pairSteps": "Open op je telefoon de Zensai Launcher → „PC” en scan deze QR-code, of typ de code in.",
       "expiresIn": "Nog {time} geldig",
       "expired": "De code is verlopen.",
       "newCode": "Nieuwe code",
@@ -7223,7 +7223,7 @@
     },
     "pc": {
       "title": "PC",
-      "subtitle": "Bedien de TRS Launcher op je pc",
+      "subtitle": "Bedien de Zensai Launcher op je pc",
       "pairAnother": "Nog een pc koppelen",
       "pairTitle": "PC koppelen",
       "pairIntro": "Open op je pc Instellingen → Afstandsbediening en kies „Telefoon koppelen”. Scan dan de QR-code of typ de code in.",
@@ -7232,11 +7232,11 @@
       "codeLabel": "Code van de pc",
       "pairing": "Bezig met koppelen…",
       "pair": "Koppelen",
-      "sameAccount": "Telefoon en pc moeten met hetzelfde TRS-account aangemeld zijn.",
+      "sameAccount": "Telefoon en pc moeten met hetzelfde Zensai-account aangemeld zijn.",
       "invalidCode": "Voer de code van 6 tekens van de pc in (bijv. K7Q-2MX).",
       "paired": "Gekoppeld met {name}",
       "cameraDenied": "Geen toegang tot de camera – sta die toe in de instellingen van je telefoon of typ de code in.",
-      "notAPairCode": "Deze QR-code is geen koppelcode van de TRS Launcher.",
+      "notAPairCode": "Deze QR-code is geen koppelcode van de Zensai Launcher.",
       "scanFailed": "Scannen is niet gelukt – typ de code in.",
       "launchSent": "{name} wordt gestart op {pc}…",
       "stopSent": "{name} wordt gestopt op {pc}…",
@@ -7286,7 +7286,7 @@
     "none": "Alle mods passen nu bij elkaar.",
     "or": " of ",
     "anyVersion": "elke versie",
-    "inTrsClient": "{name} (komt met de TRS Client)",
+    "inTrsClient": "{name} (komt met de Zensai Client)",
     "inBundle": "{name} (in {bundle})",
     "text": {
       "game": "{name} {version} ondersteunt Minecraft {present} niet (heeft {required} nodig).",
@@ -7323,7 +7323,7 @@
   },
   "featured": {
     "title": "Uitgelichte modpacks",
-    "hint": "Gekozen door het TRS-team",
+    "hint": "Gekozen door het Zensai-team",
     "more": "Meer modpacks",
     "slideOf": "{n} van {total}",
     "previous": "Vorig modpack",
@@ -7581,7 +7581,7 @@
     "partner": "★ Hostingpartner",
     "title": "Hosting",
     "subtitle": "Je gratis Minecraft-server bij CraftingHosting – starten, beheren en met één klik meedoen.",
-    "offline": "De TRS-server is momenteel niet bereikbaar.",
+    "offline": "De Zensai-server is momenteel niet bereikbaar.",
     "unavailableTitle": "Hosting is momenteel niet beschikbaar",
     "mobileNote": "Aanmaken en starten kan alleen in de launcher op je pc – die houdt de server draaiende.",
     "latest": "Nieuwste",
@@ -7600,7 +7600,7 @@
     "access": {
       "label": "Wie mag er meedoen?",
       "friends": "Alleen vrienden",
-      "friendsHint": "Whitelist met jou en je TRS-vrienden – wordt automatisch bijgewerkt.",
+      "friendsHint": "Whitelist met jou en je Zensai-vrienden – wordt automatisch bijgewerkt.",
       "open": "Open",
       "openHint": "Iedereen met het adres kan meedoen."
     },
@@ -7781,7 +7781,7 @@
       "changed": "Adres gewijzigd.",
       "view": "Getoond adres",
       "views": {
-        "domain": "TRS-adres",
+        "domain": "Zensai-adres",
         "ip": "IP & poort",
         "node": "CraftingHosting-adres"
       }
@@ -7899,7 +7899,7 @@
       "readOnly": "Alleen lezen",
       "locks": {
         "system": "Onderdeel van de serversoftware – alleen lezen",
-        "trs": "Beheerd door TRS",
+        "trs": "Beheerd door Zensai",
         "access": "Volgt de toegang (alleen vrienden)",
         "other": "Vergrendeld"
       }
@@ -7909,7 +7909,7 @@
       "text": "Elke regel uit server.properties – vaste staan met een slot aangegeven.",
       "search": "Instellingen zoeken …",
       "noMatch": "Geen instelling past bij “{query}”.",
-      "locked": "Vastgelegd door TRS – niet te wijzigen.",
+      "locked": "Vastgelegd door Zensai – niet te wijzigen.",
       "whitelist": "Volgt “Wie mag joinen?”.",
       "changes": "Niet-opgeslagen wijzigingen: {n}",
       "invalid": "Controleer de gemarkeerde waarden.",
@@ -7978,7 +7978,7 @@
       "installedMods": "Geïnstalleerde mods",
       "pending": "Plugins en mods zijn beschikbaar zodra je server is ingericht.",
       "empty": "Nog niets geïnstalleerd – zoek iets op Modrinth.",
-      "protected": "TRS Server Rules – nodig voor de gratis server, niet te verwijderen.",
+      "protected": "Zensai Server Rules – nodig voor de gratis server, niet te verwijderen.",
       "config": "Configuratie",
       "configTitle": "Configuratie openen in Bestanden",
       "remove": "Verwijderen",
@@ -8110,7 +8110,7 @@
       "maintenanceTitle": "Onderhoud",
       "maintenance": "Hosting is in onderhoud – aanmaken, starten en joinen zijn even gepauzeerd.",
       "maintenanceWith": "Onderhoud: {message}",
-      "blockedWith": "Geblokkeerd door het TRS-team: {reason}",
+      "blockedWith": "Geblokkeerd door het Zensai-team: {reason}",
       "createOff": "Nieuwe servers aanmaken is op dit moment uitgeschakeld."
     },
     "quota": {

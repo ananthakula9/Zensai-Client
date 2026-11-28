@@ -174,7 +174,7 @@ const gridLines = computed(() => {
       <!-- Joystick: Ring + Knauf -->
       <template v-if="d.b.action.type === 'joystick'">
         <circle :cx="d.c.cx" :cy="d.c.cy" :r="d.c.r" fill="#17171e" fill-opacity="0.55" stroke="#c8c8d8" stroke-width="3" />
-        <circle :cx="d.c.cx" :cy="d.c.cy" :r="d.c.r * 0.4" fill="#252531" stroke="#e0281e" stroke-width="3" />
+        <circle :cx="d.c.cx" :cy="d.c.cy" :r="d.c.r * 0.4" fill="#221630" stroke="#8a2be2" stroke-width="3" />
         <text
           v-if="d.b.action.mode === 'camera'"
           :x="d.c.cx"
@@ -189,7 +189,7 @@ const gridLines = computed(() => {
       </template>
       <!-- Hotbar-Fläche: 9 Plätze -->
       <template v-else-if="d.b.action.type === 'special' && d.b.action.special === 'hotbarSwipe'">
-        <rect :x="d.r.x" :y="d.r.y" :width="d.r.w" :height="d.r.h" fill="#e0281e" fill-opacity="0.25" stroke="#ff5a4d" stroke-width="2" stroke-dasharray="8 5" />
+        <rect :x="d.r.x" :y="d.r.y" :width="d.r.w" :height="d.r.h" fill="#8a2be2" fill-opacity="0.25" stroke="#9d4edd" stroke-width="2" stroke-dasharray="8 5" />
         <line
           v-for="i in 8"
           :key="i"
@@ -197,7 +197,7 @@ const gridLines = computed(() => {
           :x2="d.r.x + (d.r.w / 9) * i"
           :y1="d.r.y + d.r.h * 0.2"
           :y2="d.r.y + d.r.h * 0.8"
-          stroke="#ff8f85"
+          stroke="#c77dff"
           stroke-width="1.5"
         />
       </template>
@@ -229,13 +229,13 @@ const gridLines = computed(() => {
       </template>
       <!-- Auswahl: Rahmen + Griff zum Vergrößern -->
       <template v-if="editable && selected === d.b.id">
-        <rect :x="d.r.x - 3" :y="d.r.y - 3" :width="d.r.w + 6" :height="d.r.h + 6" fill="none" stroke="#e0281e" stroke-width="2.5" stroke-dasharray="7 4" />
+        <rect :x="d.r.x - 3" :y="d.r.y - 3" :width="d.r.w + 6" :height="d.r.h + 6" fill="none" stroke="#8a2be2" stroke-width="2.5" stroke-dasharray="7 4" />
         <rect
           :x="d.r.x + d.r.w - 9"
           :y="d.r.y + d.r.h - 9"
           width="18"
           height="18"
-          fill="#e0281e"
+          fill="#8a2be2"
           stroke="#fff"
           stroke-width="2"
           class="cursor-nwse-resize"

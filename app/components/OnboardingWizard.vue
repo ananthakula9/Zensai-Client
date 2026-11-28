@@ -80,7 +80,7 @@ const scanned = ref(false)
 const importError = ref<string | null>(null)
 const importing = ref<{ id: string; percent: number } | null>(null)
 const imported = ref<Set<string>>(new Set())
-/** „Mit oder ohne TRS Client“ – eine Wahl für alle, Ausnahmen je Instanz. */
+/** „Mit oder ohne Zensai Client“ – eine Wahl für alle, Ausnahmen je Instanz. */
 const trsBulk = ref<TrsBulkState>({ all: true, exceptions: new Set() })
 const trsAll = computed({
   get: () => trsBulk.value.all,
@@ -381,7 +381,7 @@ onBeforeUnmount(() => {
 
         <!-- 2 · Willkommen -->
         <div v-else-if="step === 'welcome'" key="welcome">
-          <h1 id="onboarding-title" class="display text-6xl leading-tight text-base-50 mobile:text-5xl">TRS Launcher</h1>
+          <h1 id="onboarding-title" class="display text-6xl leading-tight text-base-50 mobile:text-5xl">Zensai Launcher</h1>
           <p class="mt-3 max-w-lg text-base-200">{{ t('onboarding.welcome.text') }}</p>
           <div class="mt-8 flex gap-3">
             <button data-primary class="btn btn-primary h-11 px-6 text-base" @click="next">{{ t('onboarding.welcome.start') }}</button>

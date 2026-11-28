@@ -1,7 +1,8 @@
-//! Account-Verwaltung: mehrere Microsoft-Accounts, einer ist aktiv.
+//! Account-Verwaltung: mehrere Microsoft- und Offline-Konten, eines ist aktiv.
 
 pub mod crypto;
 pub mod microsoft;
+pub mod offline;
 
 use std::sync::Arc;
 
@@ -25,12 +26,28 @@ struct StoredAccount {
     id: String,
     name: String,
     skin_url: Option<String>,
+    /// Microsoft-Konto oder Offline-Konto; fehlt in älteren Dateien → Microsoft.
+    #[serde(default)]
+    account_type: AccountType,
+    #[serde(default)]
     xuid: String,
-    /// DPAPI-verschlüsselt, siehe [`crypto`].
+    /// DPAPI-verschlüsselt, siehe [`crypto`]. Offline-Konten haben keinen Token.
+    #[serde(default)]
     refresh_token: String,
+    #[serde(default)]
     access_token: String,
+    #[serde(default = "Utc::now")]
     access_expires_at: DateTime<Utc>,
     added_at: DateTime<Utc>,
+}
+
+/// Art des Kontos. Offline-Konten haben nur einen Namen: kein Token, keine Anmeldung.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AccountType {
+    #[default]
+    Microsoft,
+    Offline,
 }
 
 #[derive(Debug, Default, Serialize, Deserialize)]
@@ -47,6 +64,7 @@ pub struct Account {
     pub id: String,
     pub name: String,
     pub skin_url: Option<String>,
+    pub account_type: AccountType,
     pub active: bool,
     pub added_at: DateTime<Utc>,
 }
@@ -89,6 +107,7 @@ impl AccountStore {
                 id: a.id.clone(),
                 name: a.name.clone(),
                 skin_url: a.skin_url.clone(),
+                account_type: a.account_type,
                 active: file.active.as_deref() == Some(a.id.as_str()),
                 added_at: a.added_at,
             })
@@ -126,6 +145,70 @@ impl AccountStore {
             file.active = file.accounts.first().map(|a| a.id.clone());
         }
         self.write(&file).await
+    }
+
+    /// Legt ein Offline-Konto an (nur ein Name, keine Anmeldung) und macht es aktiv.
+    ///
+    /// Die UUID ist deterministisch (UUID v3 über `"OfflinePlayer:<name>"`), damit
+    /// Spielerdaten und Inventare auf Offline-Servern stabil bleiben. Ein Konto mit
+    /// demselben Namen (ohne Rücksicht auf Groß-/Kleinschreibung) wird wiederverwendet.
+    pub async fn add_offline(&self, name: &str) -> Result<Account> {
+        let name = name.trim();
+        if !offline::valid_username(name) {
+            return Err(Error::auth(crate::msg!(
+                "auth.offlineNameInvalid",
+                "Der Name muss 3 bis 16 Zeichen haben: Buchstaben, Zahlen und _."
+            )));
+        }
+        let _guard = self.file_lock.lock().await;
+        let mut file = self.read().await?;
+
+        let existing = file
+            .accounts
+            .iter()
+            .find(|a| a.account_type == AccountType::Offline && a.name.eq_ignore_ascii_case(name))
+            .map(|a| a.id.clone());
+        let id = match existing {
+            Some(id) => id,
+            None => {
+                let id = offline::offline_uuid(name);
+                let added_at = file
+                    .accounts
+                    .iter()
+                    .find(|a| a.id == id)
+                    .map_or_else(Utc::now, |a| a.added_at);
+                let stored = StoredAccount {
+                    id: id.clone(),
+                    name: name.to_owned(),
+                    skin_url: None,
+                    account_type: AccountType::Offline,
+                    xuid: String::new(),
+                    refresh_token: String::new(),
+                    access_token: String::new(),
+                    access_expires_at: Utc::now(),
+                    added_at,
+                };
+                file.accounts.retain(|a| a.id != stored.id);
+                file.accounts.push(stored);
+                id
+            }
+        };
+        file.active = Some(id.clone());
+        self.write(&file).await?;
+
+        let account = file
+            .accounts
+            .iter()
+            .find(|a| a.id == id)
+            .expect("eben angelegt oder gefunden");
+        Ok(Account {
+            id: account.id.clone(),
+            name: account.name.clone(),
+            skin_url: account.skin_url.clone(),
+            account_type: account.account_type,
+            active: true,
+            added_at: account.added_at,
+        })
     }
 
     /// Login im Browser (Auth-Code + PKCE über Loopback); der neue Account wird aktiv.
@@ -191,7 +274,14 @@ impl AccountStore {
         })
         .await?;
         let (stored, active) = self.upsert_as(&tokens, &session, make_active).await?;
-        Ok(Account { id: stored.id, name: stored.name, skin_url: stored.skin_url, active, added_at: stored.added_at })
+        Ok(Account {
+            id: stored.id,
+            name: stored.name,
+            skin_url: stored.skin_url,
+            account_type: stored.account_type,
+            active,
+            added_at: stored.added_at,
+        })
     }
 
     async fn set_refresh_token(&self, id: &str, refresh_token: &str) -> Result<()> {
@@ -222,6 +312,7 @@ impl AccountStore {
             id: session.uuid.clone(),
             name: session.name.clone(),
             skin_url: session.skin_url.clone(),
+            account_type: AccountType::Microsoft,
             xuid: session.xuid.clone(),
             refresh_token: crypto::protect(&tokens.refresh_token)?,
             access_token: crypto::protect(&session.access_token)?,
@@ -252,6 +343,17 @@ impl AccountStore {
         Ok(file.active.filter(|id| file.accounts.iter().any(|a| &a.id == id)))
     }
 
+    /// Ob ein Account ein Offline-Konto ist – solche Konten haben keine
+    /// TRS-Dienste (Freunde, Chat, Umhänge), weil es kein Mojang-Token gibt.
+    pub async fn is_offline(&self, id: &str) -> Result<bool> {
+        let file = self.read().await?;
+        Ok(file
+            .accounts
+            .iter()
+            .find(|a| a.id == id)
+            .is_some_and(|a| a.account_type == AccountType::Offline))
+    }
+
     /// Spielsitzung für einen bestimmten Account; erneuert abgelaufene Tokens.
     /// `force_refresh` erneuert auch ein noch gültiges Token (z. B. wenn Mojang
     /// es abgelehnt hat). `Ok(None)`, wenn es den Account nicht (mehr) gibt.
@@ -261,6 +363,18 @@ impl AccountStore {
             return Ok(None);
         };
 
+        // Offline-Konto: kein Token, kein Netzzugriff – die Sitzung steht sofort.
+        if account.account_type == AccountType::Offline {
+            return Ok(Some(Session {
+                player_name: account.name.clone(),
+                uuid: account.id.clone(),
+                access_token: "0".into(),
+                xuid: String::new(),
+                demo: false,
+                offline: true,
+            }));
+        }
+
         let fresh = account.access_expires_at - Utc::now() > chrono::Duration::seconds(REFRESH_MARGIN_SECS);
         if fresh && !force_refresh {
             return Ok(Some(Session {
@@ -269,6 +383,7 @@ impl AccountStore {
                 access_token: crypto::unprotect(&account.access_token)?,
                 xuid: account.xuid.clone(),
                 demo: false,
+                offline: false,
             }));
         }
 
@@ -297,6 +412,7 @@ impl AccountStore {
                     access_token: crypto::unprotect(&account.access_token)?,
                     xuid: account.xuid.clone(),
                     demo: false,
+                    offline: false,
                 }));
             }
             Err(e) => return Err(e),
@@ -312,6 +428,7 @@ impl AccountStore {
             access_token: session.access_token,
             xuid: session.xuid,
             demo: false,
+            offline: false,
         }))
     }
 }

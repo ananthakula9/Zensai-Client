@@ -111,7 +111,7 @@ export const trsRedeemSchema = z.object({
   cosmeticId: capeId.nullable(),
   name: text(48),
   alreadyOwned: z.boolean(),
-  /** Kopf-Kosmetik, die der TRS Client zeichnet (Quietscheente, v2-Modelle) – kann gleich aufgesetzt werden. */
+  /** Kopf-Kosmetik, die der Zensai Client zeichnet (Quietscheente, v2-Modelle) – kann gleich aufgesetzt werden. */
   wearableHat: z.boolean(),
   /** Fach des Teils, damit „Jetzt aufsetzen?“ das richtige Fach belegt (ältere Kerne: `null` = Hut). */
   slot: z.enum(['hat', 'companion', 'wings', 'pet']).nullable().catch(null).default(null),
@@ -583,7 +583,7 @@ export function trsDate(iso: string | null | undefined): string {
 }
 
 /**
- * Adresse der TRS API und der Website. Die alte Adresse `api.theredstonee.de`
+ * Adresse der Zensai API und der Website. Die alte Adresse `api.theredstonee.de`
  * bleibt parallel erreichbar; alle Anfragen stellt ohnehin der Kern.
  */
 export const TRS_HOST = 'trs-launcher.theredstonee.de'

@@ -201,7 +201,7 @@ const commands = computed<Command[]>(() => [
     icon: 'compass',
     run: () => go('/browse?kind=modpack'),
   },
-  // Website (Bewerbungen, Team-Verwaltung): Anmeldung dort per TRS Launcher (Code, §29) oder Microsoft.
+  // Website (Bewerbungen, Team-Verwaltung): Anmeldung dort per Zensai Launcher (Code, §29) oder Microsoft.
   ...(trs.enabled && !messeRestricted.value
     ? [
         {

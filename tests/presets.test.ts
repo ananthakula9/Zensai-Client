@@ -205,7 +205,7 @@ describe('Presets: Bericht', () => {
     expect(presetItemOk(bundled)).toBe(true)
     expect(summarizePresetReport(r).problems).toEqual([])
     expect(presetSummaryText(r)).toBe('Alle 2 Projekte installiert')
-    expect(presetReason(bundled, r)).toBe('Im TRS Client eingebaut – wird nicht extra installiert')
+    expect(presetReason(bundled, r)).toBe('Im Zensai Client eingebaut – wird nicht extra installiert')
   })
 
   it('Fortschritt: Prüfen 0–20 %, Laden 20–100 %', () => {

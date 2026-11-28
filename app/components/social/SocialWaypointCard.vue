@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { dimensionLabel, waypointColor, waypointCoords, waypointCoordsLabel, waypointPlace, type ChatWaypoint } from '~/utils/waypoint'
 
-// Wegpunkt-Karte aus dem TRS Client (API §18.10): Name, Koordinaten, Dimension
+// Wegpunkt-Karte aus dem Zensai Client (API §18.10): Name, Koordinaten, Dimension
 // und Server bzw. Einzelspielerwelt. Im Launcher gibt es nichts zu „übernehmen“ –
 // nur die Koordinaten zum Kopieren (z. B. für /tp oder eine andere Karte).
 const props = defineProps<{ waypoint: ChatWaypoint }>()

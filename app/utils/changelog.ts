@@ -8,7 +8,7 @@
 //   ## 0.5.0 – 2026-09-25 – The Clip Update | Das Clip-Update
 //
 // Das Banner jedes Updates hat einen festen Stil (Deepslate, Redstone-Rahmen, Pixel-Schrift); je Version
-// ändern sich nur Akzentfarbe und Motiv (freigestellte HD-Pixel-Art aus TRS Studio, Vorlage „Update-Banner“):
+// ändern sich nur Akzentfarbe und Motiv (freigestellte HD-Pixel-Art aus Zensai Studio, Vorlage „Update-Banner“):
 //   <!-- banner: accent=#ff7ab8 motif=/news/0.4.3/banner.png -->
 //
 // Screenshots der Neuerungen stehen als zweiter Kommentar direkt darunter – je Zeile eine Datei aus

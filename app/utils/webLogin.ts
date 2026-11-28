@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-// Anmeldung auf der Website per TRS Launcher (API §29): Schemas für die gesäuberten Antworten des Kerns und reine
+// Anmeldung auf der Website per Zensai Launcher (API §29): Schemas für die gesäuberten Antworten des Kerns und reine
 // Helfer (Code-Eingabe, Link). Bestätigt wird nur im WebLoginDialog nach einem Klick – nie automatisch.
 
 /** Zeichen der Bestätigungscodes (ohne 0/O, 1/I/L, U – wie Server und Kern). */

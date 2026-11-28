@@ -210,7 +210,7 @@ export const useHalloweenStore = defineStore('halloween', () => {
       try {
         rememberPlayers(await backend.trs.playerCapes(batch))
       } catch {
-        // Offline/ohne TRS: keine Abzeichen.
+        // Offline/ohne Zensai: keine Abzeichen.
       }
       if (wanted.size) wantPlayers([])
     }, 60)

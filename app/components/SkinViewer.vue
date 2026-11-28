@@ -28,7 +28,7 @@ const props = withDefaults(
     animation?: 'walk' | 'idle' | 'none'
     height?: number
     /**
-     * Animierter Umhang (TRS): Die Textur ist ein senkrechter Streifen mit
+     * Animierter Umhang (Zensai): Die Textur ist ein senkrechter Streifen mit
      * `frames` Bildern; gezeigt wird Frame floor(jetzt / frameTimeMs) % frames.
      */
     capeFrames?: number
@@ -40,7 +40,7 @@ const props = withDefaults(
     capeCanvases?: HTMLCanvasElement[] | null
     capeFrame?: number
     /**
-     * Umhang glatt filtern (linear + Mipmaps, wie HD-Umhänge im TRS Client) statt
+     * Umhang glatt filtern (linear + Mipmaps, wie HD-Umhänge im Zensai Client) statt
      * scharfer Pixel. `null` = automatisch wie im Spiel: größer als 64×32 und nicht
      * aus einfarbigen k×k-Blöcken → glatt.
      */
@@ -196,7 +196,7 @@ async function splitCape(src: string, frames: number): Promise<HTMLCanvasElement
   })
 }
 
-/** Glatt oder scharf? Automatisch einmal je Leinwand bestimmt (Prüfung wie im TRS Client). */
+/** Glatt oder scharf? Automatisch einmal je Leinwand bestimmt (Prüfung wie im Zensai Client). */
 const smoothCache = new WeakMap<HTMLCanvasElement, boolean>()
 function capeSmoothFor(source: HTMLCanvasElement): boolean {
   if (props.capeSmooth !== null) return props.capeSmooth

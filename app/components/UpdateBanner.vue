@@ -2,7 +2,7 @@
 // Banner eines Updates – feste Vorlage für Launcher und Website (gleiche Datei in beiden Apps):
 // Deepslate-Grund, leuchtende Redstone-Leitung oben und unten, Pixel-Schrift mit Version darüber.
 // Je Update ändern sich nur die Akzentfarbe (Glühen, Unterstrich) und das Motiv rechts
-// (HD-Pixel-Art aus TRS Studio, Vorlage „Update-Banner“; Angabe im CHANGELOG.md).
+// (HD-Pixel-Art aus Zensai Studio, Vorlage „Update-Banner“; Angabe im CHANGELOG.md).
 const props = withDefaults(
   defineProps<{
     /** z. B. „v0.4.3 · 24. September 2026“ */
@@ -19,7 +19,7 @@ const props = withDefaults(
   { accent: null, motif: null, size: 'md', tag: 'h3', bare: false },
 )
 
-const style = computed(() => ({ '--accent': props.accent && /^#[0-9a-f]{6}$/i.test(props.accent) ? props.accent : '#ff5a4d' }))
+const style = computed(() => ({ '--accent': props.accent && /^#[0-9a-f]{6}$/i.test(props.accent) ? props.accent : '#9d4edd' }))
 </script>
 
 <template>
@@ -64,8 +64,8 @@ const style = computed(() => ({ '--accent': props.accent && /^#[0-9a-f]{6}$/i.te
   right: 0;
   height: 6px;
   background:
-    radial-gradient(circle, #ff5a4d 0 1.5px, transparent 2.5px) 0 50% / 22px 6px repeat-x,
-    linear-gradient(#b31a12, #b31a12) 0 50% / 100% 2px no-repeat;
+    radial-gradient(circle, #9d4edd 0 1.5px, transparent 2.5px) 0 50% / 22px 6px repeat-x,
+    linear-gradient(#6a1fb0, #6a1fb0) 0 50% / 100% 2px no-repeat;
   filter: drop-shadow(0 0 5px rgb(255 60 40 / 0.75));
 }
 .ub-wire::before,
@@ -75,8 +75,8 @@ const style = computed(() => ({ '--accent': props.accent && /^#[0-9a-f]{6}$/i.te
   top: -2px;
   width: 10px;
   height: 10px;
-  background: #ff5a4d;
-  box-shadow: 0 0 10px #ff5a4d;
+  background: #9d4edd;
+  box-shadow: 0 0 10px #9d4edd;
 }
 .ub-wire::before {
   left: 14px;

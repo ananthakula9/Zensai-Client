@@ -402,7 +402,14 @@ impl Launcher {
 /// Session ohne Token für Tests (nicht öffentlich nutzbar).
 #[cfg(test)]
 fn test_session() -> launch::Session {
-    launch::Session { player_name: "Steve".into(), uuid: "0".repeat(32), access_token: "token".into(), xuid: String::new(), demo: false }
+    launch::Session {
+        player_name: "Steve".into(),
+        uuid: "0".repeat(32),
+        access_token: "token".into(),
+        xuid: String::new(),
+        demo: false,
+        offline: false,
+    }
 }
 
 #[cfg(test)]

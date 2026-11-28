@@ -16,7 +16,7 @@ import {
 import { BackendError } from '~/utils/backend'
 
 // Dateien des Partner-Servers: Ordner durchsuchen, Textdateien bearbeiten, Ordner anlegen, löschen.
-// Geschützte Einträge (von TRS verwaltet) bleiben unangetastet. Gilt ab dem nächsten Start.
+// Geschützte Einträge (von Zensai verwaltet) bleiben unangetastet. Gilt ab dem nächsten Start.
 const store = useCraftingHostingStore()
 const toasts = useToasts()
 

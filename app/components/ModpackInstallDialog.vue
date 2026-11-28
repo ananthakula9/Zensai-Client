@@ -2,7 +2,7 @@
 import type { PackPreview, Platform } from '~/types'
 
 // Vor der Modpack-Installation: welches Pack, welche Version – und
-// „mit oder ohne TRS Client“. Die Vorschau lädt das Pack schon (der Kern
+// „mit oder ohne Zensai Client“. Die Vorschau lädt das Pack schon (der Kern
 // hebt die Datei für die Installation auf), damit die Vorauswahl weiß,
 // was drinsteckt.
 const props = defineProps<{

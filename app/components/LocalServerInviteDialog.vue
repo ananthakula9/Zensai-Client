@@ -2,7 +2,7 @@
 import { newNonce } from '~/utils/chat'
 import type { InviteMethod, LocalServer, ServerAddresses } from '~/utils/serverExport'
 
-// Freunde zu einem lokalen Server einladen. Bester Weg: TRS Relay – die Freunde
+// Freunde zu einem lokalen Server einladen. Bester Weg: Zensai Relay – die Freunde
 // bekommen eine Welt-Einladung (Toast + Karte im Chat), ihr Launcher startet die
 // passende Version und verbindet über das Relay. Sonst eine Server-Karte im Chat
 // mit der e4mc- bzw. öffentlichen Adresse.

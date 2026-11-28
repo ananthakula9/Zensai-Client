@@ -2,7 +2,7 @@ import { z } from 'zod'
 // Relativ importiert, damit Tests die Datei ohne Nuxt laden können.
 import { t } from './i18n'
 
-// Wegpunkt-Karten im Chat (API §18.10): der TRS Client verschickt sie, der
+// Wegpunkt-Karten im Chat (API §18.10): der Zensai Client verschickt sie, der
 // Launcher zeigt sie an und kopiert die Koordinaten. Alles kommt schon
 // gesäubert aus dem Kern – das Schema prüft trotzdem jede Grenze noch einmal.
 

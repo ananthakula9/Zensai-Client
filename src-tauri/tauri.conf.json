@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "TRS Launcher",
+  "productName": "Zensai Launcher",
   "version": "0.37.1",
   "identifier": "dev.theredstonee.trslauncher",
   "build": {
@@ -13,14 +13,14 @@
     "windows": [
       {
         "label": "main",
-        "title": "TRS Launcher",
+        "title": "Zensai Launcher",
         "width": 1180,
         "height": 720,
         "minWidth": 940,
         "minHeight": 600,
         "center": true,
         "decorations": false,
-        "backgroundColor": "#0b0c0f"
+        "backgroundColor": "#0b0610"
       }
     ],
     "security": {
@@ -61,7 +61,7 @@
     "publisher": "Theredstonee",
     "copyright": "© 2026 Theredstonee",
     "shortDescription": "Minecraft-Launcher",
-    "longDescription": "Minecraft launcher for every version and mod loader (Fabric, Quilt, Forge, NeoForge) with Modrinth, modpacks and the TRS Client.",
+    "longDescription": "Zensai Launcher: Minecraft launcher for every version and mod loader (Fabric, Quilt, Forge, NeoForge) with Modrinth, modpacks and the Zensai Client.",
     "category": "Game",
     "homepage": "https://github.com/theredstonee/TRS-Launcher",
     "license": "GPL-3.0-only",

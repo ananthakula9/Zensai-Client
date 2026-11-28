@@ -4,7 +4,7 @@ import { t } from './i18n'
 import { trsUserRefSchema } from './trs'
 import type { LoaderKind } from '../types'
 
-// Welt-Hosting (API §21): Gehostet wird im Spiel (TRS Client). Der Launcher
+// Welt-Hosting (API §21): Gehostet wird im Spiel (Zensai Client). Der Launcher
 // zeigt offene Welten von Freunden, Weltkarten im Chat und Einladungen, tritt
 // bei (bzw. fragt an) und startet dann eine passende Instanz. Dem Spiel gibt
 // er nur Raum-ID und Code mit – verbinden (P2P/Relay) tut die Mod selbst.
@@ -231,7 +231,7 @@ export function loadersCompatible(room: LoaderKind, instance: LoaderKind): boole
   return fabricLike(room) && fabricLike(instance)
 }
 
-/** Kann diese Instanz der Welt beitreten? (Version, Loader, TRS Client an; Vanilla braucht die Optimierung.) */
+/** Kann diese Instanz der Welt beitreten? (Version, Loader, Zensai Client an; Vanilla braucht die Optimierung.) */
 export function canJoinWith(instance: HostingInstanceLike, world: Pick<HostedWorld, 'mcVersion' | 'loader'>): boolean {
   if (instance.gameVersion !== world.mcVersion) return false
   if (!loadersCompatible(world.loader, instance.loader.kind)) return false

@@ -509,6 +509,7 @@ pub fn run() {
             commands::games::repair_instance,
             commands::games::share_log,
             commands::accounts::list_accounts,
+            commands::accounts::add_offline_account,
             commands::accounts::login_browser,
             commands::accounts::login_device_code,
             commands::accounts::cancel_login,

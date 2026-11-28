@@ -302,7 +302,7 @@ export class BackendError extends Error {
     /** Übersetzungs-Code: `errors.<code>` in `app/locales/*.json`. */
     public readonly code?: string,
     public readonly params?: Record<string, string>,
-    /** Fehlercode der TRS API (z. B. `cape_locked`). */
+    /** Fehlercode der Zensai API (z. B. `cape_locked`). */
     public readonly apiCode?: string,
   ) {
     super(message)
@@ -387,7 +387,7 @@ function channel<T>(onMessage: (message: T) => void): Channel<T> {
 /** Typisierte Wrapper um die Rust-Commands aus `src-tauri/src/commands`. */
 export const backend = {
   appInfo: () => call<AppInfo>('app_info'),
-  /** TRS Client: mitgelieferte Version und ein schon geladenes Update aus dem Kanal. */
+  /** Zensai Client: mitgelieferte Version und ein schon geladenes Update aus dem Kanal. */
   clientModStatus: () => call<ClientModStatus>('client_mod_status'),
   openDataDir: () => call<void>('open_data_dir'),
   prepareUpdateRestart: () => call<void>('prepare_update_restart'),
@@ -471,7 +471,7 @@ export const backend = {
     call<Instance>('change_instance_version', { id, gameVersion, loader }),
   instanceHistory: (id: string) => call<HistoryEntry[]>('instance_history', { id }),
   setInstanceGroup: (id: string, group: string | null) => call<Instance>('set_instance_group', { id, group }),
-  /** Grafik-Modus des TRS Clients (null = im Spiel noch nicht gewählt). */
+  /** Grafik-Modus des Zensai Clients (null = im Spiel noch nicht gewählt). */
   getFpsMode: (id: string) => call<FpsMode | null>('get_fps_mode', { id }),
   setFpsMode: (id: string, mode: FpsMode) => call<void>('set_fps_mode', { id, mode }),
   loaderVersions: (kind: LoaderKind, gameVersion: string) =>
@@ -532,6 +532,8 @@ export const backend = {
   openLauncherLogFolder: () => call<void>('open_launcher_log_folder'),
 
   listAccounts: () => call<Account[]>('list_accounts'),
+  /** Offline-Konto anlegen: nur ein Name, keine Anmeldung. Wird sofort aktiv. */
+  addOfflineAccount: (name: string) => call<Account>('add_offline_account', { name }),
   loginBrowser: () => call<Account>('login_browser'),
   loginDeviceCode: (onCode: (code: DeviceCode) => void) =>
     call<Account>('login_device_code', { onCode: channel(onCode) }),
@@ -633,12 +635,12 @@ export const backend = {
     versionId: string | null = null,
     taskId: string | null = null,
   ) => call<string[]>('modrinth_install', { id, projectId, kind, versionId, taskId }),
-  /** Lädt das Pack vorab (zwischengespeichert) und sagt, ob der TRS Client dazu passt. */
+  /** Lädt das Pack vorab (zwischengespeichert) und sagt, ob der Zensai Client dazu passt. */
   previewModpack: (projectId: string, versionId: string | null = null) =>
     call<PackPreview>('preview_modpack', { projectId, versionId }),
   /**
    * `taskId`: Aufgabe im Kern (Abbrechen, Pause, Byte-Stand über `task-progress`).
-   * `trsClient`: Wahl „mit/ohne TRS Client“ (`null` = Einstellung bzw. Vorauswahl).
+   * `trsClient`: Wahl „mit/ohne Zensai Client“ (`null` = Einstellung bzw. Vorauswahl).
    */
   installModpack: (
     projectId: string,
@@ -667,7 +669,7 @@ export const backend = {
     /** Gesperrte Dateien kommen als `blocked` zurück (von Hand laden). */
     install: (id: string, projectId: string, kind: ContentKind, fileId: string | null = null, taskId: string | null = null) =>
       call<CurseForgeInstallOutcome>('curseforge_install', { id, projectId, kind, fileId, taskId }),
-    /** Lädt das Pack vorab (zwischengespeichert) und sagt, ob der TRS Client dazu passt. */
+    /** Lädt das Pack vorab (zwischengespeichert) und sagt, ob der Zensai Client dazu passt. */
     previewModpack: (projectId: string, fileId: string | null = null) =>
       call<PackPreview>('preview_curseforge_modpack', { projectId, fileId }),
     installModpack: (
@@ -733,7 +735,7 @@ export const backend = {
   /** „Aus Modpack übernehmen“: neueste Version eines Modpacks (nur gelesen, nicht installiert). */
   presetPickModpack: (platform: Platform, projectId: string) =>
     checked(presetPickListSchema, 'preset_pick_modpack', { platform, projectId }),
-  /** „Aus Modpack übernehmen“: mit TRS geteiltes Pack. */
+  /** „Aus Modpack übernehmen“: mit Zensai geteiltes Pack. */
   presetPickPackCode: (code: string) => checked(presetPickListSchema, 'preset_pick_pack_code', { code }),
   /** Instanz mit Modloader ohne Sodium/Embeddium/OptiFine (kein Modpack) → „FPS-Boost anwenden“ anbieten. */
   fpsBoostSuggested: (id: string) => call<boolean>('fps_boost_suggested', { id }),
@@ -814,7 +816,7 @@ export const backend = {
     /** Adressen (localhost, LAN, öffentlich); `refresh` fragt die öffentliche IP neu ab. */
     addresses: (id: string, refresh = false) => checked(serverAddressesSchema, 'local_server_addresses', { id, refresh }),
     shareStatus: (id: string) => checked(shareStatusSchema, 'local_server_share_status', { id }),
-    /** TRS Relay bzw. e4mc einschalten; der weitere Stand kommt per Event `local-server-share`. */
+    /** Zensai Relay bzw. e4mc einschalten; der weitere Stand kommt per Event `local-server-share`. */
     share: (id: string, kind: 'relay' | 'e4mc') => checked(shareStatusSchema, 'local_server_share', { id, kind }),
     unshare: (id: string, kind: 'relay' | 'e4mc') => checked(shareStatusSchema, 'local_server_unshare', { id, kind }),
     /** TRS-Freunde in den Relay-Raum einladen (mit Weltkarte im Chat). */
@@ -944,7 +946,7 @@ export const backend = {
   /** `major`: Java installieren und für die Instanz einstellen; `null` = automatisch. */
   switchInstanceJava: (id: string, major: number | null, onProgress: (percent: number) => void, taskId: string | null = null) =>
     call<number | null>('switch_instance_java', { id, major, onProgress: channel(onProgress), taskId }),
-  /** Holt den TRS Client sofort aus dem Update-Kanal; liefert die installierte Version. */
+  /** Holt den Zensai Client sofort aus dem Update-Kanal; liefert die installierte Version. */
   updateTrsClientNow: (id: string) => call<string | null>('update_trs_client_now', { id }),
 
   scanImports: () => call<ImportCandidate[]>('scan_imports'),
@@ -952,7 +954,7 @@ export const backend = {
   importOverview: () => call<ImportOverview>('import_overview'),
   /** Öffnet den Ordnerdialog; `null` = abgebrochen. */
   pickImportFolder: () => call<ImportCandidate[] | null>('pick_import_folder'),
-  /** `trsClient`: Wahl „mit/ohne TRS Client“ (`null` = Einstellung bzw. Vorauswahl). */
+  /** `trsClient`: Wahl „mit/ohne Zensai Client“ (`null` = Einstellung bzw. Vorauswahl). */
   importInstance: (
     id: string,
     gameVersion: string | null,
@@ -960,7 +962,7 @@ export const backend = {
     onProgress: (p: ImportProgress) => void,
     trsClient: boolean | null = null,
   ) => call<ImportResult>('import_instance', { id, gameVersion, loader, trsClient, onProgress: channel(onProgress) }),
-  /** „Mit oder ohne TRS Client“ nur nach Loader und Version (ohne Blick auf Mods). */
+  /** „Mit oder ohne Zensai Client“ nur nach Loader und Version (ohne Blick auf Mods). */
   trsClientOffer: (gameVersion: string, loader: Loader) => call<TrsOffer>('trs_client_offer', { gameVersion, loader }),
 
   /** TRS-Dienste (Umhänge, Freunde, Verwaltung). Der Token bleibt im Kern. */
@@ -1089,7 +1091,7 @@ export const backend = {
     inbox: () => checked(z.array(inboxPackSchema), 'pack_inbox'),
     dismiss: (id: string) => call<void>('pack_inbox_dismiss', { id }),
     byCode: (code: string) => checked(sharedPackSchema, 'pack_by_code', { code }),
-    /** Pack laden und prüfen (für „mit/ohne TRS Client“); bleibt für die Installation liegen. */
+    /** Pack laden und prüfen (für „mit/ohne Zensai Client“); bleibt für die Installation liegen. */
     previewCode: (code: string) =>
       checked(z.object({ pack: sharedPackSchema, preview: z.custom<PackPreview>((v) => typeof v === 'object' && v !== null) }), 'preview_pack_code', { code }),
     installCode: (code: string, trsClient: boolean | null, onProgress: (p: PackProgress) => void, taskId: string | null = null) =>
@@ -1103,7 +1105,7 @@ export const backend = {
     takePendingLink: () => call<string | null>('take_pending_pack_link'),
   },
 
-  /** Anmeldung auf der Website per TRS Launcher (API §29) – bestätigt wird nur nach einem Klick im Dialog. */
+  /** Anmeldung auf der Website per Zensai Launcher (API §29) – bestätigt wird nur nach einem Klick im Dialog. */
   webLogin: {
     /** Konten, mit denen bestätigt werden kann (aktives zuerst). */
     accounts: () => checked(z.array(webLoginAccountSchema), 'trs_web_login_accounts'),
@@ -1227,7 +1229,7 @@ export const backend = {
     quietHours: () => call<boolean>('social_quiet_hours'),
     notifyNative: (title: string, body: string) => call<void>('social_notify_native', { title, body }),
     focusWindow: () => call<void>('social_focus_window'),
-    /** Instanzen, deren Spiel gerade mit verbundenem TRS Client läuft (Änderungen: `trs-client-linked`). */
+    /** Instanzen, deren Spiel gerade mit verbundenem Zensai Client läuft (Änderungen: `trs-client-linked`). */
     gameClients: () => checked(z.array(z.string().max(200)).max(64), 'social_game_clients'),
   },
 
@@ -1401,7 +1403,7 @@ export const backend = {
     ) => checked(prepareResultSchema, 'hosting_prepare', { plan, onProgress: channel(onProgress) }),
   },
 
-  /** Kostenloser Server beim Partner CraftingHosting (§43) – nur über die TRS API. */
+  /** Kostenloser Server beim Partner CraftingHosting (§43) – nur über die Zensai API. */
   craftinghosting: {
     info: () => checked(craftingInfoSchema, 'craftinghosting_info'),
     /** `null` = noch kein Server. */

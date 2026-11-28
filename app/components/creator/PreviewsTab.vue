@@ -20,7 +20,7 @@ async function load() {
 }
 onMounted(load)
 
-/** Neueste Version je Teil (Launcher/TRS Client) – ältere gelten als veraltet. */
+/** Neueste Version je Teil (Launcher/Zensai Client) – ältere gelten als veraltet. */
 const latest = computed(() => {
   const ids = new Set<string>()
   for (const product of ['launcher', 'client'] as const) {

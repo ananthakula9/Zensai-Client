@@ -34,7 +34,7 @@ function sourceLabel(source: NewsSource): string {
     case 'modrinth':
       return 'Modrinth'
     case 'launcher':
-      return 'TRS Launcher'
+      return 'Zensai Launcher'
     case 'trs':
       return t('news.sourceTrs')
   }
@@ -72,7 +72,7 @@ function showMore() {
 // Quelle gewechselt: wieder beim ersten Block anfangen.
 watch(filter, () => (shown.value = props.listLimit))
 
-/** Changelog-Beitrag zu einer Launcher-Version („TRS Launcher v0.4.3“ → Abschnitt 0.4.3). */
+/** Changelog-Beitrag zu einer Launcher-Version („Zensai Launcher v0.4.3“ → Abschnitt 0.4.3). */
 function launcherPost(item: NewsItem): ChangelogEntry | null {
   if (item.source !== 'launcher') return null
   const version = /v?(\d+\.\d+\.\d+(?:-[\w.]+)?)/.exec(item.title)?.[1]
@@ -101,7 +101,7 @@ function summaryOf(item: NewsItem): string {
 function titleOf(item: NewsItem): string {
   const trsText = trsTexts(item)
   if (trsText) return trsText.title
-  // Launcher-Version mit Update-Namen: „Das Clip-Update“; sonst „TRS Launcher v0.3.0 ist da“.
+  // Launcher-Version mit Update-Namen: „Das Clip-Update“; sonst „Zensai Launcher v0.3.0 ist da“.
   const post = launcherPost(item)
   if (post?.title) return german.value ? post.title.de : post.title.en
   if (item.source === 'launcher' && /v?\d+\.\d+/.test(item.title)) return t('news.launcherReleased', { title: item.title })

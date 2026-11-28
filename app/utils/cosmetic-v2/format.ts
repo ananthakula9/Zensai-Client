@@ -1,4 +1,4 @@
-// TRS Kosmetik-Format v2: Typen, Prüfung und Mathematik – Port der Studio-Referenz
+// Zensai Kosmetik-Format v2: Typen, Prüfung und Mathematik – Port der Studio-Referenz
 // (`trs-studio/public/cosmetic-format.mjs`, Beschreibung `cosmetic-format.md`). Bewusst
 // ohne Abhängigkeiten (auch ohne three.js), damit es sich ohne WebGL testen lässt.
 // Achsen: +x = links vom Spieler, +y = oben, +z = vorne (wie three.js/skinview3d).

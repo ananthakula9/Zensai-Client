@@ -11,7 +11,7 @@ type ApplicationEvent = Extract<LiveEvent, { type: 'application_updated' }>
 
 // Eigene Team-Bewerbungen (API §24.3): Liste für „Meine Bewerbungen“, Zurückziehen
 // und das Ereignis `application_updated` (Hinweis über die Sozial-Benachrichtigungen –
-// im Spiel mit TRS Client schweigt der Launcher dann automatisch).
+// im Spiel mit Zensai Client schweigt der Launcher dann automatisch).
 export const useApplicationsStore = defineStore('applications', () => {
   const list = ref<MyApplication[]>([])
   const loaded = ref(false)

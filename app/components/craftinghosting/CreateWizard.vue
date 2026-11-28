@@ -115,7 +115,7 @@ function onSubdomain(value: string) {
 }
 
 const canNext = computed(() => !props.locked && wizardStepValid(step.value, w))
-// Anlegen schaltet die TRS API frei (Schalter `create`, keine Wartung).
+// Anlegen schaltet die Zensai API frei (Schalter `create`, keine Wartung).
 const createOff = computed(() => !store.features.create || !!info.value?.maintenance.active)
 const canCreate = computed(
   () => canNext.value && !createOff.value && !info.value?.full && !store.busy && ([1, 2, 3] as const).every((n) => wizardStepValid(n, w)),

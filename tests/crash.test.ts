@@ -47,10 +47,10 @@ describe('Absturz-Helfer', () => {
     await setLocale('de')
     const primary = realCase.findings[0]!
     expect(findingKey(primary)).toBe('crashHelper.findings.known_issue.trsclient_essential')
-    expect(findingTitle(primary)).toBe('TRS Client 0.9.0 verträgt sich nicht mit Essential')
-    expect(findingText(primary)).toContain('TRS Client 0.9.1 behebt das')
+    expect(findingTitle(primary)).toBe('Zensai Client 0.9.0 verträgt sich nicht mit Essential')
+    expect(findingText(primary)).toContain('Zensai Client 0.9.1 behebt das')
     expect(findingMods(primary, realCase).map((m) => m.name)).toEqual(['TRS Client', 'Essential', 'MixinExtras'])
-    expect(actionLabel(primary.actions[0]!, realCase)).toBe('TRS Client aktualisieren')
+    expect(actionLabel(primary.actions[0]!, realCase)).toBe('Zensai Client aktualisieren')
     expect(actionLabel(primary.actions[1]!, realCase)).toBe('Essential deaktivieren')
     expect(actionConfirm(primary.actions[1]!, realCase)).toContain('.disabled')
     // Dieselbe Aktion aus zwei Befunden nur einmal.

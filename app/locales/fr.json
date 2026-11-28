@@ -173,20 +173,20 @@
       "socialToasts": "Notifications : durée de 3 à 10 secondes, coin en haut/en bas à gauche/à droite."
     },
     "trs": {
-      "offline": "Le serveur TRS est injoignable pour le moment.",
-      "disabled": "Les services TRS sont désactivés (Paramètres → Confidentialité).",
+      "offline": "Le serveur Zensai est injoignable pour le moment.",
+      "disabled": "Les services Zensai sont désactivés (Paramètres → Confidentialité).",
       "noAccount": "Connecte-toi d'abord avec ton compte Minecraft dans « Comptes ».",
-      "badResponse": "L'API TRS a envoyé une réponse inattendue.",
-      "banned": "Ton compte est banni des services TRS.",
+      "badResponse": "L'API Zensai a envoyé une réponse inattendue.",
+      "banned": "Ton compte est banni des services Zensai.",
       "rateLimited": "Trop de requêtes – réessaie dans {seconds} s.",
       "notJoined": "Mojang n'a pas confirmé la connexion – réessaie plus tard.",
       "challengeExpired": "La connexion a pris trop de temps – réessaie.",
-      "sessionExpired": "Ta session TRS a expiré – réessaie.",
+      "sessionExpired": "Ta session Zensai a expiré – réessaie.",
       "forbidden": "Tu n'as pas la permission de faire ça.",
-      "loginRejected": "La connexion TRS a été refusée – réessaie plus tard.",
-      "badChallenge": "L'API TRS a envoyé un défi de connexion invalide.",
-      "badToken": "L'API TRS a envoyé un jeton invalide.",
-      "wrongAccount": "La connexion TRS appartient à un autre compte.",
+      "loginRejected": "La connexion Zensai a été refusée – réessaie plus tard.",
+      "badChallenge": "L'API Zensai a envoyé un défi de connexion invalide.",
+      "badToken": "L'API Zensai a envoyé un jeton invalide.",
+      "wrongAccount": "La connexion Zensai appartient à un autre compte.",
       "mojangRejected": "Mojang a refusé la connexion – reconnecte ton compte dans « Comptes ».",
       "mojangRateLimited": "Mojang limite les connexions en ce moment – réessaie dans une minute.",
       "mojangFailed": "La connexion avec Mojang a échoué – réessaie plus tard.",
@@ -198,7 +198,7 @@
       "invalid_code": "Ce code est invalide.",
       "code_expired": "Ce code a expiré.",
       "code_used_up": "Ce code a déjà été utilisé trop de fois.",
-      "player_not_found": "Joueur introuvable – il doit avoir utilisé le TRS Launcher au moins une fois.",
+      "player_not_found": "Joueur introuvable – il doit avoir utilisé le Zensai Launcher au moins une fois.",
       "cannot_target_self": "C'est toi.",
       "blocked": "Tu as bloqué ce joueur – débloque-le d'abord.",
       "already_friends": "Vous êtes déjà amis.",
@@ -219,7 +219,7 @@
       "duplicate_cape": "Tu as déjà envoyé cette cape.",
       "payload_too_large": "Le fichier est trop volumineux.",
       "unsupported_media_type": "Ce format de fichier n'est pas pris en charge.",
-      "user_not_found": "Ce joueur n'a jamais utilisé les services TRS.",
+      "user_not_found": "Ce joueur n'a jamais utilisé les services Zensai.",
       "builtin_cape": "Les capes par défaut ne peuvent pas être supprimées.",
       "cape_is_free": "Les capes gratuites ne nécessitent pas de code.",
       "grant_not_found": "Ce joueur n'a pas cette cape.",
@@ -227,7 +227,7 @@
       "not_banned": "Ce joueur n'est pas banni.",
       "invalid_request": "La requête était invalide.",
       "not_found": "Introuvable.",
-      "rejected": "L'API TRS a refusé la requête.",
+      "rejected": "L'API Zensai a refusé la requête.",
       "frame_time_required": "Les capes animées ont besoin d’une vitesse.",
       "cape_not_approved": "Tu pourras partager la cape une fois qu'elle aura été validée par l'équipe.",
       "cape_not_shareable": "Seules tes propres capes importées peuvent être partagées.",
@@ -263,7 +263,7 @@
       "invalid_image": "L’image est endommagée.",
       "too_many_pending_attachments": "Trop d’images attendent d’être envoyées – envoie d’abord les précédentes.",
       "storage_quota": "Ton espace pour les images du chat est plein – supprime quelques anciennes images.",
-      "storage_full": "Le serveur TRS n’accepte pas d’images pour le moment – réessaie plus tard.",
+      "storage_full": "Le serveur Zensai n’accepte pas d’images pour le moment – réessaie plus tard.",
       "already_reported": "Tu as déjà signalé ceci – on s’en occupe.",
       "too_many_open_reports": "Tu as déjà beaucoup de signalements ouverts – attends qu’ils soient examinés.",
       "not_reportable": "Ceci ne peut pas être signalé.",
@@ -282,7 +282,7 @@
       "room_full": "Ce monde est complet.",
       "cannot_join_own_world": "C’est ton propre monde.",
       "not_accepted": "L’hôte ne t’a pas (encore) laissé entrer.",
-      "hosting_unavailable": "L’hébergement de mondes n’est pas disponible sur le serveur TRS pour le moment.",
+      "hosting_unavailable": "L’hébergement de mondes n’est pas disponible sur le serveur Zensai pour le moment.",
       "world_too_many_requests": "Trop de demandes attendent pour ce monde – réessaie plus tard.",
       "sanctioned": "C’est bloqué pour ton compte à cause d’une sanction.",
       "sanction_not_found": "Cette sanction n’existe pas (ou plus).",
@@ -307,7 +307,7 @@
       "application_closed": "Cette candidature est déjà clôturée.",
       "application_not_found": "Cette candidature n’existe pas (ou plus).",
       "event_inactive": "Cet événement n’est pas actif pour toi en ce moment.",
-      "push_unavailable": "Le serveur TRS ne peut pas envoyer de notifications push pour le moment.",
+      "push_unavailable": "Le serveur Zensai ne peut pas envoyer de notifications push pour le moment.",
       "too_many_devices": "10 appareils reçoivent déjà des notifications pour ton compte – retire-en un d’abord.",
       "endpoint_not_allowed": "L’adresse de ton app push n’est pas acceptée – choisis un serveur public dans l’app push.",
       "invalid_keys": "Les clés des notifications ne sont pas valides – réactive les notifications.",
@@ -316,7 +316,7 @@
       "project_not_found": "Ce projet n'existe pas sur Modrinth ou CurseForge.",
       "not_a_modpack": "Ce projet n'est pas un modpack.",
       "already_featured": "Ce modpack est déjà à la une.",
-      "curseforge_unavailable": "CurseForge n'est pas disponible sur le serveur TRS pour le moment.",
+      "curseforge_unavailable": "CurseForge n'est pas disponible sur le serveur Zensai pour le moment.",
       "upstream_failed": "Modrinth ou CurseForge ne répond pas pour le moment, réessaie plus tard.",
       "invalid_window": "La période ne va pas : la fin doit être après le début.",
       "invalid_order": "L'ordre ne correspond pas : recharge la liste.",
@@ -328,7 +328,7 @@
       "code_not_found": "Ce code n'existe pas (ou plus).",
       "creator_not_found": "Ce créateur n’existe pas (ou plus).",
       "creator_team_forbidden": "Seul le créateur peut faire cela – même pas en mode équipe.",
-      "craftinghosting_unavailable": "Les serveurs gratuits ne sont pas disponibles sur le serveur TRS pour le moment.",
+      "craftinghosting_unavailable": "Les serveurs gratuits ne sont pas disponibles sur le serveur Zensai pour le moment.",
       "craftinghosting_maintenance": "CraftingHosting est en maintenance – réessaie plus tard.",
       "craftinghosting_upstream": "CraftingHosting ne répond pas pour le moment – réessaie dans un instant.",
       "craftinghosting_full": "Toutes les places de serveurs gratuits sont prises pour le moment.",
@@ -351,14 +351,14 @@
       "invalid_subdomain": "Cette adresse ne marche pas – 3 à 24 caractères parmi a–z, 0–9 et -.",
       "subdomain_taken": "Cette adresse est déjà prise – choisis-en une autre.",
       "subdomain_reserved": "Cette adresse est réservée – choisis-en une autre.",
-      "dns_unavailable": "Les adresses propres ne sont pas disponibles sur le serveur TRS pour le moment.",
+      "dns_unavailable": "Les adresses propres ne sont pas disponibles sur le serveur Zensai pour le moment.",
       "file_not_text": "Ce n’est pas un fichier texte – impossible de le modifier ici.",
       "file_too_large": "Le fichier est trop volumineux pour l’éditeur (1 Mo max.).",
-      "file_protected": "TRS gère ce fichier – impossible de le modifier ou de le supprimer.",
+      "file_protected": "Zensai gère ce fichier – impossible de le modifier ou de le supprimer.",
       "property_locked": "Ce réglage est fixe et ne peut pas être modifié.",
       "feature_unavailable": "Ce n’est pas encore disponible – ça arrive bientôt.",
       "hosting_maintenance": "L’hébergement est en maintenance – réessaie plus tard.",
-      "server_blocked": "Ton serveur a été bloqué par l’équipe TRS.",
+      "server_blocked": "Ton serveur a été bloqué par l’équipe Zensai.",
       "feature_disabled": "Cette fonction est désactivée pour le moment.",
       "partner_code_used": "Ce code à usage unique a déjà été utilisé ou bloqué.",
       "partner_not_found": "Ce partenaire n'existe pas (ou plus)."
@@ -388,10 +388,10 @@
       "xboxRegionBlocked": "Xbox Live n'est pas disponible dans ton pays."
     },
     "clientModUpdate": {
-      "invalidVersion": "Version du TRS Client invalide",
-      "manifestUnreadable": "Impossible de lire le manifeste du TRS Client",
-      "manifestWithoutVersion": "Le manifeste du TRS Client n'a pas de version valide",
-      "missingChecksum": "Build du TRS Client sans somme de contrôle",
+      "invalidVersion": "Version du Zensai Client invalide",
+      "manifestUnreadable": "Impossible de lire le manifeste du Zensai Client",
+      "manifestWithoutVersion": "Le manifeste du Zensai Client n'a pas de version valide",
+      "missingChecksum": "Build du Zensai Client sans somme de contrôle",
       "signatureBadFormat": "Signature invalide (format)",
       "signatureBadKey": "Signature invalide (clé)",
       "signatureMismatch": "Signature invalide (vérification)",
@@ -729,7 +729,7 @@
       "invalidProject": "Projet non valide dans le préréglage.",
       "tooManyItems": "Un préréglage peut contenir au maximum {max} entrées.",
       "notFound": "Ce préréglage n’existe plus.",
-      "builtinReadOnly": "Les préréglages TRS ne peuvent être ni modifiés ni supprimés.",
+      "builtinReadOnly": "Les préréglages Zensai ne peuvent être ni modifiés ni supprimés.",
       "tooMany": "Plus de {max} préréglages personnels ne sont pas pris en charge.",
       "invalidOrder": "L’ordre ne correspond pas à la liste des préréglages.",
       "invalidFile": "Ce n’est pas un fichier de préréglage valide.",
@@ -755,13 +755,13 @@
       "clipboardFailed": "Le clip n'a pas pu être copié dans le presse-papiers."
     },
     "trsCapeImport": {
-      "unsupported": "« {name} » n’est pas une image prise en charge (PNG, APNG, JPEG, WebP, GIF ou JSON TRS Studio).",
+      "unsupported": "« {name} » n’est pas une image prise en charge (PNG, APNG, JPEG, WebP, GIF ou JSON Zensai Studio).",
       "imageTooLarge": "« {name} » est trop grand. Les images peuvent faire au plus 4096×4096 pixels, les GIF/APNG 2048×2048 ; les bandes de cape finies (jusqu’à 1024×512 par image, 32 images) jusqu’à 1024×16384.",
       "broken": "Impossible de lire « {name} ».",
       "tooManyFiles": "Choisis au plus {max} fichiers à la fois.",
       "fileTooLarge": "« {name} » est trop volumineux (20 Mo max. par fichier).",
       "totalTooLarge": "Ensemble, les fichiers sont trop volumineux (64 Mo max.).",
-      "studioInvalid": "« {name} » n’est pas un export de cape de TRS Studio.",
+      "studioInvalid": "« {name} » n’est pas un export de cape de Zensai Studio.",
       "gifTooLong": "« {name} » a trop d’images ({max} max.)."
     },
     "files": {
@@ -802,9 +802,9 @@
     "hosting": {
       "invalidRoom": "Monde invalide.",
       "invalidCode": "Le code d’accès a 6 caractères, p. ex. K7Q-M2X.",
-      "needsClient": "Cette instance démarre sans le TRS Client – seul un jeu avec le TRS Client peut rejoindre des mondes partagés.",
+      "needsClient": "Cette instance démarre sans le Zensai Client – seul un jeu avec le Zensai Client peut rejoindre des mondes partagés.",
       "gameNotLinked": "Ce jeu n’est pas connecté au launcher – ferme-le et relance-le depuis le launcher.",
-      "clientTooOld": "Le TRS Client de cette instance est trop ancien pour les mondes partagés – lance-la une fois normalement pour qu’il se mette à jour.",
+      "clientTooOld": "Le Zensai Client de cette instance est trop ancien pour les mondes partagés – lance-la une fois normalement pour qu’il se mette à jour.",
       "wrongInstance": "Ce monde tourne sous Minecraft {version} ({loader}) – choisis une instance adaptée.",
       "trustRequired": "Ces mods viennent directement de l'hôte et n'ont pas été vérifiés. Un mod est du code exécutable : ne les installe que si tu fais confiance à l'hôte. Coche d'abord « Je fais confiance à cet hôte ».",
       "hostFilesTooLarge": "Les fichiers de l'hôte sont trop volumineux (max. 512 Mo).",
@@ -872,7 +872,7 @@
     "shareLink": {
       "limit": "Tu as déjà 50 images partagées – supprime d’abord une ancienne dans « Mes images partagées ».",
       "dailyLimit": "Tu as déjà partagé 20 images aujourd’hui – réessaie demain.",
-      "storageFull": "Le serveur TRS n’a plus de place pour le moment – réessaie plus tard.",
+      "storageFull": "Le serveur Zensai n’a plus de place pour le moment – réessaie plus tard.",
       "notFound": "Cette image partagée n’existe pas (ou plus).",
       "invalidId": "Lien invalide."
     },
@@ -887,7 +887,7 @@
       "invalidCode": "Ce n’est pas un code de modpack valide (du type TRS-XXXX-XXXX).",
       "limit": "Tu partages déjà 10 modpacks – supprimes-en un dans « Mes modpacks » d’abord.",
       "dailyLimit": "Tu as déjà envoyé 30 modpacks aujourd’hui – réessaie demain.",
-      "storageFull": "Le serveur TRS n’a plus de place pour le moment – réessaie plus tard.",
+      "storageFull": "Le serveur Zensai n’a plus de place pour le moment – réessaie plus tard.",
       "unchanged": "Rien n’a changé depuis la dernière version.",
       "invalidPack": "Le serveur a refusé le modpack – ce n’est pas un pack Modrinth valide.",
       "invalidPackReason": "Le serveur a refusé le modpack : {reason}",
@@ -904,7 +904,7 @@
       "startFailed": "Minecraft Bedrock n’a pas pu être lancé."
     },
     "bisect": {
-      "tooFewMods": "La recherche nécessite au moins deux mods activés (en plus du TRS Client et des bibliothèques).",
+      "tooFewMods": "La recherche nécessite au moins deux mods activés (en plus du Zensai Client et des bibliothèques).",
       "notRunning": "Aucune recherche n’est en cours pour cette instance.",
       "staleRound": "Ce tour a déjà reçu une réponse – veuillez recharger.",
       "applyFailed": "{count} mods n’ont pas pu être modifiés. Le jeu est-il encore ouvert ?",
@@ -954,9 +954,9 @@
       "installerFailed": "L'installateur du mod loader a échoué. Vérifie ta connexion internet et réessaie."
     },
     "serverRules": {
-      "manifestUnreadable": "Le manifeste de TRS Server Rules est illisible.",
-      "unavailable": "TRS Server Rules n’est pas disponible pour ce serveur (Minecraft {version}) – décoche l’option.",
-      "channelUnavailable": "Impossible de charger TRS Server Rules pour le moment – réessaie plus tard ou décoche l’option."
+      "manifestUnreadable": "Le manifeste de Zensai Server Rules est illisible.",
+      "unavailable": "Zensai Server Rules n’est pas disponible pour ce serveur (Minecraft {version}) – décoche l’option.",
+      "channelUnavailable": "Impossible de charger Zensai Server Rules pour le moment – réessaie plus tard ou décoche l’option."
     },
     "localServer": {
       "notFound": "Ce serveur n'existe pas (ou plus).",
@@ -967,7 +967,7 @@
       "notRunning": "Le serveur ne tourne pas.",
       "stopTimeout": "Le serveur ne s'est pas arrêté à temps.",
       "stillRunning": "Arrête d'abord le serveur.",
-      "relayOff": "Active d’abord « Via TRS Relay »."
+      "relayOff": "Active d’abord « Via Zensai Relay »."
     },
     "game": {
       "engineFailed": "Le moteur du jeu n’a pas pu être démarré.",
@@ -999,7 +999,7 @@
       "invalidCode": "Ce n’est pas un code d’appairage valide (format : XXX-XXX).",
       "invalidCommand": "Cette commande n’est pas valide.",
       "deviceInvalid": "Cet appareil n’est plus enregistré pour la télécommande – appaire-le à nouveau.",
-      "wrongAccount": "Le PC est connecté avec un autre compte TRS – utilise le même compte sur les deux appareils.",
+      "wrongAccount": "Le PC est connecté avec un autre compte Zensai – utilise le même compte sur les deux appareils.",
       "codeExpired": "Ce code d’appairage n’existe pas (ou plus) – affiche-en un nouveau sur le PC.",
       "pairingLimit": "10 téléphones sont déjà appairés à ce PC – retires-en un d’abord.",
       "peerNotFound": "Cet appareil n’est pas (ou plus) appairé.",
@@ -1243,7 +1243,7 @@
       "noInstance": "Aucune instance pour l'instant",
       "installed": "{version} installée",
       "updateTo": "Mettre à jour vers {version}",
-      "modsBlocked": "L'optimisation TRS est désactivée pour cette instance vanilla, qui ne charge donc pas de mods – active-la dans les paramètres de l'instance ou choisis une instance avec un chargeur de mods.",
+      "modsBlocked": "L'optimisation Zensai est désactivée pour cette instance vanilla, qui ne charge donc pas de mods – active-la dans les paramètres de l'instance ou choisis une instance avec un chargeur de mods.",
       "noVersion": "Aucune version pour {version} ({loader}).",
       "switchVersion": "Changer de version",
       "otherVersion": "Choisir une autre version"
@@ -1365,8 +1365,8 @@
       "updates": "Mises à jour d'abord",
       "kind": "Par type"
     },
-    "boostOff": "L'optimisation TRS est désactivée – cette instance démarre en vanilla pur et ne charge pas de mods.",
-    "boostOn": "Optimisation TRS : l'instance démarre avec Fabric, le TRS Client et des mods de performance.",
+    "boostOff": "L'optimisation Zensai est désactivée – cette instance démarre en vanilla pur et ne charge pas de mods.",
+    "boostOn": "Optimisation Zensai : l'instance démarre avec Fabric, le Zensai Client et des mods de performance.",
     "selection": {
       "selectAll": "Tout sélectionner",
       "selected": "{n} sélectionné | {n} sélectionnés",
@@ -1468,7 +1468,7 @@
       "unreachable": "Injoignable",
       "join": "Rejoindre",
       "fastConnect": "Pré-résolu · {family} · {ms} ms",
-      "fastConnectHint": "Connexion rapide : le launcher a déjà résolu ce serveur et mesuré la connexion la plus rapide (adresses connues : {n}). Le TRS Client s’en sert quand tu rejoins."
+      "fastConnectHint": "Connexion rapide : le launcher a déjà résolu ce serveur et mesuré la connexion la plus rapide (adresses connues : {n}). Le Zensai Client s’en sert quand tu rejoins."
     },
     "ping": {
       "test": "Test de ping",
@@ -1630,8 +1630,8 @@
       "latestStable": "Dernière stable",
       "currently": "(actuellement {version})",
       "changeHint": "Les mondes et paramètres sont conservés lors du changement ; les mods installés depuis Modrinth ou CurseForge peuvent ensuite être mis à jour vers des versions compatibles. Les mondes sont convertis au premier lancement – par précaution, duplique d'abord l'instance.",
-      "boostTitle": "Optimisation TRS",
-      "boostDescription": "Lance l'instance avec Fabric, le TRS Client et des mods de performance comme Sodium en arrière-plan – beaucoup plus de FPS. Désactivé = vanilla pur.",
+      "boostTitle": "Optimisation Zensai",
+      "boostDescription": "Lance l'instance avec Fabric, le Zensai Client et des mods de performance comme Sodium en arrière-plan – beaucoup plus de FPS. Désactivé = vanilla pur.",
       "clientDescription": "HUD avec FPS, CPS, touches et ping, zoom (V) et fullbright. Ouvre le menu en jeu avec Maj droite.",
       "maintenance": "Maintenance",
       "repairTitle": "Réparer",
@@ -1646,7 +1646,7 @@
       "tuningOn": "Activé",
       "tuningOff": "Désactivé",
       "fpsModeTitle": "Mode graphique",
-      "fpsModeDescription": "Comment le TRS Client règle les options graphiques et les mods de performance. Joli garde l'apparence et n'utilise que des réglages de performance ; FPS max désactive les nuages, l'éclairage doux et le feuillage détaillé. Appliqué au prochain lancement ; vos propres réglages restent.",
+      "fpsModeDescription": "Comment le Zensai Client règle les options graphiques et les mods de performance. Joli garde l'apparence et n'utilise que des réglages de performance ; FPS max désactive les nuages, l'éclairage doux et le feuillage détaillé. Appliqué au prochain lancement ; vos propres réglages restent.",
       "fpsModePretty": "Joli",
       "fpsModeMax": "FPS max",
       "fpsModeUnset": "Choisir en jeu"
@@ -1749,7 +1749,7 @@
     "tabs": {
       "pixel": "Éditeur de pixels",
       "mc": "Objets et blocs",
-      "trs": "Icônes TRS",
+      "trs": "Icônes Zensai",
       "upload": "Image perso"
     },
     "preview": {
@@ -1790,7 +1790,7 @@
       "exported": "PNG enregistré.",
       "palette": {
         "custom": "Couleur perso",
-        "trs": "Couleurs TRS",
+        "trs": "Couleurs Zensai",
         "mc": "Couleurs façon Minecraft",
         "recent": "Récemment utilisées"
       },
@@ -1815,7 +1815,7 @@
       "more": "Afficher plus ({n})"
     },
     "trs": {
-      "search": "Rechercher des icônes TRS …",
+      "search": "Rechercher des icônes Zensai …",
       "names": {
         "rocket": "Fusée",
         "castle": "Château",
@@ -1870,7 +1870,7 @@
       "palette": {
         "auto16": "Automatique (16 couleurs)",
         "auto8": "Automatique (8 couleurs)",
-        "trs": "Couleurs TRS",
+        "trs": "Couleurs Zensai",
         "mc": "Couleurs façon Minecraft"
       },
       "apply": "Utiliser comme motif"
@@ -2132,7 +2132,7 @@
       "lowerMemory": "Régler la RAM sur {to}",
       "useJava": "Utiliser Java {major}",
       "autoJava": "Choisir Java automatiquement",
-      "updateTrsClient": "Mettre à jour TRS Client"
+      "updateTrsClient": "Mettre à jour Zensai Client"
     },
     "confirm": {
       "disable": "{name} sera désactivé (le fichier reçoit l’extension .disabled). Tu peux l’annuler à tout moment ici ou dans l’onglet Contenu.",
@@ -2141,7 +2141,7 @@
       "memory": "La mémoire de cette instance passe de {from} à {to}.",
       "java": "Java {major} sera téléchargé si besoin et utilisé pour cette instance.",
       "autoJava": "Le chemin Java personnalisé de cette instance sera retiré : le launcher choisira lui-même la bonne version de Java.",
-      "updateTrsClient": "Le launcher récupère le TRS Client le plus récent sur le canal de mise à jour et le place dans cette instance.",
+      "updateTrsClient": "Le launcher récupère le Zensai Client le plus récent sur le canal de mise à jour et le place dans cette instance.",
       "fixConflict": "Le launcher cherche une version compatible de {name} et la remplace.",
       "repair": "Le launcher vérifie tous les fichiers du jeu et retélécharge ceux qui sont abîmés."
     },
@@ -2151,8 +2151,8 @@
       "memory": "Mémoire réglée sur {to}",
       "java": "Java {major} est maintenant utilisé pour cette instance",
       "autoJava": "Java est maintenant choisi automatiquement",
-      "trsClient": "TRS Client {version} est installé : relance le jeu.",
-      "trsClientNone": "Aucun TRS Client plus récent n’est encore disponible. Désactive Essential pour le moment."
+      "trsClient": "Zensai Client {version} est installé : relance le jeu.",
+      "trsClientNone": "Aucun Zensai Client plus récent n’est encore disponible. Désactive Essential pour le moment."
     },
     "progress": {
       "java": "Configuration de Java {major} …"
@@ -2164,8 +2164,8 @@
           "text": "Cette combinaison de mods est connue pour planter."
         },
         "trsclient_essential": {
-          "title": "TRS Client {version} entre en conflit avec Essential",
-          "text": "TRS Client {version} et Essential (avec MixinExtras 0.5) modifient la même partie du jeu (le serveur solo) et le jeu plante à l’ouverture d’un monde. TRS Client {fixed} corrige cela : mets-le à jour ou désactive Essential pour le moment."
+          "title": "Zensai Client {version} entre en conflit avec Essential",
+          "text": "Zensai Client {version} et Essential (avec MixinExtras 0.5) modifient la même partie du jeu (le serveur solo) et le jeu plante à l’ouverture d’un monde. Zensai Client {fixed} corrige cela : mets-le à jour ou désactive Essential pour le moment."
         },
         "sodium_optifine": {
           "title": "{name} et OptiFine ne fonctionnent pas ensemble",
@@ -2402,9 +2402,9 @@
       "never": "Jamais copiés : données de connexion, caches, journaux et fichiers propres au launcher."
     },
     "notes": {
-      "clientModsSkipped": "Les mods intégrés du client ne sont pas libres et restent sur place – TRS Client prend leur place. Tes mondes, packs, paramètres et tes propres mods sont copiés.",
+      "clientModsSkipped": "Les mods intégrés du client ne sont pas libres et restent sur place – Zensai Client prend leur place. Tes mondes, packs, paramètres et tes propres mods sont copiés.",
       "sharedGameDir": "Ce profil partage son dossier de jeu avec d’autres profils – tous les mondes, packs et paramètres qu’il contient sont copiés.",
-      "loaderMapped": "Ce chargeur de mods n’existe pas dans TRS, l’instance utilise donc Fabric. Certains mods devront peut-être être remplacés.",
+      "loaderMapped": "Ce chargeur de mods n’existe pas dans Zensai, l’instance utilise donc Fabric. Certains mods devront peut-être être remplacés.",
       "curseForgeDownloads": "Les fichiers que l’auteur ne propose que dans CurseForge devront ensuite être téléchargés à la main."
     }
   },
@@ -2428,8 +2428,8 @@
   "settings": {
     "title": "Paramètres",
     "footer": {
-      "clientModUpdate": "TRS Client : mise à jour {version} téléchargée",
-      "clientModCurrent": "TRS Client : version {version} (à jour)",
+      "clientModUpdate": "Zensai Client : mise à jour {version} téléchargée",
+      "clientModCurrent": "Zensai Client : version {version} (à jour)",
       "updatesPackage": "Les mises à jour passent par ton gestionnaire de paquets",
       "updatesFlatpak": "Les mises à jour passent par Flatpak",
       "updatesPortable": "Version portable – les mises à jour sont sur la page de téléchargement"
@@ -2438,7 +2438,7 @@
       "designTitle": "Design",
       "designDescription": "L'apparence globale du launcher : scène d'arrière-plan, motif et couleurs. La couleur d'accent et le thème de couleurs restent à ton choix.",
       "designs": {
-        "redstone": "Redstone",
+        "redstone": "Zensai",
         "winter": "Nuit d'hiver",
         "fox": "Terrier du renard"
       },
@@ -2456,7 +2456,7 @@
         "system": "Système"
       },
       "accents": {
-        "redstone": "Redstone",
+        "redstone": "Zensai Violet",
         "lamp": "Lampe",
         "emerald": "Émeraude",
         "lapis": "Lapis",
@@ -2536,9 +2536,9 @@
       "logUploadTitle": "Autoriser le partage des journaux",
       "logUploadDescription": "« Partager le journal » envoie le journal du jeu sur mclo.gs – les identifiants et le nom d'utilisateur sont masqués au préalable. Désactivé, le bouton ne fonctionne pas.",
       "discordTitle": "Afficher le statut Discord",
-      "discordDescription": "Ton profil Discord affiche « Joue à TRS Launcher » – pendant que tu joues, aussi la version de Minecraft, le chargeur de mods et le temps de jeu. Jamais d'adresse de serveur ni de nom d'instance ou de joueur. Le launcher ne communique qu'avec l'application Discord de ce PC.",
+      "discordDescription": "Ton profil Discord affiche « Joue à Zensai Launcher » – pendant que tu joues, aussi la version de Minecraft, le chargeur de mods et le temps de jeu. Jamais d'adresse de serveur ni de nom d'instance ou de joueur. Le launcher ne communique qu'avec l'application Discord de ce PC.",
       "telemetryTitle": "Télémétrie",
-      "telemetryDescription": "TRS Launcher ne collecte aucune donnée d'utilisation ni de plantage. Il n'y a rien à activer."
+      "telemetryDescription": "Zensai Launcher ne collecte aucune donnée d'utilisation ni de plantage. Il n'y a rien à activer."
     },
     "defaults": {
       "title": "Valeurs par défaut de toutes les instances",
@@ -2632,10 +2632,10 @@
       "sourceDefault": "Dossier par défaut",
       "sourceCustom": "Dossier personnalisé",
       "sourcePortable": "Portable",
-      "sourceEnv": "Défini par TRS_LAUNCHER_HOME",
+      "sourceEnv": "Défini par Zensai_LAUNCHER_HOME",
       "missingDataDir": "Le dossier de données choisi {path} est introuvable (disque débranché ?). En attendant, le launcher utilise le dossier par défaut.",
       "portableHint": "Mode portable : les données restent à côté du launcher, dans le dossier « data ».",
-      "envHint": "Le dossier de données est défini par la variable d’environnement TRS_LAUNCHER_HOME.",
+      "envHint": "Le dossier de données est défini par la variable d’environnement Zensai_LAUNCHER_HOME.",
       "moveDataDir": "Déplacer le dossier de données…",
       "downloadPage": "Page de téléchargement"
     },
@@ -2699,8 +2699,8 @@
       "folderReset": "Utiliser le dossier par défaut",
       "limitTitle": "Limite d'espace",
       "limitDescription": "Au-delà, les clips les plus anciens vont dans la corbeille.",
-      "keysTitle": "Touches en jeu (TRS Client)",
-      "keysText": "F9 enregistre un clip, F10 démarre et arrête un enregistrement. Modifiables dans les commandes de Minecraft, sous « TRS Client ».",
+      "keysTitle": "Touches en jeu (Zensai Client)",
+      "keysText": "F9 enregistre un clip, F10 démarre et arrête un enregistrement. Modifiables dans les commandes de Minecraft, sous « Zensai Client ».",
       "privacy": "Rien ne quitte ton PC : pas d'envoi, pas de compte, l'enregistreur ne tourne que lorsqu'un jeu de ce launcher est ouvert."
     },
     "notifications": {
@@ -2738,7 +2738,7 @@
         "achievements": "Succès débloqués"
       },
       "preview": "Afficher une notification de test",
-      "previewTitle": "TRS Launcher",
+      "previewTitle": "Zensai Launcher",
       "previewBody": "Voici à quoi ressemblent les notifications."
     },
     "bigPicture": {
@@ -2762,7 +2762,7 @@
       "enabled": "Notifications sur ce téléphone",
       "enabledHint": "Tant que l’app est ouverte, tu vois tout directement dans l’app.",
       "allow": "Autoriser les notifications",
-      "permissionHint": "Si aucune question n’apparaît, autorise les notifications de TRS Launcher dans les réglages du système.",
+      "permissionHint": "Si aucune question n’apparaît, autorise les notifications de Zensai Launcher dans les réglages du système.",
       "ntfyFdroid": "Obtenir ntfy sur F-Droid",
       "ntfyPlay": "Obtenir ntfy sur Google Play",
       "afterInstall": "Après l’installation, rouvre cette page : l’app se connecte alors toute seule à ntfy.",
@@ -2772,10 +2772,10 @@
       "useDistributor": "Utiliser {name}",
       "state": {
         "off": "Les notifications sont désactivées sur ce téléphone.",
-        "signedOut": "Connecte-toi avec ton compte Minecraft et active les services TRS pour recevoir des notifications.",
-        "permission": "TRS Launcher n’a pas encore le droit d’afficher des notifications.",
+        "signedOut": "Connecte-toi avec ton compte Minecraft et active les services Zensai pour recevoir des notifications.",
+        "permission": "Zensai Launcher n’a pas encore le droit d’afficher des notifications.",
         "noDistributor": "Sans les services Google, Android livre les notifications push via une app UnifiedPush comme ntfy. Installe-en une : ça prend une minute et ça sert aussi à d’autres apps.",
-        "chooseDistributor": "Tu as plusieurs apps push. Choisis celle qui doit livrer les notifications TRS :",
+        "chooseDistributor": "Tu as plusieurs apps push. Choisis celle qui doit livrer les notifications Zensai :",
         "waiting": "En attente de l’app push …",
         "waitingFor": "En attente de {name} …",
         "registered": "Actif – livré via {name}.",
@@ -2800,7 +2800,7 @@
       "previewTitle": "Afficher le texte du message",
       "previewHint": "Les notifications de chat montrent le début du message et le nom du groupe. Désactivé : seulement l’expéditeur et « Nouveau message ».",
       "whilePlayingTitle": "Aussi pendant que tu joues sur PC",
-      "whilePlayingHint": "Désactivé : pas de notifications sur le téléphone pendant que tu joues avec le TRS Client sur ton PC – le jeu les affiche là-bas.",
+      "whilePlayingHint": "Désactivé : pas de notifications sur le téléphone pendant que tu joues avec le Zensai Client sur ton PC – le jeu les affiche là-bas.",
       "devicesTitle": "Appareils avec notifications",
       "thisDevice": "Ce téléphone",
       "kindUnifiedpush": "Push via {host}",
@@ -2912,7 +2912,7 @@
     "previewLabel": "Aperçu et brouillon",
     "previewHint": "Glisse pour pivoter · Molette pour zoomer",
     "unapplied": "Non appliqué",
-    "endTrsPreview": "Terminer l'aperçu TRS",
+    "endTrsPreview": "Terminer l'aperçu Zensai",
     "endHeadPreview": "Terminer l’aperçu du cosmétique",
     "animation": {
       "walk": "Marche",
@@ -2978,7 +2978,7 @@
       "showBody": "Afficher tout le corps",
       "resetCamera": "Réinitialiser la caméra"
     },
-    "trsCape": "Cape TRS",
+    "trsCape": "Cape Zensai",
     "headCosmetic": "Cosmétique de tête",
     "import": {
       "fromFiles": "Choisir des fichiers",
@@ -3060,7 +3060,7 @@
     "defaultsFrom": "De Minecraft {version}",
     "defaultsMissing": "Installe n’importe quelle version de Minecraft pour choisir parmi tous les skins par défaut.",
     "packsSource": "Skins gratuits de minecraft.net",
-    "redeemNeedsTrs": "Utiliser des codes nécessite les services TRS – active-les dans Paramètres → Confidentialité."
+    "redeemNeedsTrs": "Utiliser des codes nécessite les services Zensai – active-les dans Paramètres → Confidentialité."
   },
   "validation": {
     "invalidCharacters": "Contient des caractères invalides",
@@ -3321,10 +3321,10 @@
     "restartToUpdate": "Redémarrer pour mettre à jour",
     "installing": "Mise à jour…",
     "retry": "Réessayer la mise à jour",
-    "downloading": "Téléchargement de TRS Launcher {version}… {percent} %",
+    "downloading": "Téléchargement de Zensai Launcher {version}… {percent} %",
     "failed": "Échec de la mise à jour : {reason}",
-    "ready": "TRS Launcher {version} est prêt.",
-    "readyRunning": "TRS Launcher {version} est prêt. Les jeux en cours continuent de tourner.",
+    "ready": "Zensai Launcher {version} est prêt.",
+    "readyRunning": "Zensai Launcher {version} est prêt. Les jeux en cours continuent de tourner.",
     "downloadInstaller": "Télécharger l'installateur",
     "splash": "Mise à jour – redémarrage dans un instant…",
     "availableExternal": "Mise à jour {version} disponible",
@@ -3351,7 +3351,7 @@
       "noAccounts": "Aucun compte – mode démo",
       "sameAccount": "Ce compte joue déjà. Les serveurs n’acceptent en général pas deux fois le même compte.",
       "worldHint": "Les deux jeux utilisent le même dossier de sauvegardes. N’ouvre pas le même monde solo dans les deux : cela peut l’abîmer.",
-      "noLink": "Le deuxième jeu tourne sans les fonctions TRS Link (changement de compte, clips, statut en ligne) : elles restent au premier.",
+      "noLink": "Le deuxième jeu tourne sans les fonctions Zensai Link (changement de compte, clips, statut en ligne) : elles restent au premier.",
       "start": "Lancer",
       "unknownAccount": "Compte inconnu"
     },
@@ -3435,8 +3435,8 @@
     "readPatchNotes": "Lire les notes de mise à jour",
     "openInBrowser": "Ouvrir dans le navigateur",
     "launcherReleased": "{title} est disponible",
-    "sourceTrs": "Actus TRS",
-    "trsTeam": "Équipe TRS",
+    "sourceTrs": "Actus Zensai",
+    "trsTeam": "Équipe Zensai",
     "onlyEnglish": "Cet article n’existe qu’en anglais."
   },
   "game": {
@@ -3476,7 +3476,7 @@
     }
   },
   "trs": {
-    "invalidData": "Les données TRS sont invalides.",
+    "invalidData": "Les données Zensai sont invalides.",
     "validation": {
       "playerName": "Les noms Minecraft font 1 à 16 caractères (A–Z, 0–9, _).",
       "target": "Saisis un nom Minecraft (1–16 caractères : A–Z, 0–9, _).",
@@ -3518,15 +3518,15 @@
   },
   "trsGate": {
     "consent": {
-      "title": "Les services TRS sont désactivés",
-      "friends": "Pour afficher ta liste d'amis, le launcher se connecte au serveur TRS. Cela n'arrive qu'une fois que tu as donné ton accord.",
-      "capes": "Pour afficher les capes TRS, le launcher se connecte au serveur TRS. Cela n'arrive qu'une fois que tu as donné ton accord.",
+      "title": "Les services Zensai sont désactivés",
+      "friends": "Pour afficher ta liste d'amis, le launcher se connecte au serveur Zensai. Cela n'arrive qu'une fois que tu as donné ton accord.",
+      "capes": "Pour afficher les capes Zensai, le launcher se connecte au serveur Zensai. Cela n'arrive qu'une fois que tu as donné ton accord.",
       "button": "En savoir plus et activer",
-      "shares": "Pour partager des captures par lien, le launcher se connecte au serveur TRS. Cela n’arrive qu’après ton accord.",
-      "achievements": "Pour afficher tes succès, le launcher se connecte au serveur TRS. Cela n'arrive qu'une fois que tu as accepté.",
-      "cosmetics": "Pour afficher les cosmétiques de tête TRS, le launcher se connecte au serveur TRS. Cela n’arrive qu’une fois que tu as donné ton accord.",
-      "remote": "Pour contrôler ton PC depuis ce téléphone, le launcher se connecte au serveur TRS. Cela n’arrive qu’après ton accord.",
-      "hosting": "Ton serveur gratuit chez CraftingHosting passe par ton compte TRS. Il faut donc activer les services TRS."
+      "shares": "Pour partager des captures par lien, le launcher se connecte au serveur Zensai. Cela n’arrive qu’après ton accord.",
+      "achievements": "Pour afficher tes succès, le launcher se connecte au serveur Zensai. Cela n'arrive qu'une fois que tu as accepté.",
+      "cosmetics": "Pour afficher les cosmétiques de tête Zensai, le launcher se connecte au serveur Zensai. Cela n’arrive qu’une fois que tu as donné ton accord.",
+      "remote": "Pour contrôler ton PC depuis ce téléphone, le launcher se connecte au serveur Zensai. Cela n’arrive qu’après ton accord.",
+      "hosting": "Ton serveur gratuit chez CraftingHosting passe par ton compte Zensai. Il faut donc activer les services Zensai."
     },
     "account": {
       "title": "Aucun compte connecté",
@@ -3534,14 +3534,14 @@
       "button": "Aller aux comptes"
     },
     "banned": {
-      "title": "Ton compte est banni des services TRS",
+      "title": "Ton compte est banni des services Zensai",
       "text": "C'est pourquoi les capes et les amis ne sont pas disponibles."
     }
   },
   "trsConsent": {
-    "title": "Utiliser les services TRS ?",
-    "intro": "Avec les services TRS, tu obtiens des {capes}, une {friendsList} avec statut en ligne, et tu peux suivre tes amis sur leur serveur. Pour cela, le launcher se connecte au serveur TRS ({host}) avec ton compte Minecraft – comme quand tu rejoins un serveur Minecraft. Le serveur ne reçoit jamais ton mot de passe ni ton jeton Minecraft.",
-    "capes": "capes TRS",
+    "title": "Utiliser les services Zensai ?",
+    "intro": "Avec les services Zensai, tu obtiens des {capes}, une {friendsList} avec statut en ligne, et tu peux suivre tes amis sur leur serveur. Pour cela, le launcher se connecte au serveur Zensai ({host}) avec ton compte Minecraft – comme quand tu rejoins un serveur Minecraft. Le serveur ne reçoit jamais ton mot de passe ni ton jeton Minecraft.",
+    "capes": "capes Zensai",
     "friendsList": "liste d'amis",
     "storedTitle": "Ce qui est enregistré",
     "stored": {
@@ -3550,42 +3550,42 @@
       "friends": "amis, demandes et blocages",
       "chat": "les messages du chat, les images que tu envoies et les signalements – stockés chiffrés sur le serveur jusqu’à leur suppression ; le contenu signalé est conservé pour la modération",
       "settings": "tes paramètres de confidentialité et des horodatages (connexion, création)",
-      "sync": "si la synchronisation est activée : tes propres skins (images et noms), tes propres presets ainsi que ton thème, ta couleur d'accent et ta langue – pour qu'ils soient identiques sur tous tes PC; le TRS Client synchronise de la même façon ses modules, dispositions du HUD et touches (interrupteur dans le menu TRS)",
+      "sync": "si la synchronisation est activée : tes propres skins (images et noms), tes propres presets ainsi que ton thème, ta couleur d'accent et ta langue – pour qu'ils soient identiques sur tous tes PC; le Zensai Client synchronise de la même façon ses modules, dispositions du HUD et touches (interrupteur dans le menu Zensai)",
       "presence": "ton statut en ligne (launcher ouvert / en jeu, version et, si tu le souhaites, le serveur) – conservé en mémoire uniquement, il expire après 3 minutes",
       "shares": "les captures que tu partages par lien – publiques pour toute personne ayant le lien, supprimées automatiquement après 30 jours"
     },
-    "footer": "Tu peux désactiver les services à tout moment dans {path} et y supprimer toutes tes données TRS. Sans ton accord, le launcher n'envoie rien au serveur TRS.",
+    "footer": "Tu peux désactiver les services à tout moment dans {path} et y supprimer toutes tes données Zensai. Sans ton accord, le launcher n'envoie rien au serveur Zensai.",
     "settingsPath": "Paramètres → Confidentialité",
     "readPolicy": "Lire la politique de confidentialité",
     "decline": "Non merci",
     "wait": "Un instant…",
-    "accept": "Utiliser les services TRS",
-    "enabled": "Les services TRS sont activés."
+    "accept": "Utiliser les services Zensai",
+    "enabled": "Les services Zensai sont activés."
   },
   "trsPrivacy": {
-    "heading": "Services TRS",
-    "intro": "Capes, amis et statut en ligne via le serveur TRS.",
+    "heading": "Services Zensai",
+    "intro": "Capes, amis et statut en ligne via le serveur Zensai.",
     "whatStored": "Qu'est-ce qui est enregistré ?",
     "services": {
-      "title": "Utiliser les services TRS",
-      "description": "Désactivé = le launcher n'envoie rien au serveur TRS et t'y déconnecte. Le TRS Client n'utilisera pas non plus les services en jeu."
+      "title": "Utiliser les services Zensai",
+      "description": "Désactivé = le launcher n'envoie rien au serveur Zensai et t'y déconnecte. Le Zensai Client n'utilisera pas non plus les services en jeu."
     },
     "sync": {
-      "title": "Synchroniser avec le compte TRS",
-      "description": "Garde tes propres skins (« Mes skins »), tes propres presets, le thème, la couleur d'accent et la langue identiques sur tous les PC où tu utilises ce compte Minecraft. Les réglages Java et mémoire restent sur ce PC. Le TRS Client synchronise ses propres réglages (modules, HUD, touches) avec son propre interrupteur dans le menu TRS."
+      "title": "Synchroniser avec le compte Zensai",
+      "description": "Garde tes propres skins (« Mes skins »), tes propres presets, le thème, la couleur d'accent et la langue identiques sur tous les PC où tu utilises ce compte Minecraft. Les réglages Java et mémoire restent sur ce PC. Le Zensai Client synchronise ses propres réglages (modules, HUD, touches) avec son propre interrupteur dans le menu Zensai."
     },
-    "turnedOff": "Services TRS désactivés – le launcher n'envoie plus rien au serveur TRS.",
+    "turnedOff": "Services Zensai désactivés – le launcher n'envoie plus rien au serveur Zensai.",
     "noAccount": "Connecte-toi avec un compte Minecraft pour modifier ces paramètres.",
-    "offline": "Le serveur TRS est injoignable pour le moment.",
+    "offline": "Le serveur Zensai est injoignable pour le moment.",
     "loading": "Chargement des paramètres…",
     "perAccount": "S'applique à {name} – chaque compte a ses propres paramètres.",
     "badge": {
-      "title": "Afficher le badge TRS",
-      "description": "Pendant que tu joues avec TRS, les autres joueurs TRS de la même partie voient le badge à côté de ton nom."
+      "title": "Afficher le badge Zensai",
+      "description": "Pendant que tu joues avec Zensai, les autres joueurs Zensai de la même partie voient le badge à côté de ton nom."
     },
     "cape": {
       "title": "Cape visible par les autres",
-      "description": "Désactivé = toi seul vois ta cape TRS."
+      "description": "Désactivé = toi seul vois ta cape Zensai."
     },
     "presence": {
       "title": "Statut en ligne",
@@ -3599,13 +3599,13 @@
       "description": "Tes amis voient sur quel serveur tu joues et peuvent te rejoindre."
     },
     "delete": {
-      "title": "Supprimer toutes les données TRS",
-      "description": "Supprime immédiatement du serveur ton compte TRS avec capes, envois, codes, amis, statut en ligne ainsi que les skins, presets et réglages synchronisés. Les services TRS sont ensuite désactivés. Les skins et presets de ce PC sont conservés.",
-      "button": "Supprimer toutes les données TRS…",
+      "title": "Supprimer toutes les données Zensai",
+      "description": "Supprime immédiatement du serveur ton compte Zensai avec capes, envois, codes, amis, statut en ligne ainsi que les skins, presets et réglages synchronisés. Les services Zensai sont ensuite désactivés. Les skins et presets de ce PC sont conservés.",
+      "button": "Supprimer toutes les données Zensai…",
       "confirm": "Vraiment tout supprimer pour {name} ? Les capes débloquées et les amis seront perdus – c'est irréversible.",
       "deleting": "Suppression…",
       "confirmButton": "Oui, supprimer définitivement",
-      "done": "Toutes les données TRS de ce compte ont été supprimées. Les services TRS sont maintenant désactivés."
+      "done": "Toutes les données Zensai de ce compte ont été supprimées. Les services Zensai sont maintenant désactivés."
     },
     "chat": {
       "heading": "Chat",
@@ -3619,30 +3619,30 @@
     }
   },
   "trsSync": {
-    "syncing": "Synchronisation avec ton compte TRS …",
-    "offline": "Compte TRS injoignable pour le moment – synchronisation plus tard",
-    "synced": "Synchronisé avec ton compte TRS · {time}",
-    "pending": "Synchronisation avec ton compte TRS dans un instant"
+    "syncing": "Synchronisation avec ton compte Zensai …",
+    "offline": "Compte Zensai injoignable pour le moment – synchronisation plus tard",
+    "synced": "Synchronisé avec ton compte Zensai · {time}",
+    "pending": "Synchronisation avec ton compte Zensai dans un instant"
   },
   "capes": {
-    "title": "Capes TRS",
+    "title": "Capes Zensai",
     "wearing": "Portée : {name}",
     "redeem": "Utiliser un code",
     "upload": "Envoyer ta propre cape",
-    "intro": "Les capes TRS sont distinctes de tes capes Mojang : tous ceux qui jouent avec le TRS Client peuvent les voir. Tu changes ta cape Mojang plus haut – les deux restent séparées.",
-    "offline": "Le serveur TRS est injoignable pour le moment.",
+    "intro": "Les capes Zensai sont distinctes de tes capes Mojang : tous ceux qui jouent avec le Zensai Client peuvent les voir. Tu changes ta cape Mojang plus haut – les deux restent séparées.",
+    "offline": "Le serveur Zensai est injoignable pour le moment.",
     "tryOn": "Essayer {name}",
     "tryOnLocked": "{name} – encore verrouillée (tu peux quand même l'essayer)",
     "locked": "verrouillée",
     "animated": "animée",
     "worn": "portée",
-    "empty": "Il n'y a aucune cape TRS pour le moment.",
+    "empty": "Il n'y a aucune cape Zensai pour le moment.",
     "selected": {
       "pending": "En attente d'approbation par l'équipe – d'ici là, toi seul peux la voir.",
       "rejected": "Refusée.",
       "rejectedReason": "Refusée : {reason}.",
       "lockedCode": "Verrouillée – peut être débloquée avec un code.",
-      "lockedTeam": "Verrouillée – réservée à l'équipe TRS ou via un code.",
+      "lockedTeam": "Verrouillée – réservée à l'équipe Zensai ou via un code.",
       "event": "Gratuit tant qu’Halloween est actif pour toi. Tu gardes la cape ensuite.",
       "active": "Tu portes cette cape.",
       "free": "Disponible librement – porte-la pour que les autres la voient.",
@@ -3672,7 +3672,7 @@
     },
     "toasts": {
       "worn": "« {name} » équipée",
-      "removed": "Cape TRS retirée",
+      "removed": "Cape Zensai retirée",
       "alreadyOwned": "Tu avais déjà « {name} ».",
       "unlocked": "« {name} » débloquée !",
       "uploaded": "Envoyée – ta cape est en attente d'approbation.",
@@ -3689,7 +3689,7 @@
         "gif": "GIF ou APNG animé – ses images sont reprises",
         "frames": "Plusieurs images à la fois – elles deviennent les images de l’animation, par ordre de nom",
         "sheet": "Une texture de cape finie ou une planche de sprites (images empilées verticalement)",
-        "studio": "Exports TRS Studio – choisis le PNG avec son .json",
+        "studio": "Exports Zensai Studio – choisis le PNG avec son .json",
         "choose": "Choisir des fichiers",
         "loading": "Chargement …"
       },
@@ -3880,11 +3880,11 @@
     },
     "hatDialog": {
       "title": "« {name} » débloqué !",
-      "text": "Le mettre maintenant ? Tu le verras sur ta tête dans le TRS Client (3e personne), comme les autres joueurs TRS.",
+      "text": "Le mettre maintenant ? Tu le verras sur ta tête dans le Zensai Client (3e personne), comme les autres joueurs Zensai.",
       "wear": "Mettre",
       "later": "Plus tard",
-      "textPet": "L’emmener maintenant ? Il marche à côté de toi dans TRS Client, et les autres joueurs TRS le voient aussi.",
-      "textOther": "L’équiper maintenant ? Tu le vois dans TRS Client (3e personne), les autres joueurs TRS aussi."
+      "textPet": "L’emmener maintenant ? Il marche à côté de toi dans Zensai Client, et les autres joueurs Zensai le voient aussi.",
+      "textOther": "L’équiper maintenant ? Tu le vois dans Zensai Client (3e personne), les autres joueurs Zensai aussi."
     },
     "filter": {
       "search": "Rechercher des capes par nom",
@@ -3924,15 +3924,15 @@
         "upload": "Envoi d’un joueur",
         "event": "Cape d’événement",
         "code": "Cape par code (concours, partenaires)",
-        "team": "Cape de l’équipe TRS",
-        "free": "Cape TRS pour tous",
-        "other": "Cape TRS"
+        "team": "Cape de l’équipe Zensai",
+        "free": "Cape Zensai pour tous",
+        "other": "Cape Zensai"
       }
     }
   },
   "headCosmetics": {
     "title": "Cosmétiques de tête",
-    "intro": "Des objets 3D pour ta tête – tous les joueurs avec le TRS Client les voient. Clique sur un objet pour l’essayer dans l’aperçu ci-dessus.",
+    "intro": "Des objets 3D pour ta tête – tous les joueurs avec le Zensai Client les voient. Clique sur un objet pour l’essayer dans l’aperçu ci-dessus.",
     "wearing": "Porté : {name}",
     "worn": "Porté",
     "locked": "Verrouillé",
@@ -3941,21 +3941,21 @@
     "tryOn": "Essayer {name}",
     "tryOnLocked": "Essayer {name} (verrouillé)",
     "empty": "Aucun cosmétique de tête pour le moment.",
-    "offline": "Le serveur TRS est injoignable pour le moment.",
+    "offline": "Le serveur Zensai est injoignable pour le moment.",
     "previewFailed": "Impossible de charger l’aperçu 3D de cet objet.",
     "how": {
       "title": "Comment l’obtenir",
       "code": "Utilise un code – on en trouve par exemple lors d’événements et de concours.",
       "achievement": "Débloque le succès « {name} ».",
       "achievementAny": "Débloque le succès correspondant.",
-      "team": "Réservé à l’équipe TRS.",
+      "team": "Réservé à l’équipe Zensai.",
       "event": "Gratuit tant que l’événement est actif pour toi. Tu le gardes ensuite.",
       "eventEnded": "L’événement est terminé – cet objet n’est pas gratuit pour le moment.",
       "other": "Indisponible pour le moment."
     },
     "selected": {
       "owned": "Débloqué – mets-le pour que les autres le voient en jeu.",
-      "worn": "Sur ta tête – tous les joueurs avec le TRS Client le voient.",
+      "worn": "Sur ta tête – tous les joueurs avec le Zensai Client le voient.",
       "noPreview": "L’aperçu 3D n’est disponible qu’en jeu."
     },
     "actions": {
@@ -3975,7 +3975,7 @@
       "intro": "Vole autour de ta tête en plus du chapeau. L’aperçu montre chapeau, compagnon et cape ensemble.",
       "empty": "Pas encore de compagnon.",
       "wearing": "Compagnon : {name}",
-      "selectedWorn": "Il vole avec toi – tous les joueurs avec le TRS Client le voient.",
+      "selectedWorn": "Il vole avec toi – tous les joueurs avec le Zensai Client le voient.",
       "toasts": {
         "on": "« {name} » vole avec toi",
         "off": "Compagnon retiré"
@@ -3983,11 +3983,11 @@
     },
     "pet": {
       "title": "Compagnons au sol",
-      "intro": "Marche à côté de toi – tous ceux qui ont TRS Client le voient. L’aperçu le montre à côté de ton personnage.",
+      "intro": "Marche à côté de toi – tous ceux qui ont Zensai Client le voient. L’aperçu le montre à côté de ton personnage.",
       "creatorHint": "Compagnon de créateur : les fans l'obtiennent avec les codes du créateur, et le créateur en a plus selon ses fans (deux dès 10, trois dès 100, quatre dès 1000).",
       "empty": "Pas encore de compagnons au sol.",
       "wearing": "À côté de toi : {name}",
-      "selectedWorn": "Marche à côté de toi – tous ceux qui ont TRS Client le voient.",
+      "selectedWorn": "Marche à côté de toi – tous ceux qui ont Zensai Client le voient.",
       "toasts": {
         "on": "« {name} » marche maintenant à côté de toi",
         "off": "Compagnon au sol renvoyé"
@@ -4052,7 +4052,7 @@
       "share": "Partager",
       "sharing": "Partage…",
       "allHaveIt": "Tous tes amis ont déjà cette cape ou une offre pour elle.",
-      "noFriends": "Tu n'as pas encore d'amis TRS.",
+      "noFriends": "Tu n'as pas encore d'amis Zensai.",
       "full": "Cette cape est déjà partagée avec le maximum de {limit} joueurs.",
       "holders": "Partagée avec",
       "cascade": "Si tu reprends une cape, tous ceux à qui ce joueur l'a transmise la perdent aussi."
@@ -4094,8 +4094,8 @@
   },
   "friends": {
     "list": {
-      "usesTrs": "Utilise TRS",
-      "capeOf": "Cape TRS de {name}",
+      "usesTrs": "Utilise Zensai",
+      "capeOf": "Cape Zensai de {name}",
       "moreActions": "Plus d'actions pour {name}",
       "block": "Bloquer",
       "reportCape": "Signaler la cape"
@@ -4112,7 +4112,7 @@
       "withdraw": "Retirer"
     },
     "blocked": {
-      "hint": "Les joueurs bloqués ne peuvent ni te trouver ni t'envoyer de demandes, et ne voient ni ton badge TRS ni ta cape. Ils ne sont pas prévenus.",
+      "hint": "Les joueurs bloqués ne peuvent ni te trouver ni t'envoyer de demandes, et ne voient ni ton badge Zensai ni ta cape. Ils ne sont pas prévenus.",
       "since": "depuis le {date}",
       "unblock": "Débloquer",
       "empty": "Personne n'est bloqué"
@@ -4120,7 +4120,7 @@
     "addDialog": {
       "nameLabel": "Nom Minecraft",
       "placeholder": "par ex. Theredstonee",
-      "hint": "Ton ami doit avoir utilisé au moins une fois le TRS Launcher avec les services TRS.",
+      "hint": "Ton ami doit avoir utilisé au moins une fois le Zensai Launcher avec les services Zensai.",
       "sending": "Envoi…",
       "send": "Envoyer la demande"
     },
@@ -4130,7 +4130,7 @@
     },
     "report": {
       "title": "Signaler la cape",
-      "text": "La cape envoyée par {name} sera signalée à l'équipe TRS.",
+      "text": "La cape envoyée par {name} sera signalée à l'équipe Zensai.",
       "reason": "Motif",
       "reasons": {
         "inappropriate": "Inappropriée",
@@ -4501,7 +4501,7 @@
     "picker": {
       "title": "Préréglages",
       "manage": "Gérer les préréglages",
-      "vanillaBoost": "Vanilla l’obtient déjà via l’optimisation TRS",
+      "vanillaBoost": "Vanilla l’obtient déjà via l’optimisation Zensai",
       "needsLoader": "Les mods ont besoin d’un chargeur de mods – dans une instance vanilla, seuls les packs de ressources et les shaders sont installés.",
       "useFabric": "Utiliser Fabric",
       "nvidiumShaders": "Incompatible avec les shaders"
@@ -4542,7 +4542,7 @@
       "needsLoader": "{title} nécessite un chargeur de mods",
       "failed": "{title} n’a pas pu être téléchargé",
       "swapped": "Remplacé par une version qui fonctionne avec {other}",
-      "bundled": "Intégré au TRS Client – pas installé séparément"
+      "bundled": "Intégré au Zensai Client – pas installé séparément"
     },
     "status": {
       "installed": "Installé",
@@ -4550,7 +4550,7 @@
       "duplicate": "Inclus",
       "skipped": "Ignoré",
       "swapped": "Remplacé",
-      "bundled": "Dans TRS Client"
+      "bundled": "Dans Zensai Client"
     },
     "task": {
       "title": "Préréglages pour {name}",
@@ -4586,7 +4586,7 @@
         "zoom": "{a} et {b} zooment tous deux avec la même touche.",
         "nvidium": "{a} et {b} ne fonctionnent pas ensemble – Nvidium ne s’utilise pas avec des shaders.",
         "declared": "{a} ne fonctionne pas avec {b} (selon le mod lui-même).",
-        "trsClient": "{a} ne fonctionne pas avec le TRS Client."
+        "trsClient": "{a} ne fonctionne pas avec le Zensai Client."
       },
       "loadMore": "Charger plus",
       "saved": "« {name} » enregistré",
@@ -4600,7 +4600,7 @@
       "deleted": "« {name} » supprimé",
       "imported": "« {name} » importé",
       "emptyPreset": "Aucun projet pour l’instant",
-      "builtinHint": "Le launcher tient les préréglages TRS à jour. Vous pouvez les activer ou désactiver à tout moment pour les nouvelles instances.",
+      "builtinHint": "Le launcher tient les préréglages Zensai à jour. Vous pouvez les activer ou désactiver à tout moment pour les nouvelles instances.",
       "confirmDelete": "Vraiment supprimer ?",
       "moveUp": "Monter",
       "moveDown": "Descendre",
@@ -4661,7 +4661,7 @@
       "icon": "Icône",
       "color": "Couleur",
       "colors": {
-        "redstone": "Redstone",
+        "redstone": "Zensai",
         "amber": "Ambre",
         "lime": "Citron vert",
         "emerald": "Émeraude",
@@ -4702,12 +4702,12 @@
       "source": {
         "instance": "Mon instance",
         "modpack": "Modpack",
-        "code": "Code TRS"
+        "code": "Code Zensai"
       },
       "instanceHint": "Choisis une instance – ses mods, packs de ressources et shaders sont listés.",
       "searchPack": "Rechercher des modpacks",
       "packHint": "Seule la liste des mods de la dernière version est lue – rien n’est installé.",
-      "codeHint": "Saisis le code d’un pack partagé avec le TRS Launcher.",
+      "codeHint": "Saisis le code d’un pack partagé avec le Zensai Launcher.",
       "codeLabel": "Code du pack",
       "read": "Lire",
       "reading": "Lecture du contenu …",
@@ -4933,7 +4933,7 @@
       "warn": "Avertissements",
       "info": "Info",
       "debug": "Débogage",
-      "trs": "TRS",
+      "trs": "Zensai",
       "chat": "Chat"
     },
     "expandAll": "Déplier toutes les traces",
@@ -4957,7 +4957,7 @@
     "loading": "Chargement …",
     "shortcut": "Ctrl+F pour chercher",
     "sourceFilter": "Seulement les lignes de",
-    "trsHint": "Seulement les lignes du TRS Client",
+    "trsHint": "Seulement les lignes du Zensai Client",
     "chatHint": "Seulement les messages du chat",
     "allHint": "Tout afficher à nouveau",
     "nothingSelected": "Aucun niveau sélectionné – clique sur un des boutons ci-dessus."
@@ -5338,7 +5338,7 @@
       "address": "Adresse du serveur",
       "name": "Libellé (facultatif)",
       "namePlaceholder": "ex. Survie",
-      "hint": "Le serveur TRS vérifie lui-même l’icône et le nombre de joueurs du serveur – les adresses IP de tes amis lui restent cachées.",
+      "hint": "Le serveur Zensai vérifie lui-même l’icône et le nombre de joueurs du serveur – les adresses IP de tes amis lui restent cachées.",
       "invalidAddress": "Saisis une adresse de serveur valide (nom d’hôte ou IPv4, éventuellement avec :port).",
       "failed": "L’invitation n’a pas pu être envoyée.",
       "send": "Envoyer l’invitation",
@@ -5380,7 +5380,7 @@
       "alreadyStarting": "{instance} démarre déjà.",
       "starting": "Démarrage de {instance} pour rejoindre « {world} » …",
       "handedOver": "Le jeu rejoint « {world} ».",
-      "clientTooOld": "Le TRS Client de cette instance est trop ancien pour les mondes partagés. Lance-la une fois normalement pour qu’il se mette à jour, puis rejoins à nouveau.",
+      "clientTooOld": "Le Zensai Client de cette instance est trop ancien pour les mondes partagés. Lance-la une fois normalement pour qu’il se mette à jour, puis rejoins à nouveau.",
       "notPickedUp": "Le jeu n’a pas pris le monde à temps. Rejoins à nouveau.",
       "inviteTitle": "{name} t’invite dans son monde",
       "accepted": "{host} t’a laissé entrer – le jeu démarre …",
@@ -5390,9 +5390,9 @@
       "banned": "Tu as été banni de {world}.",
       "chooseTitle": "Rejoindre avec quelle instance ?",
       "chooseText": "« {world} » tourne sous Minecraft {version}. L’instance démarre et rejoint directement le monde.",
-      "noMatch": "Aucune de tes instances n’utilise {version} avec le TRS Client. Crées-en une – c’est rapide.",
+      "noMatch": "Aucune de tes instances n’utilise {version} avec le Zensai Client. Crées-en une – c’est rapide.",
       "createInstance": "Nouvelle instance",
-      "withClient": "avec TRS Client",
+      "withClient": "avec Zensai Client",
       "createAndJoin": "Créer et rejoindre",
       "friendsWorlds": "Mondes des amis",
       "refresh": "Actualiser",
@@ -5410,7 +5410,7 @@
         "spectator": "Spectateur"
       },
       "emptyTitle": "Aucun monde ouvert",
-      "emptyText": "Quand un ami ouvre son monde solo dans le TRS Client, il apparaît ici en direct.",
+      "emptyText": "Quand un ami ouvre son monde solo dans le Zensai Client, il apparaît ici en direct.",
       "joinWithCode": "Rejoindre avec un code",
       "codeHint": "Tu as un code comme K7Q-M2X ? L’hôte décide si tu entres.",
       "players": "Joueurs",
@@ -5421,14 +5421,14 @@
       },
       "manageInGame": "Inviter, laisser entrer et exclure des joueurs se fait dans le jeu : menu pause → Héberger le monde.",
       "howTitle": "Jouer ensemble",
-      "howHost": "Pour héberger, ouvre ton monde dans le TRS Client : menu pause → Héberger le monde. Les amis invités entrent tout de suite, les autres demandent avec ton code.",
-      "privacyNote": "Avec une connexion directe, toi et les autres joueurs voyez vos adresses IP. Si elle échoue, les données du jeu passent par le relais TRS.",
+      "howHost": "Pour héberger, ouvre ton monde dans le Zensai Client : menu pause → Héberger le monde. Les amis invités entrent tout de suite, les autres demandent avec ton code.",
+      "privacyNote": "Avec une connexion directe, toi et les autres joueurs voyez vos adresses IP. Si elle échoue, les données du jeu passent par le relais Zensai.",
       "mods": {
         "title": "Rejoindre « {world} »",
         "intro": "{host} partage {count} mods ({required} obligatoires) pour {version}. Choisis comment rejoindre.",
         "loading": "Chargement de la liste des mods…",
         "modeNew": "Créer une nouvelle instance",
-        "modeNewHint": "{version} avec TRS Client et les mods de ce monde.",
+        "modeNewHint": "{version} avec Zensai Client et les mods de ce monde.",
         "modeCopy": "Compléter une instance existante (en copie, l'original reste)",
         "modeCopyHint": "Copie l'instance et ajoute seulement les mods manquants.",
         "modeNone": "Rejoindre sans mods",
@@ -5516,7 +5516,7 @@
         "share": "Signaler l’image partagée",
         "pack": "Signaler le modpack"
       },
-      "intro": "Tu signales {name}. L’équipe TRS examine chaque signalement.",
+      "intro": "Tu signales {name}. L’équipe Zensai examine chaque signalement.",
       "reason": "Raison",
       "reasons": {
         "insult_hate": "Insulte / haine",
@@ -5604,7 +5604,7 @@
       "social_ban": "Pas de demandes d’ami, de nouveaux groupes, d’invitations, de cartes de monde ni d’offres de capes. Tes amis et discussions restent.",
       "upload_ban": "Tu ne peux pas envoyer de capes ni de cosmétiques. Les envois existants restent.",
       "hosting_ban": "Tu ne peux pas ouvrir ni rejoindre de mondes avec des amis.",
-      "account_ban": "Toutes les fonctions en ligne de TRS sont bloquées : chat, amis, capes, badge et mondes."
+      "account_ban": "Toutes les fonctions en ligne de Zensai sont bloquées : chat, amis, capes, badge et mondes."
     },
     "reasons": {
       "spam": "Spam",
@@ -5636,7 +5636,7 @@
       "social_ban": "Les fonctions sociales sont bloquées pour toi",
       "upload_ban": "Les envois sont bloqués pour toi",
       "hosting_ban": "L’hébergement de mondes est bloqué pour toi",
-      "account_ban": "Ton compte est banni des services TRS",
+      "account_ban": "Ton compte est banni des services Zensai",
       "reason": "Motif : {reason}"
     },
     "banner": {
@@ -5647,12 +5647,12 @@
     },
     "dialog": {
       "title": "Mes sanctions",
-      "subtitle": "Compte TRS {name}",
+      "subtitle": "Compte Zensai {name}",
       "active": "Actives",
       "past": "Passées",
       "noneActive": "Tu n’as aucune sanction active.",
       "nonePast": "Aucune sanction passée.",
-      "noneHint": "Tout va bien – merci de garder la communauté TRS sympa.",
+      "noneHint": "Tout va bien – merci de garder la communauté Zensai sympa.",
       "reason": "Motif",
       "since": "Depuis",
       "footer": "Les sanctions terminées sont supprimées deux ans après leur fin. Tu peux faire appel une fois de chaque sanction active – l’équipe répond ici."
@@ -5692,8 +5692,8 @@
   },
   "team": {
     "title": "Modération",
-    "subtitle": "Espace d’équipe des services TRS",
-    "notStaff": "Cet espace est réservé à l’équipe TRS.",
+    "subtitle": "Espace d’équipe des services Zensai",
+    "notStaff": "Cet espace est réservé à l’équipe Zensai.",
     "roles": {
       "admin": "Admin",
       "moderator": "Modérateur",
@@ -5823,7 +5823,7 @@
       "until": "jusqu’au {date}",
       "confirmLead": "Vérifie tout avant de sanctionner {name} :",
       "playerSees": "Le joueur reçoit un avis « {kind} » avec la fin et le motif public – jamais la note interne ni ton nom – et peut faire appel une fois.",
-      "banWarning": "Un bannissement de compte ferme immédiatement toutes les sessions et bloque toutes les fonctions en ligne de TRS.",
+      "banWarning": "Un bannissement de compte ferme immédiatement toutes les sessions et bloque toutes les fonctions en ligne de Zensai.",
       "review": "Vérifier",
       "submit": "Appliquer la sanction",
       "created": "Sanction appliquée.",
@@ -5977,7 +5977,7 @@
       "title": "Fiche du joueur",
       "back": "Tous les joueurs",
       "unknown": "Joueur inconnu",
-      "unknownHint": "Ce joueur n’a jamais utilisé les services TRS. Tu peux quand même donner une sanction par avance.",
+      "unknownHint": "Ce joueur n’a jamais utilisé les services Zensai. Tu peux quand même donner une sanction par avance.",
       "newSanction": "Nouvelle sanction",
       "banned": "Banni",
       "firstLogin": "Première connexion",
@@ -6130,8 +6130,8 @@
       "blog_publish": "Publier, planifier et retirer des articles de blog",
       "events_manage": "Gérer les événements",
       "featured_manage": "Gérer les modpacks à la une",
-      "serverrules_bypass": "Utiliser quand même les fonctions du TRS Client bloquées par le serveur (après confirmation en jeu)",
-      "previews_access": "Versions de test: Télécharger les versions de test du launcher et du TRS Client comme les créateurs Partner"
+      "serverrules_bypass": "Utiliser quand même les fonctions du Zensai Client bloquées par le serveur (après confirmation en jeu)",
+      "previews_access": "Versions de test: Télécharger les versions de test du launcher et du Zensai Client comme les créateurs Partner"
     },
     "creators": {
       "pets": {
@@ -6183,8 +6183,8 @@
       "generated": "État : {time}",
       "definitions": "Comment nous comptons",
       "defFans": "Nouveaux fans : soutiens commencés ce jour-là (UTC). Fans au total : soutiens actuels.",
-      "defNewPlayers": "Nouveaux joueurs : fans dont le compte TRS a été créé au plus {hours} heures avant leur première utilisation d’un code de ce créateur.",
-      "defActivity": "En ligne : TRS Launcher ouvert ou jeu lancé ; Joué : en jeu. On compte les fans actuels actifs au cours des 7 ou 30 derniers jours.",
+      "defNewPlayers": "Nouveaux joueurs : fans dont le compte Zensai a été créé au plus {hours} heures avant leur première utilisation d’un code de ce créateur.",
+      "defActivity": "En ligne : Zensai Launcher ouvert ou jeu lancé ; Joué : en jeu. On compte les fans actuels actifs au cours des 7 ou 30 derniers jours.",
       "activitySince": "L’activité par jour est enregistrée depuis le {date} – les jours précédents restent vides.",
       "activityNever": "L’activité par jour n’est pas encore enregistrée.",
       "noPet": "Pas encore d’animal à soi.",
@@ -6230,37 +6230,37 @@
     }
   },
   "trsChoice": {
-    "title": "TRS Client",
-    "with": "Avec TRS Client",
+    "title": "Zensai Client",
+    "with": "Avec Zensai Client",
     "withHint": "HUD, zoom, minicarte, capes et amis en jeu.",
-    "without": "Sans TRS Client",
+    "without": "Sans Zensai Client",
     "withoutHint": "Le pack reste exactement tel que son auteur l’a conçu.",
     "recommended": "Recommandé",
     "later": "Modifiable à tout moment dans les paramètres de l’instance.",
     "checking": "Vérification du pack…",
     "previewFailed": "Le pack n’a pas pu être vérifié à l’avance – vous pouvez quand même choisir.",
-    "unsupported": "Il n’existe pas de TRS Client pour {loader} {version} – l’instance démarre sans.",
-    "conflicts": "Contient {list} – fait doublon avec TRS Client (autre client, minicarte ou HUD propre). C’est pourquoi « Sans » est présélectionné.",
-    "zoom": "{list} apporte son propre zoom – vous pouvez désactiver le zoom TRS en jeu.",
+    "unsupported": "Il n’existe pas de Zensai Client pour {loader} {version} – l’instance démarre sans.",
+    "conflicts": "Contient {list} – fait doublon avec Zensai Client (autre client, minicarte ou HUD propre). C’est pourquoi « Sans » est présélectionné.",
+    "zoom": "{list} apporte son propre zoom – vous pouvez désactiver le zoom Zensai en jeu.",
     "install": {
       "title": "Installer le modpack",
       "details": "Minecraft {version} · {loader}"
     },
     "import": {
-      "title": "TRS Client pour les instances avec mods",
+      "title": "Zensai Client pour les instances avec mods",
       "intro": "S’applique à chaque import ci-dessous – exceptions possibles par instance.",
-      "exceptWithout": "Importer celle-ci sans TRS Client",
-      "exceptWith": "Importer celle-ci avec TRS Client",
+      "exceptWithout": "Importer celle-ci sans Zensai Client",
+      "exceptWith": "Importer celle-ci avec Zensai Client",
       "found": "{list} détecté",
-      "unsupported": "Pas de TRS Client pour {loader} {version}",
+      "unsupported": "Pas de Zensai Client pour {loader} {version}",
       "pack": "Importer « {name} »"
     },
     "settings": {
-      "label": "TRS Client pour les modpacks",
+      "label": "Zensai Client pour les modpacks",
       "hint": "Lors de l’installation ou de l’import d’un modpack ou d’une instance avec mods. Les nouvelles instances sans pack ne sont pas concernées.",
       "ask": "Toujours demander",
-      "always": "Toujours avec TRS Client",
-      "never": "Toujours sans TRS Client"
+      "always": "Toujours avec Zensai Client",
+      "never": "Toujours sans Zensai Client"
     }
   },
   "shareLink": {
@@ -6268,7 +6268,7 @@
     "shareTitle": "Envoie cette capture et copie un lien public (valable 30 jours)",
     "sharing": "Partage …",
     "myShares": "Mes images partagées",
-    "needConsent": "Partager des liens nécessite les services TRS – ils sont désactivés.",
+    "needConsent": "Partager des liens nécessite les services Zensai – ils sont désactivés.",
     "turnOn": "Activer",
     "needAccount": "Connecte-toi d’abord avec ton compte Minecraft pour partager des liens.",
     "open": "Ouvrir",
@@ -6291,14 +6291,14 @@
     },
     "deleteDialog": {
       "title": "Supprimer le lien ?",
-      "text": "L’image est retirée du serveur TRS et le lien ne fonctionne plus. Ta capture sur ce PC reste."
+      "text": "L’image est retirée du serveur Zensai et le lien ne fonctionne plus. Ta capture sur ce PC reste."
     }
   },
   "websiteLogin": {
     "title": "Site web",
-    "description": "Sur {host}, tu te connectes avec ton TRS Launcher (en confirmant un code ici) ou avec Microsoft – pour postuler dans l’équipe et, pour les membres, l’espace équipe complet.",
+    "description": "Sur {host}, tu te connectes avec ton Zensai Launcher (en confirmant un code ici) ou avec Microsoft – pour postuler dans l’équipe et, pour les membres, l’espace équipe complet.",
     "button": "Se connecter sur le site",
-    "hint": "Choisis « TRS Launcher » sur le site et confirme le code ici.",
+    "hint": "Choisis « Zensai Launcher » sur le site et confirme le code ici.",
     "open": "Ouvrir le site"
   },
   "applications": {
@@ -6333,7 +6333,7 @@
     },
     "dialog": {
       "title": "Mes candidatures",
-      "subtitle": "Candidatures pour l’équipe TRS avec statut et réponse",
+      "subtitle": "Candidatures pour l’équipe Zensai avec statut et réponse",
       "none": "Tu n’as pas encore postulé.",
       "noneHint": "Les postes ouverts et le formulaire sont sur le site.",
       "sent": "envoyée {date}",
@@ -6352,7 +6352,7 @@
     }
   },
   "packs": {
-    "needsTrs": "Le partage de modpacks nécessite les services TRS – active-les dans Paramètres → Confidentialité.",
+    "needsTrs": "Le partage de modpacks nécessite les services Zensai – active-les dans Paramètres → Confidentialité.",
     "expiry": {
       "never": "Sans expiration",
       "until": "Valable jusqu’au {date}"
@@ -6382,7 +6382,7 @@
     },
     "send": {
       "title": "Envoyer à des amis",
-      "noFriends": "Tu n’as pas encore d’amis TRS.",
+      "noFriends": "Tu n’as pas encore d’amis Zensai.",
       "search": "Chercher des amis",
       "sent": "Envoyé",
       "sending": "Envoi …",
@@ -6421,7 +6421,7 @@
       "modeUpdateHint": "Le code ne change pas – tous ceux qui l’ont installé reçoivent une mise à jour.",
       "modeNew": "Partager comme nouveau pack (nouveau code)",
       "included": "Inclus (liste des mods et réglages)",
-      "hint": "Les mods présents sur Modrinth sont seulement listés ; le reste est copié ({size}). Les mondes, logs et tes fichiers TRS Client ne sont jamais inclus. 1 Go maximum.",
+      "hint": "Les mods présents sur Modrinth sont seulement listés ; le reste est copié ({size}). Les mondes, logs et tes fichiers Zensai Client ne sont jamais inclus. 1 Go maximum.",
       "ownJarsIntro": "Ce fichier n’est pas sur Modrinth et serait copié dans le pack : | Ces fichiers ne sont pas sur Modrinth et seraient copiés dans le pack :",
       "ownJarsHint": "Ne partage que des mods que tu as le droit de redistribuer. Ceux qui installent le pack voient un avertissement.",
       "ownJarsConfirm": "Partager avec ces fichiers",
@@ -6473,20 +6473,20 @@
       "fixed": "Corrigé dans la version {version}",
       "teamComment": "{name} de l’équipe a répondu",
       "teamCommentText": "{name} (équipe) : {text}",
-      "team": "Équipe TRS",
+      "team": "Équipe Zensai",
       "merged": "Fusionné avec #{number} {title}",
       "view": "Voir"
     }
   },
   "webLogin": {
     "title": "Se connecter sur le site",
-    "needsServices": "La connexion au site utilise les services TRS. Active-les d’abord – sans ton consentement, le launcher n’envoie rien au serveur TRS.",
-    "enableServices": "Activer les services TRS",
-    "codeIntro": "Sur {host}, choisis « TRS Launcher » – le site affiche un code. Saisis-le ici :",
+    "needsServices": "La connexion au site utilise les services Zensai. Active-les d’abord – sans ton consentement, le launcher n’envoie rien au serveur Zensai.",
+    "enableServices": "Activer les services Zensai",
+    "codeIntro": "Sur {host}, choisis « Zensai Launcher » – le site affiche un code. Saisis-le ici :",
     "codeLabel": "Code du site",
     "invalidCode": "Saisis le code à 6 caractères du site (p. ex. K7Q-2MX).",
     "openWebsite": "Ouvrir {host} dans le navigateur",
-    "question": "Quelqu’un veut se connecter sur {site} avec ton compte TRS.",
+    "question": "Quelqu’un veut se connecter sur {site} avec ton compte Zensai.",
     "codeHeading": "Code",
     "compare": "Ton navigateur affiche-t-il exactement ce code ?",
     "site": "Site",
@@ -6496,8 +6496,8 @@
     "expires": "expire dans {time}",
     "account": "Se connecter en tant que",
     "activeAccount": "actif",
-    "otherAccounts": "Seuls les comptes connectés aux services TRS sont proposés.",
-    "warning": "Ne confirme que si tu viens toi-même de choisir « Se connecter avec TRS Launcher » sur {site} et que le même code y est affiché. Ne confirme jamais un code que quelqu’un t’a envoyé.",
+    "otherAccounts": "Seuls les comptes connectés aux services Zensai sont proposés.",
+    "warning": "Ne confirme que si tu viens toi-même de choisir « Se connecter avec Zensai Launcher » sur {site} et que le même code y est affiché. Ne confirme jamais un code que quelqu’un t’a envoyé.",
     "done": "Confirmé – {name} est maintenant connecté sur le site.",
     "doneToast": "Connecté sur {site}",
     "doneHint": "Tu peux retourner dans ton navigateur.",
@@ -6559,7 +6559,7 @@
       "emote": "Récompense : emote « {name} »",
       "wearNow": "Porter maintenant",
       "whereEmote": "Où le trouver ?",
-      "emoteHint": "« {name} » se trouve dans ta roue d'emotes du TRS Client (touche G par défaut)."
+      "emoteHint": "« {name} » se trouve dans ta roue d'emotes du Zensai Client (touche G par défaut)."
     },
     "toast": {
       "title": "Succès débloqué !",
@@ -6571,7 +6571,7 @@
       "title": "Succès de {name}",
       "subtitle": "Ce que ton ami a débloqué – les succès secrets restent cachés jusqu'à ce que tu les obtiennes aussi.",
       "back": "Retour aux amis",
-      "unavailable": "Seuls les amis peuvent voir les succès – ou le serveur TRS est injoignable pour le moment.",
+      "unavailable": "Seuls les amis peuvent voir les succès – ou le serveur Zensai est injoignable pour le moment.",
       "unlockedCount": "{n} succès | {n} succès",
       "none": "{name} n'a encore débloqué aucun succès.",
       "viewAll": "Voir tous les succès",
@@ -6588,7 +6588,7 @@
   },
   "docs": {
     "open": "Aide et docs",
-    "paletteSubtitle": "Guides du launcher et du TRS Client sur le site",
+    "paletteSubtitle": "Guides du launcher et du Zensai Client sur le site",
     "moreHelp": "Plus d’aide",
     "logs": "Aide sur les journaux",
     "java": "Guide Java",
@@ -6699,7 +6699,7 @@
     "start": {
       "title": "Trouver le mod fautif",
       "intro": "Le launcher cherche dans {name} le mod à l’origine de votre problème :",
-      "stepHalf": "À chaque tour, environ la moitié des mods suspects est désactivée. Les mods et les bibliothèques dont ils ont besoin restent ensemble ; le TRS Client et les bibliothèques du loader ne sont jamais touchés.",
+      "stepHalf": "À chaque tour, environ la moitié des mods suspects est désactivée. Les mods et les bibliothèques dont ils ont besoin restent ensemble ; le Zensai Client et les bibliothèques du loader ne sont jamais touchés.",
       "stepAsk": "Vous lancez le jeu et indiquez si le problème est toujours là. Un plantage est détecté automatiquement.",
       "stepKeep": "Après quelques tours, il reste un mod – vous pouvez le désactiver ou continuer la recherche.",
       "stepRestore": "À la fin ou en cas d’annulation, tous les mods sont restaurés exactement comme avant – même si le launcher se ferme entre-temps.",
@@ -6757,8 +6757,8 @@
     "friends": {
       "title": "Amis en ligne",
       "offline": "{count} ami hors ligne | {count} amis hors ligne",
-      "offTitle": "Les services TRS sont désactivés",
-      "offText": "Active les services TRS dans la vue normale pour voir tes amis ici.",
+      "offTitle": "Les services Zensai sont désactivés",
+      "offText": "Active les services Zensai dans la vue normale pour voir tes amis ici.",
       "noneOnline": "Aucun de tes amis n’est en ligne pour le moment.",
       "joinNamed": "Rejoindre {name} sur {server}"
     },
@@ -6800,7 +6800,7 @@
     "pickFirst": "Choisis d’abord un dossier.",
     "currentFolder": "Dossier actuel",
     "newFolder": "Nouveau dossier",
-    "newFolderPlaceholder": "p. ex. D:\\Jeux\\TRS-Launcher",
+    "newFolderPlaceholder": "p. ex. D:\\Jeux\\Zensai-Launcher",
     "browse": "Parcourir…",
     "emptyHint": "Choisis un dossier vide ou nouveau. S’il contient déjà des fichiers, un sous-dossier y est créé.",
     "size": "Taille",
@@ -6858,7 +6858,7 @@
     "analyzing": "Vérification des mods qui vont sur un serveur …",
     "unsupported": "Il n'existe pas de serveur officiel pour Minecraft {version}.",
     "offline": "Modrinth et CurseForge sont injoignables : les mods ont été triés uniquement d'après leurs fichiers. Vérifie la liste avant d'exporter.",
-    "defaultMotd": "{name} – un serveur TRS Launcher",
+    "defaultMotd": "{name} – un serveur Zensai Launcher",
     "mods": {
       "title": "Mods",
       "summary": "{on} sur le serveur · {off} exclus",
@@ -6868,7 +6868,7 @@
       "server": "Sur le serveur ({count})",
       "leftOut": "Exclus ({count})",
       "empty": "Aucun",
-      "trsLocked": "Le TRS Client ne fonctionne que dans le jeu et ne va jamais sur un serveur.",
+      "trsLocked": "Le Zensai Client ne fonctionne que dans le jeu et ne va jamais sur un serveur.",
       "unknownHint": "{count} mods n'indiquent pas où ils fonctionnent (marqués « ? »). Ils sont inclus par précaution : retire-les si le serveur ne démarre pas."
     },
     "side": {
@@ -6925,15 +6925,15 @@
     "localCreated": "Le serveur « {name} » est installé.",
     "openConsole": "Ouvrir la console",
     "serverRules": {
-      "label": "TRS Server Rules (verrouiller des modules du TRS Client sur le serveur)",
-      "info": "Ajoute le plugin serveur de TRS. Tu décides ainsi quelles fonctions du TRS Client (p. ex. minicarte, zoom, fullbright) les joueurs peuvent utiliser sur ton serveur – pour tous ou par monde. La config est créée au premier démarrage dans config/trs-server-rules.yml.",
+      "label": "Zensai Server Rules (verrouiller des modules du Zensai Client sur le serveur)",
+      "info": "Ajoute le plugin serveur de Zensai. Tu décides ainsi quelles fonctions du Zensai Client (p. ex. minicarte, zoom, fullbright) les joueurs peuvent utiliser sur ton serveur – pour tous ou par monde. La config est créée au premier démarrage dans config/trs-server-rules.yml.",
       "link": "En savoir plus",
       "version": "Version {version}",
-      "teamNote": "Documenté ouvertement : les membres de l’équipe TRS peuvent lever un verrou dans leur propre client après confirmation.",
+      "teamNote": "Documenté ouvertement : les membres de l’équipe Zensai peuvent lever un verrou dans leur propre client après confirmation.",
       "unavailable": {
         "vanilla": "Disponible uniquement pour les serveurs Fabric, Quilt, Forge ou NeoForge – un serveur vanilla ne charge pas de mods.",
-        "version": "TRS Server Rules n’est pas (encore) disponible pour Minecraft {version} avec {loader}.",
-        "offline": "Le téléchargement de TRS Server Rules est injoignable – rouvre la fenêtre plus tard."
+        "version": "Zensai Server Rules n’est pas (encore) disponible pour Minecraft {version} avec {loader}.",
+        "offline": "Le téléchargement de Zensai Server Rules est injoignable – rouvre la fenêtre plus tard."
       },
       "fabricApiIncluded": "Nécessite Fabric API sur le serveur – il est sélectionné.",
       "fabricApiMissing": "Nécessite Fabric API sur le serveur – cette instance n’en a pas. Mets Fabric API dans le dossier mods du serveur après l’export.",
@@ -6992,11 +6992,11 @@
         "unreachable": "Inaccessible depuis l’extérieur – redirection de port manquante ?",
         "failed": "Test impossible"
       },
-      "portHint": "L’adresse publique ne fonctionne qu’avec une redirection de port : redirige le port {port} (TCP) vers ce PC dans ta box. Sans redirection : TRS Relay ou e4mc.",
-      "relayTitle": "Via TRS Relay (sans redirection de port)",
-      "relayText": "Seuls les amis TRS que tu invites peuvent rejoindre. Leur TRS Launcher lance la bonne version avec le TRS Client et se connecte via le TRS Relay. Un seul serveur à la fois.",
+      "portHint": "L’adresse publique ne fonctionne qu’avec une redirection de port : redirige le port {port} (TCP) vers ce PC dans ta box. Sans redirection : Zensai Relay ou e4mc.",
+      "relayTitle": "Via Zensai Relay (sans redirection de port)",
+      "relayText": "Seuls les amis Zensai que tu invites peuvent rejoindre. Leur Zensai Launcher lance la bonne version avec le Zensai Client et se connecte via le Zensai Relay. Un seul serveur à la fois.",
       "e4mcTitle": "Lien public (e4mc)",
-      "e4mcText": "Une adresse comme nom.e4mc.link que tout le monde peut rejoindre – même sans TRS. Passe par le service tiers e4mc.",
+      "e4mcText": "Une adresse comme nom.e4mc.link que tout le monde peut rejoindre – même sans Zensai. Passe par le service tiers e4mc.",
       "e4mcActive": "Toute personne ayant le lien peut rejoindre.",
       "state": {
         "connecting": "Connexion …",
@@ -7011,9 +7011,9 @@
       "error": {
         "room_closed": "La salle du relais a été fermée.",
         "replaced": "Un autre appareil ou jeu héberge maintenant avec ton compte.",
-        "hosting_unavailable": "Le TRS Relay n’est pas disponible pour le moment.",
-        "relay_unreachable": "Le TRS Relay est injoignable.",
-        "relay_timeout": "Le TRS Relay ne répond pas.",
+        "hosting_unavailable": "Le Zensai Relay n’est pas disponible pour le moment.",
+        "relay_unreachable": "Le Zensai Relay est injoignable.",
+        "relay_timeout": "Le Zensai Relay ne répond pas.",
         "broker": "e4mc est injoignable pour le moment.",
         "unreachable": "Le serveur e4mc est injoignable.",
         "timeout": "Délai dépassé.",
@@ -7026,13 +7026,13 @@
       "title": "Inviter des amis sur « {name} »",
       "how": "Comment ?",
       "method": {
-        "relay": "Via TRS Relay (recommandé)",
+        "relay": "Via Zensai Relay (recommandé)",
         "e4mc": "Lien e4mc {address}",
         "public": "Adresse publique {address}"
       },
       "relayHint": "Tes amis reçoivent une invitation avec « Rejoindre » : leur launcher lance la bonne version (ou la crée) et se connecte via le relais – sans redirection de port. Le relais est activé pour cela.",
       "cardHint": "Tes amis reçoivent une carte de serveur avec cette adresse dans le chat.",
-      "noFriends": "Tu n’as pas encore d’amis TRS.",
+      "noFriends": "Tu n’as pas encore d’amis Zensai.",
       "search": "Chercher des amis",
       "sent": "Invité",
       "sending": "Invitation …",
@@ -7068,7 +7068,7 @@
       "redstone": "Redstone",
       "pvpHint": "Grands boutons attaquer et utiliser, sprint verrouillable, toucher pour frapper.",
       "buildHint": "Toucher pose, maintenir casse, voler haut/bas, choisir le bloc.",
-      "redstoneHint": "Poser accroupi, raccourcis F3 et la surcouche de signal TRS (F6/F8)."
+      "redstoneHint": "Poser accroupi, raccourcis F3 et la surcouche de signal Zensai (F6/F8)."
     },
     "keys": {
       "space": "Espace",
@@ -7096,7 +7096,7 @@
     "special": {
       "keyboard": "Clavier",
       "menu": "Menu pause",
-      "trsMenu": "Menu TRS",
+      "trsMenu": "Menu Zensai",
       "emoteWheel": "Roue d’emotes",
       "chat": "Chat",
       "hotbarSwipe": "Barre d’action (toucher/glisser)",
@@ -7117,7 +7117,7 @@
     },
     "page": {
       "title": "Commandes tactiles",
-      "subtitle": "Dispositions de boutons pour l’app mobile TRS – à modifier ici ou en jeu",
+      "subtitle": "Dispositions de boutons pour l’app mobile Zensai – à modifier ici ou en jeu",
       "importCode": "Coller un code",
       "importFile": "Importer un fichier",
       "edit": "Modifier",
@@ -7197,8 +7197,8 @@
   "remote": {
     "settings": {
       "title": "Télécommande depuis ton téléphone",
-      "intro": "Lance des jeux sur ce PC, vois ce qui tourne et installe des modpacks par code – depuis le TRS Launcher de ton téléphone. Les deux appareils doivent utiliser le même compte TRS. Rien ne se passe tant que tu ne l’actives pas ici.",
-      "needsTrs": "La télécommande utilise les services TRS. Active-les d’abord.",
+      "intro": "Lance des jeux sur ce PC, vois ce qui tourne et installe des modpacks par code – depuis le Zensai Launcher de ton téléphone. Les deux appareils doivent utiliser le même compte Zensai. Rien ne se passe tant que tu ne l’actives pas ici.",
+      "needsTrs": "La télécommande utilise les services Zensai. Active-les d’abord.",
       "enabled": "Autoriser la télécommande",
       "enabledHint": "Désactivée par défaut. Tant qu’elle est active, ce PC envoie ses instances et ses tâches en cours à tes téléphones appairés.",
       "allowLaunch": "Lancer et arrêter des jeux",
@@ -7206,7 +7206,7 @@
       "allowInstall": "Installer des modpacks par code",
       "allowInstallHint": "Ton téléphone peut installer un modpack partagé (TRS-XXXX-XXXX). Les packs avec leurs propres fichiers de mods demandent quand même ta confirmation ici.",
       "pairTitle": "Appairer un téléphone",
-      "pairSteps": "Sur ton téléphone, ouvre le TRS Launcher → « PC » et scanne ce QR code, ou saisis le code.",
+      "pairSteps": "Sur ton téléphone, ouvre le Zensai Launcher → « PC » et scanne ce QR code, ou saisis le code.",
       "expiresIn": "Valable encore {time}",
       "expired": "Le code a expiré.",
       "newCode": "Nouveau code",
@@ -7223,7 +7223,7 @@
     },
     "pc": {
       "title": "PC",
-      "subtitle": "Contrôle le TRS Launcher de ton PC",
+      "subtitle": "Contrôle le Zensai Launcher de ton PC",
       "pairAnother": "Appairer un autre PC",
       "pairTitle": "Appairer un PC",
       "pairIntro": "Sur ton PC, ouvre Paramètres → Télécommande et choisis « Appairer un téléphone ». Scanne ensuite le QR code ou saisis le code.",
@@ -7232,11 +7232,11 @@
       "codeLabel": "Code du PC",
       "pairing": "Appairage…",
       "pair": "Appairer",
-      "sameAccount": "Le téléphone et le PC doivent être connectés avec le même compte TRS.",
+      "sameAccount": "Le téléphone et le PC doivent être connectés avec le même compte Zensai.",
       "invalidCode": "Saisis le code à 6 caractères du PC (p. ex. K7Q-2MX).",
       "paired": "Appairé avec {name}",
       "cameraDenied": "Pas d’accès à la caméra – autorise-le dans les réglages du téléphone ou saisis le code.",
-      "notAPairCode": "Ce QR code n’est pas un code d’appairage du TRS Launcher.",
+      "notAPairCode": "Ce QR code n’est pas un code d’appairage du Zensai Launcher.",
       "scanFailed": "Le scan n’a pas fonctionné – saisis plutôt le code.",
       "launchSent": "Lancement de {name} sur {pc}…",
       "stopSent": "Arrêt de {name} sur {pc}…",
@@ -7286,7 +7286,7 @@
     "none": "Tous les mods sont maintenant compatibles.",
     "or": " ou ",
     "anyVersion": "toute version",
-    "inTrsClient": "{name} (fourni avec le TRS Client)",
+    "inTrsClient": "{name} (fourni avec le Zensai Client)",
     "inBundle": "{name} (dans {bundle})",
     "text": {
       "game": "{name} {version} ne prend pas en charge Minecraft {present} (nécessite {required}).",
@@ -7323,7 +7323,7 @@
   },
   "featured": {
     "title": "Modpacks à la une",
-    "hint": "Choisis par l'équipe TRS",
+    "hint": "Choisis par l'équipe Zensai",
     "more": "Plus de modpacks",
     "slideOf": "{n} sur {total}",
     "previous": "Modpack précédent",
@@ -7581,7 +7581,7 @@
     "partner": "★ Partenaire d’hébergement",
     "title": "Hébergement",
     "subtitle": "Ton serveur Minecraft gratuit chez CraftingHosting – démarre-le, gère-le et rejoins-le en un clic.",
-    "offline": "Le serveur TRS est injoignable pour le moment.",
+    "offline": "Le serveur Zensai est injoignable pour le moment.",
     "unavailableTitle": "L’hébergement n’est pas disponible pour le moment",
     "mobileNote": "La création et le démarrage ne fonctionnent que dans le launcher sur ton PC – c’est lui qui garde le serveur actif.",
     "latest": "Dernière",
@@ -7600,7 +7600,7 @@
     "access": {
       "label": "Qui peut rejoindre ?",
       "friends": "Amis uniquement",
-      "friendsHint": "Liste blanche avec toi et tes amis TRS – mise à jour automatiquement.",
+      "friendsHint": "Liste blanche avec toi et tes amis Zensai – mise à jour automatiquement.",
       "open": "Ouvert",
       "openHint": "Toute personne ayant l’adresse peut rejoindre."
     },
@@ -7781,7 +7781,7 @@
       "changed": "Adresse modifiée.",
       "view": "Adresse affichée",
       "views": {
-        "domain": "Adresse TRS",
+        "domain": "Adresse Zensai",
         "ip": "IP et port",
         "node": "Adresse CraftingHosting"
       }
@@ -7899,7 +7899,7 @@
       "readOnly": "Lecture seule",
       "locks": {
         "system": "Fait partie du logiciel serveur – lecture seule",
-        "trs": "Géré par TRS",
+        "trs": "Géré par Zensai",
         "access": "Suit l’accès (amis uniquement)",
         "other": "Verrouillé"
       }
@@ -7909,7 +7909,7 @@
       "text": "Chaque entrée de server.properties – les réglages fixes ont un cadenas.",
       "search": "Rechercher un réglage …",
       "noMatch": "Aucun réglage ne correspond à « {query} ».",
-      "locked": "Fixé par TRS – non modifiable.",
+      "locked": "Fixé par Zensai – non modifiable.",
       "whitelist": "Suit « Qui peut rejoindre ? ».",
       "changes": "Modifications non enregistrées : {n}",
       "invalid": "Vérifie les valeurs en surbrillance.",
@@ -7978,7 +7978,7 @@
       "installedMods": "Mods installés",
       "pending": "Plugins et mods seront disponibles dès que ton serveur sera configuré.",
       "empty": "Rien d’installé pour l’instant – trouve quelque chose sur Modrinth.",
-      "protected": "TRS Server Rules – nécessaire au serveur gratuit, impossible à retirer.",
+      "protected": "Zensai Server Rules – nécessaire au serveur gratuit, impossible à retirer.",
       "config": "Configuration",
       "configTitle": "Ouvrir sa configuration dans Fichiers",
       "remove": "Retirer",
@@ -8110,7 +8110,7 @@
       "maintenanceTitle": "Maintenance",
       "maintenance": "L’hébergement est en maintenance – création, démarrage et connexion sont en pause pour l’instant.",
       "maintenanceWith": "Maintenance : {message}",
-      "blockedWith": "Bloqué par l’équipe TRS : {reason}",
+      "blockedWith": "Bloqué par l’équipe Zensai : {reason}",
       "createOff": "La création de nouveaux serveurs est désactivée pour le moment."
     },
     "quota": {

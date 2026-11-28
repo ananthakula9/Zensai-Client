@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Einwilligung vor der ersten Anfrage an die TRS API. Ohne Zustimmung sendet
+// Einwilligung vor der ersten Anfrage an die Zensai API. Ohne Zustimmung sendet
 // der Launcher nichts an den TRS-Server; ändern lässt sich das jederzeit unter
 // Einstellungen → Datenschutz.
 const trs = useTrsStore()

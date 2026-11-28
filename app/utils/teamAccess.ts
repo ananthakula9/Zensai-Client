@@ -50,7 +50,7 @@ export const permissions = [
   'creators.manage',
   // Empfohlene Modpacks auf der Startseite des Launchers verwalten.
   'featured.manage',
-  // TRS Server Rules: vom Server gesperrte TRS-Client-Module trotzdem nutzen (Nachfrage im Spiel, offen dokumentiert).
+  // Zensai Server Rules: vom Server gesperrte TRS-Client-Module trotzdem nutzen (Nachfrage im Spiel, offen dokumentiert).
   'serverrules.bypass',
   // Vorschau-Builds (API §35.3) laden wie Partner-Creator, auch ohne Creator-Status.
   'previews.access',

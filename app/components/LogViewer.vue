@@ -21,7 +21,7 @@ const source = ref<string>('live')
 const sources = ref<LogSource[]>([])
 const loadingSource = ref(false)
 const truncated = ref(false)
-// Mehrfach-Filter: Stufen an/aus (mindestens eine sinnvoll), TRS/Chat grenzen zusätzlich ein.
+// Mehrfach-Filter: Stufen an/aus (mindestens eine sinnvoll), Zensai/Chat grenzen zusätzlich ein.
 const levels = ref<Set<LevelKey>>(new Set(LEVEL_KEYS))
 const sourcesOn = ref<Set<SourceKey>>(new Set())
 const search = ref('')

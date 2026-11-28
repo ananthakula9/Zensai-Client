@@ -131,7 +131,7 @@ const needsLoader = computed(
             <span class="min-w-0 flex-1">
               <span class="flex items-center gap-1.5">
                 <span class="truncate text-sm font-medium text-base-50">{{ t('presets.tiers.title') }}</span>
-                <span class="badge bg-base-800 text-base-400">TRS</span>
+                <span class="badge bg-base-800 text-base-400">Zensai</span>
                 <span v-if="row.tiers.some((p) => p.auto)" class="badge bg-lamp-900 text-lamp-300">{{ t('presets.auto') }}</span>
               </span>
               <span class="block truncate text-xs text-base-400">
@@ -166,7 +166,7 @@ const needsLoader = computed(
           <span class="min-w-0 flex-1">
             <span class="flex items-center gap-1.5">
               <span class="truncate text-sm font-medium text-base-50">{{ presetName(row.preset) }}</span>
-              <span v-if="row.preset.builtin" class="badge bg-base-800 text-base-400">TRS</span>
+              <span v-if="row.preset.builtin" class="badge bg-base-800 text-base-400">Zensai</span>
               <span v-if="row.preset.auto" class="badge bg-lamp-900 text-lamp-300">{{ t('presets.auto') }}</span>
             </span>
             <span class="block truncate text-xs text-base-400">{{ summary(row.preset) }}</span>

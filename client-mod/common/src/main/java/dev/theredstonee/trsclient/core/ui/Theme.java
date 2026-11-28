@@ -10,9 +10,10 @@ import java.nio.file.Path;
 import java.util.Locale;
 
 /**
- * Farben des TRS-Menüs. Der Launcher schreibt vor dem Start seine Oberflächen-Einstellungen nach
+ * Farben des Zensai-Menüs. Der Launcher schreibt vor dem Start seine Oberflächen-Einstellungen nach
  * {@code config/trsclient/launcher-theme.json}; fehlt die Datei oder ist sie ungültig, gilt das
- * dunkle Standard-Thema mit Redstone-Rot. Alle Werte werden geprüft und begrenzt.
+ * dunkle Standard-Thema mit Zensai-Violett (#8A2BE2, Lavendel #C77DFF). Alle Werte werden geprüft
+ * und begrenzt.
  */
 public final class Theme {
 	/** Datei, die der Launcher schreibt (relativ zum Config-Ordner der Instanz). */
@@ -44,7 +45,7 @@ public final class Theme {
 	public static final String WINTER = "winter";
 	public static final String FOX = "fox";
 
-	private static Theme current = new Theme("dark", "redstone", 0xFFE0281E, REDSTONE);
+	private static Theme current = new Theme("dark", "redstone", 0xFF8A2BE2, REDSTONE);
 	/** Halloween-Variante des aktuellen Themas (zwischengespeichert, solange {@link #current} gleich bleibt). */
 	private static volatile Theme spooky;
 
@@ -214,47 +215,48 @@ public final class Theme {
 			}
 			return;
 		}
-		// Staub: dunkles, entsättigtes Akzent-Rot ohne Signal – kräftig und etwas heller mit Signal.
-		this.dustOff = ColorMath.lerp(ColorMath.scaleRgb(accent, 0.34f), 0xFF1A1414, 0.25f);
+		// Staub: dunkles, entsättigtes Akzent-Violett ohne Signal – kräftig und etwas heller mit Signal.
+		this.dustOff = ColorMath.lerp(ColorMath.scaleRgb(accent, 0.34f), 0xFF1A1226, 0.25f);
 		this.dustOn = ColorMath.lerp(accent, 0xFFFFFFFF, 0.12f);
 		this.glow = accent;
-		this.lampOff = 0xFF3B2A1D;
-		this.lampOffEdge = 0xFF22180F;
-		this.lampOn = 0xFFF2B454;
-		this.lampHot = 0xFFFFE7A6;
-		this.lampOnEdge = 0xFF8C4E1C;
-		this.lampGlow = 0xFFFFB347;
-		this.lampText = 0xFFE6DCD2;
-		this.lampTextLit = 0xFF2B1605;
+		// Lampen leuchten lavendel, solange etwas „unter Strom“ steht.
+		this.lampOff = 0xFF2A2040;
+		this.lampOffEdge = 0xFF171029;
+		this.lampOn = 0xFFC77DFF;
+		this.lampHot = 0xFFF0E0FF;
+		this.lampOnEdge = 0xFF8A2BE2;
+		this.lampGlow = 0xFFC77DFF;
+		this.lampText = 0xFFE6DCF2;
+		this.lampTextLit = 0xFF22103A;
 		if (light) {
-			background = 0xFFF3F3F8;
+			background = 0xFFEFEBF5;
 			surface = 0xFFFFFFFF;
-			surfaceHover = 0xFFE9E9F2;
-			surfaceHigh = 0xFFE6E6EE;
-			border = 0xFFC9C9D8;
-			text = 0xFF15151C;
-			textDim = 0xFF5F5F75;
-			on = 0xFFE0900C;
-			off = 0xFFC2C2D0;
+			surfaceHover = 0xFFE9E1F3;
+			surfaceHigh = 0xFFE4D9F0;
+			border = 0xFFD8CCE8;
+			text = 0xFF14091F;
+			textDim = 0xFF5F5175;
+			on = 0xFF7A1FB8;
+			off = 0xFFD5C7E6;
 			scrim = 0x50000000;
-			deep = 0xFFD9D9E0;
+			deep = 0xFFDDD2EC;
 			bevelLight = 0xFFFFFFFF;
-			bevelDark = 0xFFB4B4C2;
+			bevelDark = 0xFFB9AACD;
 		} else {
-			// Tiefenschiefer: kühles, fast neutrales Grau – dunkel genug, dass Redstone leuchtet.
-			background = oled ? 0xFF000000 : 0xFF19191D;
-			surface = oled ? 0xFF0D0D10 : 0xFF222227;
-			surfaceHover = oled ? 0xFF18181C : 0xFF2B2B31;
-			surfaceHigh = oled ? 0xFF131317 : 0xFF26262B;
-			border = oled ? 0xFF26262C : 0xFF36363D;
-			text = 0xFFEDE9E4;
-			textDim = 0xFF8F8B89;
-			on = 0xFFFFB84D;
-			off = oled ? 0xFF1C1C21 : 0xFF2E2E34;
-			scrim = 0xA80B0B0E;
-			deep = oled ? 0xFF050506 : 0xFF121215;
-			bevelLight = oled ? 0xFF2A2A31 : 0xFF3B3B42;
-			bevelDark = oled ? 0xFF000000 : 0xFF141417;
+			// Mittelnacht-Violett: dunkel genug, dass das Zensai-Violett leuchtet.
+			background = oled ? 0xFF000000 : 0xFF140C1C;
+			surface = oled ? 0xFF0A0611 : 0xFF1A1024;
+			surfaceHover = oled ? 0xFF120B1B : 0xFF221630;
+			surfaceHigh = oled ? 0xFF0E0817 : 0xFF1E1430;
+			border = oled ? 0xFF1E142B : 0xFF2F1F42;
+			text = 0xFFF5F0FB;
+			textDim = 0xFF9B8AB5;
+			on = 0xFFC77DFF;
+			off = oled ? 0xFF1A1024 : 0xFF2A1C3A;
+			scrim = 0xA80B0610;
+			deep = oled ? 0xFF050308 : 0xFF0B0610;
+			bevelLight = oled ? 0xFF241834 : 0xFF3A2850;
+			bevelDark = oled ? 0xFF000000 : 0xFF0D0712;
 		}
 	}
 
@@ -398,17 +400,17 @@ public final class Theme {
 		}
 	}
 
-	/** Akzentfarbe aus dem Namen des Launchers, sonst aus dem Hex-Wert, sonst Redstone-Rot. */
+	/** Akzentfarbe aus dem Namen des Launchers, sonst aus dem Hex-Wert, sonst Zensai-Violett. */
 	static int accentColor(String name, String hex) {
 		if ("lamp".equals(name)) return 0xFFE0900C;
 		if ("emerald".equals(name)) return 0xFF17A34A;
 		if ("lapis".equals(name)) return 0xFF3563E9;
-		if ("amethyst".equals(name)) return 0xFF9B4DDF;
+		if ("amethyst".equals(name)) return 0xFF9D4EDD;
 		if ("ice".equals(name)) return 0xFF2B97D6;
 		if ("fox".equals(name)) return 0xFFE8702A;
-		if ("redstone".equals(name)) return 0xFFE0281E;
+		if ("redstone".equals(name)) return 0xFF8A2BE2;
 		int parsed = parseHex(hex);
-		return parsed != 0 ? parsed : 0xFFE0281E;
+		return parsed != 0 ? parsed : 0xFF8A2BE2;
 	}
 
 	/** "#RRGGBB" → deckendes ARGB; ungültig → 0. */

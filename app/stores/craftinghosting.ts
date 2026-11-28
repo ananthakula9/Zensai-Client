@@ -143,7 +143,7 @@ export const useCraftingHostingStore = defineStore('craftinghosting', () => {
   let visibilityHooked = false
 
   const needsEula = computed(() => !!server.value && !server.value.eulaAccepted)
-  /** Welche Bereiche die TRS API gerade freigibt (ohne Info: nichts). */
+  /** Welche Bereiche die Zensai API gerade freigibt (ohne Info: nichts). */
   const features = computed(() => info.value?.features ?? NO_FEATURES)
   const backups = ref<CraftingBackups | null>(null)
   const backupsLoading = ref(false)

@@ -12,7 +12,7 @@ export interface ThumbRequest {
   variant: SkinVariant
   /** Umhang-Textur als Data-URL (bei Streifen wird das erste Bild genommen). */
   cape?: string | null
-  /** Bilder im senkrechten Umhang-Streifen (TRS, animiert). */
+  /** Bilder im senkrechten Umhang-Streifen (Zensai, animiert). */
   capeFrames?: number
   /** `front` = schräg von vorne, `back` = schräg von hinten (Umhänge). */
   view?: 'front' | 'back'

@@ -84,7 +84,13 @@ onBeforeUnmount(() => {
         >
           <SkinHead :skin-url="a.skinUrl" :name="a.name" :size="28" />
           <span class="min-w-0 flex-1">
-            <span class="block truncate font-medium text-base-50">{{ a.name }}</span>
+            <span class="flex items-center gap-1.5 truncate font-medium text-base-50">
+              {{ a.name }}
+              <span
+                v-if="a.accountType === 'offline'"
+                class="rounded-full bg-redstone-900 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-redstone-300 uppercase"
+              >{{ t('accounts.offline.badge') }}</span>
+            </span>
             <span class="block text-[11px]" :class="a.active ? 'text-ok' : 'text-base-400'">
               {{ a.active ? t('common.status.active') : switching === a.id ? t('accountMenu.switching') : t('accountMenu.switch') }}
             </span>

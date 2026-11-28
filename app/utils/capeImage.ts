@@ -17,7 +17,7 @@ export interface Crop {
   h: number
 }
 
-/** Wie der Vertrag mit API und TRS Client: bis 1024×512 je Frame, bis 32 Frames, bis 20 MiB. */
+/** Wie der Vertrag mit API und Zensai Client: bis 1024×512 je Frame, bis 32 Frames, bis 20 MiB. */
 export const CAPE_MAX_SCALE = 16
 export const CAPE_MAX_FRAMES = 32
 export const CAPE_MAX_BYTES = 20 * 1024 * 1024

@@ -298,7 +298,7 @@ export const useHostingStore = defineStore('hosting', () => {
     else await createAndLaunch(c.world)
   }
 
-  /** Neue Instanz mit Version und Loader der Welt (TRS Client ist von selbst an). */
+  /** Neue Instanz mit Version und Loader der Welt (Zensai Client ist von selbst an). */
   async function createAndLaunch(world: HostedWorld) {
     try {
       const created = await useInstancesStore().create({

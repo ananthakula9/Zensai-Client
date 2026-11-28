@@ -9,7 +9,7 @@ import { binaryAlpha } from './capeUpscale'
 // - `hd` („HD – wie Bild“): nutzt das Format voll aus – immer 1024×512 je Frame
 //   (Faktor 16), glatt skaliert (Lanczos), volle Farben und Alpha, Vorschau glatt.
 // Dazu die Entscheidung „sieht das nach Pixel-Art aus?“ – dieselbe Regel nimmt der
-// TRS Client („Automatisch“: blockgleiche Umhänge scharf, echte HD-Umhänge weich).
+// Zensai Client („Automatisch“: blockgleiche Umhänge scharf, echte HD-Umhänge weich).
 
 export type CapeStyle = 'pixel' | 'hd'
 
@@ -93,11 +93,11 @@ export function suggestStyle(img: Rgba, faceHeight: number): CapeStyle {
 }
 
 /**
- * Wie der TRS Client („Automatisch“): eine fertige Umhang-Textur ist „glatt“, wenn sie größer als 64×32 ist und
+ * Wie der Zensai Client („Automatisch“): eine fertige Umhang-Textur ist „glatt“, wenn sie größer als 64×32 ist und
  * aus KEINEN einfarbigen Blöcken ≥ 2 besteht. Auch feinere HD-Pixel-Art (z. B. 4×4-Blöcke auf 512 Breite) bleibt scharf –
  * nur Fotos/gemalte Bilder werden weich. Geprüft werden die Primteiler der Kanten (gleichförmig bei 4 ⇒ auch bei 2).
  */
-/** Höchstens so viele Farben gelten als Palette/Pixel-Art (wie `CapeFilter.MAX_PIXEL_ART_COLORS` im TRS Client). */
+/** Höchstens so viele Farben gelten als Palette/Pixel-Art (wie `CapeFilter.MAX_PIXEL_ART_COLORS` im Zensai Client). */
 const MAX_PIXEL_ART_COLORS = 256
 
 export function capeLooksSmooth(img: Rgba): boolean {

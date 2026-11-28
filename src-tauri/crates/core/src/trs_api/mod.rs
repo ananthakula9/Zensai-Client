@@ -100,7 +100,14 @@ pub trait SessionSource: Send + Sync {
 
 impl SessionSource for AccountStore {
     fn session<'a>(&'a self, account: &'a str, force_refresh: bool) -> BoxFuture<'a, Result<Option<Session>>> {
-        Box::pin(self.session_for(account, force_refresh))
+        Box::pin(async move {
+            // Offline-Konten haben kein Mojang-Token: für die TRS-Dienste zählt das
+            // wie „nicht angemeldet“, statt mit einem ungültigen Token anzuklopfen.
+            if self.is_offline(account).await? {
+                return Ok(None);
+            }
+            self.session_for(account, force_refresh).await
+        })
     }
 }
 

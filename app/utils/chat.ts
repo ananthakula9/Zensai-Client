@@ -100,7 +100,7 @@ export const chatMessageSchema = z.object({
   invite: chatInviteSchema.nullable(),
   /** Weltkarte einer gehosteten Welt (API §21.8). */
   world: chatWorldSchema.nullable().default(null),
-  /** Wegpunkt-Karte aus dem TRS Client (API §18.10). */
+  /** Wegpunkt-Karte aus dem Zensai Client (API §18.10). */
   waypoint: chatWaypointSchema.nullable().default(null),
   /** Chat-Sticker (API §36), statt Text und Bildern. */
   sticker: z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/).nullable().catch(null).default(null),

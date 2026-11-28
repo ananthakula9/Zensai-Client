@@ -872,7 +872,7 @@ const packSkinCount = computed(() => packs.value?.reduce((n, p) => n + p.skins.l
                   :title="t('skins.endTrsPreview')"
                   @click="trsPreview = null"
                 >
-                  TRS: {{ trsPreview.name }} ✕
+                  Zensai: {{ trsPreview.name }} ✕
                 </button>
                 <button
                   v-if="headPreview"

@@ -192,7 +192,7 @@ function join(f: TrsFriend) {
               <span class="min-w-0 flex-1">
                 <span class="flex items-center gap-2 truncate text-sm font-semibold text-base-50">
                   {{ f.name }}
-                  <span v-if="capes[f.uuid]?.badge" class="badge bg-redstone-900/50 px-1.5 py-0 text-[10px] text-redstone-300" :title="t('friends.list.usesTrs')">TRS</span>
+                  <span v-if="capes[f.uuid]?.badge" class="badge bg-redstone-900/50 px-1.5 py-0 text-[10px] text-redstone-300" :title="t('friends.list.usesTrs')">Zensai</span>
                   <HalloweenBadges :badges="capes[f.uuid]?.badges" :size="14" />
                 </span>
                 <span class="block truncate text-xs" :class="f.presence ? 'text-base-200' : 'text-base-400'">{{ statusLine(f) }}</span>

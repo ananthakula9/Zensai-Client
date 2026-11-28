@@ -231,10 +231,10 @@ public final class IntroUi extends UiScreen {
 		c.fill(px + 1, py + HEADER_H - 1, px + pw - 1, py + HEADER_H, t.border);
 		int lx = px + PAD;
 		int ly = py + (HEADER_H - PixelFont.HEIGHT * 2) / 2;
-		List<int[]> rects = PixelFont.rects("TRS");
+		List<int[]> rects = PixelFont.rects("ZENSAI");
 		int light = ColorMath.lerp(t.accent, 0xFFFFFFFF, 0.3f);
 		for (int[] r : rects) c.fill(lx + r[0] * 2, ly + r[1] * 2, lx + r[2] * 2, ly + r[3] * 2, r[1] == 0 ? light : t.accent);
-		int textX = lx + PixelFont.width("TRS") * 2 + 6;
+		int textX = lx + PixelFont.width("ZENSAI") * 2 + 6;
 		if (t.winter) dev.theredstonee.trsclient.core.ui.title.TitleUi.snowCaps(c, rects, lx, ly, 2);
 		if (t.fox) dev.theredstonee.trsclient.core.ui.fox.Ember.leafCaps(c, rects, lx, ly, 2);
 		c.text(I18n.tr("intro.title"), textX, py + (HEADER_H - 8) / 2, t.textDim, false);

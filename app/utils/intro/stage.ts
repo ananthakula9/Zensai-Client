@@ -90,7 +90,7 @@ export abstract class IntroStage implements IntroScene {
       calm: options.calm ?? false,
       maxPixels: options.maxPixels ?? 2560 * 1440,
       dprCap: options.dprCap ?? 2,
-      wordmark: options.wordmark ?? 'TRS LAUNCHER',
+      wordmark: options.wordmark ?? 'Zensai LAUNCHER',
       font: options.font ?? INTRO_FONT,
     }
     this.duration = this.opts.reduced ? INTRO_REDUCED_DURATION : core.duration

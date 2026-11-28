@@ -19,6 +19,9 @@ pub struct Session {
     pub xuid: String,
     /// Offizieller Demo-Modus des Spiels (nur Entwicklungs-Builds ohne Account).
     pub demo: bool,
+    /// Offline-Konto: kein Microsoft-Token. Gestartet wird mit `--accessToken 0` und
+    /// `--userType legacy`; Server entscheiden selbst, ob sie das annehmen.
+    pub offline: bool,
 }
 
 impl Session {
@@ -136,7 +139,9 @@ pub fn build_command(
         ("auth_session", format!("token:{}:{}", session.access_token, session.uuid)),
         ("auth_xuid", session.xuid.clone()),
         ("clientid", String::new()),
-        ("user_type", "msa".into()),
+        // Offline-Konten melden sich als „legacy“ an (bei modernen Versionen setzt
+        // das Spiel `--userType` aus dieser Variable, ältere kennen das Argument nicht).
+        ("user_type", if session.offline { "legacy".into() } else { "msa".into() }),
         ("user_properties", "{}".into()),
         ("version_name", version.id.clone()),
         ("version_type", version.kind.clone().unwrap_or_else(|| "release".into())),
@@ -644,6 +649,7 @@ mod tests {
             access_token: "geheimes-token-123".into(),
             xuid: "42".into(),
             demo: false,
+            offline: false,
         }
     }
 

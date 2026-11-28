@@ -1,6 +1,6 @@
 import type { TrsConflict, TrsOffer } from '~/types'
 
-// „Mit oder ohne TRS Client?“ beim Installieren bzw. Importieren von Modpacks
+// „Mit oder ohne Zensai Client?“ beim Installieren bzw. Importieren von Modpacks
 // und Instanzen mit Mods. Der Kern liefert je Pack ein Angebot (TrsOffer:
 // passt es, was ist vorausgewählt, welche Mods überschneiden sich) und
 // entscheidet am Ende selbst noch einmal (Einstellung „immer …“ gewinnt).
@@ -17,7 +17,7 @@ export function trsShowsChoice(offer: TrsOffer | null | undefined): boolean {
 }
 
 /**
- * Vorauswahl: „Mit TRS Client“, außer das Pack bringt Mods mit, die sich
+ * Vorauswahl: „Mit Zensai Client“, außer das Pack bringt Mods mit, die sich
  * beißen, oder es gibt keinen Build. Ohne Angebot (Vorschau fehlgeschlagen)
  * gilt die Empfehlung „mit“ – der Kern prüft beim Installieren trotzdem.
  */
@@ -64,7 +64,7 @@ export interface TrsBulkItem {
 }
 
 export interface TrsBulkState {
-  /** Wahl für alle: `true` = mit TRS Client. */
+  /** Wahl für alle: `true` = mit Zensai Client. */
   all: boolean
   /** Instanzen, die anders als `all` importiert werden. */
   exceptions: Set<string>
@@ -77,7 +77,7 @@ export function trsBulkAsking<T extends TrsBulkItem>(items: T[]): T[] {
 
 /**
  * Ausnahmen zur Wahl „für alle“: Bei „mit“ bleiben Instanzen mit sich beißenden
- * Mods ohne TRS Client (abwählbar). Bei „ohne“ gibt es anfangs keine.
+ * Mods ohne Zensai Client (abwählbar). Bei „ohne“ gibt es anfangs keine.
  */
 export function trsBulkDefaultExceptions(items: TrsBulkItem[], all: boolean): Set<string> {
   if (!all) return new Set()
@@ -104,7 +104,7 @@ export function trsBulkToggle(state: TrsBulkState, id: string): TrsBulkState {
   return { all: state.all, exceptions }
 }
 
-/** Mit TRS Client für diese Instanz (nur für gefragte Instanzen sinnvoll). */
+/** Mit Zensai Client für diese Instanz (nur für gefragte Instanzen sinnvoll). */
 export function trsBulkWith(state: TrsBulkState, id: string): boolean {
   return state.exceptions.has(id) ? !state.all : state.all
 }

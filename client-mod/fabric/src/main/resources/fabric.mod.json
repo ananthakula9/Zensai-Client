@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "trsclient",
 	"version": "${version}",
-	"name": "TRS Client",
-	"description": "In-Game-Client des TRS Launchers: HUD (FPS, CPS, Tastenanzeige, Ping), Zoom, Fullbright und ein eigenes Menü (Rechte Umschalttaste).",
+	"name": "Zensai Client",
+	"description": "In-Game-Client des Zensai Launchers: HUD (FPS, CPS, Tastenanzeige, Ping), Zoom, Fullbright und ein eigenes Menü (Rechte Umschalttaste).",
 	"authors": [
 		"theredstonee"
 	],

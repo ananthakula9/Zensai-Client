@@ -18,7 +18,7 @@ import {
 } from '~/utils/craftinghosting'
 
 // Alle Schlüssel aus server.properties: bekannte mit Beschriftung und passender Eingabe,
-// unbekannte als Text. Gesperrte (TRS/Partner) nur zum Ansehen. Gespeichert wird nur, was sich änderte.
+// unbekannte als Text. Gesperrte (Zensai/Partner) nur zum Ansehen. Gespeichert wird nur, was sich änderte.
 const store = useCraftingHostingStore()
 const expanded = ref(false)
 const query = ref('')

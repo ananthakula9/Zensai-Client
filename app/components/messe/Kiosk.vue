@@ -246,7 +246,7 @@ watch(
   position: fixed;
   inset: 0;
   z-index: 2147482000;
-  background: #0b0c0f;
+  background: #0b0610;
 }
 .messe-pitch-frame {
   display: block;

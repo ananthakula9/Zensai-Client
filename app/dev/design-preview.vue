@@ -62,7 +62,7 @@ onMounted(() => {
       <div ref="lamp" class="absolute right-24 bottom-8 h-14 w-64 rounded bg-redstone-500/80" />
     </section>
     <div v-else-if="view === 'ui'" class="flex max-w-xl flex-col gap-5 p-8 text-sm text-base-200">
-      <div class="flex items-center gap-2"><img src="/icon.png" alt="" class="size-4 [image-rendering:pixelated]" /><PixelFoxMark /><span class="display">TRS Launcher</span></div>
+      <div class="flex items-center gap-2"><img src="/icon.png" alt="" class="size-4 [image-rendering:pixelated]" /><PixelFoxMark /><span class="display">Zensai Launcher</span></div>
       <div class="flex items-center gap-4"><PixelFoxMark class="!h-[70px] !w-[90px]" /></div>
       <p>35 %</p>
       <RedstoneWire :percent="35" />

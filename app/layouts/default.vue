@@ -102,7 +102,7 @@ onMounted(async () => {
 })
 onBeforeUnmount(() => unlistenPackLink?.())
 
-// „Mit TRS Launcher anmelden“ auf der Website (`trs-launcher://web-login/<Token>`): Bestätigungsdialog – bestätigt
+// „Mit Zensai Launcher anmelden“ auf der Website (`trs-launcher://web-login/<Token>`): Bestätigungsdialog – bestätigt
 // wird dort erst nach einem Klick.
 const webLogin = useWebLoginStore()
 let unlistenWebLogin: (() => void) | null = null

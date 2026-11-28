@@ -2,7 +2,7 @@
 import { worldVersionLabel } from '~/utils/hosting'
 
 // Gehostete Welt beitreten: Mit welcher Instanz? Angeboten werden nur Instanzen
-// mit gleicher Minecraft-Version, passendem Loader und TRS Client (die beste ist
+// mit gleicher Minecraft-Version, passendem Loader und Zensai Client (die beste ist
 // vorausgewählt). Passt keine, legt „Neue Instanz“ eine mit Version und Loader
 // der Welt an – das ist dann auch vorausgewählt.
 const hosting = useHostingStore()

@@ -299,7 +299,7 @@ function open(id: string) {
             <li v-if="updating" class="row">
               <span class="kind-icon"><img src="/icon.png" alt="" class="size-4 [image-rendering:pixelated]" /></span>
               <div class="min-w-0 flex-1">
-                <p class="truncate text-sm font-medium text-base-50">TRS Launcher {{ updater.version }}</p>
+                <p class="truncate text-sm font-medium text-base-50">Zensai Launcher {{ updater.version }}</p>
                 <p class="truncate text-[11px] text-base-400">{{ t('tasks.updateBackground') }}</p>
                 <div class="mt-1.5" role="progressbar" :aria-label="t('tasks.launcherUpdate')" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="updater.percent">
                   <RedstoneWire :percent="updater.percent" :segments="28" />

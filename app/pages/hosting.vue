@@ -25,7 +25,7 @@ onMounted(() => {
 })
 onUnmounted(() => store.unwatch())
 
-// TRS eingeschaltet bzw. Konto gewechselt: neu laden.
+// Zensai eingeschaltet bzw. Konto gewechselt: neu laden.
 watch(
   () => [trs.enabled, accounts.active?.id] as const,
   ([enabled, id], old) => {
@@ -40,7 +40,7 @@ const TABS = ['overview', 'console', 'settings', 'files', 'addons', 'world'] as 
 type Tab = (typeof TABS)[number]
 // Plugins (Paper/Purpur) bzw. Mods (Fabric/Forge); Vanilla hat keinen solchen Reiter.
 const addons = computed(() => addonKind(server.value?.serverType))
-// Bereiche erscheinen nur, wenn die TRS API sie freigibt (Funktions-Schalter in `info`).
+// Bereiche erscheinen nur, wenn die Zensai API sie freigibt (Funktions-Schalter in `info`).
 const tabs = computed(() =>
   TABS.filter((id) => {
     if (id === 'files') return store.features.files

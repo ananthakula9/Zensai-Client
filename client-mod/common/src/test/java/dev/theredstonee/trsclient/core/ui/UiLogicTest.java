@@ -172,12 +172,12 @@ class UiLogicTest {
 		assertEquals(0xFF000000, Theme.of("oled", "redstone", null).background);
 		assertTrue(Theme.of("light", "lapis", null).light);
 		// Unbekanntes Thema/Akzent → Standard
-		assertEquals(0xFFE0281E, Theme.of("neon", "türkis", null).accent);
+		assertEquals(0xFF8A2BE2, Theme.of("neon", "türkis", null).accent);
 		assertFalse(Theme.of("system", "redstone", null).light);
 		// Unbekannter Name, aber gültiger Hex-Wert
 		assertEquals(0xFF123456, Theme.of("dark", "custom", "#123456").accent);
-		assertEquals(0xFFE0281E, Theme.of("dark", "custom", "#12345").accent);
-		assertEquals(0xFFE0281E, Theme.of(null, null, null).accent);
+		assertEquals(0xFF8A2BE2, Theme.of("dark", "custom", "#12345").accent);
+		assertEquals(0xFF8A2BE2, Theme.of(null, null, null).accent);
 	}
 
 	@Test

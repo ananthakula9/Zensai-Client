@@ -50,6 +50,21 @@ pub async fn login_device_code(
     Ok(account)
 }
 
+/// Legt ein Offline-Konto an (nur ein Name, kein Microsoft-Login) und macht es aktiv.
+#[tauri::command]
+pub async fn add_offline_account(
+    launcher: State<'_, LauncherState>,
+    name: String,
+) -> CommandResult<Account> {
+    let account = launcher.accounts().add_offline(&name).await?;
+    // Präsenz auf das neue Konto umstellen; Offline-Konten haben keine TRS-Dienste,
+    // der Kern überspringt den Abgleich dann selbst.
+    launcher.trs().presence_kick();
+    launcher.trs_sync_kick();
+    launcher.link_accounts_changed();
+    Ok(account)
+}
+
 #[tauri::command]
 pub async fn cancel_login(launcher: State<'_, LauncherState>) -> CommandResult<()> {
     launcher.accounts().cancel_login().await;

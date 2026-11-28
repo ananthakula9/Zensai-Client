@@ -53,6 +53,7 @@ impl SessionSource for FakeSessions {
                 access_token: self.access.lock().unwrap().clone(),
                 xuid: "1".into(),
                 demo: false,
+                offline: false,
             }))
         })
     }

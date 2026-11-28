@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zensai Launcher — a fast Minecraft launcher with a built-in client</title>
+    <meta
+      name="description"
+      content="Zensai Launcher runs every Minecraft: Java Edition version from 1.5.2 to the latest, installs Fabric, Quilt, Forge and NeoForge, supports offline accounts and comes with the Zensai Client for HUD, PvP and minimap."
+    />
+    <meta name="theme-color" content="#0b0610" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a2be2'/%3E%3Cpath d='M9 9h14v4l-8 6h8v4H9v-4l8-6H9z' fill='%23f5f0fb'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c77dff" />
+              <stop offset="1" stop-color="#6a1fb0" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="7" fill="url(#mark)" />
+          <path d="M9 9h14v4l-8 6h8v4H9v-4l8-6H9z" fill="#0b0610" />
+        </svg>
+        <span>Zensai</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#client">Client</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="btn btn-small" href="#download">Install</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="glow" aria-hidden="true"></div>
+        <p class="eyebrow">Minecraft: Java Edition · Windows &amp; Linux</p>
+        <h1>
+          Zensai&nbsp;<span class="accent">Launcher</span>
+        </h1>
+        <p class="lead">
+          A fast, modern launcher for every Minecraft version — with the Zensai Client built in for
+          FPS, HUD, PvP and minimap.
+        </p>
+        <div class="cta">
+          <a
+            class="btn"
+            href="https://github.com/ananthakula9/Zensai-Client/archive/refs/tags/v0.1.0.zip"
+            rel="noopener"
+            >Download source (.zip)</a
+          >
+          <a class="btn btn-ghost" href="#download">Build &amp; install steps</a>
+        </div>
+        <p class="hint">
+          Free and open source under the GPL-3.0. Windows 10/11 and Linux (AppImage, .deb). That button
+          downloads the launcher's <strong>source code</strong> straight from the GitHub release — no
+          compiled installer exists yet, so you build it with two commands.
+        </p>
+
+        <ul class="badges">
+          <li>Minecraft 1.5.2 – 26.x</li>
+          <li>Fabric · Quilt · Forge · NeoForge</li>
+          <li>Offline accounts</li>
+          <li>Tauri 2 · Rust</li>
+        </ul>
+      </section>
+
+      <section id="look" class="section look">
+        <h2>A look inside</h2>
+        <p class="lead-small">
+          The start page is built around the instance you played last: one click to play, one to
+          switch. Underneath it sit the worlds you keep coming back to and the servers you play on.
+        </p>
+
+        <figure class="shot">
+          <div class="shot-bar">
+            <span class="shot-mark" aria-hidden="true">Z</span>
+            <span class="shot-title">Zensai Launcher</span>
+            <span class="shot-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="shot-body">
+            <aside class="shot-side" aria-hidden="true">
+              <span class="shot-nav on">Start</span>
+              <span class="shot-nav">Instances</span>
+              <span class="shot-nav">Servers</span>
+              <span class="shot-nav">Discover</span>
+              <span class="shot-account">
+                <span class="shot-av">S</span>
+                <span><b>Steve</b><small>Offline</small></span>
+              </span>
+              <span class="shot-nav">Settings</span>
+            </aside>
+
+            <div class="shot-main">
+              <p class="shot-greet">Good evening, Steve</p>
+
+              <div class="shot-hero">
+                <div class="shot-featured">
+                  <span class="shot-icon" aria-hidden="true">Z</span>
+                  <div>
+                    <p class="shot-name">zen-smp</p>
+                    <p class="shot-meta">
+                      <i class="shot-loader" aria-hidden="true"></i>1.21.4 Fabric · played 2 minutes
+                      ago
+                    </p>
+                  </div>
+                </div>
+                <div class="shot-actions">
+                  <span class="shot-play">Play</span>
+                  <span class="shot-select">Other instance</span>
+                </div>
+                <div class="shot-wire" aria-hidden="true"></div>
+              </div>
+
+              <div class="shot-cols">
+                <div>
+                  <p class="shot-head">Continue playing <span>Library</span></p>
+                  <div class="shot-cards">
+                    <span class="shot-card">
+                      <i class="shot-loader silk" aria-hidden="true"></i>
+                      <span><b>survival</b><small>1.21.11 Fabric</small></span>
+                    </span>
+                    <span class="shot-card">
+                      <i class="shot-loader forge" aria-hidden="true"></i>
+                      <span><b>create</b><small>1.20.1 Forge</small></span>
+                    </span>
+                    <span class="shot-card">
+                      <i class="shot-loader vanilla" aria-hidden="true"></i>
+                      <span><b>vanilla</b><small>1.8.9 Vanilla</small></span>
+                    </span>
+                  </div>
+                </div>
+                <div>
+                  <p class="shot-head">Servers</p>
+                  <span class="shot-server">
+                    <span><b>play.example.net</b><small>8 / 100 · 32 ms</small></span>
+                    <em>Join</em>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Start page — the last instance you played, ready to launch.</figcaption>
+        </figure>
+
+        <div class="look-row">
+          <figure class="shot shot-small">
+            <div class="shot-bar">
+              <span class="shot-mark" aria-hidden="true">Z</span>
+              <span class="shot-title">Accounts</span>
+            </div>
+            <div class="shot-small-body">
+              <span class="acct on">
+                <i>S</i>
+                <span><b>Steve</b><small>Offline</small></span>
+                <em>Active</em>
+              </span>
+              <span class="acct">
+                <i class="ms">A</i>
+                <span><b>alexmc</b><small>Microsoft</small></span>
+              </span>
+              <span class="acct-add">+ Add offline account</span>
+            </div>
+          </figure>
+          <div>
+            <h3>Accounts, offline included</h3>
+            <p>
+              A Microsoft login is optional. An offline account is a name and a stable UUID — enough
+              to play single player and servers that allow it — and it is labelled
+              <strong>Offline</strong> everywhere, so you never launch with the wrong one.
+            </p>
+            <p class="hint">Screens are illustrations of the launcher's own interface.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <h2>Everything in one place</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="dot"></span>
+            <h3>Every version, every loader</h3>
+            <p>
+              From 1.5.2 to the newest snapshot, with Fabric, Quilt, Forge and NeoForge installed by
+              the launcher itself. The right Mojang Java runtime comes along automatically.
+            </p>
+          </article>
+          <article class="card">
+            <span class="dot"></span>
+            <h3>Offline accounts</h3>
+            <p>
+              Play without a Microsoft login. Pick a name, get a stable UUID, and start — the account
+              is marked with an <em>Offline</em> badge so you always know which one is active.
+            </p>
+          </article>
+          <article class="card">
+            <span class="dot"></span>
+            <h3>Zensai Boost</h3>
+            <p>
+              Vanilla instances start with Fabric, the client and proven performance mods like Sodium,
+              Lithium and FerriteCore — or turn it off for real vanilla.
+            </p>
+          </article>
+          <article class="card">
+            <span class="dot"></span>
+            <h3>Modpacks without the pain</h3>
+            <p>
+              Browse and install modpacks, share your own with a short code, import from a file, and
+              keep every instance in one tidy library.
+            </p>
+          </article>
+          <article class="card">
+            <span class="dot"></span>
+            <h3>Your look</h3>
+            <p>
+              Dark, OLED-black or light, with the Zensai violet as the default accent. Colours follow
+              you into the game — the client menu uses the same theme.
+            </p>
+          </article>
+          <article class="card">
+            <span class="dot"></span>
+            <h3>Keeps running</h3>
+            <p>
+              Games stay alive when you close the launcher and are picked up again on the next start.
+              Tuned JVM flags and the dedicated GPU are handled for you.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="client" class="section split">
+        <div>
+          <h2>The Zensai Client</h2>
+          <p class="lead-small">
+            An in-game mod for Fabric, Quilt, Forge and NeoForge — installed automatically into every
+            matching instance and updated through its own channel.
+          </p>
+          <ul class="list">
+            <li><strong>HUD</strong> — FPS, CPS, keystrokes, ping, armour, effects, coordinates.</li>
+            <li><strong>PvP</strong> — reach, combo, speed, custom crosshair, hit colour, 1.7 animations.</li>
+            <li><strong>Minimap</strong> — waypoints per world, death point, loaded chunks only.</li>
+            <li><strong>Chat</strong> — timestamps, stacking, Ctrl+click to copy.</li>
+            <li><strong>Menu</strong> — right shift, search, categories, colour picker with alpha.</li>
+          </ul>
+          <p class="fair">Fair play: no reach or hitbox changes, no auto-clicking.</p>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="panel-bar"><span></span><span></span><span></span></div>
+          <div class="panel-body">
+            <div class="row"><span>FPS</span><b>241</b></div>
+            <div class="row"><span>CPS</span><b>9 · 12</b></div>
+            <div class="row"><span>Ping</span><b>18 ms</b></div>
+            <div class="row"><span>Coordinates</span><b>132 / 64 / -408</b></div>
+            <div class="row on"><span>Minimap</span><b>on</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="download" class="section download">
+        <h2>Download</h2>
+        <div class="dl-row">
+          <a
+            class="btn btn-dl"
+            href="https://github.com/ananthakula9/Zensai-Client/archive/refs/tags/v0.1.0.zip"
+            rel="noopener"
+          >
+            <span class="dl-name">Source code (.zip)</span>
+            <span class="dl-meta">v0.1.0 · Windows &amp; Linux</span>
+          </a>
+          <a
+            class="btn btn-ghost btn-dl"
+            href="https://github.com/ananthakula9/Zensai-Client/archive/refs/tags/v0.1.0.tar.gz"
+            rel="noopener"
+          >
+            <span class="dl-name">Source code (.tar.gz)</span>
+            <span class="dl-meta">v0.1.0 · Linux / macOS</span>
+          </a>
+        </div>
+        <div class="notice">
+          <span class="notice-tag">Source, not an installer</span>
+          <p>
+            Clicking either button downloads a file immediately — they are the real archives of the
+            <a href="https://github.com/ananthakula9/Zensai-Client/releases/tag/v0.1.0"
+              >v0.1.0 release</a
+            >
+            on GitHub. There is <strong>no <code>.exe</code>, <code>.AppImage</code> or
+            <code>.deb</code> yet</strong>, because no build has been made. So the download is the
+            source, and you build it with the two commands below.
+          </p>
+        </div>
+        <p class="lead-small">Building it takes Node, Rust and the Tauri prerequisites.</p>
+        <div class="grid three">
+          <article class="card">
+            <h3>Build on Windows</h3>
+            <p>Needs Node, pnpm, Rust and the Microsoft C++ build tools.</p>
+            <pre><code>pnpm install
+pnpm app:build</code></pre>
+            <span class="go">Installer ends up in src-tauri/target/release/bundle/</span>
+          </article>
+          <article class="card">
+            <h3>Build on Linux</h3>
+            <p>Needs Node, pnpm, Rust and the WebKitGTK / AppImage tooling.</p>
+            <pre><code>pnpm install
+pnpm app:build</code></pre>
+            <span class="go">Same bundle folder, as AppImage and .deb</span>
+          </article>
+          <article class="card">
+            <h3>Follow along</h3>
+            <p>
+              The v0.1.0 source snapshot is on the releases page, and the first compiled installers
+              will be attached there. There is no mailing list to sign up to.
+            </p>
+            <p>
+              <a href="https://github.com/ananthakula9/Zensai-Client/releases"
+                >github.com/ananthakula9/Zensai-Client/releases</a
+              >
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <strong>Zensai Launcher</strong> is a fork of TRS Launcher. Original TRS Client/Launcher by
+        Ohev Tamerin (theredstonee).
+      </p>
+      <p>
+        Free software under the
+        <a href="https://github.com/ananthakula9/Zensai-Client/blob/main/LICENSE">GPL-3.0</a>. Not
+        affiliated with Mojang or Microsoft.
+      </p>
+      <p>
+        <a href="https://github.com/ananthakula9/Zensai-Client">Source</a> ·
+        <a href="https://github.com/ananthakula9/Zensai-Client/issues">Issues</a> ·
+        <a href="https://github.com/ananthakula9/Zensai-Client/releases/tag/v0.1.0">v0.1.0 source</a>
+        published; no compiled installer yet.
+      </p>
+    </footer>
+  </body>
+</html>

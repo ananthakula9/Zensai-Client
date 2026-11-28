@@ -137,14 +137,14 @@ public final class LookPicker {
 			Redstone.frame(c, x - 1, y - 1, w + 2, h + 2, 0x60B8E7FF);
 			return;
 		}
-		c.fill(x, y, x + w, y + h, 0xFF18181C);
-		c.fill(x, y + h / 2, x + w, y + h / 2 + 1, 0xFF121215);
+		c.fill(x, y, x + w, y + h, 0xFF140C1C);
+		c.fill(x, y + h / 2, x + w, y + h / 2 + 1, 0xFF0B0610);
 		int mid = y + h / 2 - 1;
-		c.fill(x + 1, mid, x + w - 5, mid + 2, 0xFFE0281E);
-		c.fill(x + w - 5, y + 2, x + w - 1, y + h - 2, 0xFFF2B454);
-		c.fill(x + w - 4, y + 3, x + w - 2, y + h - 3, 0xFFFFE7A6);
-		c.fill(x + 1, mid - 3, x + 3, mid, 0xFFFF5040);
-		Redstone.frame(c, x - 1, y - 1, w + 2, h + 2, 0x60E0281E);
+		c.fill(x + 1, mid, x + w - 5, mid + 2, 0xFF8A2BE2);
+		c.fill(x + w - 5, y + 2, x + w - 1, y + h - 2, 0xFFC77DFF);
+		c.fill(x + w - 4, y + 3, x + w - 2, y + h - 3, 0xFFF0E0FF);
+		c.fill(x + 1, mid - 3, x + 3, mid, 0xFF9D4EDD);
+		Redstone.frame(c, x - 1, y - 1, w + 2, h + 2, 0x608A2BE2);
 	}
 
 	/**

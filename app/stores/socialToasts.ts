@@ -22,13 +22,13 @@ let nextId = 1
 // Umhang-Angebot, „ist online“): eigene Liste neben den normalen Toasts, mit
 // Gesicht, Aktionen und Schnellantwort. Ob etwas erscheint, entscheidet
 // `decide` (Einstellungen, Nicht stören, Vollbild, stummgeschaltet, Spiel mit
-// TRS Client läuft …) – hier laufen alle Sozial-Hinweise des Launchers durch.
+// Zensai Client läuft …) – hier laufen alle Sozial-Hinweise des Launchers durch.
 export const useSocialToasts = defineStore('socialToasts', () => {
   const items = ref<SocialToast[]>([])
   const prefs = ref<SocialPrefs>({ ...defaultSocialPrefs })
-  /** Instanzen, deren Spiel gerade mit verbundenem TRS Client läuft (Kern: `trs-client-linked`). */
+  /** Instanzen, deren Spiel gerade mit verbundenem Zensai Client läuft (Kern: `trs-client-linked`). */
   const gameClients = ref<string[]>([])
-  /** Der TRS Client zeigt die Hinweise im Spiel – der Launcher schweigt dazu. */
+  /** Der Zensai Client zeigt die Hinweise im Spiel – der Launcher schweigt dazu. */
   const clientInGame = computed(() => gameClients.value.length > 0)
   let watching = false
   const timers = new Map<number, ReturnType<typeof setTimeout>>()
@@ -123,7 +123,7 @@ export const useSocialToasts = defineStore('socialToasts', () => {
   /**
    * Benachrichtigung anbieten. `looking` = der Nutzer sieht die Unterhaltung
    * gerade, `muted` = Unterhaltung stummgeschaltet, `preview` = Vorschau aus den
-   * Einstellungen (kommt auch, während ein Spiel mit TRS Client läuft).
+   * Einstellungen (kommt auch, während ein Spiel mit Zensai Client läuft).
    */
   async function notify(
     kind: SocialToastKind,
@@ -136,7 +136,7 @@ export const useSocialToasts = defineStore('socialToasts', () => {
     const delivery = decide(kind, prefs.value, {
       focused: doc ? doc.hasFocus() : true,
       visible: doc ? doc.visibilityState === 'visible' : true,
-      // Im Spiel entscheidet der TRS Client – Vollbild muss dann nicht erst gefragt werden.
+      // Im Spiel entscheidet der Zensai Client – Vollbild muss dann nicht erst gefragt werden.
       fullscreen: clientInGameNow ? false : await fullscreen(),
       looking: context.looking ?? false,
       muted: context.muted ?? false,
@@ -160,7 +160,7 @@ export const useSocialToasts = defineStore('socialToasts', () => {
 
   /**
    * Schlichter Sozial-Hinweis ohne Gesicht/Aktionen (z. B. „aus der Welt entfernt“)
-   * als normaler Toast – ebenfalls still, solange ein Spiel mit TRS Client läuft.
+   * als normaler Toast – ebenfalls still, solange ein Spiel mit Zensai Client läuft.
    */
   function notice(text: string): boolean {
     if (clientInGame.value) return false

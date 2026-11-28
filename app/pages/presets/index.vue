@@ -137,7 +137,7 @@ const isLast = (p: Preset) => list.value.at(-1)?.id === p.id
           <button type="button" class="min-w-0 flex-1 text-left" :aria-expanded="expanded.has(p.id)" @click="toggleExpanded(p.id)">
             <span class="flex items-center gap-1.5">
               <span class="truncate font-medium text-base-50">{{ presetName(p) }}</span>
-              <span v-if="p.builtin" class="badge bg-base-800 text-base-400">TRS</span>
+              <span v-if="p.builtin" class="badge bg-base-800 text-base-400">Zensai</span>
               <span class="text-xs text-base-600 mobile:hidden">{{ t('presets.itemCount', p.items.length) }}</span>
             </span>
             <span class="block truncate text-xs text-base-400">{{ kindsText(p) }}</span>

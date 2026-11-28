@@ -18,7 +18,7 @@ import { PRESET_COLORS, PRESET_ICONS, PRESET_ITEMS_MAX, isPresetIconUrl, isPrese
 
 /** Farben der Palette (feste Werte, damit ein Preset in jedem Design gleich aussieht). */
 export const presetColorHex: Record<PresetColorName, string> = {
-  redstone: '#e0281e',
+  redstone: '#8a2be2',
   amber: '#f59e0b',
   lime: '#84cc16',
   emerald: '#10b981',

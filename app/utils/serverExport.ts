@@ -29,10 +29,10 @@ export const serverModSchema = z.object({
 })
 export type ServerMod = z.infer<typeof serverModSchema>
 
-/** Infoseite zu TRS Server Rules auf der TRS-Website (wie `server_rules::INFO_URL` im Kern). */
+/** Infoseite zu Zensai Server Rules auf der TRS-Website (wie `server_rules::INFO_URL` im Kern). */
 export const SERVER_RULES_URL = 'https://trs-launcher.theredstonee.de/servers'
 
-/** Option „TRS Server Rules mitinstallieren“ (`ServerRulesOffer` im Kern). */
+/** Option „Zensai Server Rules mitinstallieren“ (`ServerRulesOffer` im Kern). */
 export const serverRulesOfferSchema = z.object({
   available: z.boolean(),
   reason: z.enum(['vanilla', 'version', 'offline']).nullable(),
@@ -129,7 +129,7 @@ export interface ServerExportOptions {
   eulaAccepted: boolean
   zip: boolean
   local: boolean
-  /** TRS Server Rules mit in `mods/` legen. */
+  /** Zensai Server Rules mit in `mods/` legen. */
   serverRules: boolean
 }
 
@@ -161,12 +161,12 @@ export const serverExportOptionsSchema = z
   .refine((o) => o.zip || o.local, err('errors.serverExport.noTarget'))
   .refine((o) => !o.local || o.eulaAccepted, err('errors.serverExport.eulaRequired'))
 
-/** Ab Werk gewählte Mods (Client-Mods und der TRS Client nicht). */
+/** Ab Werk gewählte Mods (Client-Mods und der Zensai Client nicht). */
 export function defaultServerMods(mods: ServerMod[]): string[] {
   return mods.filter((m) => m.included && !m.locked).map((m) => m.fileName)
 }
 
-/** Hinweis unter der Option TRS Server Rules: warum sie fehlt bzw. was mit Fabric API ist. */
+/** Hinweis unter der Option Zensai Server Rules: warum sie fehlt bzw. was mit Fabric API ist. */
 export function serverRulesHint(
   offer: ServerRulesOffer,
   plan: { gameVersion: string; loader: ServerExportPlan['loader'] },
@@ -224,7 +224,7 @@ export function cleanCommand(input: string): string | null {
   return text
 }
 
-// --- Teilen: Adressen, TRS Relay, e4mc, Freunde einladen -----------------------------
+// --- Teilen: Adressen, Zensai Relay, e4mc, Freunde einladen -----------------------------
 
 /** `host:port` (IPv4, Hostname oder `[IPv6]`). */
 const address = z.string().min(3).max(300)

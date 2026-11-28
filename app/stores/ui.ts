@@ -29,7 +29,7 @@ export const useUiStore = defineStore('ui', () => {
   const palette = ref(false)
   const creating = ref(false)
   const importing = ref(false)
-  /** Modpack, das vor der Installation fragt „mit oder ohne TRS Client“. */
+  /** Modpack, das vor der Installation fragt „mit oder ohne Zensai Client“. */
   const modpackInstall = ref<{ pack: { projectId: string; title: string; iconUrl: string | null }; platform: Platform } | null>(null)
   const navExpanded = ref(false)
   /** Zuletzt benutzte Befehle (IDs), neueste zuerst. */

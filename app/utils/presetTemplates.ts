@@ -58,7 +58,7 @@ export const presetTemplates: Record<PresetTemplateId, PresetTemplate> = {
       mr('izsIPI7a', 'MakeUp - Ultra Fast', 'a08432baa86b8ffd58c08f4b3a001ef976ff764d_96.webp', 'shaderpack'),
     ],
   },
-  // Flüssige FPS, klare Sicht und Hilfen im Kampf. Zoom und HUD bringt der TRS Client selbst mit.
+  // Flüssige FPS, klare Sicht und Hilfen im Kampf. Zoom und HUD bringt der Zensai Client selbst mit.
   pvp: {
     id: 'pvp',
     icon: 'sword',

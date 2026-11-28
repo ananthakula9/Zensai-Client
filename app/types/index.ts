@@ -19,7 +19,7 @@ export interface InstanceOverrides {
   javaPath: string | null
   jvmArgs: string | null
   resolution: Resolution | null
-  /** TRS Client in dieser Instanz; null = an */
+  /** Zensai Client in dieser Instanz; null = an */
   trsClient: boolean | null
   /** TRS-Optimierung für Vanilla (Fabric + Performance-Mods); null = an */
   boost: boolean | null
@@ -237,7 +237,7 @@ export interface Settings {
   sync: SyncSettings
   ui: UiSettings
   allowLogUpload: boolean
-  /** Discord-Status „Spielt TRS Launcher“ (Version, Loader, Spielzeit) – ab Werk an */
+  /** Discord-Status „Spielt Zensai Launcher“ (Version, Loader, Spielzeit) – ab Werk an */
   discordPresence: boolean
   java: JavaPaths
   clips: ClipSettings
@@ -245,7 +245,7 @@ export interface Settings {
   trsSync: boolean
   /** Benachrichtigungen aus „Sozial“ (nur lokal) */
   social: SocialSettings
-  /** TRS Client bei Modpacks/Importen mit Mods: fragen (Standard) oder immer mit/ohne */
+  /** Zensai Client bei Modpacks/Importen mit Mods: fragen (Standard) oder immer mit/ohne */
   modpackTrsClient: ModpackTrsPolicy
   /** „Minecraft Bedrock“ in der Bibliothek zeigen, wenn installiert (nur Windows) – ab Werk an */
   showBedrock: boolean
@@ -382,7 +382,7 @@ export interface ClipState {
   encoder: ClipCodec | null
   /** Länge eines Sofort-Clips in Sekunden. */
   clipSeconds: number
-  /** Die Mod überlässt Puffer-Anzeige und Clip-Meldungen dem Overlay (TRS Client mit `clips.overlay`). */
+  /** Die Mod überlässt Puffer-Anzeige und Clip-Meldungen dem Overlay (Zensai Client mit `clips.overlay`). */
   overlay: boolean
   /** Puffer-Anzeige im Overlay gewünscht (Einstellung im Spiel, Standard an). */
   bufferHud: boolean
@@ -529,7 +529,7 @@ export interface AppInfo {
   missingDataDir: string | null
 }
 
-/** TRS Client (In-Game-Mod): mitgelieferte Version, `update` = neuere aus dem Update-Kanal. */
+/** Zensai Client (In-Game-Mod): mitgelieferte Version, `update` = neuere aus dem Update-Kanal. */
 export interface ClientModStatus {
   bundled: string | null
   update: string | null
@@ -543,14 +543,18 @@ export interface CommandError {
   /** Übersetzungs-Code: `errors.<code>` in `app/locales/*.json`. */
   code?: string
   params?: Record<string, string>
-  /** Fehlercode der TRS API (z. B. `cape_locked`). */
+  /** Fehlercode der Zensai API (z. B. `cape_locked`). */
   apiCode?: string
 }
+
+export type AccountType = 'microsoft' | 'offline'
 
 export interface Account {
   id: string
   name: string
   skinUrl: string | null
+  /** Microsoft-Konto (angemeldet) oder Offline-Konto (nur ein Name). */
+  accountType: AccountType
   active: boolean
   addedAt: string
 }
@@ -577,7 +581,7 @@ export interface LogLine {
   time: number
   level: LogLevel
   thread: string | null
-  /** Logger-Name aus dem log4j-XML (z. B. „TRS Client“), fehlt bei einfachen Textzeilen. */
+  /** Logger-Name aus dem log4j-XML (z. B. „Zensai Client“), fehlt bei einfachen Textzeilen. */
   logger?: string
   message: string
 }
@@ -929,10 +933,10 @@ export interface PackProgress {
   percent: number
 }
 
-/** Einstellung „Bei Modpacks: TRS Client“. */
+/** Einstellung „Bei Modpacks: Zensai Client“. */
 export type ModpackTrsPolicy = 'ask' | 'always' | 'never'
 
-/** Wie stark sich eine Mod mit dem TRS Client überschneidet (`zoom` = nur Hinweis). */
+/** Wie stark sich eine Mod mit dem Zensai Client überschneidet (`zoom` = nur Hinweis). */
 export type TrsConflictKind = 'clientMod' | 'minimap' | 'hud' | 'zoom'
 
 export interface TrsConflict {
@@ -940,14 +944,14 @@ export interface TrsConflict {
   kind: TrsConflictKind
 }
 
-/** „Mit oder ohne TRS Client?“ – vom Kern für ein Pack bzw. eine Instanz berechnet. */
+/** „Mit oder ohne Zensai Client?“ – vom Kern für ein Pack bzw. eine Instanz berechnet. */
 export interface TrsOffer {
   /** `false` = keine Frage (Vanilla bleibt wie bisher). */
   applies: boolean
   /** Es gibt einen TRS-Client-Build für Loader + Version. */
   supported: boolean
   unsupported: { kind: 'noBuild'; loader: LoaderKind; gameVersion: string } | null
-  /** Vorauswahl: `true` = „Mit TRS Client“. */
+  /** Vorauswahl: `true` = „Mit Zensai Client“. */
   recommended: boolean
   conflicts: TrsConflict[]
   policy: ModpackTrsPolicy
@@ -1130,7 +1134,7 @@ export interface ImportCandidate {
   missingCount: number
   notes: ImportNote[]
   versionGuessed: boolean
-  /** „Mit oder ohne TRS Client“ für diese Instanz. */
+  /** „Mit oder ohne Zensai Client“ für diese Instanz. */
   trsClient: TrsOffer | null
 }
 
@@ -1665,7 +1669,7 @@ export interface PresetCheck {
   conflicts: PresetConflict[]
 }
 
-/** Grafik-Modus des TRS Clients: nur Leistungs-Schalter ohne Optik-Verlust oder „Max FPS“. */
+/** Grafik-Modus des Zensai Clients: nur Leistungs-Schalter ohne Optik-Verlust oder „Max FPS“. */
 export type FpsMode = 'pretty' | 'max'
 
 export type PresetItemStatus =

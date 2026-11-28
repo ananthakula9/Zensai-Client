@@ -32,7 +32,7 @@ export const useLocalServersStore = defineStore('localServers', () => {
   const logs = shallowRef<Record<string, string[]>>({})
   /** Server, deren Log schon vom Kern geholt wurde. */
   const logsLoaded = new Set<string>()
-  /** Teilen je Server (TRS Relay, e4mc) – aus dem Event `local-server-share`. */
+  /** Teilen je Server (Zensai Relay, e4mc) – aus dem Event `local-server-share`. */
   const shares = ref<Record<string, ShareStatus>>({})
   let initialized = false
 
@@ -137,7 +137,7 @@ export const useLocalServersStore = defineStore('localServers', () => {
     }
   }
 
-  /** TRS Relay bzw. e4mc an/aus. `true` = geklappt. */
+  /** Zensai Relay bzw. e4mc an/aus. `true` = geklappt. */
   async function setShared(id: string, kind: 'relay' | 'e4mc', on: boolean): Promise<boolean> {
     try {
       const status = on ? await backend.localServers.share(id, kind) : await backend.localServers.unshare(id, kind)

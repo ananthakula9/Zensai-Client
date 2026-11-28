@@ -58,7 +58,7 @@ onMounted(async () => {
   backend.clientModStatus().then((s) => (clientMod.value = s)).catch(() => {})
 })
 
-// Der TRS Client aktualisiert sich still über seinen eigenen Kanal – hier nur der Stand.
+// Der Zensai Client aktualisiert sich still über seinen eigenen Kanal – hier nur der Stand.
 const clientModLine = computed(() => {
   const s = clientMod.value
   if (!s) return null
@@ -169,11 +169,11 @@ const foxThemes: typeof redstoneThemes = [
 const themesByDesign: Record<Design, typeof redstoneThemes> = { redstone: redstoneThemes, winter: winterThemes, fox: foxThemes }
 const themes = computed(() => themesByDesign[normalizeDesign(form.value?.ui.design)])
 const accents: { key: Accent; color: string }[] = [
-  { key: 'redstone', color: '#e0281e' },
+  { key: 'redstone', color: '#8a2be2' },
   { key: 'lamp', color: '#e0900c' },
   { key: 'emerald', color: '#17a34a' },
   { key: 'lapis', color: '#3563e9' },
-  { key: 'amethyst', color: '#9b4ddf' },
+  { key: 'amethyst', color: '#9d4edd' },
   { key: 'ice', color: '#7fd3ff' },
   { key: 'fox', color: '#e8702a' },
 ]
@@ -374,7 +374,7 @@ async function allowFirewall() {
 <template>
   <SettingsShell v-model="active" :title="t('settings.title')" :sections="sections" :status="statusView" @close="close">
     <template #nav-footer>
-      <p v-if="info" class="flex items-center gap-1.5">TRS Launcher v{{ info.version }}<HalloweenPumpkin v-if="events.halloween" id="launcher-settings" :size="12" /></p>
+      <p v-if="info" class="flex items-center gap-1.5">Zensai Launcher v{{ info.version }}<HalloweenPumpkin v-if="events.halloween" id="launcher-settings" :size="12" /></p>
       <p v-if="info">{{ info.os }}</p>
       <p v-if="clientModLine">{{ clientModLine }}</p>
       <p v-if="updatesLine">{{ updatesLine }}</p>

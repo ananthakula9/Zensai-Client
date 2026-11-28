@@ -226,7 +226,7 @@ public final class MenuSkin {
 			int lx = 8;
 			int ly = (h - PixelFont.HEIGHT * 2) / 2;
 			logo(c, lx, ly, 2, 1f);
-			HalloweenLook.menuHeader(c, 0, 0, width, h, lx + PixelFont.width("TRS") * 2 + 2, seconds());
+			HalloweenLook.menuHeader(c, 0, 0, width, h, lx + PixelFont.width("ZENSAI") * 2 + 2, seconds());
 			return;
 		}
 		c.fill(0, 0, width, h, barFill(t, inWorld));
@@ -247,14 +247,14 @@ public final class MenuSkin {
 		Redstone.dustH(c, 0, width, top, ColorMath.lerp(t.dustOff, t.dustOn, 0.8f), 0.7f);
 	}
 
-	/** „TRS“ in der Pixelschrift, glühend; {@code scale} = Pixel je Schriftpunkt. */
+	/** „ZENSAI“ in der Pixelschrift, glühend; {@code scale} = Pixel je Schriftpunkt. */
 	public static void logo(Canvas c, int x, int y, int scale, float alpha) {
 		Theme t = Theme.get();
 		if (t.halloween) {
-			HalloweenLook.silverWord(c, "TRS", x, y, scale, alpha, 1f);
+			HalloweenLook.silverWord(c, "ZENSAI", x, y, scale, alpha, 1f);
 			return;
 		}
-		List<int[]> rects = PixelFont.rects("TRS");
+		List<int[]> rects = PixelFont.rects("ZENSAI");
 		int glow = ColorMath.withAlpha(t.glow, Math.round(40 * alpha));
 		for (int[] r : rects) c.fill(x + r[0] * scale - 1, y + r[1] * scale - 1, x + r[2] * scale + 1, y + r[3] * scale + 1, glow);
 		int light = ColorMath.lerp(t.accent, 0xFFFFFFFF, 0.3f);
@@ -265,13 +265,13 @@ public final class MenuSkin {
 		if (t.winter && alpha > 0.5f) {
 			// Schnee auf dem Schriftzug und die kleine Schneeflocke daneben (wie im Launcher).
 			TitleUi.snowCaps(c, rects, x, y, scale);
-			int fx = x + PixelFont.width("TRS") * scale + scale * 2;
+			int fx = x + PixelFont.width("ZENSAI") * scale + scale * 2;
 			int px = Math.max(1, scale / 2);
 			Frost.snowflake(c, fx, y + (PixelFont.HEIGHT * scale - 9 * px) / 2, px, 0xFFB8E7FF, Frost.glint(seconds()));
 		} else if (t.fox && alpha > 0.5f) {
 			// Ein paar Blätter auf dem Schriftzug und das kleine Fuchsgesicht daneben (wie im Launcher).
 			Ember.leafCaps(c, rects, x, y, scale);
-			int fx = x + PixelFont.width("TRS") * scale + scale * 2;
+			int fx = x + PixelFont.width("ZENSAI") * scale + scale * 2;
 			int px = Math.max(1, scale / 2);
 			Ember.foxMarkGlow(c, fx, y + (PixelFont.HEIGHT * scale - 7 * px) / 2, px, ColorMath.lerp(t.accent, 0xFFFFFFFF, 0.2f), seconds(),
 					dev.theredstonee.trsclient.core.menus.MenuStyle.animated(), 1f);
@@ -619,7 +619,7 @@ public final class MenuSkin {
 		int[] layout = loadingLayout(height, avoidTop, avoidBottom);
 		int top = layout[0];
 		int scale = layout[1];
-		int logoW = PixelFont.width("TRS") * scale;
+		int logoW = PixelFont.width("ZENSAI") * scale;
 		int blockH = loadingBlockHeight(scale);
 		// Panel hinter dem Inhalt, damit Text auf der Schaltung lesbar bleibt.
 		int pw = Math.min(width - 16, Math.max(220, Math.max(c.textWidth(title), c.textWidth(detail == null ? "" : detail)) + 40));

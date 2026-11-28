@@ -195,6 +195,12 @@ async function refreshChat() {
       </div>
     </header>
 
+    <!-- Offline-Konto: Chat, Freunde und Welten brauchen ein Mojang-Token. -->
+    <div v-if="accounts.isOffline" class="card flex items-center gap-3 px-4 py-2 text-xs text-base-200" role="status" data-testid="social-offline">
+      <span class="size-2 shrink-0 rounded-full bg-redstone-400" />
+      <span class="flex-1">{{ t('social.offlineNotice') }}</span>
+    </div>
+
     <TrsGate what="friends">
       <!-- Verbindung unterbrochen: Rückfall läuft, Hinweis mit „Jetzt verbinden“ -->
       <div v-if="live.status.state === 'down'" class="card flex items-center gap-3 px-4 py-2 text-xs text-base-400" role="status" data-testid="live-down">

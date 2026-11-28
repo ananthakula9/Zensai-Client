@@ -11,23 +11,23 @@ import org.lwjgl.opengl.GL11;
 
 /** Markenfarben (ARGB) und kleine Zeichenhilfen im TRS-Stil (1.13.2-Variante). */
 public final class Brand {
-	/** Tiefenschiefer – Hintergrund. */
-	public static final int BG = 0xFF17171E;
-	/** Tiefenschiefer – Flächen/Karten. */
-	public static final int SURFACE = 0xFF1D1D26;
-	public static final int SURFACE_HOVER = 0xFF262631;
-	public static final int BORDER = 0xFF2E2E3B;
-	/** Redstone-Rot – Akzent. */
-	public static final int RED = 0xFFE0281E;
-	public static final int RED_HOVER = 0xFFF0463C;
-	/** Lampen-Bernstein – "aktiv/an". */
-	public static final int AMBER = 0xFFFFB84D;
-	public static final int OFF = 0xFF3A3A48;
-	public static final int TEXT = 0xFFECECF1;
-	public static final int TEXT_DIM = 0xFF8C8C9E;
+	/** Mittelnacht-Violett – Hintergrund. */
+	public static final int BG = 0xFF0B0610;
+	/** Mittelnacht-Violett – Flächen/Karten. */
+	public static final int SURFACE = 0xFF140C1C;
+	public static final int SURFACE_HOVER = 0xFF1A1024;
+	public static final int BORDER = 0xFF2F1F42;
+	/** Zensai-Violett – Akzent. */
+	public static final int RED = 0xFF8A2BE2;
+	public static final int RED_HOVER = 0xFF9D4EDD;
+	/** Lavendel – "aktiv/an". */
+	public static final int AMBER = 0xFFC77DFF;
+	public static final int OFF = 0xFF2A1C3A;
+	public static final int TEXT = 0xFFF5F0FB;
+	public static final int TEXT_DIM = 0xFF9B8AB5;
 	/** Halbtransparenter HUD-Hintergrund. */
-	public static final int HUD_BG = 0x9017171E;
-	public static final int HUD_BG_PRESSED = 0xE0FFB84D;
+	public static final int HUD_BG = 0x900B0610;
+	public static final int HUD_BG_PRESSED = 0xE08A2BE2;
 
 	private Brand() {
 	}
@@ -72,7 +72,7 @@ public final class Brand {
 		rect(x, y, w, h, bg);
 		// Kleiner "Schalter"-Knopf
 		int knobX = on ? x + w - 4 : x + 1;
-		rect(knobX, y + 1, 3, h - 2, on ? 0xFFFFE2B0 : 0xFF6A6A7A);
+		rect(knobX, y + 1, 3, h - 2, on ? 0xFFE4CCFF : 0xFF6A6A7A);
 		int tx = on ? x + 3 : x + 6;
 		text(font, label, tx, y + 2, on ? BG : TEXT, false);
 		return w;

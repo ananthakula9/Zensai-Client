@@ -206,7 +206,7 @@ export function presetReason(item: PresetItemOutcome, report: Pick<PresetApplyRe
     case 'swapped':
       return t('presets.reason.swapped', { other: item.compatWith ?? '?' })
     case 'bundled':
-      // Kommt schon mit dem TRS Client (eingebaute Optimierungen) – kein eigener Download.
+      // Kommt schon mit dem Zensai Client (eingebaute Optimierungen) – kein eigener Download.
       return t('presets.reason.bundled')
   }
 }

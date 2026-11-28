@@ -11,6 +11,30 @@ const notApproved = ref(false)
 const copied = ref(false)
 const toRemove = ref<Account | null>(null)
 
+// Offline-Konto: nur ein Name, keine Anmeldung (3–16 Zeichen, Buchstaben/Zahlen/_).
+const offlineOpen = ref(false)
+const offlineName = ref('')
+const offlineBusy = ref(false)
+const offlineValid = computed(() => /^[A-Za-z0-9_]{3,16}$/.test(offlineName.value.trim()))
+
+function openOffline() {
+  offlineName.value = ''
+  offlineOpen.value = true
+}
+
+async function submitOffline() {
+  if (!offlineValid.value || offlineBusy.value) return
+  offlineBusy.value = true
+  try {
+    await accounts.addOffline(offlineName.value)
+    offlineOpen.value = false
+  } catch (e) {
+    error.value = errorMessage(e)
+  } finally {
+    offlineBusy.value = false
+  }
+}
+
 const route = useRoute()
 const router = useRouter()
 // Handy: Anmeldung per Code zuerst – der Rückruf an localhost klappt dort nicht zuverlässig.
@@ -97,8 +121,10 @@ async function confirmRemove() {
           <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" /></svg>
           {{ t('accounts.signInWithCode') }}
         </button>
+        <button class="btn btn-ghost w-full" data-testid="accounts-offline" @click="openOffline">{{ t('accounts.offline.add') }}</button>
       </template>
       <template v-else>
+        <button class="btn btn-ghost" data-testid="accounts-offline" @click="openOffline">{{ t('accounts.offline.add') }}</button>
         <button v-if="!messeRestricted" class="btn btn-ghost" :disabled="!!login" @click="start('code')">{{ t('accounts.signInWithCode') }}</button>
         <button v-if="!messeRestricted" class="btn btn-primary" :disabled="!!login" @click="start('browser')">
           <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" /></svg>
@@ -116,8 +142,17 @@ async function confirmRemove() {
       <li v-for="a in accounts.items" :key="a.id" class="card flex items-center gap-3 p-3" :class="{ 'border-redstone-600/60': a.active }">
         <SkinHead :skin-url="a.skinUrl" :name="a.name" :size="40" />
         <div class="min-w-0 flex-1">
-          <p class="truncate font-medium">{{ a.name }}</p>
-          <p class="text-xs text-base-400">{{ a.active ? t('accounts.activeHint') : t('accounts.microsoftAccount') }}</p>
+          <p class="flex items-center gap-2 truncate font-medium">
+            {{ a.name }}
+            <span
+              v-if="a.accountType === 'offline'"
+              class="rounded-full bg-redstone-900 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-redstone-300 uppercase"
+              data-testid="offline-badge"
+            >{{ t('accounts.offline.badge') }}</span>
+          </p>
+          <p class="text-xs text-base-400">
+            {{ a.active ? t('accounts.activeHint') : a.accountType === 'offline' ? t('accounts.offline.hintShort') : t('accounts.microsoftAccount') }}
+          </p>
         </div>
         <button v-if="!a.active" class="btn btn-ghost" @click="run(() => accounts.setActive(a.id))">{{ t('accounts.use') }}</button>
         <span v-else class="rounded-full bg-redstone-900 px-2.5 py-1 text-xs font-medium text-redstone-300">{{ t('common.status.active') }}</span>
@@ -136,6 +171,7 @@ async function confirmRemove() {
       :text="t('accounts.empty.text')"
     >
       <button v-if="!messeRestricted" class="btn btn-primary" :disabled="!!login" @click="start(primaryMode)">{{ t('accounts.login.signInMicrosoft') }}</button>
+      <button class="btn btn-ghost" @click="openOffline">{{ t('accounts.offline.add') }}</button>
     </RedstoneEmpty>
 
     <!-- Handy: Browser-Anmeldung nur als Ausweg (der Rückruf an localhost klappt dort nicht immer). -->
@@ -174,6 +210,30 @@ async function confirmRemove() {
       </p>
       <template #actions>
         <button class="btn btn-ghost" @click="cancel">{{ t('common.actions.cancel') }}</button>
+      </template>
+    </BaseDialog>
+
+    <BaseDialog v-if="offlineOpen" :title="t('accounts.offline.title')" @close="offlineOpen = false">
+      <p class="text-sm text-base-200">{{ t('accounts.offline.text') }}</p>
+      <input
+        v-model="offlineName"
+        class="field mt-3 w-full font-mono"
+        maxlength="16"
+        spellcheck="false"
+        autocomplete="off"
+        :placeholder="t('accounts.offline.placeholder')"
+        :aria-label="t('accounts.offline.title')"
+        data-testid="offline-name"
+        @keydown.enter="submitOffline"
+      >
+      <p class="mt-1.5 text-xs" :class="offlineName && !offlineValid ? 'text-redstone-300' : 'text-base-400'">
+        {{ offlineName && !offlineValid ? t('accounts.offline.invalid') : t('accounts.offline.rule') }}
+      </p>
+      <template #actions>
+        <button class="btn btn-ghost" @click="offlineOpen = false">{{ t('common.actions.cancel') }}</button>
+        <button class="btn btn-primary" :disabled="!offlineValid || offlineBusy" data-testid="offline-submit" @click="submitOffline">
+          {{ t('accounts.offline.add') }}
+        </button>
       </template>
     </BaseDialog>
 

@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="fixed inset-0 grid place-items-center bg-base-950 text-base-100">
     <div class="text-center">
-      <h1 class="display text-3xl">TRS LAUNCHER</h1>
+      <h1 class="display text-3xl">Zensai LAUNCHER</h1>
       <p class="opacity-60">(hier übernimmt die App nach der Animation)</p>
     </div>
     <div class="stage" :class="{ gone }" @pointerdown="skip">
@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
   border: 1px solid rgb(255 255 255 / 0.1);
 }
 .bar button.on {
-  background: #e0281e;
+  background: #8a2be2;
   color: #fff;
 }
 .sep {

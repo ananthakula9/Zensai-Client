@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 // Kostenloser Server beim Partner CraftingHosting (API §43, docs/craftinghosting.md).
-// Der Launcher spricht nur mit der TRS API; Daten kommen gesäubert aus dem Kern.
+// Der Launcher spricht nur mit der Zensai API; Daten kommen gesäubert aus dem Kern.
 
 export const SERVER_STATES = ['installing', 'offline', 'starting', 'running', 'stopping', 'failed', 'suspended'] as const
 export const STOP_REASONS = ['host_stopped', 'host_timeout', 'session_limit', 'admin'] as const
@@ -20,7 +20,7 @@ export const POLL_SLOW_MS = 30_000
 const time = z.string().max(40).nullable()
 const count = z.number().int().min(0)
 
-/** Funktions-Schalter der TRS API: ein Bereich erscheint nur, wenn sein Schalter an ist. */
+/** Funktions-Schalter der Zensai API: ein Bereich erscheint nur, wenn sein Schalter an ist. */
 export const FEATURE_KEYS = [
   'files',
   'properties',
@@ -124,7 +124,7 @@ export const craftingInfoSchema = z.object({
   notice: noticeSchema,
   /** Wartung durch das TRS-Team: Anlegen, Starten und Beitreten sind aus. */
   maintenance: z.object({ active: z.boolean(), message: z.string().max(500).nullable() }).catch({ active: false, message: null }),
-  /** Laufzeit-Regeln der TRS API (`null` = aus bzw. alte API). */
+  /** Laufzeit-Regeln der Zensai API (`null` = aus bzw. alte API). */
   rules: z
     .object({ budgetHours: count, cooldownHours: count, idleResetDays: count, weeklyOfflineHours: count, warnMinutes: count })
     .nullish()
@@ -177,7 +177,7 @@ export const craftingServerSchema = z.object({
   setup: z.enum(['pending', 'restarting', 'done']).catch('done'),
   /** Vom TRS-Team gesperrt: Starten und Beitreten sind aus. */
   blocked: z.object({ reason: z.string().max(300), since: time }).nullish().catch(null),
-  /** Laufzeit-Kontingent (Regeln der TRS API); alte API: fehlt. */
+  /** Laufzeit-Kontingent (Regeln der Zensai API); alte API: fehlt. */
   quota: z
     .object({
       usedSeconds: count,

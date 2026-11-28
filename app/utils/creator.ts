@@ -17,7 +17,7 @@ export type Milestone = (typeof milestones)[number]
 
 /** Aktive Fans je Meilenstein (§35.1). */
 export const milestoneAt: Record<Milestone, number> = { bronze: 100, silver: 500, gold: 1000, diamond: 5000 }
-/** Rahmenfarbe des Fan-Symbols je Meilenstein (wie im TRS Client). */
+/** Rahmenfarbe des Fan-Symbols je Meilenstein (wie im Zensai Client). */
 export const milestoneColor: Record<Milestone, string> = { bronze: '#cd7f32', silver: '#c9d1dc', gold: '#ffcf4d', diamond: '#5ee6e6' }
 /** Follower, ab denen eine Stufe beantragt werden kann. */
 export const tierFollowers: Record<CreatorTier, number> = { starter: 0, partner: 1000, top: 10_000 }

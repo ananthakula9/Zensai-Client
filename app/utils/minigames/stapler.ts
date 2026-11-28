@@ -1,5 +1,5 @@
 // Redstone-Stapler: reine Spiellogik ohne Anzeige.
-// Nur Ganzzahlen und fester 60-Hz-Takt, damit der Server und der TRS Client (Java) jede Partie exakt nachrechnen können.
+// Nur Ganzzahlen und fester 60-Hz-Takt, damit der Server und der Zensai Client (Java) jede Partie exakt nachrechnen können.
 // Änderungen an den Regeln müssen in api/shared/minigames und core/minigames (Client) mit, sonst passen die Testpartien nicht mehr.
 
 export const WIDTH = 10

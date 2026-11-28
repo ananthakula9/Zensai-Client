@@ -4,7 +4,7 @@ import type { SharedPack } from '~/utils/packs'
 
 // „Modpack per Code“: Code (oder Link) eingeben, Pack prüfen lassen, ansehen
 // und installieren. Eigene Mod-Dateien im Pack (nicht von Modrinth) brauchen
-// ein Häkchen „ich vertraue …“. Wie bei Modrinth-Packs: mit oder ohne TRS Client.
+// ein Häkchen „ich vertraue …“. Wie bei Modrinth-Packs: mit oder ohne Zensai Client.
 const props = defineProps<{ initialCode: string }>()
 const emit = defineEmits<{ close: [] }>()
 

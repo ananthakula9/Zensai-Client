@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { TrsOffer } from '~/types'
 
-// „Mit TRS Client“ / „Ohne TRS Client“ als zwei Karten – im Installations-
+// „Mit Zensai Client“ / „Ohne Zensai Client“ als zwei Karten – im Installations-
 // und im Import-Dialog. Ohne Build ist „Mit“ ausgegraut (mit Begründung);
 // Überschneidungen mit anderen Mods stehen als Hinweis darunter.
 const props = defineProps<{

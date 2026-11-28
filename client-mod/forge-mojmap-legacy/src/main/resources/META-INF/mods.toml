@@ -6,11 +6,11 @@ issueTrackerURL = "https://github.com/theredstonee/TRS-Launcher/issues"
 [[mods]]
 modId = "trsclient"
 version = "${version}"
-displayName = "TRS Client"
+displayName = "Zensai Client"
 authors = "theredstonee"
 displayURL = "https://github.com/theredstonee/TRS-Launcher"
 description = '''
-In-Game-Client des TRS Launchers: HUD (FPS, CPS, Tastenanzeige, Ping, Rüstung, Effekte, Koordinaten …), Zoom, Fullbright, Fadenkreuz und ein eigenes Menü (Rechte Umschalttaste).
+In-Game-Client des Zensai Launchers: HUD (FPS, CPS, Tastenanzeige, Ping, Rüstung, Effekte, Koordinaten …), Zoom, Fullbright, Fadenkreuz und ein eigenes Menü (Rechte Umschalttaste).
 '''
 ${displayTest}
 

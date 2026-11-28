@@ -53,7 +53,7 @@ const READ_DELAY_MS = 400
 // eigene Meldungen. Aktualisiert sich über den Echtzeit-Kanal (`onEvent`);
 // REST nur zum Laden, beim Nachholen und als Rückfall.
 export const useChatStore = defineStore('chat', () => {
-  /** Eigene UUID (aktiver Account mit TRS). */
+  /** Eigene UUID (aktiver Account mit Zensai). */
   const me = ref<string | null>(null)
   const conversations = ref<Record<string, ChatConversation>>({})
   const listState = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
