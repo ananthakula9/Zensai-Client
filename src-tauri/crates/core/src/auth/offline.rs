@@ -56,7 +56,9 @@ fn md5(input: &[u8]) -> [u8; 16] {
     }
     message.extend_from_slice(&bit_len.to_le_bytes());
 
-    for chunk in message.chunks_exact(64) {
+    // Auffüllen oben macht die Länge zu einem Vielfachen von 64.
+    for start in (0..message.len()).step_by(64) {
+        let chunk = &message[start..start + 64];
         let mut m = [0u32; 16];
         for (i, word) in m.iter_mut().enumerate() {
             *word = u32::from_le_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
