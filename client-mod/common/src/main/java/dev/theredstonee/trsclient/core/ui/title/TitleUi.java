@@ -402,6 +402,9 @@ public final class TitleUi extends UiScreen {
 		// Maße: Schriftzug, Untertitel, vier Knopfzeilen – als Block senkrecht zentriert.
 		int big = compact ? 5 : (height >= 440 ? 9 : 8);
 		int small = compact ? 2 : 3;
+		// "ZENSAI" ist breiter als das alte Kürzel: in schmalen Fenstern kleiner zeichnen.
+		int logoMax = width - (compact ? 20 : 48);
+		while (big > 3 && PixelFont.width("ZENSAI") * big > logoMax) big--;
 		int logoH = PixelFont.HEIGHT * big;
 		int subH = PixelFont.HEIGHT * small;
 		int gapA = compact ? 6 : 10;
@@ -986,9 +989,9 @@ public final class TitleUi extends UiScreen {
 	 */
 	private void halloweenLogo(Canvas c, int width, int top, int big, int small, int logoH, int gapA, float time, boolean animated) {
 		float pulse = animated ? 0.7f + 0.3f * (float) (0.5 + 0.5 * Math.sin(time * Math.PI * 2 / 3.4)) : 0.85f;
-		int logoW = PixelFont.width("TRS") * big;
+		int logoW = PixelFont.width("ZENSAI") * big;
 		int x = (width - logoW) / 2;
-		HalloweenLook.silverWord(c, "TRS", x, top, big, 1f, pulse);
+		HalloweenLook.silverWord(c, "ZENSAI", x, top, big, 1f, pulse);
 		int subW = PixelFont.width("CLIENT") * small;
 		int sx = (width - subW) / 2;
 		int sy = top + logoH + gapA;
@@ -1033,11 +1036,11 @@ public final class TitleUi extends UiScreen {
 			halloweenLogo(c, width, top, big, small, logoH, gapA, time, animated);
 			return;
 		}
-		int logoW = PixelFont.width("TRS") * big;
+		int logoW = PixelFont.width("ZENSAI") * big;
 		int x = (width - logoW) / 2;
 		int y = top;
 		float pulse = animated ? 0.7f + 0.3f * (float) (0.5 + 0.5 * Math.sin(time * Math.PI * 2 / 3.4)) : 0.85f;
-		List<int[]> rects = PixelFont.rects("TRS");
+		List<int[]> rects = PixelFont.rects("ZENSAI");
 		// Leuchten: jede Pixelzeile zweimal vergrößert und sehr durchsichtig.
 		int glowNear = ColorMath.withAlpha(t.glow, Math.round(46 * pulse));
 		int glowFar = ColorMath.withAlpha(t.glow, Math.round(12 * pulse));

@@ -56,9 +56,9 @@ public final class ServerRulesNet {
 		ServerRules.init(modules.registry, modVersion, minecraft, "neoforge", new ServerRules.Platform() {
 			@Override
 			public void notice(String text) {
-				// Rotes [TRS] vor dem Text (Formatcodes im Klartext gehen in allen Versionen).
+				// Rotes [Zensai] vor dem Text (Formatcodes im Klartext gehen in allen Versionen).
 				String s = String.valueOf((char) 0xA7);
-				ChatLines.addMessage(Component.literal(s + "4[TRS] " + s + "r" + text));
+				ChatLines.addMessage(Component.literal(s + "4[Zensai] " + s + "r" + text));
 			}
 
 			@Override

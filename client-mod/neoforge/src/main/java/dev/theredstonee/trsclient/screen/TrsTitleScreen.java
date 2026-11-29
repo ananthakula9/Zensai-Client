@@ -30,7 +30,7 @@ public final class TrsTitleScreen extends TrsUiScreen {
 	}
 
 	private TrsTitleScreen(Host host) {
-		super("TRS Client", new TitleUi(host));
+		super("Zensai Client", new TitleUi(host));
 		host.screen = this;
 		this.title = (TitleUi) ui();
 	}
@@ -58,7 +58,7 @@ public final class TrsTitleScreen extends TrsUiScreen {
 	/** Ziele der Knöpfe. */
 	private static final class Host implements TitleHost {
 		private final String versionLine = "Minecraft " + TrsClient.modVersion("minecraft") + " · NeoForge "
-				+ TrsClient.modVersion("neoforge") + " · TRS Client " + TrsClient.modVersion(TrsClient.MOD_ID);
+				+ TrsClient.modVersion("neoforge") + " · Zensai Client " + TrsClient.modVersion(TrsClient.MOD_ID);
 		TrsTitleScreen screen;
 
 		@Override

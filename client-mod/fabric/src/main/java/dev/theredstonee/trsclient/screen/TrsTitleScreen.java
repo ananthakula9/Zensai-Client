@@ -29,7 +29,7 @@ public final class TrsTitleScreen extends TrsUiScreen {
 	}
 
 	private TrsTitleScreen(Host host) {
-		super("TRS Client", new TitleUi(host));
+		super("Zensai Client", new TitleUi(host));
 		host.screen = this;
 		this.title = (TitleUi) ui();
 	}
@@ -70,7 +70,7 @@ public final class TrsTitleScreen extends TrsUiScreen {
 					.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
 			String trsVersion = FabricLoader.getInstance().getModContainer(TrsClient.MOD_ID)
 					.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
-			versionLine = "Minecraft " + mcVersion + " · TRS Client " + trsVersion;
+			versionLine = "Minecraft " + mcVersion + " · Zensai Client " + trsVersion;
 		}
 
 		@Override
