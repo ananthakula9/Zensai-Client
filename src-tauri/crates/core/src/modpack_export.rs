@@ -700,7 +700,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let game = game_dir_with_files(dir.path());
         std::fs::create_dir_all(game.join("config/zensaiclient")).unwrap();
-        for f in ["mods/zensaiclient.jar", "mods/TRSClient.jar.disabled", "config/zensaiclient.json", "config/zensaiclient/clips.json",
+        for f in ["mods/zensaiclient.jar", "mods/ZensaiClient.jar.disabled", "config/zensaiclient.json", "config/zensaiclient/clips.json",
             "config/zensaiclient/hud.json", "config/my_accounts.json", "config/sodium.json"]
         {
             std::fs::write(game.join(f), b"x").unwrap();
@@ -709,7 +709,7 @@ mod tests {
         let names: Vec<String> = files.iter().map(|(p, _)| pack_path(p)).collect();
         assert!(names.contains(&"config/sodium.json".to_owned()));
         assert!(names.contains(&"mods/bekannt.jar".to_owned()));
-        for hidden in ["zensaiclient.jar", "TRSClient.jar.disabled", "config/zensaiclient.json", "config/zensaiclient/", "my_accounts.json"] {
+        for hidden in ["zensaiclient.jar", "ZensaiClient.jar.disabled", "config/zensaiclient.json", "config/zensaiclient/", "my_accounts.json"] {
             assert!(!names.iter().any(|n| n.contains(hidden)), "{hidden} darf nicht ins Pack: {names:?}");
         }
     }

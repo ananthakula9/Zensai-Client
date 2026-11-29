@@ -1009,7 +1009,7 @@ mod tests {
         assert_eq!(rewrite_path_text("nichts", &old, &new), None);
         if cfg!(windows) {
             assert_eq!(
-                rewrite_path_text(r"c:/users/a/appdata/roaming/trs-launcher/java/x.exe", &old, &new).as_deref(),
+                rewrite_path_text(r"c:/users/a/appdata/roaming/zensai-launcher/java/x.exe", &old, &new).as_deref(),
                 Some(r"D:\Spiele\Zensai/java/x.exe")
             );
         }

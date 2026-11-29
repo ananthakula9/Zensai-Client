@@ -33,15 +33,15 @@ const ALPHABET: &str = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 /// Eingabe → `Zensai-XXXX-XXXX` (Groß/klein egal, mit oder ohne `Zensai-`/Striche/Leerzeichen, O→0, I/L→1).
 pub fn normalize_code(input: &str) -> Option<String> {
     let mut s: String = input.trim().to_ascii_uppercase().chars().filter(|c| !matches!(c, ' ' | '-')).collect();
-    if s.len() == 11 && s.starts_with("Zensai") {
+    if s.len() == 11 && s.starts_with("TRS") {
         s.drain(..3);
     }
     let s: String = s.chars().map(|c| match c { 'O' => '0', 'I' | 'L' => '1', c => c }).collect();
-    (s.len() == 8 && s.chars().all(|c| ALPHABET.contains(c))).then(|| format!("Zensai-{}-{}", &s[..4], &s[4..]))
+    (s.len() == 8 && s.chars().all(|c| ALPHABET.contains(c))).then(|| format!("TRS-{}-{}", &s[..4], &s[4..]))
 }
 
 fn invalid_code() -> Error {
-    Error::validation(crate::msg!("packShare.invalidCode", "Das ist kein gültiger Modpack-Code (Form: Zensai-XXXX-XXXX)."))
+    Error::validation(crate::msg!("packShare.invalidCode", "Das ist kein gültiger Modpack-Code (Form: TRS-XXXX-XXXX)."))
 }
 
 fn id_arg(id: &str) -> Result<&str> {

@@ -1036,16 +1036,16 @@ mod tests {
 
     #[test]
     fn links_only_open_pack_codes() {
-        assert_eq!(pack_code_from_link("trs-launcher://pack/Zensai-7K2M-Q9XA").as_deref(), Some("Zensai-7K2M-Q9XA"));
-        assert_eq!(pack_code_from_link("Zensai-Launcher://pack/trs-7k2m-q9xa/").as_deref(), Some("Zensai-7K2M-Q9XA"));
+        assert_eq!(pack_code_from_link("trs-launcher://pack/TRS-7K2M-Q9XA").as_deref(), Some("TRS-7K2M-Q9XA"));
+        assert_eq!(pack_code_from_link("TRS-Launcher://pack/trs-7k2m-q9xa/").as_deref(), Some("TRS-7K2M-Q9XA"));
         for bad in [
             "trs-launcher://pack/",
-            "trs-launcher://pack/Zensai-7K2M-Q9XA/x",
-            "trs-launcher://pack/Zensai-7K2M-Q9XA?install=1",
-            "trs-launcher://evil/Zensai-7K2M-Q9XA",
-            "https://pack/Zensai-7K2M-Q9XA",
+            "trs-launcher://pack/TRS-7K2M-Q9XA/x",
+            "trs-launcher://pack/TRS-7K2M-Q9XA?install=1",
+            "trs-launcher://evil/TRS-7K2M-Q9XA",
+            "https://pack/TRS-7K2M-Q9XA",
             "trs-launcher://pack/..%2F..",
-            "trs-launcher:pack/Zensai-7K2M-Q9XA",
+            "trs-launcher:pack/TRS-7K2M-Q9XA",
         ] {
             assert_eq!(pack_code_from_link(bad), None, "{bad}");
         }
@@ -1129,7 +1129,7 @@ mod tests {
         });
         std::fs::write(link_path(&paths, "inst"), text.to_string()).unwrap();
         let link = read_link(&paths, "inst").await.unwrap();
-        assert_eq!(link.code, "Zensai-AB12-CD34");
+        assert_eq!(link.code, "TRS-AB12-CD34");
         assert_eq!(link.name, "Pack");
         assert_eq!(link.files.keys().collect::<Vec<_>>(), vec!["mods/a.jar"]);
 
@@ -1148,7 +1148,7 @@ mod tests {
     }
 
     const SHARE_TOKEN: &str = "0123456789abcdef0123456789abcdef";
-    const PACK_CODE: &str = "Zensai-7K2M-Q9XA";
+    const PACK_CODE: &str = "TRS-7K2M-Q9XA";
     const CHUNK: u64 = 8;
 
     fn sha256_of(bytes: &[u8]) -> String {

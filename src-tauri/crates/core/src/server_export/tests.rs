@@ -39,7 +39,7 @@ fn trs_client_and_known_mods_are_client_only() {
     assert!(sides::is_known_client(&["sodium".into()]));
     assert!(sides::is_known_client(&["xyz".into(), "AANobbMI".into()]));
     assert!(!sides::is_known_client(&["lithium".into(), "fabric-api".into()]));
-    assert!(sides::is_trs_client_file("TRSClient.jar"));
+    assert!(sides::is_trs_client_file("ZensaiClient.jar"));
     assert!(!sides::is_trs_client_file("zensaiclient.jar.disabled"));
 }
 
