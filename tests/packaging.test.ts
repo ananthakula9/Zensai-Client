@@ -48,7 +48,7 @@ describe('AUR-Paket', () => {
     expect(vars.pkgrel).toBe('2')
     expect(vars.sha256sums_x86_64).toEqual([sha])
     expect(vars.source_x86_64[0]).toBe(
-      'trs-launcher-9.8.7_amd64.deb::https://github.com/theredstonee/Zensai-Launcher/releases/download/v9.8.7/Zensai-Launcher_9.8.7_amd64.deb',
+      'trs-launcher-9.8.7_amd64.deb::https://github.com/theredstonee/TRS-Launcher/releases/download/v9.8.7/TRS-Launcher_9.8.7_amd64.deb',
     )
     expect(vars.depends).toContain('webkit2gtk-4.1')
     expect(vars.optdepends.some((d: string) => d.startsWith('xorg-xrandr:'))).toBe(true)

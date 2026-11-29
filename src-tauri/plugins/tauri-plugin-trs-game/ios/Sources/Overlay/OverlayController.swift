@@ -408,7 +408,7 @@ final class TouchOverlayController {
             switch s {
             case .keyboard: setKeyboard(!keyboardShown)
             case .menu: held.keyDown(TouchGlfw.keyEscape)
-            case .trsMenu: held.keyDown(TouchGlfw.keyF13)
+            case .zensaiMenu: held.keyDown(TouchGlfw.keyF13)
             case .emoteWheel: held.keyDown(TouchGlfw.keyF14)
             case .chat:
                 held.tapKey(TouchGlfw.keyT)
@@ -427,7 +427,7 @@ final class TouchOverlayController {
         switch b.action {
         case .key, .mouse: releaseAction(b)
         case .special(.menu): held.keyUp(TouchGlfw.keyEscape)
-        case .special(.trsMenu): held.keyUp(TouchGlfw.keyF13)
+        case .special(.zensaiMenu): held.keyUp(TouchGlfw.keyF13)
         case .special(.emoteWheel): held.keyUp(TouchGlfw.keyF14)
         default: break
         }

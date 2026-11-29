@@ -7096,7 +7096,7 @@
     "special": {
       "keyboard": "Teclado",
       "menu": "Menu de pausa",
-      "trsMenu": "Menu Zensai",
+      "zensaiMenu": "Menu Zensai",
       "emoteWheel": "Roda de emotes",
       "chat": "Chat",
       "hotbarSwipe": "Barra rápida (tocar/deslizar)",

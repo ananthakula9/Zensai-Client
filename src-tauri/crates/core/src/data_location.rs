@@ -342,6 +342,6 @@ mod tests {
     #[test]
     fn compares_paths_like_the_file_system() {
         assert!(same_path(Path::new("/a/b/"), Path::new("/a/b")));
-        assert_eq!(same_path(Path::new(r"C:\Data\Zensai"), Path::new("c:/data/trs")), cfg!(windows));
+        assert_eq!(same_path(Path::new(r"C:\Data\Zensai"), Path::new("c:/data/zensai")), cfg!(windows));
     }
 }

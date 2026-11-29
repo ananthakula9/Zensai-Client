@@ -265,7 +265,7 @@ class OverlayController(private val sink: InputSink, layout: Layout) {
             is Action.Fn -> when (a.special) {
                 Special.KEYBOARD -> setKeyboard(!keyboardShown)
                 Special.MENU -> held.keyDown(Glfw.KEY_ESCAPE)
-                Special.TRS_MENU -> pressFixed(Glfw.KEY_F13, now)
+                Special.ZENSAI_MENU -> pressFixed(Glfw.KEY_F13, now)
                 Special.EMOTE_WHEEL -> pressFixed(Glfw.KEY_F14, now)
                 Special.CHAT -> {
                     held.tapKey(Glfw.KEY_T)
@@ -285,7 +285,7 @@ class OverlayController(private val sink: InputSink, layout: Layout) {
             is Action.Key, is Action.Mouse -> releaseAction(button)
             is Action.Fn -> when (a.special) {
                 Special.MENU -> held.keyUp(Glfw.KEY_ESCAPE)
-                Special.TRS_MENU -> releaseFixed(Glfw.KEY_F13, now)
+                Special.ZENSAI_MENU -> releaseFixed(Glfw.KEY_F13, now)
                 Special.EMOTE_WHEEL -> releaseFixed(Glfw.KEY_F14, now)
                 else -> {}
             }

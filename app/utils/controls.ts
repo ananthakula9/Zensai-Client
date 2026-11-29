@@ -25,7 +25,7 @@ const EPS = 1e-6
 // --- Schema -----------------------------------------------------------------------
 
 export const profiles = ['pvp', 'build', 'redstone', 'custom'] as const
-export const specials = ['keyboard', 'menu', 'trsMenu', 'emoteWheel', 'chat', 'hotbarSwipe', 'scrollUp', 'scrollDown'] as const
+export const specials = ['keyboard', 'menu', 'zensaiMenu', 'emoteWheel', 'chat', 'hotbarSwipe', 'scrollUp', 'scrollDown'] as const
 export const joystickModes = ['wasd', 'camera'] as const
 export const showModes = ['game', 'menu', 'always'] as const
 export const iconNames = [
@@ -145,7 +145,7 @@ export const builtinHints: Record<BuiltinId, MessageKey> = {
 
 /** Ohne `show`: Menü, Tastatur, Chat und Zensai-Menü immer, der Rest nur im Spiel. */
 export function defaultShow(action: ControlAction): ShowMode {
-  if (action.type === 'special' && ['keyboard', 'menu', 'chat', 'trsMenu'].includes(action.special)) return 'always'
+  if (action.type === 'special' && ['keyboard', 'menu', 'chat', 'zensaiMenu'].includes(action.special)) return 'always'
   if (action.type === 'key' && action.key === KEY.ESCAPE) return 'always'
   return 'game'
 }
@@ -219,7 +219,7 @@ export const mouseButtonKeys: MessageKey[] = ['controls.mouse.left', 'controls.m
 const specialKeys: Record<Special, MessageKey> = {
   keyboard: 'controls.special.keyboard',
   menu: 'controls.special.menu',
-  trsMenu: 'controls.special.trsMenu',
+  zensaiMenu: 'controls.special.zensaiMenu',
   emoteWheel: 'controls.special.emoteWheel',
   chat: 'controls.special.chat',
   hotbarSwipe: 'controls.special.hotbarSwipe',

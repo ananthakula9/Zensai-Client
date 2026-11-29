@@ -35,7 +35,7 @@ const B = 'c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0'
 
 describe('Creator-Codes', () => {
   it('folgen dem Muster der API', () => {
-    expect(normalizeCreatorCode(' trs-pixel ')).toBe('Zensai-PIXEL')
+    expect(normalizeCreatorCode(' trs-pixel ')).toBe('TRS-PIXEL')
     expect(normalizeCreatorCode('PIXEL')).toBe('PIXEL')
     expect(normalizeCreatorCode('ABCD')).toBeNull()
     expect(normalizeCreatorCode('A'.repeat(21))).toBeNull()
@@ -186,7 +186,7 @@ describe('Schemas', () => {
     expect(me.helperInvites).toEqual([])
     const self = creatorSelfSchema.parse({
       uuid: A, name: 'Pixelmaus', tier: 'partner', state: 'active', reason: null, since: null, channels: [],
-      codes: [{ code: 'Zensai-PIXEL', kind: 'main', uses: 3, maxUses: null, expiresAt: null, active: true, createdAt: null }],
+      codes: [{ code: 'TRS-PIXEL', kind: 'main', uses: 3, maxUses: null, expiresAt: null, active: true, createdAt: null }],
       limits: { extraCodes: 5, maxUsesPerCode: 1000, symbolFrames: 8, fanCape: 'standard' },
       stats: { activeFans: 1, redemptions: 1, fanCapeHolders: 0, newPlayers: 0, packInstalls: 0, daily: [] },
       milestone: null, nextMilestone: { name: 'bronze', at: 100 },

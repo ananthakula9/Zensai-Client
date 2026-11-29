@@ -4,8 +4,8 @@ import { normalizePackCode, packVersionLine, sharePackOutcomeSchema, sharedPackS
 
 const pack = {
   id: 'Qm9vLWJhei1xdXV4LTEyMw',
-  code: 'Zensai-7K2M-Q9XA',
-  url: 'https://trs-launcher.theredstonee.de/p/Zensai-7K2M-Q9XA',
+  code: 'TRS-7K2M-Q9XA',
+  url: 'https://trs-launcher.theredstonee.de/p/TRS-7K2M-Q9XA',
   name: 'Redstone Pack',
   summary: null,
   packVersion: '1.0.0',
@@ -25,11 +25,11 @@ const pack = {
 
 describe('shared modpacks (utils)', () => {
   it('normalizes codes and pasted links like the core', () => {
-    expect(normalizePackCode('Zensai-AB12-CD34')).toBe('Zensai-AB12-CD34')
-    expect(normalizePackCode(' trs ab12 cd34 ')).toBe('Zensai-AB12-CD34')
-    expect(normalizePackCode('ab12cd34')).toBe('Zensai-AB12-CD34')
-    expect(normalizePackCode('Ab1O-CDl4')).toBe('Zensai-AB10-CD14')
-    expect(normalizePackCode('https://trs-launcher.theredstonee.de/p/Zensai-7K2M-Q9XA')).toBe('Zensai-7K2M-Q9XA')
+    expect(normalizePackCode('TRS-AB12-CD34')).toBe('TRS-AB12-CD34')
+    expect(normalizePackCode(' trs ab12 cd34 ')).toBe('TRS-AB12-CD34')
+    expect(normalizePackCode('ab12cd34')).toBe('TRS-AB12-CD34')
+    expect(normalizePackCode('Ab1O-CDl4')).toBe('TRS-AB10-CD14')
+    expect(normalizePackCode('https://trs-launcher.theredstonee.de/p/TRS-7K2M-Q9XA')).toBe('TRS-7K2M-Q9XA')
     expect(normalizePackCode('AB12CD3')).toBeNull()
     expect(normalizePackCode('AB12CD3U')).toBeNull()
     expect(normalizePackCode('https://evil.example/x')).toBeNull()

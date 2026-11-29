@@ -5,7 +5,7 @@ import { intlLocale, t } from './i18n'
 
 const uuid = z.string().regex(/^[0-9a-f]{32}$/)
 const packId = z.string().regex(/^[A-Za-z0-9_-]{22}$/)
-const code = z.string().regex(/^Zensai-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/)
+const code = z.string().regex(/^TRS-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/)
 const time = z.string().max(40).nullable()
 const count = z.number().int().min(0)
 const user = z.object({ uuid, name: z.string().max(32) })
@@ -109,7 +109,7 @@ export interface SharePackOptions {
 
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 
-/** Eingabe → `Zensai-XXXX-XXXX` (wie der Kern: Groß/klein egal, Striche/Leerzeichen, O→0, I/L→1) oder `null`. */
+/** Eingabe → `TRS-XXXX-XXXX` (wie der Kern: Groß/klein egal, Striche/Leerzeichen, O→0, I/L→1) oder `null`. */
 export function normalizePackCode(input: string): string | null {
   let s = input.trim().toUpperCase().replace(/[\s-]/g, '')
   // Ganzer Link eingefügt? Dann den Code dahinter nehmen.
@@ -118,7 +118,7 @@ export function normalizePackCode(input: string): string | null {
   if (s.length === 11 && s.startsWith('Zensai')) s = s.slice(3)
   s = s.replace(/O/g, '0').replace(/[IL]/g, '1')
   if (s.length !== 8 || [...s].some((c) => !ALPHABET.includes(c))) return null
-  return `Zensai-${s.slice(0, 4)}-${s.slice(4)}`
+  return `TRS-${s.slice(0, 4)}-${s.slice(4)}`
 }
 
 /** „läuft ab am 3. Okt.“ / „läuft nicht ab“. */

@@ -28,7 +28,7 @@
     { "id": "zoom", "icon": "zoom", "label": "Zoom", "x": 0.765, "y": 0.02, "w": 0.05, "h": 0.1, "opacity": 0.5, "shape": "rect", "action": { "type": "key", "key": 86 } },
     { "id": "perspective", "icon": "perspective", "label": "F5", "x": 0.82, "y": 0.02, "w": 0.05, "h": 0.1, "opacity": 0.5, "shape": "rect", "action": { "type": "key", "key": 294 } },
     { "id": "emotes", "icon": "emote", "label": "Emotes", "x": 0.875, "y": 0.02, "w": 0.05, "h": 0.1, "opacity": 0.5, "shape": "rect", "action": { "type": "special", "special": "emoteWheel" } },
-    { "id": "trs", "icon": "trs", "label": "Zensai", "x": 0.93, "y": 0.02, "w": 0.05, "h": 0.1, "opacity": 0.6, "shape": "rect", "action": { "type": "special", "special": "trsMenu" } }
+    { "id": "trs", "icon": "trs", "label": "Zensai", "x": 0.93, "y": 0.02, "w": 0.05, "h": 0.1, "opacity": 0.6, "shape": "rect", "action": { "type": "special", "special": "zensaiMenu" } }
   ],
   "gestures": { "tapAttack": false, "holdUse": false, "swipeHotbar": true, "cameraSensitivity": 0.8, "haptics": true }
 }

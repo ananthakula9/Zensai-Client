@@ -7096,7 +7096,7 @@
     "special": {
       "keyboard": "Toetsenbord",
       "menu": "Pauzemenu",
-      "trsMenu": "Zensai-menu",
+      "zensaiMenu": "Zensai-menu",
       "emoteWheel": "Emote-wiel",
       "chat": "Chat",
       "hotbarSwipe": "Hotbar (tikken/vegen)",

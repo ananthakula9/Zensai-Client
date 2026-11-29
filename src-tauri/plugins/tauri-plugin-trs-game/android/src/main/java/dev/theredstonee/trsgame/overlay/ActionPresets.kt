@@ -33,7 +33,7 @@ object ActionPresets {
         ActionPreset("chat", Action.Fn(Special.CHAT), "chat", null),
         ActionPreset("keyboard", Action.Fn(Special.KEYBOARD), "keyboard", null),
         ActionPreset("menu", Action.Fn(Special.MENU), "menu", null),
-        ActionPreset("trsMenu", Action.Fn(Special.TRS_MENU), "trs", null),
+        ActionPreset("zensaiMenu", Action.Fn(Special.ZENSAI_MENU), "trs", null),
         ActionPreset("emotes", Action.Fn(Special.EMOTE_WHEEL), "emote", null),
         ActionPreset("hotbar", Action.Fn(Special.HOTBAR_SWIPE), "hotbar", null),
         ActionPreset("prev", Action.Fn(Special.SCROLL_UP), "prev", null),

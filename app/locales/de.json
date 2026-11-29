@@ -7316,7 +7316,7 @@
     "special": {
       "keyboard": "Tastatur",
       "menu": "Pausenmenü",
-      "trsMenu": "Zensai-Menü",
+      "zensaiMenu": "Zensai-Menü",
       "emoteWheel": "Emote-Rad",
       "chat": "Chat",
       "hotbarSwipe": "Hotbar (tippen/wischen)",

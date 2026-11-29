@@ -696,10 +696,10 @@ mod tests {
         assert!(is_ours("c:\\data\\EVENT-ICONS\\halloween.ico,0", dir));
         assert!(!is_ours("C:\\Data\\event-icons-x\\a.ico,0", dir));
         assert!(!is_ours("", dir));
-        assert!(same_exe(Path::new("C:\\A\\trs-launcher.exe"), Path::new("c:/a/Zensai-launcher.exe"), false));
-        assert!(!same_exe(Path::new("C:\\B\\trs-launcher.exe"), Path::new("C:\\A\\trs-launcher.exe"), false));
-        assert!(same_exe(Path::new("C:\\B\\trs-launcher.exe"), Path::new("C:\\A\\trs-launcher.exe"), true), "Debug: Dateiname");
-        assert!(!same_exe(Path::new("C:\\B\\other.exe"), Path::new("C:\\A\\trs-launcher.exe"), true));
+        assert!(same_exe(Path::new("C:\\A\\Zensai-launcher.exe"), Path::new("c:/a/Zensai-launcher.exe"), false));
+        assert!(!same_exe(Path::new("C:\\B\\Zensai-launcher.exe"), Path::new("C:\\A\\Zensai-launcher.exe"), false));
+        assert!(same_exe(Path::new("C:\\B\\Zensai-launcher.exe"), Path::new("C:\\A\\Zensai-launcher.exe"), true), "Debug: Dateiname");
+        assert!(!same_exe(Path::new("C:\\B\\other.exe"), Path::new("C:\\A\\Zensai-launcher.exe"), true));
     }
 
     #[test]
@@ -755,7 +755,7 @@ mod tests {
     #[test]
     fn real_shortcut_keeps_target_and_arguments() {
         let dir = tempfile::tempdir().unwrap();
-        let exe = dir.path().join("trs-launcher.exe");
+        let exe = dir.path().join("Zensai-launcher.exe");
         std::fs::write(&exe, b"MZ").unwrap();
         let link = dir.path().join("Zensai Launcher.lnk");
         let stranger = dir.path().join("Fremd.lnk");

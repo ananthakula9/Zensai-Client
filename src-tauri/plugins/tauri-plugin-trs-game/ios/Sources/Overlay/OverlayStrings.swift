@@ -49,7 +49,7 @@ enum OverlayStrings {
         "preset.chat": ["Chat", "Chat", "Chat", "Chat", "Czat", "Chat", "Sohbet", "Chat"],
         "preset.keyboard": ["Keyboard", "Tastatur", "Teclado", "Clavier", "Klawiatura", "Teclado", "Klavye", "Toetsenbord"],
         "preset.menu": ["Pause menu", "Pausenmenü", "Menú de pausa", "Menu pause", "Menu pauzy", "Menu de pausa", "Duraklatma menüsü", "Pauzemenu"],
-        "preset.trsMenu": ["TRS menu", "TRS-Menü", "Menú TRS", "Menu TRS", "Menu TRS", "Menu TRS", "TRS menüsü", "TRS-menu"],
+        "preset.zensaiMenu": ["Zensai menu", "Zensai-Menü", "Menú Zensai", "Menu Zensai", "Zensai-menu", "Menu Zensai", "Zensai menüsü", "Zensai-menu"],
         "preset.emotes": ["Emote wheel", "Emote-Rad", "Rueda de emotes", "Roue d’emotes", "Koło emotek", "Roda de emotes", "Emote çarkı", "Emote-wiel"],
         "preset.hotbar": ["Hotbar", "Hotbar", "Barra rápida", "Barre d’action", "Pasek szybkiego dostępu", "Barra rápida", "Hızlı erişim çubuğu", "Hotbar"],
         "preset.prev": ["Previous slot", "Platz zurück", "Casilla anterior", "Emplacement précédent", "Poprzedni slot", "Espaço anterior", "Önceki yuva", "Vorig vak"],

@@ -23,7 +23,7 @@ enum class Show { GAME, MENU, ALWAYS }
 enum class Special(val json: String) {
     KEYBOARD("keyboard"),
     MENU("menu"),
-    TRS_MENU("trsMenu"),
+    ZENSAI_MENU("zensaiMenu"),
     EMOTE_WHEEL("emoteWheel"),
     CHAT("chat"),
     HOTBAR_SWIPE("hotbarSwipe"),
@@ -77,7 +77,7 @@ data class Button(
 
     companion object {
         fun defaultShow(action: Action): Show = when {
-            action is Action.Fn && action.special in setOf(Special.KEYBOARD, Special.MENU, Special.CHAT, Special.TRS_MENU) -> Show.ALWAYS
+            action is Action.Fn && action.special in setOf(Special.KEYBOARD, Special.MENU, Special.CHAT, Special.ZENSAI_MENU) -> Show.ALWAYS
             action is Action.Key && action.key == Glfw.KEY_ESCAPE -> Show.ALWAYS
             else -> Show.GAME
         }

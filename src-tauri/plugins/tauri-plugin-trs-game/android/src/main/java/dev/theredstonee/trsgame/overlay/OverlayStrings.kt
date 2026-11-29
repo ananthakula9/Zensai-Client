@@ -50,7 +50,7 @@ object OverlayStrings {
         "preset.chat" to listOf("Chat", "Chat", "Chat", "Chat", "Czat", "Chat", "Sohbet", "Chat"),
         "preset.keyboard" to listOf("Keyboard", "Tastatur", "Teclado", "Clavier", "Klawiatura", "Teclado", "Klavye", "Toetsenbord"),
         "preset.menu" to listOf("Pause menu", "Pausenmenü", "Menú de pausa", "Menu pause", "Menu pauzy", "Menu de pausa", "Duraklatma menüsü", "Pauzemenu"),
-        "preset.trsMenu" to listOf("TRS menu", "TRS-Menü", "Menú TRS", "Menu TRS", "Menu TRS", "Menu TRS", "TRS menüsü", "TRS-menu"),
+        "preset.zensaiMenu" to listOf("Zensai menu", "Zensai-Menü", "Menú Zensai", "Menu Zensai", "Zensai-menu", "Menu Zensai", "Zensai menüsü", "Zensai-menu"),
         "preset.emotes" to listOf("Emote wheel", "Emote-Rad", "Rueda de emotes", "Roue d’emotes", "Koło emotek", "Roda de emotes", "Emote çarkı", "Emote-wiel"),
         "preset.hotbar" to listOf("Hotbar", "Hotbar", "Barra rápida", "Barre d’action", "Pasek szybkiego dostępu", "Barra rápida", "Hızlı erişim çubuğu", "Hotbar"),
         "preset.prev" to listOf("Previous slot", "Platz zurück", "Casilla anterior", "Emplacement précédent", "Poprzedni slot", "Espaço anterior", "Önceki yuva", "Vorig vak"),

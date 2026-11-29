@@ -225,7 +225,7 @@ enum TouchActionPresets {
         TouchActionPreset(key: "chat", action: .special(.chat), icon: "chat", label: nil),
         TouchActionPreset(key: "keyboard", action: .special(.keyboard), icon: "keyboard", label: nil),
         TouchActionPreset(key: "menu", action: .special(.menu), icon: "menu", label: nil),
-        TouchActionPreset(key: "trsMenu", action: .special(.trsMenu), icon: "trs", label: nil),
+        TouchActionPreset(key: "zensaiMenu", action: .special(.zensaiMenu), icon: "trs", label: nil),
         TouchActionPreset(key: "emotes", action: .special(.emoteWheel), icon: "emote", label: nil),
         TouchActionPreset(key: "hotbar", action: .special(.hotbarSwipe), icon: "hotbar", label: nil),
         TouchActionPreset(key: "prev", action: .special(.scrollUp), icon: "prev", label: nil),

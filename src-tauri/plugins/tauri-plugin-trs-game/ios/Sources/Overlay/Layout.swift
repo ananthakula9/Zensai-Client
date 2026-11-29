@@ -64,7 +64,7 @@ enum TouchShape: String, Codable { case round, rect }
 enum TouchShow: String, Codable { case game, menu, always }
 
 enum TouchSpecial: String, Codable, CaseIterable {
-    case keyboard, menu, trsMenu, emoteWheel, chat, hotbarSwipe, scrollUp, scrollDown
+    case keyboard, menu, zensaiMenu, emoteWheel, chat, hotbarSwipe, scrollUp, scrollDown
 }
 
 enum TouchAction: Equatable, Codable {
@@ -192,7 +192,7 @@ struct TouchButton: Equatable, Codable {
     /// Ohne `show`: Menü, Tastatur, Chat, TRS-Menü (und Esc) immer, sonst nur im Spiel.
     static func defaultShow(_ action: TouchAction) -> TouchShow {
         switch action {
-        case .special(.keyboard), .special(.menu), .special(.chat), .special(.trsMenu): return .always
+        case .special(.keyboard), .special(.menu), .special(.chat), .special(.zensaiMenu): return .always
         case let .key(key, _) where key == TouchGlfw.keyEscape: return .always
         default: return .game
         }

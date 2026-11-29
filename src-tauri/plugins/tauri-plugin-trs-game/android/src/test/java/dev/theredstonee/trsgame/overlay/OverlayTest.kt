@@ -138,7 +138,7 @@ class LayoutTest {
     @Test
     fun trsKeysStayDownLongEnoughForTheModsTick() {
         val layout = Layout.parse(
-            """{"version":1,"id":"x","name":"X","profile":"custom","buttons":[{"id":"t","icon":"trs","x":0,"y":0,"w":0.1,"h":0.1,"action":{"type":"special","special":"trsMenu"}}],
+            """{"version":1,"id":"x","name":"X","profile":"custom","buttons":[{"id":"t","icon":"trs","x":0,"y":0,"w":0.1,"h":0.1,"action":{"type":"special","special":"zensaiMenu"}}],
                "gestures":{"tapAttack":true,"holdUse":false,"swipeHotbar":false,"cameraSensitivity":1}}""",
         )
         val sink = FakeSink()
