@@ -87,7 +87,7 @@ function install() {
           v-model="input"
           class="field display flex-1 tracking-wider uppercase"
           maxlength="120"
-          placeholder="Zensai-XXXX-XXXX"
+          placeholder="TRS-XXXX-XXXX"
           spellcheck="false"
           autocomplete="off"
           :aria-label="t('packs.code.label')"

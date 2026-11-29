@@ -113,9 +113,9 @@ const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 export function normalizePackCode(input: string): string | null {
   let s = input.trim().toUpperCase().replace(/[\s-]/g, '')
   // Ganzer Link eingefügt? Dann den Code dahinter nehmen.
-  const fromLink = /\/P\/(Zensai[0-9A-Z]{8})$/.exec(s)
+  const fromLink = /\/P\/(TRS[0-9A-Z]{8})$/.exec(s)
   if (fromLink) s = fromLink[1]!
-  if (s.length === 11 && s.startsWith('Zensai')) s = s.slice(3)
+  if (s.length === 11 && s.startsWith('TRS')) s = s.slice(3)
   s = s.replace(/O/g, '0').replace(/[IL]/g, '1')
   if (s.length !== 8 || [...s].some((c) => !ALPHABET.includes(c))) return null
   return `TRS-${s.slice(0, 4)}-${s.slice(4)}`

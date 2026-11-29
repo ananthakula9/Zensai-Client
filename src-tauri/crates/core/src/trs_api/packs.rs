@@ -619,19 +619,19 @@ mod tests {
 
     #[test]
     fn codes_are_normalized() {
-        assert_eq!(normalize_code("Zensai-AB12-CD34").as_deref(), Some("Zensai-AB12-CD34"));
-        assert_eq!(normalize_code(" trs ab12 cd34 ").as_deref(), Some("Zensai-AB12-CD34"));
-        assert_eq!(normalize_code("ab12cd34").as_deref(), Some("Zensai-AB12-CD34"));
+        assert_eq!(normalize_code("TRS-AB12-CD34").as_deref(), Some("TRS-AB12-CD34"));
+        assert_eq!(normalize_code(" trs ab12 cd34 ").as_deref(), Some("TRS-AB12-CD34"));
+        assert_eq!(normalize_code("ab12cd34").as_deref(), Some("TRS-AB12-CD34"));
         assert_eq!(normalize_code("Ab1O-CDl4").as_deref(), Some("Zensai-AB10-CD14"));
         assert_eq!(normalize_code("AB12CD3"), None);
         assert_eq!(normalize_code("AB12CD3U"), None);
         assert_eq!(normalize_code("../../etc"), None);
-        assert_eq!(normalize_code("Zensai-ÄB12-CD34"), None);
+        assert_eq!(normalize_code("TRS-ÄB12-CD34"), None);
     }
 
     fn raw(over: serde_json::Value) -> ApiPack {
         let mut v = json!({
-            "id": "Qm9vLWJhei1xdXV4LTEyMw", "code": "Zensai-7K2M-Q9XA", "url": "https://trs-launcher.theredstonee.de/p/Zensai-7K2M-Q9XA",
+            "id": "Qm9vLWJhei1xdXV4LTEyMw", "code": "TRS-7K2M-Q9XA", "url": "https://trs-launcher.theredstonee.de/p/TRS-7K2M-Q9XA",
             "name": "Redstone\u{0007} Pack", "summary": "Tech", "packVersion": "1.0.0", "revision": 2, "mcVersion": "1.21.1",
             "loader": { "kind": "fabric", "version": "0.16.9" }, "modrinthFiles": 3, "ownJars": 1, "otherFiles": 4, "bytes": 1000,
             "sha256": "A".repeat(64), "owner": { "uuid": "0123456789abcdef0123456789abcdef", "name": "Alex" },
@@ -655,8 +655,8 @@ mod tests {
         assert_eq!((duration.as_deref(), installs, sent), (Some("forever"), 5, 2));
         assert_eq!(p.expires_at, None);
         // Fremde Links werden ersetzt, kaputte Felder verwerfen das Pack.
-        let (p, ..) = raw(json!({ "url": "https://evil.example/p/Zensai-7K2M-Q9XA" })).cleaned(&bases, own).unwrap();
-        assert_eq!(p.url, "https://trs-launcher.theredstonee.de/p/Zensai-7K2M-Q9XA");
+        let (p, ..) = raw(json!({ "url": "https://evil.example/p/TRS-7K2M-Q9XA" })).cleaned(&bases, own).unwrap();
+        assert_eq!(p.url, "https://trs-launcher.theredstonee.de/p/TRS-7K2M-Q9XA");
         assert!(raw(json!({ "id": "../x" })).cleaned(&bases, own).is_none());
         assert!(raw(json!({ "loader": { "kind": "evil" } })).cleaned(&bases, own).is_none());
         assert!(raw(json!({ "mcVersion": "1.21 && rm" })).cleaned(&bases, own).is_none());
@@ -672,14 +672,14 @@ mod tests {
         assert_eq!(removed, LiveEvent::PackRemoved { pack_id: "Qm9vLWJhei1xdXV4LTEyMw".into() });
         assert!(decode("pack_removed", r#"{"packId":"../x"}"#).is_none());
         let pack = json!({
-            "id": "Qm9vLWJhei1xdXV4LTEyMw", "code": "Zensai-7K2M-Q9XA", "name": "P", "revision": 2, "mcVersion": "1.21.1",
+            "id": "Qm9vLWJhei1xdXV4LTEyMw", "code": "TRS-7K2M-Q9XA", "name": "P", "revision": 2, "mcVersion": "1.21.1",
             "loader": { "kind": "fabric" }, "sha256": "a".repeat(64), "owner": { "uuid": "0123456789abcdef0123456789abcdef", "name": "Alex" }
         });
         let shared = decode("pack_shared", &json!({ "pack": pack, "from": { "uuid": "0123456789abcdef0123456789abcdef", "name": "Alex" } }).to_string()).unwrap();
         let out = serde_json::to_value(&shared).unwrap();
         assert_eq!(out["type"], "pack_shared");
-        assert_eq!(out["pack"]["code"], "Zensai-7K2M-Q9XA");
-        assert_eq!(out["pack"]["url"], "https://trs-launcher.theredstonee.de/p/Zensai-7K2M-Q9XA");
+        assert_eq!(out["pack"]["code"], "TRS-7K2M-Q9XA");
+        assert_eq!(out["pack"]["url"], "https://trs-launcher.theredstonee.de/p/TRS-7K2M-Q9XA");
         assert!(decode("pack_updated", r#"{"pack":{"id":"x"}}"#).is_none());
     }
 }

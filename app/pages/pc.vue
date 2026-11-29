@@ -283,7 +283,7 @@ function loaderLine(i: StatusInstance): string {
               v-model="packCodes[pc.id]"
               class="field display min-w-0 flex-1 tracking-wider uppercase"
               maxlength="120"
-              placeholder="Zensai-XXXX-XXXX"
+              placeholder="TRS-XXXX-XXXX"
               spellcheck="false"
               autocomplete="off"
               autocapitalize="characters"

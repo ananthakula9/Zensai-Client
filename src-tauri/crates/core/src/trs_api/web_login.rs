@@ -208,7 +208,7 @@ mod tests {
     fn link_is_parsed_strictly() {
         assert_eq!(TOKEN.len(), 43);
         assert_eq!(web_login_token_from_link(&format!("trs-launcher://web-login/{TOKEN}")).as_deref(), Some(TOKEN));
-        assert_eq!(web_login_token_from_link(&format!("Zensai-LAUNCHER://Web-Login/{TOKEN}/")).as_deref(), Some(TOKEN));
+        assert_eq!(web_login_token_from_link(&format!("TRS-LAUNCHER://Web-Login/{TOKEN}/")).as_deref(), Some(TOKEN));
         assert_eq!(web_login_token_from_link(&format!("  trs-launcher://web-login/{TOKEN}  ")).as_deref(), Some(TOKEN));
         for bad in [
             format!("trs-launcher://web-login/{TOKEN}?x=1"),

@@ -996,7 +996,7 @@ mod tests {
     fn pair_codes_accept_links_and_any_spelling() {
         assert_eq!(normalize_pair_code("k7q 2mx").as_deref(), Some("K7Q-2MX"));
         assert_eq!(normalize_pair_code("trs-launcher://remote-pair/K7Q2MX").as_deref(), Some("K7Q-2MX"));
-        assert_eq!(pair_code_from_link("Zensai-LAUNCHER://Remote-Pair/k7q2mx/").as_deref(), Some("K7Q-2MX"));
+        assert_eq!(pair_code_from_link("TRS-LAUNCHER://Remote-Pair/k7q2mx/").as_deref(), Some("K7Q-2MX"));
         for bad in ["K7Q2M", "K0Q2MX", "https://remote-pair/K7Q2MX", "trs-launcher://pack/K7Q2MX", "", &"x".repeat(100)] {
             assert!(normalize_pair_code(bad).is_none(), "{bad}");
         }
@@ -1011,7 +1011,7 @@ mod tests {
         assert_eq!(ok.instance_id.as_deref(), Some("fabric-1-21"));
         assert_eq!(ok.phone_name, "Pixel 9");
         let pack = verify_command(&c, &event(&c, &payload("install_pack_code", json!({ "code": "trs-7k2m-q9xa" }))), 2_000).unwrap();
-        assert_eq!(pack.code.as_deref(), Some("Zensai-7K2M-Q9XA"));
+        assert_eq!(pack.code.as_deref(), Some("TRS-7K2M-Q9XA"));
 
         // Falsche Signatur / anderes Geheimnis.
         let other = DeviceCred { id: c.id.clone(), secret: "t".repeat(43) };
