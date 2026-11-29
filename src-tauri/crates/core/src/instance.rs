@@ -445,18 +445,49 @@ impl InstanceStore {
 
 // --- Spiel-Optionen neuer Instanzen ---------------------------------------------------
 
-/// Standard-Werte der `options.txt` neuer Instanzen – als Paare `(Schlüssel, Wert)`.
+/// Leistungsstufe des PCs – bestimmt die Anfangswerte für Bildrate und VSync.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HardwareTier {
+    /// Schwacher PC (≤ 4 GB RAM oder ≤ 4 Kerne): VSync an, 60 FPS – kühl, ruhig, ruckelfrei.
+    Low,
+    /// Mittlerer PC (≤ 8 GB RAM oder ≤ 8 Kerne): kein VSync, Begrenzung 144.
+    Mid,
+    /// Starker PC: kein VSync, „Unbegrenzt“ (`maxFps:260`, gilt so seit Minecraft 1.7).
+    High,
+}
+
+/// Ordnet den PC anhand von Arbeitsspeicher (MB) und Kernen einer Stufe zu.
+/// Unbekannte Werte (`None`) zählen nicht als schwach.
+pub fn hardware_tier(total_memory_mb: Option<u32>, cores: Option<usize>) -> HardwareTier {
+    let low = total_memory_mb.is_some_and(|mb| mb <= 4 * 1024) || cores.is_some_and(|n| n <= 4);
+    if low {
+        return HardwareTier::Low;
+    }
+    let mid = total_memory_mb.is_some_and(|mb| mb <= 8 * 1024) || cores.is_some_and(|n| n <= 8);
+    if mid { HardwareTier::Mid } else { HardwareTier::High }
+}
+
+/// Startwerte für Bildrate und VSync dieser Stufe, als Paare `(Schlüssel, Wert)`.
+pub fn tuned_game_options(tier: HardwareTier) -> [(&'static str, &'static str); 2] {
+    match tier {
+        HardwareTier::Low => [("maxFps", "60"), ("enableVsync", "true")],
+        HardwareTier::Mid => [("maxFps", "144"), ("enableVsync", "false")],
+        HardwareTier::High => [("maxFps", "260"), ("enableVsync", "false")],
+    }
+}
+
+/// Standard-Werte der `options.txt` neuer Instanzen für DIESEN PC.
 ///
 /// Vanilla startet mit VSync an und „Max. Bildrate“ 120. Damit bleibt selbst ein
 /// starker PC bei rund 100 FPS hängen, während andere Clients (die das ab Werk
-/// aufheben) ein Vielfaches zeigen. Neue Zensai-Instanzen starten deshalb mit
-/// „Unbegrenzt“ (`maxFps:260`, gilt so seit Minecraft 1.7) und ohne VSync; alles
-/// andere bleibt Vanilla. Unbekannte Schlüssel ignorieren alte Versionen einfach.
-///
-/// Geschrieben wird nur, solange die Instanz noch KEINE `options.txt` hat – beim
-/// Anlegen und beim ersten Start (etwa nach einem Import ohne Optionen). Eine
-/// vorhandene Datei des Spielers bleibt immer unangetastet.
-pub const DEFAULT_GAME_OPTIONS: &[(&str, &str)] = &[("maxFps", "260"), ("enableVsync", "false")];
+/// aufheben) ein Vielfaches zeigen. Zensai wählt die Werte deshalb nach der
+/// Hardware: schwache PCs bleiben mit VSync bei 60 FPS (kein Hitzestau, keine
+/// Bildrisse), mittlere laufen ohne VSync bis 144, starke „Unbegrenzt“. Alles
+/// andere bleibt Vanilla; unbekannte Schlüssel ignorieren alte Versionen einfach.
+pub fn default_game_options() -> [(&'static str, &'static str); 2] {
+    let cores = std::thread::available_parallelism().ok().map(|n| n.get());
+    tuned_game_options(hardware_tier(crate::platform::total_memory_mb(), cores))
+}
 
 const OPTIONS_FILE: &str = "options.txt";
 
@@ -466,13 +497,13 @@ const OPTIONS_FILE: &str = "options.txt";
 /// Barrierefreiheits-Dialog beim ersten Start weg).
 fn default_options_text(data_version: Option<u32>) -> String {
     let mut text = data_version.map(|v| format!("version:{v}\n")).unwrap_or_default();
-    for (key, value) in DEFAULT_GAME_OPTIONS {
+    for (key, value) in default_game_options() {
         text.push_str(&format!("{key}:{value}\n"));
     }
     text
 }
 
-/// Legt die Standard-`options.txt` ([`DEFAULT_GAME_OPTIONS`]) im Spielordner an,
+/// Legt die Standard-`options.txt` ([`default_game_options`]) im Spielordner an,
 /// wenn es dort noch keine gibt. Stammt die vorhandene Datei unverändert von hier
 /// (beim Anlegen ohne bekannte Datenversion geschrieben) und ist die Datenversion
 /// jetzt bekannt, wird `version:` ergänzt. Liefert `true`, wenn geschrieben wurde.
@@ -739,24 +770,41 @@ mod tests {
         assert_eq!(old.channel(), UpdateChannel::Release);
     }
 
+    #[test]
+    fn fps_defaults_follow_the_hardware() {
+        // Schwach: 2 Kerne / 4 GB → VSync an, 60 FPS.
+        assert_eq!(hardware_tier(Some(4096), Some(2)), HardwareTier::Low);
+        assert_eq!(tuned_game_options(HardwareTier::Low), [("maxFps", "60"), ("enableVsync", "true")]);
+        // Mittel: 8 Kerne / 8 GB → kein VSync, 144.
+        assert_eq!(hardware_tier(Some(8192), Some(8)), HardwareTier::Mid);
+        assert_eq!(tuned_game_options(HardwareTier::Mid), [("maxFps", "144"), ("enableVsync", "false")]);
+        // Stark: 32 GB / 16 Kerne → unbegrenzt.
+        assert_eq!(hardware_tier(Some(32 * 1024), Some(16)), HardwareTier::High);
+        assert_eq!(tuned_game_options(HardwareTier::High), [("maxFps", "260"), ("enableVsync", "false")]);
+        // Unbekanntes zählt nicht als schwach.
+        assert_eq!(hardware_tier(None, None), HardwareTier::High);
+        assert_eq!(hardware_tier(Some(16 * 1024), Some(8)), HardwareTier::Mid);
+    }
+
     #[tokio::test]
-    async fn new_instances_get_unlimited_fps_without_vsync() {
+    async fn new_instances_get_device_tuned_fps_options() {
+        let expected = default_options_text(None);
         let dir = tempfile::tempdir().unwrap();
         let game = dir.path().join("minecraft");
         assert!(seed_game_options(&game, None).await.unwrap());
         let text = std::fs::read_to_string(game.join("options.txt")).unwrap();
-        assert_eq!(text, "maxFps:260\nenableVsync:false\n");
+        assert_eq!(text, expected);
         // Zweiter Aufruf ohne Datenversion: nichts zu tun.
         assert!(!seed_game_options(&game, None).await.unwrap());
         // Beim ersten Start mit bekanntem Jar: `version:` kommt dazu (sonst liefen alle Datafixer).
         assert!(seed_game_options(&game, Some(3955)).await.unwrap());
-        assert_eq!(std::fs::read_to_string(game.join("options.txt")).unwrap(), "version:3955\nmaxFps:260\nenableVsync:false\n");
+        assert_eq!(std::fs::read_to_string(game.join("options.txt")).unwrap(), format!("version:3955\n{expected}"));
         assert!(!seed_game_options(&game, Some(3955)).await.unwrap());
 
         // Erster Start einer Instanz ohne options.txt (z. B. Import): gleich mit Version.
         let other = dir.path().join("other");
         assert!(seed_game_options(&other, Some(4671)).await.unwrap());
-        assert!(std::fs::read_to_string(other.join("options.txt")).unwrap().starts_with("version:4671\nmaxFps:260\n"));
+        assert!(std::fs::read_to_string(other.join("options.txt")).unwrap().starts_with("version:4671\nmaxFps:"));
     }
 
     #[tokio::test]
@@ -768,7 +816,7 @@ mod tests {
         assert!(!seed_game_options(dir.path(), None).await.unwrap());
         assert_eq!(std::fs::read_to_string(dir.path().join("options.txt")).unwrap(), own);
         // Vom Spiel gespeicherte Fassung unserer Standards (anderer Inhalt) bleibt ebenso.
-        let saved = "version:3955\r\nmaxFps:260\r\nenableVsync:false\r\n";
+        let saved = "version:3955\r\nmaxFps:144\r\nenableVsync:false\r\n";
         std::fs::write(dir.path().join("options.txt"), saved).unwrap();
         assert!(!seed_game_options(dir.path(), Some(3955)).await.unwrap());
         assert_eq!(std::fs::read_to_string(dir.path().join("options.txt")).unwrap(), saved);

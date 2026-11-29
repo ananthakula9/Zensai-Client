@@ -17,7 +17,9 @@ Programme/Agenten, Takt, Treiber). Einzelne Unterschiede unter ~20 % sind deshal
 | + Mods des Presets „Max FPS“ | 780 | 39 |
 
 → Die ~100 FPS kamen von den Vanilla-Standards neuer Instanzen, nicht vom TRS Client. Behoben: neue Instanzen
-bekommen `maxFps:260` + `enableVsync:false`, der Leistungs-Check meldet eine Grenze unter „Unbegrenzt“.
+bekommen hardwaregerechte Werte – starke PCs `maxFps:260` + `enableVsync:false`, mittlere `maxFps:144` ohne VSync,
+schwache (≤ 4 GB RAM oder ≤ 4 Kerne) `maxFps:60` + `enableVsync:true`. Der Leistungs-Check meldet eine Grenze
+unter „Unbegrenzt“.
 
 ## 2. Realistische Szene (Dorf, fester Seed 20260925, Sichtweite 12, sonst Minecraft-Standards)
 

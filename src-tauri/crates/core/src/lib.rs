@@ -667,7 +667,7 @@ impl Launcher {
     /// dass es die Spielversion wirklich gibt.
     ///
     /// Neue Instanzen bekommen gleich die Standard-`options.txt`
-    /// ([`instance::DEFAULT_GAME_OPTIONS`]: unbegrenzte Bildrate, kein VSync).
+    /// ([`instance::default_game_options`]: Bildrate und VSync nach der Hardware des PCs).
     /// Import, Modpacks und Kopien bringen eigene Optionen mit – dort greift das
     /// erst beim ersten Start, und nur, wenn dann noch keine da ist.
     pub async fn create_instance(&self, new: NewInstance) -> Result<Instance> {
@@ -1023,7 +1023,7 @@ impl Launcher {
             tracing::warn!("Synchronisierung vor dem Start fehlgeschlagen: {e}");
         }
         // Noch keine options.txt (erster Start, auch nach Import/Modpack ohne Optionen):
-        // Standard mit unbegrenzter Bildrate und ohne VSync – nach dem Sync, damit
+        // Standard mit hardwaregerechter Bildrate und VSync – nach dem Sync, damit
         // eine gemeinsame options.txt des Spielers Vorrang hat.
         let data_version = instance::client_data_version(&self.paths.version_jar(&instance.game_version)).await;
         if let Err(e) = instance::seed_game_options(&game_dir, data_version).await {
