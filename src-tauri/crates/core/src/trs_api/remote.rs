@@ -1,9 +1,9 @@
 //! PC-Fernbedienung (Vertrag `api/API.md` §33): Das Handy steuert den Launcher auf dem PC – beide mit DEMSELBEN
-//! TRS-Konto.
+//! Zensai-Konto.
 //!
 //! - **Geräte:** Je Konto und Rolle (PC/Handy) meldet sich der Launcher einmal an und bekommt eine Geräte-ID und ein
-//!   Geheimnis. Das Geheimnis liegt verschlüsselt in `<daten>/trs-remote.json` (wie die TRS-Tokens) und geht nur als
-//!   `X-TRS-Device`-Kopfzeile an die API, nie ans Webview.
+//!   Geheimnis. Das Geheimnis liegt verschlüsselt in `<daten>/trs-remote.json` (wie die Zensai-Tokens) und geht nur als
+//!   `X-Zensai-Device`-Kopfzeile an die API, nie ans Webview.
 //! - **Befehle** kommen über den Echtzeit-Kanal als `remote_command`. Der Kern prüft die HMAC-Signatur (Schlüssel =
 //!   SHA-256 des eigenen Geheimnisses), Ziel-Gerät, Art und Argumente, bevor die Oberfläche überhaupt davon erfährt.
 //!   Ausgeführt wird erst nach dem `claim` beim Server (genau einmal, nur vor dem Ablauf) und nur, wenn die
@@ -23,12 +23,12 @@ use sha2::{Digest, Sha256};
 use tokio::sync::Mutex;
 
 use super::live::LiveEvent;
-use super::{Req, TrsApi, validate};
+use super::{Req, ZensaiApi, validate};
 use crate::auth::crypto;
 use crate::{Error, Launcher, Result, fsutil};
 
 /// Kopfzeile mit `<geräte-id>.<geheimnis>`.
-pub const DEVICE_HEADER: &str = "X-TRS-Device";
+pub const DEVICE_HEADER: &str = "X-Zensai-Device";
 /// Link im QR-Code: `trs-launcher://remote-pair/<code>`.
 pub const LINK_KIND: &str = "remote-pair";
 /// Zeichen der Kopplungs-Codes (wie der Server: ohne 0/O, 1/I/L und U).
@@ -467,7 +467,7 @@ pub struct RemoteCommand {
     pub command_type: String,
     /// Bei `launch_instance`/`stop_instance`.
     pub instance_id: Option<String>,
-    /// Bei `install_pack_code`: `TRS-XXXX-XXXX`.
+    /// Bei `install_pack_code`: `Zensai-XXXX-XXXX`.
     pub code: Option<String>,
 }
 
@@ -593,7 +593,7 @@ struct LiveData {
 }
 
 /// `remote_command_update`, `remote_status`, `remote_pairing` → gesäubert. `remote_command` läuft NICHT hierüber
-/// (braucht die Signaturprüfung mit dem eigenen Geheimnis, siehe [`TrsApi::remote_verify`]).
+/// (braucht die Signaturprüfung mit dem eigenen Geheimnis, siehe [`ZensaiApi::remote_verify`]).
 pub(crate) fn decode_live(event: &str, data: &str) -> Option<LiveEvent> {
     let d: LiveData = serde_json::from_str(data).ok()?;
     let id = |v: Option<String>| v.filter(|i| device_id(i));
@@ -623,7 +623,7 @@ pub(crate) fn decode_live(event: &str, data: &str) -> Option<LiveEvent> {
     })
 }
 
-impl TrsApi {
+impl ZensaiApi {
     /// `remote_command` aus dem Echtzeit-Kanal prüfen: nur Befehle an das eigene PC-Gerät dieses Kontos, mit
     /// gültiger Signatur, jeder nur einmal.
     pub(crate) async fn remote_verify(&self, account: &str, data: &str) -> Option<RemoteCommand> {
@@ -653,12 +653,12 @@ fn invalid_command() -> Error {
 
 /// Eigene Texte für die Fehler der Fernbedienung.
 fn remote_error(e: Error) -> Error {
-    let Error::TrsApi { kind, code, msg } = e else { return e };
+    let Error::ZensaiApi { kind, code, msg } = e else { return e };
     let msg = match code.as_str() {
         "remote_device_invalid" => crate::msg!("remote.deviceInvalid", "Dieses Gerät ist für die Fernbedienung nicht (mehr) angemeldet – bitte neu koppeln."),
         "remote_wrong_account" => crate::msg!(
             "remote.wrongAccount",
-            "Der PC ist mit einem anderen TRS-Konto angemeldet – nutze auf beiden Geräten dasselbe Konto."
+            "Der PC ist mit einem anderen Zensai-Konto angemeldet – nutze auf beiden Geräten dasselbe Konto."
         ),
         "remote_code_expired" => crate::msg!("remote.codeExpired", "Diesen Kopplungs-Code gibt es nicht (mehr) – lass am PC einen neuen anzeigen."),
         "invalid_code" => crate::msg!("remote.invalidCode", "Das ist kein gültiger Kopplungs-Code (Form: XXX-XXX)."),
@@ -671,7 +671,7 @@ fn remote_error(e: Error) -> Error {
         "invalid_args" => crate::msg!("remote.invalidCommand", "Dieser Befehl ist ungültig."),
         _ => msg,
     };
-    Error::TrsApi { kind, code, msg }
+    Error::ZensaiApi { kind, code, msg }
 }
 
 /// Name dieses Geräts für die Liste der gekoppelten Geräte.
@@ -794,7 +794,7 @@ impl Launcher {
             let cred = self.remote_device(&account, kind).await?;
             let request = req.clone().header(DEVICE_HEADER, cred.header());
             match self.trs.call_raw(self.accounts(), &account, &request).await {
-                Err(Error::TrsApi { code, .. }) if !retried && code == "remote_device_invalid" => {
+                Err(Error::ZensaiApi { code, .. }) if !retried && code == "remote_device_invalid" => {
                     self.trs.remote.remove(&account, kind).await;
                     retried = true;
                 }
@@ -922,7 +922,7 @@ impl Launcher {
         }
         let args = match command_type {
             "launch_instance" | "stop_instance" => json!({ "instanceId": instance.filter(|i| instance_id(i)).ok_or_else(invalid_command)? }),
-            "install_pack_code" => json!({ "code": super::packs::normalize_code(pack_code.unwrap_or_default()).ok_or_else(|| Error::validation(crate::msg!("packShare.invalidCode", "Das ist kein gültiger Modpack-Code (Form: TRS-XXXX-XXXX).")))? }),
+            "install_pack_code" => json!({ "code": super::packs::normalize_code(pack_code.unwrap_or_default()).ok_or_else(|| Error::validation(crate::msg!("packShare.invalidCode", "Das ist kein gültiger Modpack-Code (Form: Zensai-XXXX-XXXX).")))? }),
             "ping" => json!({}),
             _ => return Err(invalid_command()),
         };
@@ -996,7 +996,7 @@ mod tests {
     fn pair_codes_accept_links_and_any_spelling() {
         assert_eq!(normalize_pair_code("k7q 2mx").as_deref(), Some("K7Q-2MX"));
         assert_eq!(normalize_pair_code("trs-launcher://remote-pair/K7Q2MX").as_deref(), Some("K7Q-2MX"));
-        assert_eq!(pair_code_from_link("TRS-LAUNCHER://Remote-Pair/k7q2mx/").as_deref(), Some("K7Q-2MX"));
+        assert_eq!(pair_code_from_link("Zensai-LAUNCHER://Remote-Pair/k7q2mx/").as_deref(), Some("K7Q-2MX"));
         for bad in ["K7Q2M", "K0Q2MX", "https://remote-pair/K7Q2MX", "trs-launcher://pack/K7Q2MX", "", &"x".repeat(100)] {
             assert!(normalize_pair_code(bad).is_none(), "{bad}");
         }
@@ -1011,7 +1011,7 @@ mod tests {
         assert_eq!(ok.instance_id.as_deref(), Some("fabric-1-21"));
         assert_eq!(ok.phone_name, "Pixel 9");
         let pack = verify_command(&c, &event(&c, &payload("install_pack_code", json!({ "code": "trs-7k2m-q9xa" }))), 2_000).unwrap();
-        assert_eq!(pack.code.as_deref(), Some("TRS-7K2M-Q9XA"));
+        assert_eq!(pack.code.as_deref(), Some("Zensai-7K2M-Q9XA"));
 
         // Falsche Signatur / anderes Geheimnis.
         let other = DeviceCred { id: c.id.clone(), secret: "t".repeat(43) };

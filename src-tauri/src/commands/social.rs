@@ -400,7 +400,7 @@ pub fn social_notify_native(app: AppHandle, title: String, body: String) {
     }
 }
 
-/// Instanzen, deren Spiel gerade mit verbundenem TRS Client läuft (der zeigt
+/// Instanzen, deren Spiel gerade mit verbundenem Zensai Client läuft (der zeigt
 /// Sozial-Hinweise selbst – der Launcher schweigt dann). Änderungen: `trs-client-linked`.
 #[tauri::command]
 pub async fn social_game_clients(launcher: State<'_, LauncherState>) -> CommandResult<Vec<String>> {

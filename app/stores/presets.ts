@@ -5,7 +5,7 @@ import { backend } from '../utils/backend'
 import { isFpsTier, movePreset } from '../utils/presets'
 
 /**
- * Mod-Presets: die Liste (eigene + fertige TRS-Presets) und der zuletzt
+ * Mod-Presets: die Liste (eigene + fertige Zensai-Presets) und der zuletzt
  * gezeigte Installationsbericht. Gespeichert wird alles im Kern.
  */
 export const usePresetsStore = defineStore('presets', () => {

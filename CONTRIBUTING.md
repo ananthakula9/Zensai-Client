@@ -87,7 +87,7 @@ cargo test --workspace
 # TRS Client (build everything, or like the CI only single versions)
 cd client-mod
 ./gradlew build
-./gradlew -PtrsVersions=1.21.11 :common:test :fabric:1.21.11:compileJava
+./gradlew -PzensaiVersions=1.21.11 :common:test :fabric:1.21.11:compileJava
 
 # Website/API (branch website)
 cd api

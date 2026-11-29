@@ -138,7 +138,7 @@ pub(crate) async fn local_uses_intermediary(cache_dir: &Path, path: PathBuf) -> 
 }
 
 /// Mods ab 26.1 (Fabric/Quilt), die für ein verschleiertes Minecraft gebaut
-/// wurden: setzt [`super::Entry::old_build`]. Der TRS Client wird nie markiert.
+/// wurden: setzt [`super::Entry::old_build`]. Der Zensai Client wird nie markiert.
 pub(crate) async fn mark_old_builds(paths: &crate::paths::Paths, instance: &crate::instance::Instance, entries: &mut [super::Entry]) {
     use futures::StreamExt;
 

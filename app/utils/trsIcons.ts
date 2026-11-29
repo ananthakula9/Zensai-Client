@@ -1,7 +1,7 @@
 import { emptyGrid, hexToPx, type PixelGrid } from './iconEditor'
 
 /*
- * Fertige TRS-Symbole für den Symbol-Editor: eigene Pixel-Art (16 × 16, GPL-3.0 wie der Launcher),
+ * Fertige Zensai-Symbole für den Symbol-Editor: eigene Pixel-Art (16 × 16, GPL-3.0 wie der Launcher),
  * als Text gezeichnet – ein Zeichen je Pixel, `.` = durchsichtig. Farben siehe `TRS_ICON_COLORS`.
  */
 
@@ -662,9 +662,9 @@ export const TRS_ICONS = {
   ], 0),
 } satisfies Record<string, string[]>
 
-export type TrsIconId = keyof typeof TRS_ICONS
+export type ZensaiIconId = keyof typeof TRS_ICONS
 
-export const TRS_ICON_IDS = Object.keys(TRS_ICONS) as TrsIconId[]
+export const TRS_ICON_IDS = Object.keys(TRS_ICONS) as ZensaiIconId[]
 
 /** Text-Zeichnung → Raster (unbekannte Zeichen = durchsichtig). */
 export function trsIconGrid(id: string): PixelGrid | null {

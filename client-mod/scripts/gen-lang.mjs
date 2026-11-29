@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Erzeugt die Minecraft-Sprachdateien (Namen der Tastenbelegungen im Steuerungsmenü) aus den
-// Übersetzungen des TRS Clients: common/src/main/resources/assets/trsclient/i18n/<code>.json.
+// Übersetzungen des Zensai Clients: common/src/main/resources/assets/zensaiclient/i18n/<code>.json.
 //
 //   node client-mod/scripts/gen-lang.mjs
 //
@@ -12,9 +12,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const i18nDir = join(root, 'common/src/main/resources/assets/trsclient/i18n');
+const i18nDir = join(root, 'common/src/main/resources/assets/zensaiclient/i18n');
 
-/** Minecraft-Sprachcodes je TRS-Sprache (alle Varianten bekommen dieselbe Übersetzung). */
+/** Minecraft-Sprachcodes je Zensai-Sprache (alle Varianten bekommen dieselbe Übersetzung). */
 const LOCALES = {
   en: ['en_us', 'en_gb', 'en_ca', 'en_au', 'en_nz'],
   de: ['de_de', 'de_at', 'de_ch'],
@@ -28,30 +28,30 @@ const LOCALES = {
 
 /** Minecraft-Schlüssel ← i18n-Schlüssel. */
 const KEYS = [
-  ['key.categories.trsclient', 'key.trsclient.category'],
-  ['key.category.trsclient.main', 'key.trsclient.category'],
-  ['key.trsclient.menu', 'key.trsclient.menu'],
-  ['key.trsclient.zoom', 'key.trsclient.zoom'],
-  ['key.trsclient.fullbright', 'key.trsclient.fullbright'],
-  ['key.trsclient.gammaCycle', 'key.trsclient.gammaCycle'],
-  ['key.trsclient.autoRefill', 'key.trsclient.autoRefill'],
-  ['key.trsclient.freelook', 'key.trsclient.freelook'],
-  ['key.trsclient.hudProfile', 'key.trsclient.hudProfile'],
-  ['key.trsclient.emoteWheel', 'key.trsclient.emoteWheel'],
-  ['key.trsclient.redstoneOverlay', 'key.trsclient.redstoneOverlay'],
-  ['key.trsclient.saveClip', 'key.trsclient.saveClip'],
-  ['key.trsclient.toggleRecording', 'key.trsclient.toggleRecording'],
-  ['key.trsclient.wardrobe', 'key.trsclient.wardrobe'],
-  ['key.trsclient.worldMap', 'key.trsclient.worldMap'],
-  ['key.trsclient.social', 'key.trsclient.social'],
-  ['key.trsclient.quickReply', 'key.trsclient.quickReply'],
-  ['key.trsclient.panorama', 'key.trsclient.panorama'],
-  ['key.trsclient.notes', 'key.trsclient.notes'],
-  ['key.trsclient.cinematicAdd', 'key.trsclient.cinematicAdd'],
-  ['key.trsclient.cinematicPlay', 'key.trsclient.cinematicPlay'],
-  ['key.trsclient.cinematicRemove', 'key.trsclient.cinematicRemove'],
-  ['key.trsclient.cinematicClear', 'key.trsclient.cinematicClear'],
-  ['key.trsclient.cinematicFreecam', 'key.trsclient.cinematicFreecam'],
+  ['key.categories.zensaiclient', 'key.zensaiclient.category'],
+  ['key.category.zensaiclient.main', 'key.zensaiclient.category'],
+  ['key.zensaiclient.menu', 'key.zensaiclient.menu'],
+  ['key.zensaiclient.zoom', 'key.zensaiclient.zoom'],
+  ['key.zensaiclient.fullbright', 'key.zensaiclient.fullbright'],
+  ['key.zensaiclient.gammaCycle', 'key.zensaiclient.gammaCycle'],
+  ['key.zensaiclient.autoRefill', 'key.zensaiclient.autoRefill'],
+  ['key.zensaiclient.freelook', 'key.zensaiclient.freelook'],
+  ['key.zensaiclient.hudProfile', 'key.zensaiclient.hudProfile'],
+  ['key.zensaiclient.emoteWheel', 'key.zensaiclient.emoteWheel'],
+  ['key.zensaiclient.redstoneOverlay', 'key.zensaiclient.redstoneOverlay'],
+  ['key.zensaiclient.saveClip', 'key.zensaiclient.saveClip'],
+  ['key.zensaiclient.toggleRecording', 'key.zensaiclient.toggleRecording'],
+  ['key.zensaiclient.wardrobe', 'key.zensaiclient.wardrobe'],
+  ['key.zensaiclient.worldMap', 'key.zensaiclient.worldMap'],
+  ['key.zensaiclient.social', 'key.zensaiclient.social'],
+  ['key.zensaiclient.quickReply', 'key.zensaiclient.quickReply'],
+  ['key.zensaiclient.panorama', 'key.zensaiclient.panorama'],
+  ['key.zensaiclient.notes', 'key.zensaiclient.notes'],
+  ['key.zensaiclient.cinematicAdd', 'key.zensaiclient.cinematicAdd'],
+  ['key.zensaiclient.cinematicPlay', 'key.zensaiclient.cinematicPlay'],
+  ['key.zensaiclient.cinematicRemove', 'key.zensaiclient.cinematicRemove'],
+  ['key.zensaiclient.cinematicClear', 'key.zensaiclient.cinematicClear'],
+  ['key.zensaiclient.cinematicFreecam', 'key.zensaiclient.cinematicFreecam'],
 ];
 
 const load = (code) => JSON.parse(readFileSync(join(i18nDir, `${code}.json`), 'utf8'));
@@ -67,7 +67,7 @@ function entries(code) {
 }
 
 function langDir(project) {
-  const dir = join(root, project, 'src/main/resources/assets/trsclient/lang');
+  const dir = join(root, project, 'src/main/resources/assets/zensaiclient/lang');
   mkdirSync(dir, { recursive: true });
   // Alte Dateien weg (auch umbenannte Varianten), dann neu schreiben.
   for (const f of readdirSync(dir)) rmSync(join(dir, f));

@@ -40,7 +40,7 @@
             <!-- DEEP LINK PLUGIN. AUTO-GENERATED. DO NOT REMOVE. -->
         </activity>
 
-        <!-- Startsymbol der App: genau ein Alias ist aktiv (TrsMobilePlugin.setLauncherIcon schaltet um).
+        <!-- Startsymbol der App: genau ein Alias ist aktiv (ZensaiMobilePlugin.setLauncherIcon schaltet um).
              Ab Werk das normale Symbol; waehrend eines Events (z. B. Halloween) das Event-Symbol. -->
         <activity-alias
             android:name=".LauncherDefault"

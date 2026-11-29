@@ -1,6 +1,6 @@
-import type { TrsCape } from './trs'
+import type { ZensaiCape } from './trs'
 
-// Suche, Filter und Sortierung der TRS-Umhang-Galerie (Skins-Seite). Reine Logik,
+// Suche, Filter und Sortierung der Zensai-Umhang-Galerie (Skins-Seite). Reine Logik,
 // getestet in tests/cape-filter.test.ts. Nutzt nur Felder, die die API schon liefert.
 
 export const capeFilters = ['all', 'animated', 'owned', 'available', 'friends', 'own'] as const
@@ -10,7 +10,7 @@ export type CapeSort = (typeof capeSorts)[number]
 /** Woher ein Umhang kommt. */
 export type CapeOrigin = 'friend' | 'upload' | 'event' | 'reward' | 'code' | 'team' | 'free' | 'other'
 
-export function capeOrigin(cape: Pick<TrsCape, 'kind' | 'unlock' | 'shared'>): CapeOrigin {
+export function capeOrigin(cape: Pick<ZensaiCape, 'kind' | 'unlock' | 'shared'>): CapeOrigin {
   if (cape.shared) return 'friend'
   if (cape.kind === 'upload') return 'upload'
   switch (cape.unlock) {
@@ -32,7 +32,7 @@ export function capeOrigin(cape: Pick<TrsCape, 'kind' | 'unlock' | 'shared'>): C
 
 const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true })
 
-export function capeMatches(cape: TrsCape, filter: CapeFilter): boolean {
+export function capeMatches(cape: ZensaiCape, filter: CapeFilter): boolean {
   switch (filter) {
     case 'animated':
       return cape.frames > 1
@@ -50,10 +50,10 @@ export function capeMatches(cape: TrsCape, filter: CapeFilter): boolean {
 }
 
 /** Sucht im Namen (ohne Groß-/Kleinschreibung), filtert und sortiert; die Eingabe bleibt unverändert. */
-export function filterCapes(capes: readonly TrsCape[], query: string, filter: CapeFilter, sort: CapeSort): TrsCape[] {
+export function filterCapes(capes: readonly ZensaiCape[], query: string, filter: CapeFilter, sort: CapeSort): ZensaiCape[] {
   const q = query.trim().toLocaleLowerCase()
   const out = capes.filter((c) => capeMatches(c, filter) && (!q || c.name.toLocaleLowerCase().includes(q)))
-  const byName = (a: TrsCape, b: TrsCape) => collator.compare(a.name, b.name)
+  const byName = (a: ZensaiCape, b: ZensaiCape) => collator.compare(a.name, b.name)
   switch (sort) {
     case 'name':
       return out.sort(byName)

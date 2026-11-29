@@ -1,4 +1,4 @@
-//! TRS API: Umhänge, Freunde, Präsenz, Verwaltung. Alle Anfragen laufen im
+//! Zensai API: Umhänge, Freunde, Präsenz, Verwaltung. Alle Anfragen laufen im
 //! Kern; das Webview bekommt nur Daten (Texturen als Data-URL), nie den Token.
 
 use std::path::PathBuf;
@@ -15,7 +15,7 @@ use trs_core::trs_api::sync::SyncStatus;
 use trs_core::trs_api::types::{
     AdminCape, AdminStats, AdminUser, BlockedUser, CapeHolders, CapeItem, CapeOffers, CodeView, Friend,
     FriendRequestResult, FriendsView, Me, NewCodes, PlayerCape, RedeemResult, ReportReason, ReviewList,
-    SettingsPatch, TrsStatus, UserRef,
+    SettingsPatch, ZensaiStatus, UserRef,
 };
 
 use crate::LauncherState;
@@ -23,11 +23,11 @@ use crate::dialog_text::{self, DialogText};
 use crate::error::CommandResult;
 
 #[tauri::command]
-pub async fn trs_status(launcher: State<'_, LauncherState>) -> CommandResult<TrsStatus> {
+pub async fn trs_status(launcher: State<'_, LauncherState>) -> CommandResult<ZensaiStatus> {
     Ok(launcher.trs_status().await?)
 }
 
-/// Stand der TRS-Synchronisation (kleiner Hinweis auf der Skins-Seite).
+/// Stand der Zensai-Synchronisation (kleiner Hinweis auf der Skins-Seite).
 #[tauri::command]
 pub async fn trs_sync_status(launcher: State<'_, LauncherState>) -> CommandResult<SyncStatus> {
     Ok(launcher.trs_sync_status().await)
@@ -35,7 +35,7 @@ pub async fn trs_sync_status(launcher: State<'_, LauncherState>) -> CommandResul
 
 /// Einwilligung erteilen oder zurückziehen (dann keine Anfragen mehr).
 #[tauri::command]
-pub async fn trs_set_consent(launcher: State<'_, LauncherState>, accepted: bool) -> CommandResult<TrsStatus> {
+pub async fn trs_set_consent(launcher: State<'_, LauncherState>, accepted: bool) -> CommandResult<ZensaiStatus> {
     Ok(launcher.trs_set_consent(accepted).await?)
 }
 
@@ -100,9 +100,9 @@ pub async fn trs_update_me(launcher: State<'_, LauncherState>, patch: SettingsPa
     Ok(launcher.trs_update_me(patch).await?)
 }
 
-/// Löscht alle TRS-Daten des aktiven Accounts und schaltet die Dienste aus.
+/// Löscht alle Zensai-Daten des aktiven Accounts und schaltet die Dienste aus.
 #[tauri::command]
-pub async fn trs_delete_me(launcher: State<'_, LauncherState>) -> CommandResult<TrsStatus> {
+pub async fn trs_delete_me(launcher: State<'_, LauncherState>) -> CommandResult<ZensaiStatus> {
     Ok(launcher.trs_delete_me().await?)
 }
 
@@ -543,7 +543,7 @@ pub async fn trs_admin_unban(launcher: State<'_, LauncherState>, uuid: String) -
     Ok(launcher.trs_admin_unban(&uuid).await?)
 }
 
-// --- Anmeldung auf der Website per TRS Launcher (API §29) ------------------------------------------------
+// --- Anmeldung auf der Website per Zensai Launcher (API §29) ------------------------------------------------
 
 /// Konten, mit denen eine Website-Anmeldung bestätigt werden kann (aktives zuerst).
 #[tauri::command]

@@ -142,7 +142,7 @@ pub(crate) fn is_framework_class(class: &str) -> bool {
 const KNOWN_PACKAGES: &[(&str, &str)] = &[
     ("com.llamalad7.mixinextras", "mixinextras"),
     ("gg.essential", "essential"),
-    ("dev.theredstonee.trsclient", "trsclient"),
+    ("dev.theredstonee.zensaiclient", "zensaiclient"),
     ("me.jellysquid.mods.sodium", "sodium"),
     ("net.caffeinemc.mods.sodium", "sodium"),
     ("me.jellysquid.mods.lithium", "lithium"),
@@ -167,7 +167,7 @@ const KNOWN_PACKAGES: &[(&str, &str)] = &[
 const KNOWN_NAMES: &[(&str, &str)] = &[
     ("mixinextras", "MixinExtras"),
     ("essential", "Essential"),
-    ("trsclient", "TRS Client"),
+    ("zensaiclient", "Zensai Client"),
     ("sodium", "Sodium"),
     ("iris", "Iris"),
     ("optifine", "OptiFine"),

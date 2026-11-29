@@ -1,5 +1,5 @@
 //! Import aus anderen Launchern. Erkannte Installationen werden als neue
-//! TRS-Instanz angelegt; Welten, Mods, Einstellungen, Ressourcen-/Shaderpakete
+//! Zensai-Instanz angelegt; Welten, Mods, Einstellungen, Ressourcen-/Shaderpakete
 //! und die Serverliste werden kopiert. Fremde Daten werden nur gelesen, nie
 //! verändert; Zugangsdaten anderer Launcher werden nie gelesen oder kopiert.
 //!
@@ -29,7 +29,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::content::{self, ContentKind, Platform, Source};
 use crate::instance::{Instance, Loader, LoaderKind, NewInstance};
-use crate::trs_choice::{self, ModHint, TrsOffer};
+use crate::trs_choice::{self, ModHint, ZensaiOffer};
 use crate::{Error, Launcher, Result};
 
 pub use copy::ImportProgress;
@@ -71,7 +71,7 @@ pub enum ImportNote {
     /// Der Spielordner wird mit anderen Profilen geteilt: Welten, Pakete und
     /// Einstellungen aller dieser Profile kommen mit.
     SharedGameDir,
-    /// Den Modloader gibt es in TRS nicht (Legacy Fabric, Ornithe) → Fabric.
+    /// Den Modloader gibt es in Zensai nicht (Legacy Fabric, Ornithe) → Fabric.
     LoaderMapped,
     /// Einige Dateien fehlen im Ordner und werden von CurseForge nachgeladen.
     CurseForgeDownloads,
@@ -101,8 +101,8 @@ pub struct ImportCandidate {
     pub notes: Vec<ImportNote>,
     /// Version/Loader nur geschätzt – der Nutzer soll sie vor dem Import prüfen.
     pub version_guessed: bool,
-    /// „Mit oder ohne TRS Client“ für diese Instanz (siehe [`trs_choice`]).
-    pub trs_client: Option<TrsOffer>,
+    /// „Mit oder ohne Zensai Client“ für diese Instanz (siehe [`trs_choice`]).
+    pub trs_client: Option<ZensaiOffer>,
     #[serde(skip)]
     game_dir: PathBuf,
     /// Dateinamen und Projekt-IDs der Mods – für [`Self::trs_client`].
@@ -908,7 +908,7 @@ impl Launcher {
         Ok(found)
     }
 
-    /// Füllt „mit oder ohne TRS Client“ für jeden Kandidaten.
+    /// Füllt „mit oder ohne Zensai Client“ für jeden Kandidaten.
     pub(crate) async fn offer_trs_client(&self, candidates: &mut [ImportCandidate]) {
         let (_, catalog) = self.client_mod_catalog().await;
         let policy = self.settings().await.modpack_trs_client;
@@ -956,7 +956,7 @@ impl Launcher {
         on_progress: &ImportProgressFn,
     ) -> Result<ImportResult> {
         let source = serde_json::to_value(candidate.source).ok().and_then(|v| v.as_str().map(str::to_owned));
-        // Mit oder ohne TRS Client – für Version und Loader, wie sie jetzt feststehen.
+        // Mit oder ohne Zensai Client – für Version und Loader, wie sie jetzt feststehen.
         let offer = self.trs_client_offer(&candidate.loader, &candidate.game_version, &candidate.mod_hints).await;
         let instance = self
             .create_instance_with(

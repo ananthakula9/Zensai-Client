@@ -343,7 +343,7 @@ pub(crate) fn clean_redeem(v: &Value) -> Option<PartnerRedeem> {
 
 /// Fehlt `POST /v1/me/codes/redeem` (ältere API)? Dann gibt es nur die alten Wege.
 fn route_missing(e: &Error) -> bool {
-    matches!(e, Error::TrsApi { kind: "trs_api", code, .. } if code == "not_found" || code == "method_not_allowed")
+    matches!(e, Error::ZensaiApi { kind: "trs_api", code, .. } if code == "not_found" || code == "method_not_allowed")
 }
 
 // --- Echtzeit (§44.8) --------------------------------------------------------------------

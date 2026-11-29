@@ -1,13 +1,13 @@
 //! Präsenz-Zustand: welche Spiele laufen (mit welchem Account) und wofür der
 //! Launcher zuletzt was gemeldet hat.
 //!
-//! Launcher und TRS Client melden getrennt (`via`), die API führt beides
+//! Launcher und Zensai Client melden getrennt (`via`), die API führt beides
 //! zusammen (API.md §4.2):
 //! - Der Launcher sendet alle 60 s `online` für den aktiven Account –
 //!   **nur**, solange kein Spiel dieses Accounts läuft.
 //! - Solange ein vom Launcher gestartetes Spiel läuft, sendet er für dessen
 //!   Account `in-game` (Version/Loader, nie einen Server). Daran hängt das
-//!   Live-TRS-Abzeichen: Es erscheint nur, solange jemand mit TRS spielt.
+//!   Live-Zensai-Abzeichen: Es erscheint nur, solange jemand mit Zensai spielt.
 //! - Der Mod meldet zusätzlich `in-game` (mit Server nur bei `shareServer`),
 //!   solange man in einer Welt ist.
 //! - Nach dem Spielende meldet der Launcher sofort wieder `online` bzw. nimmt
@@ -104,7 +104,7 @@ impl PresenceState {
         self.notify.notify_one();
     }
 
-    /// Im laufenden Spiel wurde das Konto gewechselt (TRS Link): Die Spielangabe
+    /// Im laufenden Spiel wurde das Konto gewechselt (Zensai Link): Die Spielangabe
     /// bleibt, das alte Konto gilt für den Launcher als „Spiel beendet“.
     pub fn game_account_changed(&self, instance_id: &str, account: &str) {
         {

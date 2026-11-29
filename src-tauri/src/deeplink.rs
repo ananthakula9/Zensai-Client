@@ -204,7 +204,7 @@ mod tests {
     #[test]
     fn push_links_carry_only_known_routes() {
         assert_eq!(push_target_from_link("trs-launcher://notify/chat/c0123456789abcdef0123").as_deref(), Some("/chat/c0123456789abcdef0123"));
-        assert_eq!(push_target_from_link("TRS-LAUNCHER://notify/friends/requests/").as_deref(), Some("/friends/requests"));
+        assert_eq!(push_target_from_link("Zensai-LAUNCHER://notify/friends/requests/").as_deref(), Some("/friends/requests"));
         assert_eq!(push_target_from_link("trs-launcher://notify/issues/42?x=1").as_deref(), Some("/issues/42"));
         assert!(push_target_from_link("trs-launcher://notify/").is_none());
         assert!(push_target_from_link("trs-launcher://notify/../etc").is_none());
@@ -216,7 +216,7 @@ mod tests {
     #[test]
     fn modpack_links_open_only_valid_projects() {
         assert_eq!(modpack_from_link("trs-launcher://modpack/modrinth/AANobbMI").as_deref(), Some("modrinth/AANobbMI"));
-        assert_eq!(modpack_from_link("TRS-LAUNCHER://modpack/modrinth/fabulously-optimized/?x=1").as_deref(), Some("modrinth/fabulously-optimized"));
+        assert_eq!(modpack_from_link("Zensai-LAUNCHER://modpack/modrinth/fabulously-optimized/?x=1").as_deref(), Some("modrinth/fabulously-optimized"));
         assert_eq!(modpack_from_link("trs-launcher://modpack/curseforge/925200").as_deref(), Some("curseforge/925200"));
         assert!(modpack_from_link("trs-launcher://modpack/curseforge/abc").is_none());
         assert!(modpack_from_link("trs-launcher://modpack/curseforge/0123").is_none());

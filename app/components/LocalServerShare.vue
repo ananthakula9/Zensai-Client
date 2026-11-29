@@ -3,7 +3,7 @@ import type { LocalServer, ServerAddresses } from '~/utils/serverExport'
 
 // „Mit Freunden spielen“ für einen laufenden lokalen Server: Adressen (PC, Heimnetz,
 // Internet mit Portfreigabe-Hinweis und Erreichbarkeits-Test), Zensai Relay (ohne
-// Portfreigabe, nur eingeladene TRS-Freunde), öffentlicher e4mc-Link und „Freunde einladen“.
+// Portfreigabe, nur eingeladene Zensai-Freunde), öffentlicher e4mc-Link und „Freunde einladen“.
 const props = defineProps<{ server: LocalServer }>()
 
 const servers = useLocalServersStore()
@@ -57,7 +57,7 @@ async function copy(text: string) {
   }
 }
 
-/** Der TRS-Server pingt die öffentliche Adresse (wie bei Server-Karten im Chat). */
+/** Der Zensai-Server pingt die öffentliche Adresse (wie bei Server-Karten im Chat). */
 async function checkReach() {
   const address = addresses.value?.public
   if (!address || reach.value === 'checking') return

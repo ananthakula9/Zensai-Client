@@ -10,7 +10,7 @@ group = maven_group
 version = mod_version
 
 base {
-	archivesName = "trsclient-forge-${minecraft_version}"
+	archivesName = "zensaiclient-forge-${minecraft_version}"
 }
 
 java {
@@ -32,20 +32,20 @@ minecraft {
 	mcVersion = minecraft_version
 	// Mappings: RFG-Standard MCP stable_12, Forge 10.13.4.1614 ist fest in RFG hinterlegt.
 	username = 'Developer'
-	// Version als Konstante (dev.theredstonee.trsclient.Tags.VERSION) – FML 1.7.10 liest @Mod(version) direkt.
+	// Version als Konstante (dev.theredstonee.zensaiclient.Tags.VERSION) – FML 1.7.10 liest @Mod(version) direkt.
 	injectedTags.put('VERSION', project.version)
-	if (project.hasProperty('trsAutotest')) {
-		// ./gradlew runClient -PtrsAutotest → öffnet Menü + HUD-Editor, macht Screenshots, beendet das Spiel.
-		extraRunJvmArguments.add('-Dtrsclient.autotest=true')
+	if (project.hasProperty('zensaiAutotest')) {
+		// ./gradlew runClient -PzensaiAutotest → öffnet Menü + HUD-Editor, macht Screenshots, beendet das Spiel.
+		extraRunJvmArguments.add('-Dzensaiclient.autotest=true')
 	}
-	// -PtrsAutotestOnly=effects → nur ein Teil des Autotests
-	if (project.hasProperty('trsAutotestOnly')) {
-		extraRunJvmArguments.add("-Dtrsclient.autotest.only=${project.trsAutotestOnly}")
+	// -PzensaiAutotestOnly=effects → nur ein Teil des Autotests
+	if (project.hasProperty('zensaiAutotestOnly')) {
+		extraRunJvmArguments.add("-Dzensaiclient.autotest.only=${project.zensaiAutotestOnly}")
 	}
 }
 
 tasks.named('injectTags').configure {
-	outputClassName = 'dev.theredstonee.trsclient.Tags'
+	outputClassName = 'dev.theredstonee.zensaiclient.Tags'
 }
 
 // Eigenes Spielverzeichnis je Loader/Version: client-mod/run/forge-1.7.10 (git-ignoriert).
@@ -86,10 +86,10 @@ processResources {
 
 jar {
 	from(file('../LICENSE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(file('../../NOTICE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(file('../licenses/chat-heads-MPL-2.0.txt')) {
 		into 'META-INF'
@@ -100,7 +100,7 @@ jar {
 // Kopiert die reobfuskierte (SRG-Namen) Mod-JAR nach client-mod/dist/ und schreibt
 // builds-legacy-1.7.10.json mit den Angaben, die der Launcher zum Installieren braucht.
 def distDir = file('../dist')
-def launcherJarName = "trsclient-forge-${minecraft_version}.jar"
+def launcherJarName = "zensaiclient-forge-${minecraft_version}.jar"
 
 tasks.register('collectLauncherJars', Copy) {
 	group = 'build'

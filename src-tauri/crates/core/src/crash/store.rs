@@ -2,7 +2,7 @@
 //! Instanz einlesen, den passenden Crash-Report suchen, analysieren,
 //! speichern (`instances/<id>/crashes/<crash-id>.json`), im Verlauf
 //! vermerken und ans Frontend melden. Dazu die Behebungen, die nicht schon
-//! als eigene Befehle existieren (RAM, Java, TRS Client).
+//! als eigene Befehle existieren (RAM, Java, Zensai Client).
 
 use std::collections::BTreeSet;
 use std::io::Read;
@@ -366,7 +366,7 @@ impl Launcher {
         Ok(major)
     }
 
-    /// „TRS Client aktualisieren“: sofort im Update-Kanal nachsehen und die
+    /// „Zensai Client aktualisieren“: sofort im Update-Kanal nachsehen und die
     /// neueste Version in die Instanz legen. Liefert die installierte Version.
     pub async fn update_trs_client_now(&self, instance_id: &str) -> Result<Option<String>> {
         let instance = self.instances().get(instance_id).await?;
@@ -374,7 +374,7 @@ impl Launcher {
         let bundled = dir.as_deref().map(client_mod::load_manifest).unwrap_or_default();
         let bundled_version = Some(bundled.version.as_str()).filter(|v| !v.is_empty());
         if self.client_mod_updates.check_now(bundled_version).await == client_mod_update::CheckOutcome::Failed {
-            tracing::warn!("TRS-Client-Update-Kanal nicht erreichbar – nehme, was da ist.");
+            tracing::warn!("Zensai-Client-Update-Kanal nicht erreichbar – nehme, was da ist.");
         }
         let settings = self.settings().await;
         let trs_enabled = self.trs.enabled().await;

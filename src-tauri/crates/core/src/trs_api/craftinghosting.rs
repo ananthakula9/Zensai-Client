@@ -1,6 +1,6 @@
 //! Kostenloser Server beim Partner CraftingHosting (Vertrag: `docs/craftinghosting.md`, API.md §43).
 //!
-//! Der Launcher spricht nur mit der TRS API; der Partner-Schlüssel liegt dort. Je TRS-Konto
+//! Der Launcher spricht nur mit der Zensai API; der Partner-Schlüssel liegt dort. Je Zensai-Konto
 //! gibt es höchstens einen Server. Läuft eine Sitzung, schickt der Launcher alle 45 s einen
 //! Heartbeat ([`Launcher::run_craftinghosting_heartbeat`]) und beim Beenden `stop`.
 
@@ -203,7 +203,7 @@ pub(crate) fn error_params(code: &str, error: Option<&serde_json::Value>) -> Vec
 /// Fehlercodes, die anderswo etwas anderes heißen.
 fn ch_error(e: Error) -> Error {
     match e {
-        Error::TrsApi { kind: "trs_api", code, .. } if code == "invalid_name" => Error::TrsApi {
+        Error::ZensaiApi { kind: "trs_api", code, .. } if code == "invalid_name" => Error::ZensaiApi {
             kind: "trs_api",
             msg: crate::msg!("trsApi.server_name_invalid", "Dieser Servername geht nicht – bitte einen anderen wählen."),
             code,
@@ -213,7 +213,7 @@ fn ch_error(e: Error) -> Error {
 }
 
 fn is_code(e: &Error, codes: &[&str]) -> bool {
-    matches!(e, Error::TrsApi { code, .. } if codes.contains(&code.as_str()))
+    matches!(e, Error::ZensaiApi { code, .. } if codes.contains(&code.as_str()))
 }
 
 // --- Ansichten --------------------------------------------------------------------------
@@ -254,13 +254,13 @@ pub struct Info {
     pub limits: Limits,
     pub eula_url: String,
     pub full: bool,
-    /// Welche Bereiche der Launcher zeigt – schaltet die TRS API, ohne Launcher-Update.
+    /// Welche Bereiche der Launcher zeigt – schaltet die Zensai API, ohne Launcher-Update.
     pub features: Features,
     /// Hinweis oben im Hosting-Reiter (Markdown, nur bereinigt anzeigen) oder `None`.
     pub notice: Option<Notice>,
-    /// Wartung durch das TRS-Team: Anlegen, Starten und Beitreten sind dann aus.
+    /// Wartung durch das Zensai-Team: Anlegen, Starten und Beitreten sind dann aus.
     pub maintenance: Maintenance,
-    /// Laufzeit-Regeln der TRS API (§43.17), `None` = aus.
+    /// Laufzeit-Regeln der Zensai API (§43.17), `None` = aus.
     pub rules: Option<Rules>,
     /// Regel-Kacheln als fertige Texte der API (§43.18); das Frontend prüft den Aufbau.
     pub tiles: Option<serde_json::Value>,
@@ -396,9 +396,9 @@ pub struct Server {
     pub delete_at: Option<String>,
     /// Ersteinrichtung der API: `pending`, `restarting` (Server startet einmal neu) oder `done`.
     pub setup: String,
-    /// Vom TRS-Team gesperrt (Starten/Beitreten aus).
+    /// Vom Zensai-Team gesperrt (Starten/Beitreten aus).
     pub blocked: Option<Blocked>,
-    /// Laufzeit-Kontingent nach den Regeln der TRS API.
+    /// Laufzeit-Kontingent nach den Regeln der Zensai API.
     pub quota: Option<Quota>,
     /// Fertige Anzeige der API (§43.18); das Frontend prüft den Aufbau.
     pub display: Option<serde_json::Value>,

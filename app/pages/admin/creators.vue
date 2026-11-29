@@ -317,7 +317,7 @@ const stateClass = { active: 'bg-ok/15 text-ok', revoked: 'bg-base-800 text-base
         </label>
         <label class="block">
           <span class="label">{{ t('team.creators.roster.mainCodeOptional') }}</span>
-          <input :value="adding.mainCode" class="field font-mono uppercase" maxlength="20" placeholder="TRS-…" @input="adding.mainCode = cleanCodeInput(($event.target as HTMLInputElement).value)" />
+          <input :value="adding.mainCode" class="field font-mono uppercase" maxlength="20" placeholder="Zensai-…" @input="adding.mainCode = cleanCodeInput(($event.target as HTMLInputElement).value)" />
         </label>
         <div class="flex items-end">
           <button class="btn btn-primary w-full" :disabled="busy === 'add' || !adding.player.trim()">{{ t('team.creators.roster.add') }}</button>

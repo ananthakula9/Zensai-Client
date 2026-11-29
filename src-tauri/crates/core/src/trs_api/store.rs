@@ -1,4 +1,4 @@
-//! Einwilligung und TRS-Tokens je Minecraft-Account in `<daten>/trs-api.json`.
+//! Einwilligung und Zensai-Tokens je Minecraft-Account in `<daten>/trs-api.json`.
 //! Tokens liegen DPAPI-verschlüsselt auf der Platte (wie die Minecraft-Tokens)
 //! und im Klartext nur im Arbeitsspeicher des Kerns.
 
@@ -78,7 +78,7 @@ impl Store {
             match fsutil::read_json::<StateFile>(&self.path).await {
                 Ok(file) => *guard = Some(Loaded { file: file.unwrap_or_default(), plain: HashMap::new() }),
                 Err(e @ crate::Error::Json { .. }) => {
-                    tracing::warn!("trs-api.json ist beschädigt – TRS-Anmeldung wird neu aufgebaut: {e}");
+                    tracing::warn!("trs-api.json ist beschädigt – Zensai-Anmeldung wird neu aufgebaut: {e}");
                     *guard = Some(Loaded { file: StateFile::default(), plain: HashMap::new() });
                 }
                 Err(e) => {

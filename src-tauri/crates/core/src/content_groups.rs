@@ -347,7 +347,7 @@ pub async fn assign(paths: &Paths, instance_id: &str, targets: &[BulkTarget], gr
 }
 
 /// Nach einer Modpack-Installation: alles, was jetzt in der Instanz liegt, kam
-/// aus dem Pack (der TRS Client kommt erst beim Start dazu). `extra`: weitere
+/// aus dem Pack (der Zensai Client kommt erst beim Start dazu). `extra`: weitere
 /// Projekte des Packs, die der Nutzer noch selbst laden muss (CurseForge).
 pub(crate) async fn record_pack_contents(paths: &Paths, instance_id: &str, extra: &[String]) -> Result<()> {
     let present = present_files(paths, instance_id).await?;
@@ -485,7 +485,7 @@ mod tests {
     #[tokio::test]
     async fn pack_contents_skip_trs_client_and_shared_pack_links() {
         let (_dir, paths) = setup().await;
-        touch(&paths, ContentKind::Mod, "trsclient.jar");
+        touch(&paths, ContentKind::Mod, "zensaiclient.jar");
         touch(&paths, ContentKind::Mod, "a.jar");
         touch(&paths, ContentKind::Mod, "b.jar");
         record_pack_paths(&paths, "test", &["mods/a.jar".into(), "config/x.toml".into()]).await.unwrap();

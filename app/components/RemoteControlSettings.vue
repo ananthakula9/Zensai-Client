@@ -7,7 +7,7 @@ const model = defineModel<RemoteSettings>({ required: true })
 
 const remote = useRemoteStore()
 const settings = useSettingsStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 
 const starting = ref(false)

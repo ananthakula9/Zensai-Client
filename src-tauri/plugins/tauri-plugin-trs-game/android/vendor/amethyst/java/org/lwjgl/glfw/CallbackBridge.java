@@ -1,7 +1,7 @@
 // Adapted from Amethyst-Android (LGPL-3.0-or-later), app_pojavlauncher/.../org/lwjgl/glfw/CallbackBridge.java
-// at commit 330c6eae3164df64bdc4828e946a9e62cc5169e4. TRS patch: custom-controls and
+// at commit 330c6eae3164df64bdc4828e946a9e62cc5169e4. Zensai patch: custom-controls and
 // launcher-activity references removed; the JVM-side callbacks (grab state, clipboard, launcher
-// notifications such as SDL_Init) are forwarded to a single Listener set by the TRS engine, which
+// notifications such as SDL_Init) are forwarded to a single Listener set by the Zensai engine, which
 // also drives SDL input (dev.theredstonee.trs.game.engine.SdlHost). The native method
 // names/signatures are unchanged (input_bridge_v3.c registers them); nativeSdlKey is new
 // (jni/trs_sdl_input.c).

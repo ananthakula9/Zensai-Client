@@ -46,7 +46,7 @@ const title = computed(() => {
   return postTitle(e, currentLocale.value) ?? t('updateNews.version', { version: e.version ?? '' })
 })
 const content = computed(() => (entry.value ? postContent(entry.value, lang.value) : { markdown: '', shots: [] }))
-/** Die fett gesetzten Schlagzeilen der Punkte („**TRS-Umhänge laden wieder.**“) als kleine Chips. */
+/** Die fett gesetzten Schlagzeilen der Punkte („**Zensai-Umhänge laden wieder.**“) als kleine Chips. */
 const headlines = computed(() =>
   [...content.value.markdown.matchAll(/^- \*\*(.+?)\*\*/gm)].map((m) => m[1]!.replace(/[.!:]$/, '')).slice(0, 4),
 )

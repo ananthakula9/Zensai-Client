@@ -35,7 +35,7 @@ fn ensure(app: &AppHandle) -> Option<tauri::WebviewWindow> {
         return Some(window);
     }
     let window = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App("clip-overlay".into()))
-        .title("TRS Clips")
+        .title("Zensai Clips")
         .inner_size(SIZE.0, SIZE.1)
         .decorations(false)
         .transparent(true)

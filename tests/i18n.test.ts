@@ -181,7 +181,7 @@ describe('Schlüssel im Code', () => {
         const code = key.slice('errors.'.length)
         // Feste Codes aus dem Frontend (unexpected, noBackend) und aus dem Kern.
         if (rustLiterals.has(code) || literals.has(code)) return false
-        // TRS-API-Codes kommen als `trsApi.<code>` vom Server-Code.
+        // Zensai-API-Codes kommen als `trsApi.<code>` vom Server-Code.
         if (code.startsWith('trsApi.') && rustLiterals.has(code)) return false
       }
       return true

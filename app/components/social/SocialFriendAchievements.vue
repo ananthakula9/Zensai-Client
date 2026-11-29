@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { achievementTitle, friendAchievements, isHiddenAchievement } from '~/utils/achievements'
-import type { TrsUserRef } from '~/utils/trs'
+import type { ZensaiUserRef } from '~/utils/trs'
 
 // Aufgeklappt unter einem Freund in „Sozial“: seine Punkte und die neuesten
 // Erfolge (Titel aus dem eigenen Katalog – was ich nicht kenne, bleibt geheim).
 // „Alle ansehen“ öffnet die Freundes-Ansicht auf /achievements.
-const props = defineProps<{ friend: TrsUserRef }>()
+const props = defineProps<{ friend: ZensaiUserRef }>()
 
 const store = useAchievementsStore()
 const loading = ref(true)

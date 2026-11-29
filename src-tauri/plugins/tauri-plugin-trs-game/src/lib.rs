@@ -24,7 +24,7 @@ pub use error::{Error, Result};
 pub use models::*;
 
 /// Zugriff auf die Engine.
-pub struct TrsGame<R: Runtime> {
+pub struct ZensaiGame<R: Runtime> {
     app: AppHandle<R>,
     /// Vom Launcher gesetzt (TLS-Anbieter, Proxy). Kein eigener Client beim Start: mit
     /// `rustls-no-provider` (mobil) bräche `Client::new()` vor der Einrichtung durch den Kern ab.
@@ -33,7 +33,7 @@ pub struct TrsGame<R: Runtime> {
     mobile: mobile::Engine<R>,
 }
 
-impl<R: Runtime> TrsGame<R> {
+impl<R: Runtime> ZensaiGame<R> {
     /// HTTP-Client des Launchers übernehmen (Proxy, TLS, User-Agent).
     pub fn set_http_client(&self, client: reqwest::Client) {
         *self.http.write().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(client);
@@ -140,13 +140,13 @@ impl<R: Runtime> TrsGame<R> {
 }
 
 /// `app.trs_game()` auf `AppHandle`, `App` und Fenstern.
-pub trait TrsGameExt<R: Runtime> {
-    fn trs_game(&self) -> &TrsGame<R>;
+pub trait ZensaiGameExt<R: Runtime> {
+    fn trs_game(&self) -> &ZensaiGame<R>;
 }
 
-impl<R: Runtime, T: Manager<R>> TrsGameExt<R> for T {
-    fn trs_game(&self) -> &TrsGame<R> {
-        self.state::<TrsGame<R>>().inner()
+impl<R: Runtime, T: Manager<R>> ZensaiGameExt<R> for T {
+    fn trs_game(&self) -> &ZensaiGame<R> {
+        self.state::<ZensaiGame<R>>().inner()
     }
 }
 
@@ -158,7 +158,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             let mobile = mobile::Engine::init(app, api)?;
             #[cfg(not(mobile))]
             let _ = api;
-            app.manage(TrsGame {
+            app.manage(ZensaiGame {
                 app: app.clone(),
                 http: RwLock::new(None),
                 #[cfg(mobile)]

@@ -174,7 +174,7 @@ mod tests {
             memory: MemoryProbe { physical_mb: 6144, available_mb: 3500, max_contiguous_mb: 0 },
             os_version: "18.0".into(),
             screen: ScreenProbe { width_px: 2556, height_px: 1179, scale: 3.0, max_fps: 60 },
-            bundle_path: "/var/containers/Bundle/TRS.app".into(),
+            bundle_path: "/var/containers/Bundle/Zensai.app".into(),
             home_dir: "/var/mobile/Documents".into(),
             time_zone: "UTC".into(),
             ..Default::default()

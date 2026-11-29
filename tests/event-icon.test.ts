@@ -20,7 +20,7 @@ const trs = reactive({ me: null as { events?: string[]; eventLook?: string[] } |
 const settings = reactive({ current: null as { ui: Ui } | null })
 
 beforeAll(() => {
-  vi.stubGlobal('useTrsStore', () => trs)
+  vi.stubGlobal('useZensaiStore', () => trs)
   vi.stubGlobal('useSettingsStore', () => settings)
 })
 

@@ -87,17 +87,17 @@ describe('Mod-Auswahl', () => {
     mod('sodium.jar', { side: 'client', included: false, source: 'list' }),
     mod('lithium.jar'),
     mod('old.jar', { side: 'unknown', source: 'none' }),
-    mod('trsclient.jar', { side: 'client', included: false, locked: true, source: 'trs' }),
+    mod('zensaiclient.jar', { side: 'client', included: false, locked: true, source: 'trs' }),
   ]
 
-  it('wählt ab Werk alles außer Client-Mods und dem TRS Client', () => {
+  it('wählt ab Werk alles außer Client-Mods und dem Zensai Client', () => {
     expect(defaultServerMods(mods)).toEqual(['lithium.jar', 'old.jar'])
   })
 
   it('teilt in „auf dem Server“ und „weggelassen“ (sortiert nach Name)', () => {
     const { server: on, leftOut } = splitMods(mods, ['old.jar', 'lithium.jar'])
     expect(on.map((m) => m.fileName)).toEqual(['lithium.jar', 'old.jar'])
-    expect(leftOut.map((m) => m.fileName)).toEqual(['sodium.jar', 'trsclient.jar'])
+    expect(leftOut.map((m) => m.fileName)).toEqual(['sodium.jar', 'zensaiclient.jar'])
   })
 })
 
@@ -126,7 +126,7 @@ describe('Formular', () => {
   })
 })
 
-describe('TRS Server Rules', () => {
+describe('Zensai Server Rules', () => {
   const fabric = { gameVersion: '1.21.11', loader: 'fabric' as const }
 
   it('nimmt Fabric API beim Einschalten mit', () => {

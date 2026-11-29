@@ -85,7 +85,7 @@ const target = computed(() => instances.items.find((i) => i.id === instanceId.va
 const instanceMode = computed(() => !!routeInstance && target.value?.id === routeInstance)
 /** Filter richten sich nach der Instanz (Modpacks bringen ihre eigene Version mit). */
 const bound = computed(() => (!isPack.value && target.value ? target.value : null))
-// Vanilla mit TRS-Optimierung läuft als Fabric und nimmt Fabric-Mods.
+// Vanilla mit Zensai-Optimierung läuft als Fabric und nimmt Fabric-Mods.
 const instanceLoaderTags = computed(() => loaderTags[effectiveLoader(bound.value) ?? 'vanilla'])
 const modsBlocked = computed(
   () => kind.value === 'mod' && target.value?.loader.kind === 'vanilla' && target.value.overrides.boost === false,

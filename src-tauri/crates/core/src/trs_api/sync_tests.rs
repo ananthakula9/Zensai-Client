@@ -1,4 +1,4 @@
-//! TRS-Synchronisation gegen einen nachgebauten Sync-Server (Vertrag
+//! Zensai-Synchronisation gegen einen nachgebauten Sync-Server (Vertrag
 //! `/v1/me/sync*`): Vereinigung beim ersten Abgleich, Grabsteine in beide
 //! Richtungen, „letzter Schreiber gewinnt“ und `409 stale`.
 

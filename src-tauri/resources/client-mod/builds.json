@@ -6,7 +6,7 @@
       "minecraft": [
         "1.14.4"
       ],
-      "file": "trsclient-fabric-1.14.4.jar",
+      "file": "zensaiclient-fabric-1.14.4.jar",
       "requires": [
         "fabric-api"
       ],
@@ -18,7 +18,7 @@
       "minecraft": [
         "1.15.2"
       ],
-      "file": "trsclient-fabric-1.15.2.jar",
+      "file": "zensaiclient-fabric-1.15.2.jar",
       "requires": [
         "fabric-api"
       ],
@@ -30,7 +30,7 @@
       "minecraft": [
         "1.16.2"
       ],
-      "file": "trsclient-fabric-1.16.2.jar",
+      "file": "zensaiclient-fabric-1.16.2.jar",
       "requires": [
         "fabric-api"
       ],
@@ -49,7 +49,7 @@
       "minecraft": [
         "1.16.3"
       ],
-      "file": "trsclient-fabric-1.16.3.jar",
+      "file": "zensaiclient-fabric-1.16.3.jar",
       "requires": [
         "fabric-api"
       ],
@@ -68,7 +68,7 @@
       "minecraft": [
         "1.16.4"
       ],
-      "file": "trsclient-fabric-1.16.4.jar",
+      "file": "zensaiclient-fabric-1.16.4.jar",
       "requires": [
         "fabric-api"
       ],
@@ -87,7 +87,7 @@
       "minecraft": [
         "1.16.5"
       ],
-      "file": "trsclient-fabric-1.16.5.jar",
+      "file": "zensaiclient-fabric-1.16.5.jar",
       "requires": [
         "fabric-api"
       ],
@@ -111,7 +111,7 @@
       "minecraft": [
         "1.17"
       ],
-      "file": "trsclient-fabric-1.17.jar",
+      "file": "zensaiclient-fabric-1.17.jar",
       "requires": [
         "fabric-api"
       ],
@@ -135,7 +135,7 @@
       "minecraft": [
         "1.17.1"
       ],
-      "file": "trsclient-fabric-1.17.1.jar",
+      "file": "zensaiclient-fabric-1.17.1.jar",
       "requires": [
         "fabric-api"
       ],
@@ -159,7 +159,7 @@
       "minecraft": [
         "1.18"
       ],
-      "file": "trsclient-fabric-1.18.jar",
+      "file": "zensaiclient-fabric-1.18.jar",
       "requires": [
         "fabric-api"
       ],
@@ -183,7 +183,7 @@
       "minecraft": [
         "1.18.1"
       ],
-      "file": "trsclient-fabric-1.18.1.jar",
+      "file": "zensaiclient-fabric-1.18.1.jar",
       "requires": [
         "fabric-api"
       ],
@@ -207,7 +207,7 @@
       "minecraft": [
         "1.18.2"
       ],
-      "file": "trsclient-fabric-1.18.2.jar",
+      "file": "zensaiclient-fabric-1.18.2.jar",
       "requires": [
         "fabric-api"
       ],
@@ -236,7 +236,7 @@
       "minecraft": [
         "1.19"
       ],
-      "file": "trsclient-fabric-1.19.jar",
+      "file": "zensaiclient-fabric-1.19.jar",
       "requires": [
         "fabric-api"
       ],
@@ -265,7 +265,7 @@
       "minecraft": [
         "1.19.1"
       ],
-      "file": "trsclient-fabric-1.19.1.jar",
+      "file": "zensaiclient-fabric-1.19.1.jar",
       "requires": [
         "fabric-api"
       ],
@@ -299,7 +299,7 @@
       "minecraft": [
         "1.19.2"
       ],
-      "file": "trsclient-fabric-1.19.2.jar",
+      "file": "zensaiclient-fabric-1.19.2.jar",
       "requires": [
         "fabric-api"
       ],
@@ -333,7 +333,7 @@
       "minecraft": [
         "1.19.3"
       ],
-      "file": "trsclient-fabric-1.19.3.jar",
+      "file": "zensaiclient-fabric-1.19.3.jar",
       "requires": [
         "fabric-api"
       ],
@@ -367,7 +367,7 @@
       "minecraft": [
         "1.19.4"
       ],
-      "file": "trsclient-fabric-1.19.4.jar",
+      "file": "zensaiclient-fabric-1.19.4.jar",
       "requires": [
         "fabric-api"
       ],
@@ -401,7 +401,7 @@
       "minecraft": [
         "1.20.1"
       ],
-      "file": "trsclient-fabric-1.20.1.jar",
+      "file": "zensaiclient-fabric-1.20.1.jar",
       "requires": [
         "fabric-api"
       ],
@@ -440,7 +440,7 @@
       "minecraft": [
         "1.20.2"
       ],
-      "file": "trsclient-fabric-1.20.2.jar",
+      "file": "zensaiclient-fabric-1.20.2.jar",
       "requires": [
         "fabric-api"
       ],
@@ -479,7 +479,7 @@
       "minecraft": [
         "1.20.3"
       ],
-      "file": "trsclient-fabric-1.20.3.jar",
+      "file": "zensaiclient-fabric-1.20.3.jar",
       "requires": [
         "fabric-api"
       ],
@@ -513,7 +513,7 @@
       "minecraft": [
         "1.20.4"
       ],
-      "file": "trsclient-fabric-1.20.4.jar",
+      "file": "zensaiclient-fabric-1.20.4.jar",
       "requires": [
         "fabric-api"
       ],
@@ -552,7 +552,7 @@
       "minecraft": [
         "1.20.5"
       ],
-      "file": "trsclient-fabric-1.20.5.jar",
+      "file": "zensaiclient-fabric-1.20.5.jar",
       "requires": [
         "fabric-api"
       ],
@@ -591,7 +591,7 @@
       "minecraft": [
         "1.20.6"
       ],
-      "file": "trsclient-fabric-1.20.6.jar",
+      "file": "zensaiclient-fabric-1.20.6.jar",
       "requires": [
         "fabric-api"
       ],
@@ -630,7 +630,7 @@
       "minecraft": [
         "1.21"
       ],
-      "file": "trsclient-fabric-1.21.jar",
+      "file": "zensaiclient-fabric-1.21.jar",
       "requires": [
         "fabric-api"
       ],
@@ -669,7 +669,7 @@
       "minecraft": [
         "1.21.1"
       ],
-      "file": "trsclient-fabric-1.21.1.jar",
+      "file": "zensaiclient-fabric-1.21.1.jar",
       "requires": [
         "fabric-api"
       ],
@@ -708,7 +708,7 @@
       "minecraft": [
         "1.21.2"
       ],
-      "file": "trsclient-fabric-1.21.2.jar",
+      "file": "zensaiclient-fabric-1.21.2.jar",
       "requires": [
         "fabric-api"
       ],
@@ -737,7 +737,7 @@
       "minecraft": [
         "1.21.3"
       ],
-      "file": "trsclient-fabric-1.21.3.jar",
+      "file": "zensaiclient-fabric-1.21.3.jar",
       "requires": [
         "fabric-api"
       ],
@@ -771,7 +771,7 @@
       "minecraft": [
         "1.21.4"
       ],
-      "file": "trsclient-fabric-1.21.4.jar",
+      "file": "zensaiclient-fabric-1.21.4.jar",
       "requires": [
         "fabric-api"
       ],
@@ -810,7 +810,7 @@
       "minecraft": [
         "1.21.5"
       ],
-      "file": "trsclient-fabric-1.21.5.jar",
+      "file": "zensaiclient-fabric-1.21.5.jar",
       "requires": [
         "fabric-api"
       ],
@@ -844,7 +844,7 @@
       "minecraft": [
         "1.21.6"
       ],
-      "file": "trsclient-fabric-1.21.6.jar",
+      "file": "zensaiclient-fabric-1.21.6.jar",
       "requires": [
         "fabric-api"
       ],
@@ -878,7 +878,7 @@
       "minecraft": [
         "1.21.7"
       ],
-      "file": "trsclient-fabric-1.21.7.jar",
+      "file": "zensaiclient-fabric-1.21.7.jar",
       "requires": [
         "fabric-api"
       ],
@@ -912,7 +912,7 @@
       "minecraft": [
         "1.21.8"
       ],
-      "file": "trsclient-fabric-1.21.8.jar",
+      "file": "zensaiclient-fabric-1.21.8.jar",
       "requires": [
         "fabric-api"
       ],
@@ -946,7 +946,7 @@
       "minecraft": [
         "1.21.9"
       ],
-      "file": "trsclient-fabric-1.21.9.jar",
+      "file": "zensaiclient-fabric-1.21.9.jar",
       "requires": [
         "fabric-api"
       ],
@@ -980,7 +980,7 @@
       "minecraft": [
         "1.21.10"
       ],
-      "file": "trsclient-fabric-1.21.10.jar",
+      "file": "zensaiclient-fabric-1.21.10.jar",
       "requires": [
         "fabric-api"
       ],
@@ -1014,7 +1014,7 @@
       "minecraft": [
         "1.21.11"
       ],
-      "file": "trsclient-fabric-1.21.11.jar",
+      "file": "zensaiclient-fabric-1.21.11.jar",
       "requires": [
         "fabric-api"
       ],
@@ -1048,7 +1048,7 @@
       "minecraft": [
         "26.1"
       ],
-      "file": "trsclient-fabric-26.1.jar",
+      "file": "zensaiclient-fabric-26.1.jar",
       "requires": [
         "fabric-api"
       ],
@@ -1082,7 +1082,7 @@
       "minecraft": [
         "26.1.1"
       ],
-      "file": "trsclient-fabric-26.1.1.jar",
+      "file": "zensaiclient-fabric-26.1.1.jar",
       "requires": [
         "fabric-api"
       ],
@@ -1116,7 +1116,7 @@
       "minecraft": [
         "26.1.2"
       ],
-      "file": "trsclient-fabric-26.1.2.jar",
+      "file": "zensaiclient-fabric-26.1.2.jar",
       "requires": [
         "fabric-api"
       ],
@@ -1150,7 +1150,7 @@
       "minecraft": [
         "26.2"
       ],
-      "file": "trsclient-fabric-26.2.jar",
+      "file": "zensaiclient-fabric-26.2.jar",
       "requires": [
         "fabric-api"
       ],
@@ -1184,7 +1184,7 @@
       "minecraft": [
         "26.3"
       ],
-      "file": "trsclient-fabric-26.3.jar",
+      "file": "zensaiclient-fabric-26.3.jar",
       "requires": [
         "fabric-api"
       ],
@@ -1218,7 +1218,7 @@
       "minecraft": [
         "1.13.2"
       ],
-      "file": "trsclient-forge-1.13.2.jar",
+      "file": "zensaiclient-forge-1.13.2.jar",
       "requires": [],
       "forge": "1.13.2-25.0.223",
       "sha256": "6903cc78b1f8884cd8bc59cfb9b023e447d5bc813e1337631edcf8c211a5f8b9",
@@ -1229,7 +1229,7 @@
       "minecraft": [
         "1.14.4"
       ],
-      "file": "trsclient-forge-1.14.4.jar",
+      "file": "zensaiclient-forge-1.14.4.jar",
       "requires": [],
       "forge": "1.14.4-28.2.26",
       "sha256": "7f0ee7338501554c005fb95726f20db7ba35ef14c587d606e40dd52e374fee8e",
@@ -1240,7 +1240,7 @@
       "minecraft": [
         "1.15.2"
       ],
-      "file": "trsclient-forge-1.15.2.jar",
+      "file": "zensaiclient-forge-1.15.2.jar",
       "requires": [],
       "forge": "1.15.2-31.2.57",
       "sha256": "7674d5683d58f5330dab55fce8490f19f33cb69f874e0a7edf9f9c9fbbf1c37b",
@@ -1251,7 +1251,7 @@
       "minecraft": [
         "1.16.2"
       ],
-      "file": "trsclient-forge-1.16.2.jar",
+      "file": "zensaiclient-forge-1.16.2.jar",
       "requires": [],
       "forge": "1.16.2-33.0.61",
       "sha256": "8d7d010c0522f579907baf89c11b1788891cc6aee394abba0e373df2fced4478",
@@ -1262,7 +1262,7 @@
       "minecraft": [
         "1.16.4"
       ],
-      "file": "trsclient-forge-1.16.4.jar",
+      "file": "zensaiclient-forge-1.16.4.jar",
       "requires": [],
       "forge": "1.16.4-35.1.4",
       "sha256": "0417a841591320bc2e78f4a33a77ed3a7bbe47811b5a76920960202d70593571",
@@ -1273,7 +1273,7 @@
       "minecraft": [
         "1.16.5"
       ],
-      "file": "trsclient-forge-1.16.5.jar",
+      "file": "zensaiclient-forge-1.16.5.jar",
       "requires": [],
       "forge": "1.16.5-36.2.34",
       "sha256": "ead83db5c54278640c976f80ff0d9d96c6ef705d041ea619585c63ac36a0f063",
@@ -1284,7 +1284,7 @@
       "minecraft": [
         "1.17.1"
       ],
-      "file": "trsclient-forge-1.17.1.jar",
+      "file": "zensaiclient-forge-1.17.1.jar",
       "requires": [],
       "forge": "1.17.1-37.1.1",
       "sha256": "f991675f17d7f0a85965c3bf053e4d716bdac8d7f125d34a32a028d571fe674b",
@@ -1295,7 +1295,7 @@
       "minecraft": [
         "1.18"
       ],
-      "file": "trsclient-forge-1.18.jar",
+      "file": "zensaiclient-forge-1.18.jar",
       "requires": [],
       "forge": "1.18-38.0.17",
       "sha256": "83c079e2e20d53235a5fe43263a1d7e3f323f2d06ad34ce812c1e5d97aa8a758",
@@ -1306,7 +1306,7 @@
       "minecraft": [
         "1.18.1"
       ],
-      "file": "trsclient-forge-1.18.1.jar",
+      "file": "zensaiclient-forge-1.18.1.jar",
       "requires": [],
       "forge": "1.18.1-39.1.0",
       "sha256": "2f6b7e354ec4f534ff6450ecc126ded7d1057b8e00edbd49e379b40dbf959091",
@@ -1317,7 +1317,7 @@
       "minecraft": [
         "1.18.2"
       ],
-      "file": "trsclient-forge-1.18.2.jar",
+      "file": "zensaiclient-forge-1.18.2.jar",
       "requires": [],
       "forge": "1.18.2-40.3.0",
       "sha256": "e776ca5abed8c57cee1c061577b3ba38e5bd9f94fc83d7fd4ceeda106dd146c3",
@@ -1328,7 +1328,7 @@
       "minecraft": [
         "1.19"
       ],
-      "file": "trsclient-forge-1.19.jar",
+      "file": "zensaiclient-forge-1.19.jar",
       "requires": [],
       "forge": "1.19-41.1.0",
       "sha256": "a71b2b2ce4ccfe0a4d636cb0f34b92032bfd30f10c4797e77d70c8cebf7a9813",
@@ -1339,7 +1339,7 @@
       "minecraft": [
         "1.19.1"
       ],
-      "file": "trsclient-forge-1.19.1.jar",
+      "file": "zensaiclient-forge-1.19.1.jar",
       "requires": [],
       "forge": "1.19.1-42.0.9",
       "sha256": "128b35eeee60832d77df04451dacf478997ca6883ae5c63380686033980d8b00",
@@ -1350,7 +1350,7 @@
       "minecraft": [
         "1.19.2"
       ],
-      "file": "trsclient-forge-1.19.2.jar",
+      "file": "zensaiclient-forge-1.19.2.jar",
       "requires": [],
       "forge": "1.19.2-43.5.0",
       "sha256": "d07bc4857e5633b4449033438f50638e3bc9ab3cd60d0c402593d1074203c3d2",
@@ -1361,7 +1361,7 @@
       "minecraft": [
         "1.19.3"
       ],
-      "file": "trsclient-forge-1.19.3.jar",
+      "file": "zensaiclient-forge-1.19.3.jar",
       "requires": [],
       "forge": "1.19.3-44.1.0",
       "sha256": "ebb8de72f0529edee7fe90cf3af127e9eeb8837da5e7d68fdcf342d9a2618a5a",
@@ -1372,7 +1372,7 @@
       "minecraft": [
         "1.19.4"
       ],
-      "file": "trsclient-forge-1.19.4.jar",
+      "file": "zensaiclient-forge-1.19.4.jar",
       "requires": [],
       "forge": "1.19.4-45.4.0",
       "sha256": "6ee9f60c0bd67008ac027e4071c54780f234b2f9d1a36a10bd0c2ad85886bb63",
@@ -1383,7 +1383,7 @@
       "minecraft": [
         "1.20"
       ],
-      "file": "trsclient-forge-1.20.jar",
+      "file": "zensaiclient-forge-1.20.jar",
       "requires": [],
       "forge": "1.20-46.0.14",
       "sha256": "e84c3f92f65df80f85f3d6c9e156c7d699374ec29f628f01f2c8c142c1f5d28f",
@@ -1394,7 +1394,7 @@
       "minecraft": [
         "1.20.1"
       ],
-      "file": "trsclient-forge-1.20.1.jar",
+      "file": "zensaiclient-forge-1.20.1.jar",
       "requires": [],
       "forge": "1.20.1-47.4.10",
       "sha256": "a211b43b67986ae550eede74a57587af036aeabc114b5677032898823dba5555",
@@ -1405,7 +1405,7 @@
       "minecraft": [
         "1.20.2"
       ],
-      "file": "trsclient-forge-1.20.2.jar",
+      "file": "zensaiclient-forge-1.20.2.jar",
       "requires": [],
       "forge": "1.20.2-48.1.0",
       "sha256": "e30086f6ce31dd97c3a2ab0c73c11071bbfd07da5e7caec89f2f9be2854c6526",
@@ -1416,7 +1416,7 @@
       "minecraft": [
         "1.20.3"
       ],
-      "file": "trsclient-forge-1.20.3.jar",
+      "file": "zensaiclient-forge-1.20.3.jar",
       "requires": [],
       "forge": "1.20.3-49.0.2",
       "sha256": "2f4856499954593e2fd436d37c2840765a45d8c280008da396459410c4353940",
@@ -1427,7 +1427,7 @@
       "minecraft": [
         "1.20.4"
       ],
-      "file": "trsclient-forge-1.20.4.jar",
+      "file": "zensaiclient-forge-1.20.4.jar",
       "requires": [],
       "forge": "1.20.4-49.2.0",
       "sha256": "e17f4f0837770c3ccba85d10fbf662429d4fb77d46c72efdccc73a5c2c4cdb01",
@@ -1438,7 +1438,7 @@
       "minecraft": [
         "1.20.6"
       ],
-      "file": "trsclient-forge-1.20.6.jar",
+      "file": "zensaiclient-forge-1.20.6.jar",
       "requires": [],
       "forge": "1.20.6-50.2.0",
       "sha256": "cbb116f88a9ec3575e578a705e41c0398bb5181188936876f41f176fec4cb21b",
@@ -1449,7 +1449,7 @@
       "minecraft": [
         "1.21"
       ],
-      "file": "trsclient-forge-1.21.jar",
+      "file": "zensaiclient-forge-1.21.jar",
       "requires": [],
       "forge": "1.21-51.0.33",
       "sha256": "7689610743e7ea5e42c5ada6f7809daa95c78561473a88a6231145532c1ec973",
@@ -1460,7 +1460,7 @@
       "minecraft": [
         "1.21.1"
       ],
-      "file": "trsclient-forge-1.21.1.jar",
+      "file": "zensaiclient-forge-1.21.1.jar",
       "requires": [],
       "forge": "1.21.1-52.1.0",
       "sha256": "7777d4de08eb0e2ff9a7b1a0f5401e197230eab365cc3780ec0b84a2b36faf0e",
@@ -1471,7 +1471,7 @@
       "minecraft": [
         "1.21.3"
       ],
-      "file": "trsclient-forge-1.21.3.jar",
+      "file": "zensaiclient-forge-1.21.3.jar",
       "requires": [],
       "forge": "1.21.3-53.1.0",
       "sha256": "28c9a4d352a05ab17d9328f770dc42b9efead6e456b4f97aed0389a076a5c58d",
@@ -1482,7 +1482,7 @@
       "minecraft": [
         "1.21.4"
       ],
-      "file": "trsclient-forge-1.21.4.jar",
+      "file": "zensaiclient-forge-1.21.4.jar",
       "requires": [],
       "forge": "1.21.4-54.1.14",
       "sha256": "73e18be370699472b51772430b215f3a4b525cbf40d66464c3fa6176bec1d910",
@@ -1493,7 +1493,7 @@
       "minecraft": [
         "1.21.5"
       ],
-      "file": "trsclient-forge-1.21.5.jar",
+      "file": "zensaiclient-forge-1.21.5.jar",
       "requires": [],
       "forge": "1.21.5-55.1.0",
       "sha256": "bca886c146ae585c75b9ed0feb0ca4c13653e0385144403d1421f782734975ed",
@@ -1504,7 +1504,7 @@
       "minecraft": [
         "1.21.6"
       ],
-      "file": "trsclient-forge-1.21.6.jar",
+      "file": "zensaiclient-forge-1.21.6.jar",
       "requires": [],
       "forge": "1.21.6-56.0.9",
       "sha256": "2c318b871d6796324a9bdd79edc2a2af09cfece2a078202dbc868a4f5d553cca",
@@ -1515,7 +1515,7 @@
       "minecraft": [
         "1.21.7"
       ],
-      "file": "trsclient-forge-1.21.7.jar",
+      "file": "zensaiclient-forge-1.21.7.jar",
       "requires": [],
       "forge": "1.21.7-57.0.3",
       "sha256": "fcf465d2db31c4070340ebd93ab49f389c422abc024b6512324ca07e5df17d80",
@@ -1526,7 +1526,7 @@
       "minecraft": [
         "1.21.8"
       ],
-      "file": "trsclient-forge-1.21.8.jar",
+      "file": "zensaiclient-forge-1.21.8.jar",
       "requires": [],
       "forge": "1.21.8-58.1.0",
       "sha256": "5c2c22b1b597d79ef0e64c1a21c1bc2d61217651b0f7b00ef33205b7e0be122b",
@@ -1537,7 +1537,7 @@
       "minecraft": [
         "1.21.9"
       ],
-      "file": "trsclient-forge-1.21.9.jar",
+      "file": "zensaiclient-forge-1.21.9.jar",
       "requires": [],
       "forge": "1.21.9-59.0.5",
       "sha256": "c91088fad00b89812d2571258af3cc5c9ce93bd886f90a9774a078ac2cec4c79",
@@ -1548,7 +1548,7 @@
       "minecraft": [
         "1.21.10"
       ],
-      "file": "trsclient-forge-1.21.10.jar",
+      "file": "zensaiclient-forge-1.21.10.jar",
       "requires": [],
       "forge": "1.21.10-60.1.0",
       "sha256": "d1acca2d58ab92a1672dce8c2d0af4fd55a70c58d6f433a54902f1a0707a3418",
@@ -1559,7 +1559,7 @@
       "minecraft": [
         "1.21.11"
       ],
-      "file": "trsclient-forge-1.21.11.jar",
+      "file": "zensaiclient-forge-1.21.11.jar",
       "requires": [],
       "forge": "1.21.11-61.2.0",
       "sha256": "c8b39137a9cb718cc5661c0cbe567b0fb332e5bffa16cf0d1bd34515fa5238ea",
@@ -1570,7 +1570,7 @@
       "minecraft": [
         "26.1"
       ],
-      "file": "trsclient-forge-26.1.jar",
+      "file": "zensaiclient-forge-26.1.jar",
       "requires": [],
       "forge": "26.1-62.0.9",
       "sha256": "65bec05e05d8eba663e1c44a3d01065befd47e4794c26888743b6f80171d3d38",
@@ -1581,7 +1581,7 @@
       "minecraft": [
         "26.1.1"
       ],
-      "file": "trsclient-forge-26.1.1.jar",
+      "file": "zensaiclient-forge-26.1.1.jar",
       "requires": [],
       "forge": "26.1.1-63.0.2",
       "sha256": "cb53122f7817517416b2439bee3de5593699a8f8645102f6697f1fb303e5d5e5",
@@ -1592,7 +1592,7 @@
       "minecraft": [
         "26.1.2"
       ],
-      "file": "trsclient-forge-26.1.2.jar",
+      "file": "zensaiclient-forge-26.1.2.jar",
       "requires": [],
       "forge": "26.1.2-64.1.0",
       "sha256": "914871b81601fed141e25cdd7de36bd682ac2cd16a2ded8cb1df98f2af2ca6d4",
@@ -1603,7 +1603,7 @@
       "minecraft": [
         "26.2"
       ],
-      "file": "trsclient-forge-26.2.jar",
+      "file": "zensaiclient-forge-26.2.jar",
       "requires": [],
       "forge": "26.2-65.1.0",
       "sha256": "68aee4a972a3f070fe3274b16de1cffa048cbac7360cba75d5f8f0b62bb5c410",
@@ -1614,7 +1614,7 @@
       "minecraft": [
         "26.3"
       ],
-      "file": "trsclient-forge-26.3.jar",
+      "file": "zensaiclient-forge-26.3.jar",
       "requires": [],
       "forge": "26.3-66.0.2",
       "sha256": "d040b521b13f0bbaba5160d49e666771683557ca5871b6eb70c06887636871fb",
@@ -1625,7 +1625,7 @@
       "minecraft": [
         "1.7.10"
       ],
-      "file": "trsclient-forge-1.7.10.jar",
+      "file": "zensaiclient-forge-1.7.10.jar",
       "requires": [],
       "forge": "1.7.10-10.13.4.1614",
       "sha256": "31ca28c5f74df86b7fd74bf630b17694f117dfbfa79cd6cec45387a4bf818c6a",
@@ -1636,7 +1636,7 @@
       "minecraft": [
         "1.8.9"
       ],
-      "file": "trsclient-forge-1.8.9.jar",
+      "file": "zensaiclient-forge-1.8.9.jar",
       "requires": [],
       "forge": "1.8.9-11.15.1.2318",
       "sha256": "383c9f61b65035b51e1243b5eefd7be076b0a5c619acfec945a01fcba2c3b52a",
@@ -1647,7 +1647,7 @@
       "minecraft": [
         "1.9"
       ],
-      "file": "trsclient-forge-1.9.jar",
+      "file": "zensaiclient-forge-1.9.jar",
       "requires": [],
       "forge": "1.9-12.16.1.1887",
       "sha256": "94b73632980be6b440b9f80684c89fcb021d76d97a8b37ef91d488c75b55bdd9",
@@ -1658,7 +1658,7 @@
       "minecraft": [
         "1.9.4"
       ],
-      "file": "trsclient-forge-1.9.4.jar",
+      "file": "zensaiclient-forge-1.9.4.jar",
       "requires": [],
       "forge": "1.9.4-12.17.0.2317",
       "sha256": "b2a2e0433c4478c7a223002e57f1665a90e66cefcbc8af215c32df06d6749661",
@@ -1670,7 +1670,7 @@
         "1.10",
         "1.10.2"
       ],
-      "file": "trsclient-forge-1.10.2.jar",
+      "file": "zensaiclient-forge-1.10.2.jar",
       "requires": [],
       "forge": "1.10.2-12.18.3.2511",
       "sha256": "71aa6b32428c78da6a33bdd01f7ccc20c6c78fbbb54ff16567728da719908358",
@@ -1682,7 +1682,7 @@
         "1.11",
         "1.11.2"
       ],
-      "file": "trsclient-forge-1.11.2.jar",
+      "file": "zensaiclient-forge-1.11.2.jar",
       "requires": [],
       "forge": "1.11.2-13.20.1.2588",
       "sha256": "1535fc1b040d7e7653af1ed4b7dadab99a3a9120f4310a3b460eb898d460acc6",
@@ -1695,7 +1695,7 @@
         "1.12.1",
         "1.12.2"
       ],
-      "file": "trsclient-forge-1.12.2.jar",
+      "file": "zensaiclient-forge-1.12.2.jar",
       "requires": [],
       "forge": "1.12.2-14.23.5.2859",
       "sha256": "3c6518b21039e492800c5ec08906ea49ee4ac89c0808a39c6d415294580318d9",
@@ -1706,7 +1706,7 @@
       "minecraft": [
         "1.20.2"
       ],
-      "file": "trsclient-neoforge-1.20.2.jar",
+      "file": "zensaiclient-neoforge-1.20.2.jar",
       "requires": [],
       "neoforge": "20.2.93",
       "sha256": "5515365fdb3ff710ad10c880594c8ad08365c7d3f4bf8793e0e8085a151f40d9",
@@ -1717,7 +1717,7 @@
       "minecraft": [
         "1.20.3"
       ],
-      "file": "trsclient-neoforge-1.20.3.jar",
+      "file": "zensaiclient-neoforge-1.20.3.jar",
       "requires": [],
       "neoforge": "20.3.8-beta",
       "sha256": "4f176a3d8189f06aeb36113b45dfae664fdf6c5a9006c70c6fe3bec8efb80aeb",
@@ -1728,7 +1728,7 @@
       "minecraft": [
         "1.20.4"
       ],
-      "file": "trsclient-neoforge-1.20.4.jar",
+      "file": "zensaiclient-neoforge-1.20.4.jar",
       "requires": [],
       "neoforge": "20.4.251",
       "sha256": "d18e2d01b554c8402e894866ac78086980da25a563713525fd6f74df717566c0",
@@ -1739,7 +1739,7 @@
       "minecraft": [
         "1.20.5"
       ],
-      "file": "trsclient-neoforge-1.20.5.jar",
+      "file": "zensaiclient-neoforge-1.20.5.jar",
       "requires": [],
       "neoforge": "20.5.21-beta",
       "sha256": "08de5f1c23e5b6a0e408197f202b93e3a4f877abb3a2e4589458c2129d1d0500",
@@ -1750,7 +1750,7 @@
       "minecraft": [
         "1.20.6"
       ],
-      "file": "trsclient-neoforge-1.20.6.jar",
+      "file": "zensaiclient-neoforge-1.20.6.jar",
       "requires": [],
       "neoforge": "20.6.141",
       "sha256": "0dd6b1603b0d8dff02927d85f100d970c66891fef463812b316184b0c4261d1e",
@@ -1761,7 +1761,7 @@
       "minecraft": [
         "1.21"
       ],
-      "file": "trsclient-neoforge-1.21.jar",
+      "file": "zensaiclient-neoforge-1.21.jar",
       "requires": [],
       "neoforge": "21.0.167",
       "sha256": "d860c8712d8a7e9dbcd064e2714d5ff1e35566a86fbcac92aa9b0d3f798aa698",
@@ -1772,7 +1772,7 @@
       "minecraft": [
         "1.21.1"
       ],
-      "file": "trsclient-neoforge-1.21.1.jar",
+      "file": "zensaiclient-neoforge-1.21.1.jar",
       "requires": [],
       "neoforge": "21.1.251",
       "sha256": "588a781f628274febbd7a75ff7a3ed8830e2701fbd2c8143430fd34eba94895f",
@@ -1783,7 +1783,7 @@
       "minecraft": [
         "1.21.2"
       ],
-      "file": "trsclient-neoforge-1.21.2.jar",
+      "file": "zensaiclient-neoforge-1.21.2.jar",
       "requires": [],
       "neoforge": "21.2.1-beta",
       "sha256": "99653da2950b2c7a7eac5dcb84838d157cd7e3763dbdc02cf940ecb49b4969b8",
@@ -1794,7 +1794,7 @@
       "minecraft": [
         "1.21.3"
       ],
-      "file": "trsclient-neoforge-1.21.3.jar",
+      "file": "zensaiclient-neoforge-1.21.3.jar",
       "requires": [],
       "neoforge": "21.3.97",
       "sha256": "72335a60118242cee052cd4d4f1409605fb2d80267c244f5409352e0224368c2",
@@ -1805,7 +1805,7 @@
       "minecraft": [
         "1.21.4"
       ],
-      "file": "trsclient-neoforge-1.21.4.jar",
+      "file": "zensaiclient-neoforge-1.21.4.jar",
       "requires": [],
       "neoforge": "21.4.157",
       "sha256": "d275f8897f209ee589cdc3fe98f54ffda5c979563e0e0cffab49f3d8aa842910",
@@ -1816,7 +1816,7 @@
       "minecraft": [
         "1.21.5"
       ],
-      "file": "trsclient-neoforge-1.21.5.jar",
+      "file": "zensaiclient-neoforge-1.21.5.jar",
       "requires": [],
       "neoforge": "21.5.98",
       "sha256": "c01baa629bc2d57c2dac7d0191074a66731890122dc736e4a27704f986155bda",
@@ -1827,7 +1827,7 @@
       "minecraft": [
         "1.21.6"
       ],
-      "file": "trsclient-neoforge-1.21.6.jar",
+      "file": "zensaiclient-neoforge-1.21.6.jar",
       "requires": [],
       "neoforge": "21.6.20-beta",
       "sha256": "4fec1f191bac80b6483f1671a72d6c967048e5ef1da35205a00801745a44cc75",
@@ -1838,7 +1838,7 @@
       "minecraft": [
         "1.21.7"
       ],
-      "file": "trsclient-neoforge-1.21.7.jar",
+      "file": "zensaiclient-neoforge-1.21.7.jar",
       "requires": [],
       "neoforge": "21.7.25-beta",
       "sha256": "9414e97c93a0578214de841c7774d5087010b577bc3c121e423e80f8a3b5bbbb",
@@ -1849,7 +1849,7 @@
       "minecraft": [
         "1.21.8"
       ],
-      "file": "trsclient-neoforge-1.21.8.jar",
+      "file": "zensaiclient-neoforge-1.21.8.jar",
       "requires": [],
       "neoforge": "21.8.54",
       "sha256": "9e028f4e922b2cc7e6c859eff1807652e77083fb65672796fdab35d63a840d9f",
@@ -1860,7 +1860,7 @@
       "minecraft": [
         "1.21.9"
       ],
-      "file": "trsclient-neoforge-1.21.9.jar",
+      "file": "zensaiclient-neoforge-1.21.9.jar",
       "requires": [],
       "neoforge": "21.9.16-beta",
       "sha256": "c764d0e9be3371e80341fe46f4b5b3b950717c41ce58f8526a38cd24aa4ed2be",
@@ -1871,7 +1871,7 @@
       "minecraft": [
         "1.21.10"
       ],
-      "file": "trsclient-neoforge-1.21.10.jar",
+      "file": "zensaiclient-neoforge-1.21.10.jar",
       "requires": [],
       "neoforge": "21.10.64",
       "sha256": "9bca42a85d61d1c5d3f04f942602ad2703e99366a95d480d23c813c5e012d6d7",
@@ -1882,7 +1882,7 @@
       "minecraft": [
         "1.21.11"
       ],
-      "file": "trsclient-neoforge-1.21.11.jar",
+      "file": "zensaiclient-neoforge-1.21.11.jar",
       "requires": [],
       "neoforge": "21.11.45",
       "sha256": "df89216bef471987e63ff02592dc59c6eb781b5cf483cae7a26796467678c990",
@@ -1893,7 +1893,7 @@
       "minecraft": [
         "26.1"
       ],
-      "file": "trsclient-neoforge-26.1.jar",
+      "file": "zensaiclient-neoforge-26.1.jar",
       "requires": [],
       "neoforge": "26.1.0.19-beta",
       "sha256": "e324498d90377468033e99c0d67155576f7bf6fcc762c31a25a0a77cfa3d08e8",
@@ -1904,7 +1904,7 @@
       "minecraft": [
         "26.1.1"
       ],
-      "file": "trsclient-neoforge-26.1.1.jar",
+      "file": "zensaiclient-neoforge-26.1.1.jar",
       "requires": [],
       "neoforge": "26.1.1.15-beta",
       "sha256": "0a5232dce522a88dd1f92fdedb97b9202b0ee8fc18a39084d823e79b88b8a253",
@@ -1915,7 +1915,7 @@
       "minecraft": [
         "26.1.2"
       ],
-      "file": "trsclient-neoforge-26.1.2.jar",
+      "file": "zensaiclient-neoforge-26.1.2.jar",
       "requires": [],
       "neoforge": "26.1.2.109",
       "sha256": "c98bcfa93a10c17ff308aa6b2988b587edd7ac478b1bf7e2a347adc5cd305d64",
@@ -1926,7 +1926,7 @@
       "minecraft": [
         "26.2"
       ],
-      "file": "trsclient-neoforge-26.2.jar",
+      "file": "zensaiclient-neoforge-26.2.jar",
       "requires": [],
       "neoforge": "26.2.0.88",
       "sha256": "8c0f1461d01e7a4dd45acc08cca193d5e574cc73542b112ce5ff4cf92fa7e599",
@@ -1937,7 +1937,7 @@
       "minecraft": [
         "26.3"
       ],
-      "file": "trsclient-neoforge-26.3.jar",
+      "file": "zensaiclient-neoforge-26.3.jar",
       "requires": [],
       "neoforge": "26.3.0.8-beta",
       "sha256": "09566a6ee011eb9d0cff08fb9d06d6a3bd894a65fb7db95adb6a816ae6265b1e",

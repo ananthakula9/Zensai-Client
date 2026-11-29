@@ -371,7 +371,7 @@ pub struct LibrarySkin {
     /// Dateiname im Ordner `skins/`.
     pub file: String,
     pub added_at: DateTime<Utc>,
-    /// Letzte Änderung (Name/Modell) – für den Abgleich mit dem TRS-Konto
+    /// Letzte Änderung (Name/Modell) – für den Abgleich mit dem Zensai-Konto
     /// („letzter Schreiber gewinnt“). Fehlt bei älteren Einträgen: dann zählt `added_at`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<DateTime<Utc>>,
@@ -385,7 +385,7 @@ impl LibrarySkin {
 }
 
 /// Merkt sich, dass ein Skin hier gelöscht wurde – damit die Löschung beim
-/// nächsten Abgleich auch auf dem TRS-Konto (und damit auf anderen PCs) ankommt.
+/// nächsten Abgleich auch auf dem Zensai-Konto (und damit auf anderen PCs) ankommt.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SkinTombstone {
@@ -423,7 +423,7 @@ impl LibraryFile {
     }
 }
 
-/// Stand der Bibliothek für den Abgleich mit dem TRS-Konto.
+/// Stand der Bibliothek für den Abgleich mit dem Zensai-Konto.
 #[derive(Debug, Clone, Default)]
 pub(crate) struct LibrarySnapshot {
     pub skins: Vec<LibrarySkin>,
@@ -482,7 +482,7 @@ fn not_found() -> Error {
     Error::validation(crate::msg!("skins.notFound", "Diesen Skin gibt es nicht."))
 }
 
-// --- Abgleich mit dem TRS-Konto (siehe `trs_api::sync`) ------------------------
+// --- Abgleich mit dem Zensai-Konto (siehe `trs_api::sync`) ------------------------
 // Diese Funktionen melden selbst keine „lokale Änderung“ – sonst würde jeder
 // übernommene Stand sofort wieder einen Abgleich auslösen.
 
@@ -492,7 +492,7 @@ pub(crate) async fn library_snapshot(paths: &Paths) -> LibrarySnapshot {
     LibrarySnapshot { skins: library.skins, deleted: library.deleted }
 }
 
-/// Legt einen Skin vom TRS-Konto mit dessen ID an. `false` = schon da oder Bibliothek voll.
+/// Legt einen Skin vom Zensai-Konto mit dessen ID an. `false` = schon da oder Bibliothek voll.
 pub(crate) async fn sync_insert(
     paths: &Paths,
     id: &str,
@@ -537,7 +537,7 @@ pub(crate) async fn sync_update(
     fsutil::write_json(&library_file(paths), &library).await
 }
 
-/// Entfernt einen Skin, der auf dem TRS-Konto gelöscht wurde (mit Grabstein,
+/// Entfernt einen Skin, der auf dem Zensai-Konto gelöscht wurde (mit Grabstein,
 /// damit andere Accounts auf diesem PC die Löschung auch übernehmen).
 pub(crate) async fn sync_remove(paths: &Paths, id: &str, deleted_at: DateTime<Utc>) -> Result<()> {
     let _guard = LIBRARY_LOCK.lock().await;
@@ -1065,7 +1065,7 @@ mod tests {
         launcher.delete_skin(&added.id).await.unwrap();
         assert!(launcher.skin_library().await.unwrap().is_empty());
         assert!(!dir.path().join("skins").join(format!("skin-{}.png", added.id)).exists());
-        // Die Löschung bleibt als Grabstein für den Abgleich mit dem TRS-Konto.
+        // Die Löschung bleibt als Grabstein für den Abgleich mit dem Zensai-Konto.
         let snapshot = library_snapshot(launcher.paths()).await;
         assert_eq!(snapshot.deleted.iter().map(|t| t.id.as_str()).collect::<Vec<_>>(), [added.id.as_str()]);
 

@@ -83,7 +83,7 @@ mod tests {
             r#"{"engineInstalled":true,"jit":{"enabled":false,"csDebugged":true,"flags":7,"debuggerAttached":false},
                 "entitlements":{"increasedMemoryLimit":true},"memory":{"physicalMb":6144,"availableMb":3000},
                 "osVersion":"26.0.1","screen":{"widthPx":2556,"heightPx":1179,"scale":3.0,"maxFps":120},
-                "safeInsetsPx":[177,0,177,63],"bundlePath":"/a/TRS.app","homeDir":"/h/Documents","timeZone":"Europe/Berlin"}"#,
+                "safeInsetsPx":[177,0,177,63],"bundlePath":"/a/Zensai.app","homeDir":"/h/Documents","timeZone":"Europe/Berlin"}"#,
         )
         .unwrap();
         assert!(p.engine_installed);

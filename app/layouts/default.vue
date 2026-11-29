@@ -9,7 +9,7 @@ const instances = useInstancesStore()
 const onboarding = useOnboardingStore()
 const settings = useSettingsStore()
 const ui = useUiStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const packs = usePacksStore()
 const sanctions = useSanctionsStore()
 const applications = useApplicationsStore()
@@ -181,7 +181,7 @@ watch(
   },
 )
 
-// Geteilte Modpacks: Updates und „An dich geschickt“ laden, sobald die TRS-Dienste an sind.
+// Geteilte Modpacks: Updates und „An dich geschickt“ laden, sobald die Zensai-Dienste an sind.
 watch(
   () => trs.enabled,
   (on) => {
@@ -191,7 +191,7 @@ watch(
   },
 )
 
-// TRS-Dienste: nach einem Account-Wechsel neu laden. Noch nicht entschieden?
+// Zensai-Dienste: nach einem Account-Wechsel neu laden. Noch nicht entschieden?
 // Dann einmal fragen, sobald ein Account da ist (nicht während der Einrichtung).
 watch(
   () => accounts.active?.id,
@@ -273,7 +273,7 @@ onBeforeUnmount(() => void backListener?.unregister())
     <MyPacksDialog v-if="packs.mineOpen" @close="packs.mineOpen = false" />
     <PresetReportDialog />
     <CommandPalette v-if="ui.palette" @close="ui.palette = false" />
-    <TrsConsentDialog v-if="trs.consentOpen" />
+    <ZensaiConsentDialog v-if="trs.consentOpen" />
     <MySanctionsDialog v-if="sanctions.dialogOpen && !trs.consentOpen" />
     <MyApplicationsDialog v-if="applications.dialogOpen && !trs.consentOpen" />
     <WhatsNewDialog v-if="whatsNew.open && !onboarding.open && !trs.consentOpen" />

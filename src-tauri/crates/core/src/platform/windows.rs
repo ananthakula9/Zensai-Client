@@ -549,7 +549,7 @@ pub mod secret {
 
     /// Zusätzliche Entropie: Andere Programme desselben Benutzers können die
     /// Blobs nicht einfach mit einem nackten `CryptUnprotectData` öffnen.
-    const ENTROPY: &[u8] = b"TRS-Launcher/accounts/v1";
+    const ENTROPY: &[u8] = b"Zensai-Launcher/accounts/v1";
 
     /// Wie die Tokens geschützt sind (für die Anzeige).
     pub fn protection() -> &'static str {

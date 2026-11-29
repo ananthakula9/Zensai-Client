@@ -26,13 +26,13 @@ import {
   trsHatSchema,
   trsHeadCosmeticModelSchema,
   trsHeadCosmeticSchema,
-  type TrsCosmeticSlot,
+  type ZensaiCosmeticSlot,
   trsStatusSchema,
   trsSyncStatusSchema,
   trsUserRefSchema,
-  type TrsPrivacy,
-  type TrsReportReason,
-  type TrsReviewList,
+  type ZensaiPrivacy,
+  type ZensaiReportReason,
+  type ZensaiReviewList,
 } from './trs'
 import {
   inboxPackSchema,
@@ -277,7 +277,7 @@ import type {
   PackPreview,
   PackProgress,
   PickedPack,
-  TrsOffer,
+  ZensaiOffer,
   ProjectCard,
   ProjectDetails,
   RunningGame,
@@ -338,7 +338,7 @@ async function call<T>(command: string, args?: Record<string, unknown>): Promise
   }
 }
 
-/** Wie `call`, prüft die Antwort aber mit einem zod-Schema (TRS-Daten). */
+/** Wie `call`, prüft die Antwort aber mit einem zod-Schema (Zensai-Daten). */
 async function checked<S extends z.ZodType>(schema: S, command: string, args?: Record<string, unknown>): Promise<z.output<S>> {
   return trsParse(schema, await call<unknown>(command, args))
 }
@@ -498,7 +498,7 @@ export const backend = {
    * Löst erst auf, wenn das Spiel gestartet ist; Fortschritt kommt über `onProgress`.
    * `joinServer`: ID aus der Server-Liste – das Spiel verbindet sich dann direkt.
    * `joinAddress`: freie Adresse (z. B. der geteilte Server eines Freundes); prüft der Kern.
-   * `joinWorld`: gehostete Welt – der Kern gibt Raum-ID und Code über den TRS-Link ans Spiel
+   * `joinWorld`: gehostete Welt – der Kern gibt Raum-ID und Code über den Zensai-Link ans Spiel
    * (läuft die Instanz schon, geht die Anweisung direkt an das laufende Spiel).
    */
   launchInstance: (
@@ -713,7 +713,7 @@ export const backend = {
   listPresets: () => call<Preset[]>('list_presets'),
   createPreset: (preset: PresetInput) => call<Preset>('create_preset', { preset }),
   updatePreset: (id: string, preset: PresetInput) => call<Preset>('update_preset', { id, preset }),
-  /** „Immer automatisch“ – auch für fertige TRS-Presets. */
+  /** „Immer automatisch“ – auch für fertige Zensai-Presets. */
   setPresetAuto: (id: string, auto: boolean) => call<Preset>('set_preset_auto', { id, auto }),
   deletePreset: (id: string) => call<void>('delete_preset', { id }),
   reorderPresets: (ids: string[]) => call<Preset[]>('reorder_presets', { ids }),
@@ -783,7 +783,7 @@ export const backend = {
 
   /** Neuigkeiten für die Startseite (Kern cacht sie; `force` lädt neu). */
   getNews: (force = false) => call<NewsFeed>('get_news', { force }),
-  /** Empfohlene Modpacks für die Startseite (vom TRS-Team gewählt; leer ohne TRS-Dienste). */
+  /** Empfohlene Modpacks für die Startseite (vom Zensai-Team gewählt; leer ohne Zensai-Dienste). */
   featuredPacks: (force = false) => checked(featuredListSchema, 'trs_featured_packs', { force }),
   /** `trs-launcher://modpack/<Plattform>/<ID>` beim Start (einmalig abholen). */
   takePendingModpackLink: () => call<string | null>('take_pending_modpack_link'),
@@ -819,7 +819,7 @@ export const backend = {
     /** Zensai Relay bzw. e4mc einschalten; der weitere Stand kommt per Event `local-server-share`. */
     share: (id: string, kind: 'relay' | 'e4mc') => checked(shareStatusSchema, 'local_server_share', { id, kind }),
     unshare: (id: string, kind: 'relay' | 'e4mc') => checked(shareStatusSchema, 'local_server_unshare', { id, kind }),
-    /** TRS-Freunde in den Relay-Raum einladen (mit Weltkarte im Chat). */
+    /** Zensai-Freunde in den Relay-Raum einladen (mit Weltkarte im Chat). */
     invite: (id: string, friends: string[]) => checked(z.array(inviteOutcomeSchema).max(20), 'local_server_invite', { id, friends }),
   },
   /** Öffnet den Dateidialog und liest das Pack (Vorschau); `null` = abgebrochen. */
@@ -947,7 +947,7 @@ export const backend = {
   switchInstanceJava: (id: string, major: number | null, onProgress: (percent: number) => void, taskId: string | null = null) =>
     call<number | null>('switch_instance_java', { id, major, onProgress: channel(onProgress), taskId }),
   /** Holt den Zensai Client sofort aus dem Update-Kanal; liefert die installierte Version. */
-  updateTrsClientNow: (id: string) => call<string | null>('update_trs_client_now', { id }),
+  updateZensaiClientNow: (id: string) => call<string | null>('update_trs_client_now', { id }),
 
   scanImports: () => call<ImportCandidate[]>('scan_imports'),
   /** Wie scanImports, dazu die erkannten Launcher (auch nicht unterstützte). */
@@ -963,17 +963,17 @@ export const backend = {
     trsClient: boolean | null = null,
   ) => call<ImportResult>('import_instance', { id, gameVersion, loader, trsClient, onProgress: channel(onProgress) }),
   /** „Mit oder ohne Zensai Client“ nur nach Loader und Version (ohne Blick auf Mods). */
-  trsClientOffer: (gameVersion: string, loader: Loader) => call<TrsOffer>('trs_client_offer', { gameVersion, loader }),
+  trsClientOffer: (gameVersion: string, loader: Loader) => call<ZensaiOffer>('trs_client_offer', { gameVersion, loader }),
 
-  /** TRS-Dienste (Umhänge, Freunde, Verwaltung). Der Token bleibt im Kern. */
+  /** Zensai-Dienste (Umhänge, Freunde, Verwaltung). Der Token bleibt im Kern. */
   trs: {
     status: () => checked(trsStatusSchema, 'trs_status'),
-    /** Stand der Synchronisation mit dem TRS-Konto (Skins, Presets, Theme/Sprache). */
+    /** Stand der Synchronisation mit dem Zensai-Konto (Skins, Presets, Theme/Sprache). */
     syncStatus: () => checked(trsSyncStatusSchema, 'trs_sync_status'),
     setConsent: (accepted: boolean) => checked(trsStatusSchema, 'trs_set_consent', { accepted }),
     me: () => checked(trsMeSchema, 'trs_me'),
-    updateMe: (patch: Partial<TrsPrivacy>) => checked(trsMeSchema, 'trs_update_me', { patch }),
-    /** Löscht alle TRS-Daten des aktiven Accounts und schaltet die Dienste aus. */
+    updateMe: (patch: Partial<ZensaiPrivacy>) => checked(trsMeSchema, 'trs_update_me', { patch }),
+    /** Löscht alle Zensai-Daten des aktiven Accounts und schaltet die Dienste aus. */
     deleteMe: () => checked(trsStatusSchema, 'trs_delete_me'),
     capes: () => checked(z.array(trsCapeSchema), 'trs_capes'),
     setCape: (capeId: string | null) => checked(z.string().nullable(), 'trs_set_cape', { capeId }),
@@ -992,7 +992,7 @@ export const backend = {
     uploadCape: (upload: { png: string; frames: number; frameTimeMs: number | null; name: string | null }) =>
       checked(trsCapeSchema, 'trs_upload_cape', upload),
     deleteCape: (id: string) => call<void>('trs_delete_cape', { id }),
-    reportCape: (id: string, reason: TrsReportReason, note: string | null) =>
+    reportCape: (id: string, reason: ZensaiReportReason, note: string | null) =>
       call<void>('trs_report_cape', { id, reason, note }),
     redeem: (code: string) => checked(trsRedeemSchema, 'trs_redeem', { code }),
     /** Gemeinsames Code-Feld (§44.2): Creator-, Partner- oder Umhang-Code; ältere APIs über die alten Wege. */
@@ -1014,7 +1014,7 @@ export const backend = {
      * Ein Fach belegen/leeren, optional mit der Wahl der abschaltbaren Teile (Anhang D) –
      * `PUT /v1/me/cosmetics { <slot>: id, options: { <slot>: { beard: false } } }`.
      */
-    equipCosmetic: (slot: TrsCosmeticSlot, id: string | null, options: Record<string, boolean> | null = null) =>
+    equipCosmetic: (slot: ZensaiCosmeticSlot, id: string | null, options: Record<string, boolean> | null = null) =>
       call<void>('trs_equip_cosmetic', { slot, id, options }),
     /** Event-Kosmetik bzw. -Umhang gratis holen (nur solange das Event für dich läuft). */
     claimCosmetic: (id: string) => call<void>('trs_claim_cosmetic', { id }),
@@ -1058,7 +1058,7 @@ export const backend = {
     unblock: (uuid: string) => call<void>('trs_unblock', { uuid }),
 
     adminStats: () => checked(trsAdminStatsSchema, 'trs_admin_stats'),
-    adminCapes: (list: TrsReviewList) => checked(z.array(trsAdminCapeSchema), 'trs_admin_capes', { list }),
+    adminCapes: (list: ZensaiReviewList) => checked(z.array(trsAdminCapeSchema), 'trs_admin_capes', { list }),
     adminApprove: (id: string) => call<void>('trs_admin_approve', { id }),
     adminReject: (id: string, reason: string | null) => call<void>('trs_admin_reject', { id, reason }),
     adminDeleteCape: (id: string) => call<void>('trs_admin_delete_cape', { id }),
@@ -1411,7 +1411,7 @@ export const backend = {
     create: (spec: NewCraftingServer) => checked(craftingServerSchema, 'craftinghosting_create', { spec }),
     setAccess: (access: CraftingAccess) => checked(craftingServerSchema, 'craftinghosting_set_access', { access }),
     rename: (name: string) => checked(craftingServerSchema, 'craftinghosting_rename', { name }),
-    /** Ist `<name>.trs-launcher.de` frei? `dns_unavailable` = keine eigenen Adressen auf diesem TRS-Server. */
+    /** Ist `<name>.trs-launcher.de` frei? `dns_unavailable` = keine eigenen Adressen auf diesem Zensai-Server. */
     checkSubdomain: (name: string) => checked(subdomainCheckSchema, 'craftinghosting_check_subdomain', { name }),
     setSubdomain: (name: string) => checked(craftingServerSchema, 'craftinghosting_set_subdomain', { name }),
     start: (acceptEula: boolean) => checked(craftingServerSchema, 'craftinghosting_start', { acceptEula }),

@@ -12,7 +12,7 @@ import {
 } from '../app/utils/relocate'
 import { hasKey } from '../app/utils/i18n'
 
-const plan = { target: 'D:\\Spiele\\TRS-Launcher', bytes: 1024, files: 3, links: 0, free: 10_000, sameVolume: false, enoughSpace: true }
+const plan = { target: 'D:\\Spiele\\Zensai-Launcher', bytes: 1024, files: 3, links: 0, free: 10_000, sameVolume: false, enoughSpace: true }
 
 describe('Umziehen', () => {
   it('prüft die Antworten des Kerns', () => {
@@ -43,7 +43,7 @@ describe('Umziehen', () => {
     for (const source of ['default', 'custom', 'portable', 'env'] as const) expect(hasKey(dataSourceKey(source))).toBe(true)
   })
 
-  it('baut im Release eine portable ZIP mit Marker, README und TRS Client', () => {
+  it('baut im Release eine portable ZIP mit Marker, README und Zensai Client', () => {
     const workflow = fs.readFileSync(path.resolve(__dirname, '..', '.github', 'workflows', 'release.yml'), 'utf8')
     expect(workflow).toContain('_x64-portable.zip')
     expect(workflow).toContain('portable.txt')

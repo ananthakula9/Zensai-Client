@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TrsCapeSource, TrsCapeVideo } from '~/utils/trs'
+import type { ZensaiCapeSource, ZensaiCapeVideo } from '~/utils/trs'
 import type { FfmpegStatus } from '~/types'
 import {
   CAPE_MAX_FRAMES,
@@ -35,7 +35,7 @@ import {
 import type { FitMode } from '~/utils/capeImage'
 
 // Schritt 1 der Umhang-Werkstatt: Quelle wählen (Bilder, GIF/APNG, Sprite-Sheet,
-// TRS-Studio-Export oder ein Video-Ausschnitt), Reihenfolge und Ausschnitt festlegen.
+// Zensai-Studio-Export oder ein Video-Ausschnitt), Reihenfolge und Ausschnitt festlegen.
 // Stil „Pixel-Art“: Frames im Bearbeitungs-Faktor („Detail“), hochskaliert wird erst
 // beim Hochladen. Stil „HD – wie Bild“: gleich in 1024×512 je Frame, glatt skaliert
 // (Lanczos), volle Farben – die Vorschau ist dann ebenfalls glatt. Ausschnitt:
@@ -169,7 +169,7 @@ async function pick() {
   }
 }
 
-async function use(sources: TrsCapeSource[]) {
+async function use(sources: ZensaiCapeSource[]) {
   const studio = sources.find((s) => s.kind === 'studio')
   const animations = sources.filter((s) => s.kind === 'animation')
   const images = sources.filter((s) => s.kind === 'image').sort((a, b) => naturalCompare(a.name, b.name))
@@ -504,7 +504,7 @@ function onKey(e: KeyboardEvent) {
 const videoSupported = computed(() => platformCaps.value.clips)
 const ffmpeg = ref<FfmpegStatus | null>(null)
 const ffmpegDownload = computed(() => tasks.active.find((a) => a.kind === 'ffmpeg') ?? null)
-const video = ref<TrsCapeVideo | null>(null)
+const video = ref<ZensaiCapeVideo | null>(null)
 const range = reactive({ start: 0, end: 0 })
 const fps = ref(10)
 const videoTaskKey = computed(() => (video.value ? taskKey('cape-video', video.value.token) : ''))

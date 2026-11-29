@@ -1,4 +1,4 @@
-//! Brücke zum Swift-Plugin (`ios/Sources/TrsGame/TrsGamePlugin.swift`). Nur auf iOS gebaut.
+//! Brücke zum Swift-Plugin (`ios/Sources/ZensaiGame/ZensaiGamePlugin.swift`). Nur auf iOS gebaut.
 //! Swift-Befehle: `probe` (Gerätedaten) und `launch` ({request, events}).
 
 use std::sync::Arc;

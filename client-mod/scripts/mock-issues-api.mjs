@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Lokale Attrappe der TRS API für „Bug melden“ im TRS Client (Vertrag API.md §28) – nur für Tests, nur 127.0.0.1.
+// Lokale Attrappe der Zensai API für „Bug melden“ im Zensai Client (Vertrag API.md §28) – nur für Tests, nur 127.0.0.1.
 //
 //   node client-mod/scripts/mock-issues-api.mjs [port] [ausgabeordner]
-//   → Spiel mit -PtrsApi=http://127.0.0.1:<port> starten (TRS API + Mojang-Join zeigen auf die Attrappe).
+//   → Spiel mit -PtrsApi=http://127.0.0.1:<port> starten (Zensai API + Mojang-Join zeigen auf die Attrappe).
 //
 // Kann: Anmeldung wie die echte API (challenge → Mojang-Join → verify, Token trs_…), die Aufrufe, die der Client beim
 // Start ohnehin macht (me, presence, lookup, friends … mit leeren Antworten), und die zwei Endpunkte von „Bug melden“:
@@ -77,7 +77,7 @@ const isStr = (v, min, max) => typeof v === 'string' && v.trim().length >= min &
 function privacyCheck(log) {
 	const checks = [
 		['JWT', /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/],
-		['TRS-Token', /trs_[A-Za-z0-9_-]{20,}/],
+		['Zensai-Token', /trs_[A-Za-z0-9_-]{20,}/],
 		['--accessToken mit Wert', /--accessToken[\s,=]+(?!<token>)[^\s,\]]+/],
 		['Benutzerpfad', /[A-Za-z]:[\\/]+Users[\\/]+(?!<user>)[^\\/\s]+/i],
 		['IPv4', /(?<![\d.])(?!127\.)(?:\d{1,3}\.){3}\d{1,3}(?![\d.])/],
@@ -121,7 +121,7 @@ const server = http.createServer(async (req, res) => {
 	const p = url.pathname;
 	const m = req.method;
 	try {
-		// --- Anmeldung (wie TrsApi.login) ---
+		// --- Anmeldung (wie ZensaiApi.login) ---
 		if (m === 'POST' && p === '/v1/auth/challenge') {
 			await readBody(req, 4096);
 			return send(res, 201, { serverId: crypto.randomBytes(20).toString('hex') });

@@ -3,7 +3,7 @@ import { featuredText, featuredTitle, type FeaturedPack } from '~/utils/featured
 
 // Big Picture „Start“: zuletzt gespielte Instanz groß mit Spielen-Lampe,
 // darunter die nächsten Instanzen zum schnellen Weiterspielen und die vom
-// TRS-Team empfohlenen Modpacks (A öffnet die Projektseite).
+// Zensai-Team empfohlenen Modpacks (A öffnet die Projektseite).
 const instances = useInstancesStore()
 const games = useGamesStore()
 const settings = useSettingsStore()

@@ -1,10 +1,10 @@
-//! Empfohlene Modpacks für die Startseite (Karussell): das TRS-Team wählt sie in der
-//! Team-Verwaltung (Modrinth- oder CurseForge-Link), die Liste liegt auf der TRS API
+//! Empfohlene Modpacks für die Startseite (Karussell): das Zensai-Team wählt sie in der
+//! Team-Verwaltung (Modrinth- oder CurseForge-Link), die Liste liegt auf der Zensai API
 //! (`GET /v1/site/featured-packs`, öffentlich, ohne Token). So ändern sie sich ohne Launcher-Update.
 //!
-//! Wie bei den TRS-News: nur mit eingeschalteten TRS-Diensten, kurze Lebensdauer im Cache,
+//! Wie bei den Zensai-News: nur mit eingeschalteten Zensai-Diensten, kurze Lebensdauer im Cache,
 //! offline bleibt der alte Stand. Jeder Eintrag wird geprüft – Bilder nur von der eigenen
-//! TRS-Adresse, Links nur auf modrinth.com bzw. www.curseforge.com, Texte als reiner Text.
+//! Zensai-Adresse, Links nur auf modrinth.com bzw. www.curseforge.com, Texte als reiner Text.
 //! Kaputte Einträge fallen still weg.
 
 use std::path::PathBuf;
@@ -30,7 +30,7 @@ const TTL_MINUTES: i64 = 10;
 const MAX_FEED_BYTES: u64 = 1024 * 1024;
 const MAX_TITLE_CHARS: usize = 120;
 const MAX_SUMMARY_CHARS: usize = 320;
-/// Pfad der Pack-Bilder auf der TRS API.
+/// Pfad der Pack-Bilder auf der Zensai API.
 const IMAGE_PATH: &str = "/v1/site/featured-packs/";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -197,7 +197,7 @@ pub fn is_project_link(source: FeaturedSource, url: &str) -> bool {
     }
 }
 
-/// Bild eines Packs: nur `/v1/site/featured-packs/…` auf einer der eigenen TRS-Adressen
+/// Bild eines Packs: nur `/v1/site/featured-packs/…` auf einer der eigenen Zensai-Adressen
 /// (relative Pfade bekommen die eingestellte Adresse vorn dran).
 pub fn image_url(url: &str, bases: &[&str]) -> Option<String> {
     if url.len() > 1024 || url.contains("..") {
@@ -381,8 +381,8 @@ fn unavailable() -> Error {
 }
 
 impl Launcher {
-    /// Empfohlene Modpacks für die Startseite – leer, solange die TRS-Dienste aus sind (ohne Einwilligung
-    /// geht keine Anfrage an den TRS-Server). Öffentliche Daten, ohne Token. `force` lädt am Cache vorbei.
+    /// Empfohlene Modpacks für die Startseite – leer, solange die Zensai-Dienste aus sind (ohne Einwilligung
+    /// geht keine Anfrage an den Zensai-Server). Öffentliche Daten, ohne Token. `force` lädt am Cache vorbei.
     pub async fn trs_featured_packs(&self, force: bool) -> Result<Vec<FeaturedPack>> {
         if !self.trs().enabled().await {
             return Ok(Vec::new());
@@ -470,7 +470,7 @@ mod tests {
         assert_eq!(p.texts.en.title.as_deref(), Some("Our pick"));
         assert_eq!((p.texts.de.title.as_deref(), p.texts.de.text.as_deref()), (None, Some("Schnell und schön.")));
         assert!(p.icon_url.as_deref().unwrap().ends_with("/fp1/icon?v=3"));
-        assert!(p.banner_url.is_some(), "die alte TRS-Adresse gilt auch");
+        assert!(p.banner_url.is_some(), "die alte Zensai-Adresse gilt auch");
         assert!(p.pinned && p.starts_at.is_none() && p.ends_at.is_some());
         // Rundreise fürs Webview: camelCase, Quelle/Abzeichen klein.
         let out = serde_json::to_value(p).unwrap();

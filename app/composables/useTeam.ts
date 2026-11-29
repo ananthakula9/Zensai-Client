@@ -26,7 +26,7 @@ const counts = ref<Counts | null>(null)
 let refreshing: Promise<void> | null = null
 
 export function useTeam() {
-  const trs = useTrsStore()
+  const trs = useZensaiStore()
   const team = computed(() => trs.team)
   const rank = computed(() => team.value?.rank ?? 0)
   const owner = computed(() => team.value?.owner ?? false)

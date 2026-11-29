@@ -2,7 +2,7 @@
 //!
 //! Je Runde bleibt etwa die Hälfte der Verdächtigen an – immer zusammen mit
 //! allem, was sie zum Laden brauchen (`depends` aus `fabric.mod.json`,
-//! `quilt.mod.json`, `mods.toml`, auch per Jar-in-Jar geliefert). Der TRS Client
+//! `quilt.mod.json`, `mods.toml`, auch per Jar-in-Jar geliefert). Der Zensai Client
 //! und Loader-Bibliotheken (Fabric API, Kotlin …) bleiben immer an. Der Nutzer
 //! sagt danach „Fehler noch da“ oder „läuft“ (ein Absturz zählt automatisch als
 //! Fehler), bis eine Mod – oder eine untrennbare kleinste Gruppe – übrig ist.
@@ -135,7 +135,7 @@ fn dependents(graph: &Graph, of: &BTreeSet<String>) -> BTreeSet<String> {
     }
 }
 
-/// TRS Client und Loader-Bibliotheken samt ihren Abhängigkeiten.
+/// Zensai Client und Loader-Bibliotheken samt ihren Abhängigkeiten.
 fn protected_files(jars: &[JarInfo], graph: &Graph) -> BTreeSet<String> {
     let roots: Vec<&String> = jars
         .iter()
@@ -183,7 +183,7 @@ pub(crate) struct BisectState {
     pub original: BTreeMap<String, bool>,
     /// Ursprünglich aktivierte Mods mit ihren Abhängigkeiten.
     pub nodes: Vec<Node>,
-    /// Bleibt immer an (TRS Client, Loader-Bibliotheken).
+    /// Bleibt immer an (Zensai Client, Loader-Bibliotheken).
     pub protected: BTreeSet<String>,
     pub suspects: BTreeSet<String>,
     /// Ohne Fehler gelaufen – bleiben an.
@@ -211,7 +211,7 @@ pub(crate) struct BisectState {
 fn too_few() -> Error {
     Error::validation(crate::msg!(
         "bisect.tooFewMods",
-        "Für die Suche braucht es mindestens zwei aktivierte Mods (außer dem TRS Client und Bibliotheken)."
+        "Für die Suche braucht es mindestens zwei aktivierte Mods (außer dem Zensai Client und Bibliotheken)."
     ))
 }
 
@@ -254,7 +254,7 @@ impl BisectState {
         self.nodes.iter().map(|n| (n.file.clone(), n.requires.clone())).collect()
     }
 
-    /// Alle Mods, über die gesucht wird (ohne TRS Client und Bibliotheken).
+    /// Alle Mods, über die gesucht wird (ohne Zensai Client und Bibliotheken).
     fn candidates(&self) -> BTreeSet<String> {
         self.nodes.iter().map(|n| &n.file).filter(|f| !self.protected.contains(*f)).cloned().collect()
     }
@@ -283,7 +283,7 @@ impl BisectState {
             _ => {}
         }
         let graph = self.graph();
-        // Was ohnehin an ist (Unschuldige, TRS Client …), bringt seine Abhängigkeiten mit.
+        // Was ohnehin an ist (Unschuldige, Zensai Client …), bringt seine Abhängigkeiten mit.
         let base = closure(&graph, self.innocent.iter().chain(&self.protected));
         let forced: BTreeSet<String> = base.intersection(&self.suspects).cloned().collect();
         // Je freie Verdächtige: welche Verdächtigen sie mitbringt – kleinste zuerst.
@@ -367,7 +367,7 @@ impl BisectState {
         let found: BTreeSet<String> = files.iter().cloned().collect();
         let graph = self.graph();
         self.excluded.extend(dependents(&graph, &found));
-        // Was der TRS Client braucht, bleibt trotzdem an.
+        // Was der Zensai Client braucht, bleibt trotzdem an.
         self.excluded.retain(|f| !self.protected.contains(f));
         self.suspects = self.candidates().into_iter().filter(|f| !self.excluded.contains(f)).collect();
         self.innocent.clear();

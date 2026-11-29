@@ -14,7 +14,7 @@ group = maven_group
 version = mod_version
 
 base {
-	archivesName = "trsclient-forge-${mc}"
+	archivesName = "zensaiclient-forge-${mc}"
 }
 
 java {
@@ -36,35 +36,35 @@ loom {
 		client {
 			// Eigenes Spielverzeichnis je Version: client-mod/run/forge-<minecraft>
 			runDir = "../../../run/forge-${mc}"
-			// ./gradlew :<mc>:runClient -PtrsAutotest → Menü, Testwelt, Screenshots, beendet das Spiel.
-			if (project.hasProperty('trsAutotest')) {
-				vmArg '-Dtrsclient.autotest=true'
+			// ./gradlew :<mc>:runClient -PzensaiAutotest → Menü, Testwelt, Screenshots, beendet das Spiel.
+			if (project.hasProperty('zensaiAutotest')) {
+				vmArg '-Dzensaiclient.autotest=true'
 			}
-			// -PtrsAutotestOnly=redstone → nur den Redstone-Teil des Autotests
-			if (project.hasProperty('trsAutotestOnly')) {
-				vmArg "-Dtrsclient.autotest.only=${project.trsAutotestOnly}"
+			// -PzensaiAutotestOnly=redstone → nur den Redstone-Teil des Autotests
+			if (project.hasProperty('zensaiAutotestOnly')) {
+				vmArg "-Dzensaiclient.autotest.only=${project.zensaiAutotestOnly}"
 			}
-			// -PtrsAutotestServer=127.0.0.1:25612 → Beitritt zu einem lokalen Test-Server (Ping-Test)
-			if (project.hasProperty('trsAutotestServer')) {
-				vmArg "-Dtrsclient.autotest.server=${project.trsAutotestServer}"
+			// -PzensaiAutotestServer=127.0.0.1:25612 → Beitritt zu einem lokalen Test-Server (Ping-Test)
+			if (project.hasProperty('zensaiAutotestServer')) {
+				vmArg "-Dzensaiclient.autotest.server=${project.zensaiAutotestServer}"
 			}
 			// -PtrsSys.<name>=<wert> → -D<name>=<wert> (eigene Schalter einzelner Autotests, z. B. fastconnect)
 			project.properties.findAll { it.key.toString().startsWith('trsSys.') }.each { k, v ->
 				vmArg "-D${k.toString().substring(7)}=${v}"
 			}
-			// -PtrsApi=http://127.0.0.1:8787 → TRS API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
+			// -PtrsApi=http://127.0.0.1:8787 → Zensai API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
 			if (project.hasProperty('trsApi')) {
-				vmArg "-Dtrsclient.api.url=${project.trsApi}"
-				vmArg "-Dtrsclient.session.url=${project.trsApi}"
+				vmArg "-Dzensaiclient.api.url=${project.trsApi}"
+				vmArg "-Dzensaiclient.session.url=${project.trsApi}"
 			}
-			// Realistischer Benchmark (-PtrsAutotestOnly=realbench, siehe fabric/build.gradle)
+			// Realistischer Benchmark (-PzensaiAutotestOnly=realbench, siehe fabric/build.gradle)
 			['trsBenchSeed': 'seed', 'trsBenchCenter': 'center', 'trsBenchJfr': 'jfr', 'trsBenchSeconds': 'seconds', 'trsBenchLabel': 'label'].each { prop, key ->
-				if (project.hasProperty(prop)) vmArg "-Dtrsclient.bench.${key}=${project.property(prop)}"
+				if (project.hasProperty(prop)) vmArg "-Dzensaiclient.bench.${key}=${project.property(prop)}"
 			}
 			if (project.hasProperty('trsBenchVanilla')) {
-				vmArg '-Dtrsclient.bench.vanilla=true'
+				vmArg '-Dzensaiclient.bench.vanilla=true'
 			}
-			if (project.findProperty('trsAutotestOnly') == 'realbench') {
+			if (project.findProperty('zensaiAutotestOnly') == 'realbench') {
 				programArgs '--width', '1904', '--height', '1001'
 			}
 		}
@@ -104,9 +104,9 @@ def generateBuildInfo = tasks.register('generateBuildInfo') {
 	inputs.property('version', modVersion)
 	outputs.dir(buildInfoDir)
 	doLast {
-		def out = buildInfoDir.get().file('dev/theredstonee/trsclient/BuildInfo.java').asFile
+		def out = buildInfoDir.get().file('dev/theredstonee/zensaiclient/BuildInfo.java').asFile
 		out.parentFile.mkdirs()
-		out.setText("""package dev.theredstonee.trsclient;
+		out.setText("""package dev.theredstonee.zensaiclient;
 
 /** Generiert von build.gradle (versions/${mc}/gradle.properties). */
 final class BuildInfo {
@@ -163,10 +163,10 @@ processResources {
 
 jar {
 	from(rootProject.file('../LICENSE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../../NOTICE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../licenses/chat-heads-MPL-2.0.txt')) {
 		into 'META-INF'

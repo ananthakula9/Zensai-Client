@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import type { TrsCape, TrsCode } from '~/utils/trs'
+import type { ZensaiCape, ZensaiCode } from '~/utils/trs'
 
 // Einlösecodes: Liste für das ganze Team, Erstellen und Widerrufen nur für
 // Admins. Die Klartext-Codes gibt es nur direkt nach dem Erstellen.
 const toasts = useToasts()
 const team = useTeam()
 
-const catalog = ref<TrsCape[]>([])
+const catalog = ref<ZensaiCape[]>([])
 const grantable = computed(() => catalog.value.filter((c) => c.kind === 'builtin' && c.unlock !== 'free'))
-const codes = ref<TrsCode[] | null>(null)
-const created = ref<TrsCode[]>([])
+const codes = ref<ZensaiCode[] | null>(null)
+const created = ref<ZensaiCode[]>([])
 const form = reactive({ capeId: '', maxUses: 1, count: 1, expires: '', note: '' })
 const formError = ref<string | null>(null)
 const busy = ref(false)
-const revoking = ref<TrsCode | null>(null)
+const revoking = ref<ZensaiCode | null>(null)
 const filter = ref<'active' | 'all'>('active')
 
 const shown = computed(() => (codes.value ?? []).filter((c) => filter.value === 'all' || !c.revokedAt))
@@ -31,7 +31,7 @@ onMounted(async () => {
   catalog.value = await backend.trs.capes().catch(() => [])
 })
 
-function itemName(c: TrsCode): string {
+function itemName(c: ZensaiCode): string {
   if (c.capeId) return catalog.value.find((x) => x.id === c.capeId)?.name ?? c.capeId
   return c.cosmeticId ? t('team.codes.cosmetic', { id: c.cosmeticId }) : '–'
 }

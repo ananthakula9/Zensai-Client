@@ -3,10 +3,10 @@ import type { ListedPack } from '~/utils/creator'
 
 // „Entdecken“ → Modpacks: gelistete Packs von Creatorn (API §35.4) über den
 // Ergebnissen von Modrinth/CurseForge, mit Creator-Abzeichen. Installiert wird
-// wie jedes geteilte Pack per Code (Dialog „Modpack per Code“). Ohne TRS-Dienste
+// wie jedes geteilte Pack per Code (Dialog „Modpack per Code“). Ohne Zensai-Dienste
 // oder ohne Treffer bleibt der Abschnitt weg.
 const props = defineProps<{ query: string }>()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const packs = usePacksStore()
 
 const PAGE = 6

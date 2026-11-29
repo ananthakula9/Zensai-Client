@@ -3,7 +3,7 @@
 //! Auf GitHub liegt im Release `mobile` ein Manifest `mobile.json` (Version,
 //! Notizen, APK mit SHA-256 und Größe, IPA + AltStore-Quelle) und dessen
 //! Minisign-Signatur `mobile.json.sig` – gleiches Verfahren und gleicher
-//! Schlüssel wie beim TRS-Client-Kanal ([`crate::client_mod_update`]).
+//! Schlüssel wie beim Zensai-Client-Kanal ([`crate::client_mod_update`]).
 //!
 //! Android: Die App prüft den Kanal, lädt die APK nach `<daten>/mobile-update/`
 //! (Größe + SHA-256 aus dem signierten Manifest) und übergibt sie dem
@@ -25,9 +25,9 @@ use crate::paths::Paths;
 use crate::{Error, Result, fsutil};
 
 /// Fester Release-Kanal (wie `updater` und `client-mod`).
-pub const CHANNEL_URL: &str = "https://github.com/theredstonee/TRS-Launcher/releases/download/mobile/";
+pub const CHANNEL_URL: &str = "https://github.com/theredstonee/Zensai-Launcher/releases/download/mobile/";
 /// Downloads nur aus den Releases des eigenen Repos.
-pub const DOWNLOAD_PREFIX: &str = "https://github.com/theredstonee/TRS-Launcher/releases/download/";
+pub const DOWNLOAD_PREFIX: &str = "https://github.com/theredstonee/Zensai-Launcher/releases/download/";
 pub const MANIFEST_FILE: &str = "mobile.json";
 pub const SIGNATURE_FILE: &str = "mobile.json.sig";
 const MAX_MANIFEST_BYTES: u64 = 256 * 1024;
@@ -216,14 +216,14 @@ impl MobileUpdater {
             .as_ref()
             .filter(|_| is_newer(&manifest.version, &self.current))
             .ok_or_else(|| Error::validation(crate::msg!("mobileUpdate.noUpdate", "Es gibt keine neuere Version.")))?;
-        let path = self.dir.join(format!("TRS-Launcher-{}.apk", manifest.version));
+        let path = self.dir.join(format!("Zensai-Launcher-{}.apk", manifest.version));
         let _guard = self.download.lock().await;
         if file_matches(&path, &asset.sha256, asset.size).await {
             return Ok(path);
         }
         fsutil::ensure_dir(&self.dir).await?;
         self.cleanup(None).await;
-        let tmp = self.dir.join(format!("TRS-Launcher-{}.apk.part-{}", manifest.version, uuid::Uuid::new_v4().simple()));
+        let tmp = self.dir.join(format!("Zensai-Launcher-{}.apk.part-{}", manifest.version, uuid::Uuid::new_v4().simple()));
         let result = match self.download_to(asset, &tmp).await {
             Ok(()) => tokio::fs::rename(&tmp, &path).await.map_err(|e| Error::io(&path, e)),
             Err(e) => Err(e),
@@ -331,8 +331,8 @@ mod tests {
             "version": version,
             "notes": "Neu: Android",
             "pubDate": "2026-10-03T00:00:00Z",
-            "android": { "url": format!("{url}TRS-Launcher-{version}.apk"), "sha256": sha256_hex(apk), "size": apk.len() },
-            "ios": { "url": format!("{url}TRS-Launcher-{version}.ipa"), "sha256": "a".repeat(64), "size": 5, "altstore": format!("{url}altstore.json") },
+            "android": { "url": format!("{url}Zensai-Launcher-{version}.apk"), "sha256": sha256_hex(apk), "size": apk.len() },
+            "ios": { "url": format!("{url}Zensai-Launcher-{version}.ipa"), "sha256": "a".repeat(64), "size": 5, "altstore": format!("{url}altstore.json") },
         })
         .to_string()
         .into_bytes()
@@ -342,13 +342,13 @@ mod tests {
         let manifest = manifest_json(url, version, apk);
         server.put(SIGNATURE_FILE, key.sign(&manifest, MANIFEST_FILE));
         server.put(MANIFEST_FILE, manifest);
-        server.put(&format!("TRS-Launcher-{version}.apk"), apk.to_vec());
+        server.put(&format!("Zensai-Launcher-{version}.apk"), apk.to_vec());
     }
 
     #[test]
     fn manifest_needs_signature_and_safe_urls() {
         let key = TestKey::generate();
-        let prefix = "https://github.com/theredstonee/TRS-Launcher/releases/download/";
+        let prefix = "https://github.com/theredstonee/Zensai-Launcher/releases/download/";
         let data = manifest_json(&format!("{prefix}mobile/"), "1.0.0", b"apk");
         let m = verify_manifest(&key.public, prefix, &data, &key.sign(&data, MANIFEST_FILE)).unwrap();
         assert_eq!(m.version, "1.0.0");
@@ -394,11 +394,11 @@ mod tests {
         assert!(!updater.owns(dir.path()));
         // Schon da: kein zweiter Download.
         updater.download_apk().await.unwrap();
-        assert_eq!(server.hits("TRS-Launcher-0.18.0.apk"), 1);
+        assert_eq!(server.hits("Zensai-Launcher-0.18.0.apk"), 1);
 
         // Auf dem Server ausgetauscht: abgelehnt, keine halben Dateien.
         std::fs::remove_file(&path).unwrap();
-        server.put("TRS-Launcher-0.18.0.apk", b"apk-boese".to_vec());
+        server.put("Zensai-Launcher-0.18.0.apk", b"apk-boese".to_vec());
         assert!(updater.download_apk().await.is_err());
         assert_eq!(std::fs::read_dir(dir.path().join(UPDATE_DIR)).unwrap().count(), 0);
 

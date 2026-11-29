@@ -110,13 +110,13 @@ describe('Filter und Suche', () => {
   })
 })
 
-describe('Mehrfach-Filter (Stufen + TRS/Chat)', () => {
+describe('Mehrfach-Filter (Stufen + Zensai/Chat)', () => {
   const f = (levels: string[], sources: string[] = []) => ({ levels: new Set(levels), sources: new Set(sources) }) as ReturnType<typeof allFilter>
 
-  it('erkennt TRS-Zeilen (Logger, Forge-Präfix, Fabric-Präfix) und Chat', () => {
+  it('erkennt Zensai-Zeilen (Logger, Forge-Präfix, Fabric-Präfix) und Chat', () => {
     const model = new LogModel()
     model.appendLines([
-      { ...line('Modul geladen'), logger: 'TRS Client' },
+      { ...line('Modul geladen'), logger: 'Zensai Client' },
       line('[CHAT] <Steve> hallo'),
       line('[System] [CHAT] Du hast Stufe 5 erreicht'),
       line('Sound engine started'),
@@ -124,8 +124,8 @@ describe('Mehrfach-Filter (Stufen + TRS/Chat)', () => {
       line('ping', 'debug'),
     ])
     expect(model.counts).toEqual({ all: 6, error: 1, warn: 0, info: 4, debug: 1, trs: 1, chat: 2 })
-    expect(entrySource(parseTextLine('[12:00:00] [main/INFO] [TRS Client/]: Start')!)).toBe('trs')
-    expect(entrySource(parseTextLine('[12:00:00] [Render thread/INFO] (TRS Client) Start')!)).toBe('trs')
+    expect(entrySource(parseTextLine('[12:00:00] [main/INFO] [Zensai Client/]: Start')!)).toBe('trs')
+    expect(entrySource(parseTextLine('[12:00:00] [Render thread/INFO] (Zensai Client) Start')!)).toBe('trs')
     expect(entrySource(parseTextLine('[12:00:00] [Render thread/INFO]: [CHAT] <Alex> hi')!)).toBe('chat')
     expect(entrySource(parseTextLine('[12:00:00] [Render thread/INFO]: Chat öffnet')!)).toBeNull()
   })
@@ -133,8 +133,8 @@ describe('Mehrfach-Filter (Stufen + TRS/Chat)', () => {
   it('kombiniert angeklickte Stufen (oder) mit Herkunft (und)', () => {
     const model = new LogModel()
     model.appendLines([
-      { ...line('trs info'), logger: 'TRS Client' },
-      { ...line('trs fehler', 'error'), logger: 'TRS Client' },
+      { ...line('trs info'), logger: 'Zensai Client' },
+      { ...line('trs fehler', 'error'), logger: 'Zensai Client' },
       line('[CHAT] hallo'),
       line('warnung', 'warn'),
       line('fehler', 'error'),

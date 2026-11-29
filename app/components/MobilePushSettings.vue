@@ -4,7 +4,7 @@ import type { PushCategory, PushDevice, PushSettings, PushStatus } from '~/utils
 // Einstellungen → Benachrichtigungen (nur am Handy): Push an/aus, Weg der Zustellung (UnifiedPush-Verteiler oder
 // Abholen), Kategorien, Textvorschau im Chat (ab Werk aus), eigene Geräte. Jede Änderung gleicht das Gerät sofort
 // mit dem Server ab – der Kern liefert danach den neuen Stand.
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 
 const status = ref<PushStatus | null>(null)

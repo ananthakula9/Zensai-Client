@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Veröffentlicht „TRS Server Rules“ (server-plugin/) im eigenen Kanal (GitHub-Release `server-plugin`).
+// Veröffentlicht „Zensai Server Rules“ (server-plugin/) im eigenen Kanal (GitHub-Release `server-plugin`).
 //
 //   node scripts/publish-server-plugin.mjs --dry-run   nur lokal: Manifest + Signatur schreiben und prüfen
 //   node scripts/publish-server-plugin.mjs             zusätzlich hochladen (gh release upload --clobber)
@@ -15,7 +15,7 @@
 //   --dist <ordner>   Jars (Standard: server-plugin/build/dist)
 //   --out <ordner>    Ausgabe für server-plugin.json(.sig) (Standard: <dist>/channel)
 //   --force           auch veröffentlichen, wenn die Version nicht neuer ist als im Kanal
-//   --repo <o/r>      Standard: theredstonee/TRS-Launcher
+//   --repo <o/r>      Standard: theredstonee/Zensai-Launcher
 //
 // Schlüssel: %USERPROFILE%\.tauri\trs-launcher.key (+ .password). Beides wird nur hier
 // gelesen und nur per Umgebungsvariable an den Signierer gegeben – nie ausgegeben.
@@ -47,7 +47,7 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  const args = { dryRun: false, force: false, dist: join(ROOT, 'server-plugin', 'build', 'dist'), out: null, repo: 'theredstonee/TRS-Launcher' }
+  const args = { dryRun: false, force: false, dist: join(ROOT, 'server-plugin', 'build', 'dist'), out: null, repo: 'theredstonee/Zensai-Launcher' }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     const value = () => argv[++i] ?? fail(`${a} braucht einen Wert`)
@@ -205,9 +205,9 @@ function upload(repo, dist, out, files) {
   if (gh(['release', 'view', TAG, '-R', repo], { allowFail: true }).status !== 0) {
     gh([
       'release', 'create', TAG, '-R', repo, '--prerelease', '--latest=false',
-      '--title', 'TRS Server Rules – server plugin channel',
-      '--notes', 'Maintained automatically: the TRS Server Rules server plugin / server mods (lock or force TRS Client features on your server). ' +
-        'Pick the jar for your platform (see server-plugin/README.md); server-plugin.json is signed with the launcher key and lets the TRS Launcher install it when exporting a server.',
+      '--title', 'Zensai Server Rules – server plugin channel',
+      '--notes', 'Maintained automatically: the Zensai Server Rules server plugin / server mods (lock or force Zensai Client features on your server). ' +
+        'Pick the jar for your platform (see server-plugin/README.md); server-plugin.json is signed with the launcher key and lets the Zensai Launcher install it when exporting a server.',
     ])
     console.log(`Release "${TAG}" angelegt.`)
   }
@@ -235,7 +235,7 @@ async function main() {
   const version = readPluginVersion()
   const files = readFiles(args.dist, version)
   const manifestText = `${JSON.stringify({ version, files }, null, 2)}\n`
-  console.log(`TRS Server Rules ${version}: ${files.length} Jars aus ${args.dist}`)
+  console.log(`Zensai Server Rules ${version}: ${files.length} Jars aus ${args.dist}`)
   for (const f of files) console.log(`  ${f.platform.padEnd(9)} ${(f.mc ?? '').padEnd(8)} ${f.file}`)
 
   const current = await channelVersion(args.repo)

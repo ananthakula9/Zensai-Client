@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use super::live::LiveEvent;
-use super::{Req, TrsApi, png, validate};
+use super::{Req, ZensaiApi, png, validate};
 use crate::{Error, Launcher, Result};
 
 /// Die 5 Kürbisse, die der Launcher versteckt (Vertrag, Reihenfolge = Rätsel 1–5).
 pub const LAUNCHER_PUMPKINS: [&str; 5] = ["launcher-titlebar", "launcher-settings", "launcher-skins", "launcher-social", "launcher-logs"];
-/// Alle 13 Verstecke (Launcher, Website, TRS Client).
+/// Alle 13 Verstecke (Launcher, Website, Zensai Client).
 pub const PUMPKINS: [&str; 13] = [
     "launcher-titlebar",
     "launcher-settings",
@@ -139,7 +139,7 @@ pub struct TrickState {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct SpookyEffects {
-    /// Fledermäuse bei Treffern (für andere TRS-Spieler sichtbar).
+    /// Fledermäuse bei Treffern (für andere Zensai-Spieler sichtbar).
     pub hits: bool,
     /// Geister-Spur beim Sprinten.
     pub trail: bool,
@@ -360,7 +360,7 @@ fn data_url(bytes: &[u8]) -> String {
 /// Bilder der Laufzeit (Schlüssel: API-Adresse + Pfad).
 static IMAGES: Mutex<Option<HashMap<String, Option<String>>>> = Mutex::new(None);
 
-impl TrsApi {
+impl ZensaiApi {
     /// Öffentliches PNG der eigenen API (`/v1/badges/…`, `/v1/stickers/…`) als Data-URL.
     async fn public_png(&self, path: &str) -> Option<String> {
         let key = format!("{}{path}", self.base);
@@ -446,7 +446,7 @@ impl Launcher {
         self.halloween_state().await
     }
 
-    /// Ob andere TRS-Spieler meine Spuk-Effekte sehen dürfen.
+    /// Ob andere Zensai-Spieler meine Spuk-Effekte sehen dürfen.
     pub async fn halloween_set_effects(&self, effects: SpookyEffects) -> Result<()> {
         self.trs_do(Req::put("/v1/me/halloween/effects", json!({ "hits": effects.hits, "trail": effects.trail }))).await
     }

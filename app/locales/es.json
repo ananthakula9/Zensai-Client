@@ -935,7 +935,7 @@
       "tooLarge": "El modpack pesa más de 1 GB: elige menos carpetas (por ejemplo, sin resource packs).",
       "changed": "El modpack acaba de cambiar: inténtalo otra vez.",
       "notFound": "Este modpack no existe (o ya no existe).",
-      "invalidCode": "Ese no es un código de modpack válido (como TRS-XXXX-XXXX).",
+      "invalidCode": "Ese no es un código de modpack válido (como Zensai-XXXX-XXXX).",
       "limit": "Ya compartes 10 modpacks: borra uno en «Mis modpacks» primero.",
       "dailyLimit": "Hoy ya subiste 30 modpacks: vuelve a intentarlo mañana.",
       "storageFull": "El servidor Zensai no tiene espacio ahora mismo: inténtalo más tarde.",
@@ -2211,7 +2211,7 @@
       "lowerMemory": "Poner la RAM en {to}",
       "useJava": "Usar Java {major}",
       "autoJava": "Elegir Java automáticamente",
-      "updateTrsClient": "Actualizar Zensai Client"
+      "updateZensaiClient": "Actualizar Zensai Client"
     },
     "confirm": {
       "disable": "{name} se desactivará (el archivo recibe la terminación .disabled). Puedes deshacerlo cuando quieras aquí o en la pestaña Contenido.",
@@ -2220,7 +2220,7 @@
       "memory": "La memoria de esta instancia pasa de {from} a {to}.",
       "java": "Java {major} se descargará si hace falta y se usará en esta instancia.",
       "autoJava": "Se quitará la ruta de Java propia de esta instancia: el launcher elegirá la versión de Java adecuada.",
-      "updateTrsClient": "El launcher descarga el Zensai Client más reciente del canal de actualizaciones y lo coloca en esta instancia.",
+      "updateZensaiClient": "El launcher descarga el Zensai Client más reciente del canal de actualizaciones y lo coloca en esta instancia.",
       "fixConflict": "El launcher busca una versión de {name} que encaje y la cambia.",
       "repair": "El launcher revisa todos los archivos del juego y vuelve a descargar los dañados."
     },
@@ -2242,7 +2242,7 @@
           "title": "Problema conocido",
           "text": "Se sabe que esta combinación de mods falla."
         },
-        "trsclient_essential": {
+        "zensaiclient_essential": {
           "title": "Zensai Client {version} choca con Essential",
           "text": "Zensai Client {version} y Essential (con MixinExtras 0.5) cambian la misma parte del juego (el servidor de un jugador) y el juego falla al abrir un mundo. Zensai Client {fixed} lo soluciona: actualízalo o desactiva Essential por ahora."
         },
@@ -2507,9 +2507,9 @@
   "settings": {
     "title": "Ajustes",
     "about": {
-      "title": "Acerca de TRS Launcher",
+      "title": "Acerca de Zensai Launcher",
       "notice": "TRS Launcher original de Ohev Tamerin (theredstonee). Este aviso debe permanecer visible en cada copia y en cada versión modificada. No puede eliminarse bajo ninguna circunstancia, salvo con una confirmación adicional, escrita y firmada por el autor.",
-      "license": "TRS Launcher es software libre bajo la GNU General Public License versión 3 (GPL-3.0-only): puedes compartirlo y modificarlo bajo esa licencia. Se ofrece sin ninguna garantía.",
+      "license": "Zensai Launcher es software libre bajo la GNU General Public License versión 3 (GPL-3.0-only): puedes compartirlo y modificarlo bajo esa licencia. Se ofrece sin ninguna garantía.",
       "thirdParty": "Parte de la gestión de procesos está adaptada de Polyfrost OneLauncher (GPL-3.0-only). Todos los avisos de terceros están en el archivo NOTICE.",
       "openLicense": "Abrir licencia",
       "openNotice": "Abrir NOTICE",
@@ -3022,7 +3022,7 @@
     "previewLabel": "Vista previa y borrador",
     "previewHint": "Arrastra para girar · Rueda del ratón para hacer zoom",
     "unapplied": "Sin aplicar",
-    "endTrsPreview": "Salir de la vista previa de Zensai",
+    "endZensaiPreview": "Salir de la vista previa de Zensai",
     "endHeadPreview": "Salir de la vista previa del cosmético",
     "animation": {
       "walk": "Caminar",
@@ -6617,11 +6617,11 @@
       "openPage": "Abrir página",
       "open": "Modpack por código",
       "title": "Instalar modpack por código",
-      "intro": "Escribe el código (TRS-XXXX-XXXX) o pega el enlace que te compartieron.",
+      "intro": "Escribe el código (Zensai-XXXX-XXXX) o pega el enlace que te compartieron.",
       "check": "Comprobar",
       "checking": "Comprobando …",
       "loadingHint": "El pack se descarga y se comprueba; puede tardar un momento.",
-      "invalid": "Eso no es un código de modpack. Tiene esta forma: TRS-XXXX-XXXX.",
+      "invalid": "Eso no es un código de modpack. Tiene esta forma: Zensai-XXXX-XXXX.",
       "by": "de {name}",
       "mods": "{n} mod de Modrinth | {n} mods de Modrinth",
       "files": "{n} ajuste u otro archivo | {n} ajustes y otros archivos",
@@ -7424,7 +7424,7 @@
       "allowLaunch": "Iniciar y cerrar juegos",
       "allowLaunchHint": "Tu móvil puede iniciar y cerrar instancias. Cada vez aparece un aviso en este PC.",
       "allowInstall": "Instalar modpacks por código",
-      "allowInstallHint": "Tu móvil puede instalar un modpack compartido (TRS-XXXX-XXXX). Los packs con archivos de mods propios siguen necesitando tu confirmación aquí.",
+      "allowInstallHint": "Tu móvil puede instalar un modpack compartido (Zensai-XXXX-XXXX). Los packs con archivos de mods propios siguen necesitando tu confirmación aquí.",
       "pairTitle": "Vincular un móvil",
       "pairSteps": "En tu móvil, abre el Zensai Launcher → «PC» y escanea este código QR o escribe el código.",
       "expiresIn": "Válido durante {time}",
@@ -7506,7 +7506,7 @@
     "none": "Ahora todos los mods encajan.",
     "or": " o ",
     "anyVersion": "cualquier versión",
-    "inTrsClient": "{name} (viene con el Zensai Client)",
+    "inZensaiClient": "{name} (viene con el Zensai Client)",
     "inBundle": "{name} (dentro de {bundle})",
     "text": {
       "game": "{name} {version} no es compatible con Minecraft {present} (necesita {required}).",

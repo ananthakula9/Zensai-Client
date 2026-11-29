@@ -107,7 +107,7 @@ async fn apply_native(app: &AppHandle, icons: &Arc<EventIcons>, icon: Option<&'s
     }
     #[cfg(target_os = "ios")]
     {
-        use tauri_plugin_trs_push::TrsPushExt;
+        use tauri_plugin_trs_push::ZensaiPushExt;
         let _ = icons;
         let handle = app.clone();
         let owned = name.to_owned();

@@ -3,31 +3,31 @@ import { listen } from '@tauri-apps/api/event'
 import { defineStore } from 'pinia'
 import {
   trsSyncEventSchema,
-  type TrsBlocked,
-  type TrsCapeOffers,
-  type TrsFriends,
-  type TrsIncomingOffer,
-  type TrsMe,
-  type TrsPresence,
-  type TrsStatus,
-  type TrsSyncStatus,
-  type TrsUserRef,
+  type ZensaiBlocked,
+  type ZensaiCapeOffers,
+  type ZensaiFriends,
+  type ZensaiIncomingOffer,
+  type ZensaiMe,
+  type ZensaiPresence,
+  type ZensaiStatus,
+  type ZensaiSyncStatus,
+  type ZensaiUserRef,
 } from '~/utils/trs'
 import type { LiveEvent } from '~/utils/chat'
 
-// Zustand der TRS-Dienste: Einwilligung, eigenes Profil (Admin?), Freunde.
+// Zustand der Zensai-Dienste: Einwilligung, eigenes Profil (Admin?), Freunde.
 // Offline/abgeschaltet ist kein Fehler – die Seiten zeigen dann einen Zustand
 // statt Meldungen.
-export const useTrsStore = defineStore('trs', () => {
-  const status = ref<TrsStatus | null>(null)
-  const me = ref<TrsMe | null>(null)
-  const friends = ref<TrsFriends | null>(null)
+export const useZensaiStore = defineStore('trs', () => {
+  const status = ref<ZensaiStatus | null>(null)
+  const me = ref<ZensaiMe | null>(null)
+  const friends = ref<ZensaiFriends | null>(null)
   /** Letzter „stiller“ Zustand: offline, gesperrt usw. */
   const problem = ref<'offline' | 'banned' | 'auth' | null>(null)
   const consentOpen = ref(false)
   let knownIncoming: Set<string> | null = null
   /** Blockierte Spieler (Reiter „Freunde“ → „Blockiert“). */
-  const blocked = ref<TrsBlocked[] | null>(null)
+  const blocked = ref<ZensaiBlocked[] | null>(null)
   /**
    * Wann ein Freund zuletzt online gesehen wurde (nur lokal, die API kennt das
    * nicht): UUID → ISO-Zeit. Für „Zuletzt online vor …“ in der Freundesliste.
@@ -58,12 +58,12 @@ export const useTrsStore = defineStore('trs', () => {
     }
   }
   /** Umhang-Angebote an mich / von mir (geladen, sobald es welche gibt oder die Seite sie braucht). */
-  const capeOffers = ref<TrsCapeOffers | null>(null)
+  const capeOffers = ref<ZensaiCapeOffers | null>(null)
   let knownOffers: Set<string> | null = null
   /** Zählt Änderungen an der eigenen Umhang-Sammlung (Angebot angenommen …) – die Umhang-Liste lädt dann neu. */
   const capesRevision = ref(0)
-  /** Stand der Synchronisation mit dem TRS-Konto (Hinweis auf der Skins-Seite). */
-  const sync = ref<TrsSyncStatus | null>(null)
+  /** Stand der Synchronisation mit dem Zensai-Konto (Hinweis auf der Skins-Seite). */
+  const sync = ref<ZensaiSyncStatus | null>(null)
   /** Zählt Abgleiche, die die Skin-Sammlung geändert haben – die Skins-Seite lädt dann neu. */
   const skinsRevision = ref(0)
   let syncListening = false
@@ -83,7 +83,7 @@ export const useTrsStore = defineStore('trs', () => {
   const incomingCount = computed(() => (friends.value?.requests.incoming.length ?? 0) + offerCount.value)
 
   /** Freundschaftsanfrage beantworten (auch aus einer Benachrichtigung). */
-  async function answerRequest(from: TrsUserRef, accept: boolean) {
+  async function answerRequest(from: ZensaiUserRef, accept: boolean) {
     try {
       if (accept) {
         await backend.trs.acceptFriend(from.uuid)
@@ -98,7 +98,7 @@ export const useTrsStore = defineStore('trs', () => {
   }
 
   /** Umhang-Angebot annehmen/ablehnen (auch aus einer Benachrichtigung). */
-  async function answerOffer(offer: TrsIncomingOffer, accept: boolean) {
+  async function answerOffer(offer: ZensaiIncomingOffer, accept: boolean) {
     try {
       if (accept) {
         await backend.trs.acceptCapeOffer(offer.cape.id)
@@ -112,7 +112,7 @@ export const useTrsStore = defineStore('trs', () => {
     await capeSharesChanged()
   }
 
-  function notifyRequest(from: TrsUserRef) {
+  function notifyRequest(from: ZensaiUserRef) {
     void useSocialToasts().notify('friendRequest', {
       key: 'fr:' + from.uuid,
       title: from.name,
@@ -126,7 +126,7 @@ export const useTrsStore = defineStore('trs', () => {
     })
   }
 
-  function notifyOffer(offer: TrsIncomingOffer) {
+  function notifyOffer(offer: ZensaiIncomingOffer) {
     void useSocialToasts().notify('capeOffer', {
       key: 'offer:' + offer.cape.id + ':' + offer.from.uuid,
       title: offer.from.name,
@@ -150,7 +150,7 @@ export const useTrsStore = defineStore('trs', () => {
 
   async function refreshStatus() {
     const at = epoch
-    let next: TrsStatus | null = null
+    let next: ZensaiStatus | null = null
     try {
       next = await backend.trs.status()
     } catch {
@@ -252,7 +252,7 @@ export const useTrsStore = defineStore('trs', () => {
   }
 
   /** Präsenz eines Freundes ohne Neuladen setzen. */
-  function setPresence(uuid: string, presence: TrsPresence | null) {
+  function setPresence(uuid: string, presence: ZensaiPresence | null) {
     const view = friends.value
     if (!view) return
     const i = view.friends.findIndex((f) => f.uuid === uuid)
@@ -309,7 +309,7 @@ export const useTrsStore = defineStore('trs', () => {
 
   async function refreshSync() {
     const at = epoch
-    let next: TrsSyncStatus | null = null
+    let next: ZensaiSyncStatus | null = null
     try {
       next = await backend.trs.syncStatus()
     } catch {

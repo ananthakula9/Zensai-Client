@@ -77,7 +77,7 @@ function install() {
 
     <template v-if="showChoice">
       <h3 class="mb-1.5 text-xs font-medium uppercase tracking-wide text-base-400">{{ t('trsChoice.title') }}</h3>
-      <TrsClientChoice v-model="choice" :offer="offer" :loading="loading" :failed="failed" />
+      <ZensaiClientChoice v-model="choice" :offer="offer" :loading="loading" :failed="failed" />
     </template>
 
     <template #actions>

@@ -1,4 +1,4 @@
-// TRS Client für NeoForge – EIN Quellbaum (src/), ein Build je Minecraft-Version (Stonecutter).
+// Zensai Client für NeoForge – EIN Quellbaum (src/), ein Build je Minecraft-Version (Stonecutter).
 // Eigenständiger Gradle-Build (nicht Teil von ../settings.gradle): NeoForge braucht ModDevGradle statt Loom.
 // Die versionsunabhängige Logik kommt als Quellordner aus ../common (siehe build.gradle).
 pluginManagement {
@@ -21,7 +21,7 @@ plugins {
 	id 'dev.kikugie.stonecutter' version '0.9.8'
 }
 
-rootProject.name = 'trsclient-neoforge'
+rootProject.name = 'zensaiclient-neoforge'
 
 // Jede Minecraft-Version, für die es NeoForge gibt (1.20.2 ist die erste NeoForge-Version nach 1.20.1).
 // Neue Version: hier eintragen + versions/<version>/gradle.properties (neo_version) anlegen.

@@ -37,12 +37,12 @@ describe('Beitrittscodes', () => {
 describe('Passende Instanz', () => {
   const world = { mcVersion: '1.21.11', loader: 'fabric' as const }
 
-  it('gleiche Version, passender Loader, TRS Client an', () => {
+  it('gleiche Version, passender Loader, Zensai Client an', () => {
     expect(canJoinWith(instance('a', '1.21.11', 'fabric'), world)).toBe(true)
     expect(canJoinWith(instance('b', '1.21.10', 'fabric'), world)).toBe(false)
     expect(canJoinWith(instance('c', '1.21.11', 'forge'), world)).toBe(false)
     expect(canJoinWith(instance('d', '1.21.11', 'fabric', { overrides: { trsClient: false } }), world)).toBe(false)
-    // Vanilla läuft mit der TRS-Optimierung als Fabric – ohne sie gibt es keinen TRS Client.
+    // Vanilla läuft mit der Zensai-Optimierung als Fabric – ohne sie gibt es keinen Zensai Client.
     expect(canJoinWith(instance('e', '1.21.11', 'vanilla'), world)).toBe(true)
     expect(canJoinWith(instance('f', '1.21.11', 'vanilla', { overrides: { boost: false } }), world)).toBe(false)
     expect(loadersCompatible('vanilla', 'fabric') && !loadersCompatible('neoforge', 'forge')).toBe(true)

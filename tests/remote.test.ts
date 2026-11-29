@@ -29,7 +29,7 @@ describe('PC-Fernbedienung (API §33)', () => {
   it('Kopplungs-Codes wie Kern und Server, auch als QR-Link', () => {
     expect(normalizePairCode('k7q 2mx')).toBe('K7Q-2MX')
     expect(normalizePairCode('trs-launcher://remote-pair/K7Q2MX')).toBe('K7Q-2MX')
-    expect(normalizePairCode('TRS-LAUNCHER://remote-pair/k7q2mx/')).toBe('K7Q-2MX')
+    expect(normalizePairCode('Zensai-LAUNCHER://remote-pair/k7q2mx/')).toBe('K7Q-2MX')
     for (const bad of ['K0Q2MX', 'K7Q2M', 'https://evil/remote-pair/K7Q2MX', 'trs-launcher://pack/K7Q2MX', '', 'x'.repeat(100)]) {
       expect(normalizePairCode(bad), bad).toBeNull()
     }

@@ -7,7 +7,7 @@ import { MAX_GROUP_MEMBERS, conversationTitle } from '~/utils/chat'
 const props = defineProps<{ conversationId?: string | null }>()
 const emit = defineEmits<{ close: []; created: [id: string] }>()
 const chat = useChatStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 
 const group = computed(() => (props.conversationId ? (chat.conversations[props.conversationId] ?? null) : null))

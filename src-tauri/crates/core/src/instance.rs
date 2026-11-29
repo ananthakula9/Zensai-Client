@@ -58,9 +58,9 @@ pub struct InstanceOverrides {
     pub java_path: Option<String>,
     pub jvm_args: Option<String>,
     pub resolution: Option<Resolution>,
-    /// TRS Client in dieser Instanz; `None` = an (Standard).
+    /// Zensai Client in dieser Instanz; `None` = an (Standard).
     pub trs_client: Option<bool>,
-    /// TRS-Optimierung (nur Vanilla): Fabric + Performance-Mods; `None` = an.
+    /// Zensai-Optimierung (nur Vanilla): Fabric + Performance-Mods; `None` = an.
     pub boost: Option<bool>,
     /// FPS-Boost beim Start (JVM-Abstimmung); `None` = globale Einstellung.
     pub performance_tuning: Option<bool>,
@@ -260,7 +260,7 @@ impl InstanceStore {
     }
 
     /// Wie [`Self::create`], mit Überschreibungen von Anfang an (z. B. die
-    /// Wahl „mit/ohne TRS Client“ beim Modpack).
+    /// Wahl „mit/ohne Zensai Client“ beim Modpack).
     pub async fn create_with(&self, new: NewInstance, overrides: InstanceOverrides) -> Result<Instance> {
         overrides.validate()?;
         let name = validate_name(&new.name)?;
@@ -449,7 +449,7 @@ impl InstanceStore {
 ///
 /// Vanilla startet mit VSync an und „Max. Bildrate“ 120. Damit bleibt selbst ein
 /// starker PC bei rund 100 FPS hängen, während andere Clients (die das ab Werk
-/// aufheben) ein Vielfaches zeigen. Neue TRS-Instanzen starten deshalb mit
+/// aufheben) ein Vielfaches zeigen. Neue Zensai-Instanzen starten deshalb mit
 /// „Unbegrenzt“ (`maxFps:260`, gilt so seit Minecraft 1.7) und ohne VSync; alles
 /// andere bleibt Vanilla. Unbekannte Schlüssel ignorieren alte Versionen einfach.
 ///

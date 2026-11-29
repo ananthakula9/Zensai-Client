@@ -115,7 +115,7 @@ struct Options {
 mod native {
     use super::*;
     use tauri_plugin_notification::NotificationExt;
-    use tauri_plugin_trs_push::{PushState, TrsPushExt};
+    use tauri_plugin_trs_push::{PushState, ZensaiPushExt};
     use trs_core::trs_api::push::{Platform, PushEnv, Transport};
 
     /// Plugin-Aufrufe blockieren bis zur Antwort – deshalb abseits der Async-Runtime.
@@ -299,7 +299,7 @@ mod native {
                     _ => why,
                 };
             }
-            Err(e @ trs_core::Error::TrsApi { kind: "trs_disabled" | "trs_no_account", .. }) => {
+            Err(e @ trs_core::Error::ZensaiApi { kind: "trs_disabled" | "trs_no_account", .. }) => {
                 log::debug!("Push: {e}");
                 status.state = "signedOut";
             }

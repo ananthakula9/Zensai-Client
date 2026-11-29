@@ -206,7 +206,7 @@ mod tests {
         assert!(validate_folder("clips").is_err());
         assert!(validate_folder("\\\\server\\share").is_err());
         assert!(validate_folder("C:\\Videos\\..\\Windows").is_err());
-        validate_folder("D:\\Videos\\TRS Clips").unwrap();
+        validate_folder("D:\\Videos\\Zensai Clips").unwrap();
         let s = ClipSettings { folder: Some("   ".into()), ..Default::default() }.normalized();
         assert_eq!(s.folder, None);
     }

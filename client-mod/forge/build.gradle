@@ -23,7 +23,7 @@ group = rootProject.maven_group
 version = rootProject.mod_version
 
 base {
-	archivesName = "trsclient-forge-${mc}"
+	archivesName = "zensaiclient-forge-${mc}"
 }
 
 java {
@@ -55,21 +55,21 @@ minecraft {
 			// Eigenes Spielverzeichnis je Loader/Version: client-mod/run/forge-<minecraft>
 			workingDir = rootProject.layout.projectDirectory.dir("../run/forge-${mc}")
 			// Im Dev-Start liegt die Mod nicht als JAR vor → Mixin-Config per Argument.
-			args '--mixin.config=trsclient.mixins.json'
+			args '--mixin.config=zensaiclient.mixins.json'
 			// Mixin-Anwendung sichtbar im Log (Nachweis, dass die Mixins greifen).
 			systemProperty 'mixin.debug.verbose', 'true'
-			// ./gradlew :<v>:runClient -PtrsAutotest → Menü, Testwelt, Screenshots, beendet das Spiel.
-			if (project.hasProperty('trsAutotest')) {
-				systemProperty 'trsclient.autotest', 'true'
+			// ./gradlew :<v>:runClient -PzensaiAutotest → Menü, Testwelt, Screenshots, beendet das Spiel.
+			if (project.hasProperty('zensaiAutotest')) {
+				systemProperty 'zensaiclient.autotest', 'true'
 			}
-			// -PtrsAutotestOnly=effects → nur ein Teil des Autotests
-			if (project.hasProperty('trsAutotestOnly')) {
-				systemProperty 'trsclient.autotest.only', project.trsAutotestOnly
+			// -PzensaiAutotestOnly=effects → nur ein Teil des Autotests
+			if (project.hasProperty('zensaiAutotestOnly')) {
+				systemProperty 'zensaiclient.autotest.only', project.zensaiAutotestOnly
 			}
-			// -PtrsApi=http://127.0.0.1:8787 → TRS API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
+			// -PtrsApi=http://127.0.0.1:8787 → Zensai API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
 			if (project.hasProperty('trsApi')) {
-				systemProperty 'trsclient.api.url', project.trsApi
-				systemProperty 'trsclient.session.url', project.trsApi
+				systemProperty 'zensaiclient.api.url', project.trsApi
+				systemProperty 'zensaiclient.session.url', project.trsApi
 			}
 		}
 	}
@@ -105,9 +105,9 @@ if (srg) {
 	// Forge 1.20 – 1.20.4 lädt Minecraft mit SRG-Namen: Klassen umbenennen und eine Refmap für die Mixins erzeugen.
 	renamer.mappings(minecraft.dependency.toSrg)
 	renamer.enableMixinRefmaps {
-		config 'trsclient.mixins.json'
+		config 'zensaiclient.mixins.json'
 		// Eindeutiger Name statt "main.refmap.json" (alle Mod-JARs teilen sich einen Klassenpfad).
-		refMap = 'trsclient.refmap.json'
+		refMap = 'zensaiclient.refmap.json'
 	}
 	renamer.classes(tasks.named('jar', Jar)) {
 		archiveClassifier = 'srg'
@@ -121,7 +121,7 @@ def mixinClasses = ['CameraMixin', 'CrosshairMixin', 'FovMixin', 'GuiMixin', 'Li
 		'MouseHandlerMixin', 'OverlayTextureAccessor', 'TitleScreenMixin',
 		'AttackMixin', 'BlockOutlineMixin', 'ChatComponentAccessor', 'ChatMixin', 'ChatScreenMixin',
 		'HurtCamMixin', 'LowFireMixin', 'OldAnimationsMixin',
-		// TRS API: TRS-Umhang-Textur, Umhang-Physik, Abzeichen in Tabliste und über dem Namen
+		// Zensai API: Zensai-Umhang-Textur, Umhang-Physik, Abzeichen in Tabliste und über dem Namen
 		'CapeTextureMixin', 'CapeLayerMixin', 'HatLayerMixin', 'WingsLayerMixin', 'PetWorldMixin', 'TabBadgeMixin', 'NameTagBadgeMixin',
 		// Emotes: Pose auf HumanoidModel#setupAnim; ab 1.21.2 Spieler über den Render-State zuordnen.
 		'EmoteModelMixin',
@@ -140,7 +140,7 @@ mixinClasses += ['MenuScreenMixin', 'MenuButtonMixin', 'MenuEditBoxMixin', 'Serv
 if (stonecutter.eval(mc, '>=1.20.5')) mixinClasses << 'MenuListMixin'
 // Partner-Server über den eigenen Servern der Serverliste (Platz, Zeichnen, Klicks).
 mixinClasses += ['PartnerListMixin', 'PartnerClickMixin']
-// Ladebildschirm mit RRLS: TRS-Fläche über ein eigenes Zeichenziel (ab 1.21.6 auf dem Oberflächen-Zustand des
+// Ladebildschirm mit RRLS: Zensai-Fläche über ein eigenes Zeichenziel (ab 1.21.6 auf dem Oberflächen-Zustand des
 // Bildes), die Ladeleiste von RRLS bleibt dann weg (require = 0 – ohne RRLS ohne Wirkung).
 if (stonecutter.eval(mc, '>=1.20')) mixinClasses << 'RrlsOverlayMixin'
 if (stonecutter.eval(mc, '>=1.21.6') && stonecutter.eval(mc, '<26.1')) mixinClasses << 'GuiStateAccessor'
@@ -194,22 +194,22 @@ processResources {
 			packFields  : project.pack_fields.toString(),
 			// Forges Mixin meldet ohnehin nur eine Warnung, wenn die Stufe über seinem Maximum liegt.
 			mixinJava   : 'JAVA_17',
-			refmapLine  : srg ? '"refmap": "trsclient.refmap.json",' : '',
+			refmapLine  : srg ? '"refmap": "zensaiclient.refmap.json",' : '',
 	]
 	inputs.properties(props)
-	filesMatching(['META-INF/mods.toml', 'pack.mcmeta', 'trsclient.mixins.json']) {
+	filesMatching(['META-INF/mods.toml', 'pack.mcmeta', 'zensaiclient.mixins.json']) {
 		expand props
 	}
 }
 
 tasks.named('jar', Jar) {
 	// Forge findet Mixin-Configs in Produktion nur über dieses Manifest-Attribut.
-	manifest.attributes('MixinConfigs': 'trsclient.mixins.json')
+	manifest.attributes('MixinConfigs': 'zensaiclient.mixins.json')
 	from(rootProject.file('../LICENSE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../../NOTICE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../licenses/chat-heads-MPL-2.0.txt')) {
 		into 'META-INF'

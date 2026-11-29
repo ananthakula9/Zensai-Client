@@ -321,7 +321,7 @@ Details:
 		sodium: Sodium 0.8.9+mc26.1.1
 		sodium-extra: Sodium Extra 0.8.7+mc26.1.1
 		status-effect-bars: Status Effect Bars 1.0.11
-		trsclient: TRS Client 0.16.0
+		zensaiclient: Zensai Client 0.16.0
 			badoptimizations: BadOptimizations 2.4.1
 			ferritecore: FerriteCore 9.0.0
 		ukulib: ukulib 2.0.0+26.1
@@ -386,7 +386,7 @@ Details:
 			org_quiltmc_parsers_gson: gson 0.2.1
 			org_quiltmc_parsers_json: json 0.2.1
 	Launched Version: fabric-loader-0.19.5-26.1
-	Launcher name: TRS-Launcher
+	Launcher name: Zensai-Launcher
 	Backend library: LWJGL version 3.4.1-snapshot
 	Backend API: Unknown
 	Window size: <not initialized>

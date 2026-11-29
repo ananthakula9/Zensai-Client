@@ -7,7 +7,7 @@
 //! ```
 //!
 //! Startet den Server wie „Meine Server“, teilt ihn über e4mc (echter Dienst) bzw. ein
-//! lokales TRS Relay (`relay/`, Tokens hier selbst signiert) und macht einen
+//! lokales Zensai Relay (`relay/`, Tokens hier selbst signiert) und macht einen
 //! Minecraft-Statusabruf durch den Tunnel. Danach wird der Server gestoppt.
 
 use std::net::SocketAddr;
@@ -139,7 +139,7 @@ async fn status(host: &str, port: u16, handshake_host: &str) -> Res<String> {
         Ok::<_, Box<dyn std::error::Error>>(String::from_utf8_lossy(&buf).into_owned())
     })
     .await??;
-    if !json.contains("TRS share e2e") {
+    if !json.contains("Zensai share e2e") {
         return Err(format!("unerwartete Antwort: {json}").into());
     }
     Ok(json.chars().take(200).collect())
@@ -176,7 +176,7 @@ async fn relay(target: SocketAddr, relay_port: u16, secret: &str) -> Res<()> {
         other => return Err(format!("Relay: {other:?}").into()),
     }
 
-    // Gast-Seite wie der TRS Client: lokaler Port → GUEST_HELLO → roh.
+    // Gast-Seite wie der Zensai Client: lokaler Port → GUEST_HELLO → roh.
     let proxy = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
     let proxy_port = proxy.local_addr()?.port();
     let guest_token = token(secret, ROOM, GUEST, HOST, "guest")?;

@@ -28,7 +28,7 @@ const isPack = computed(() => kind.value === 'modpack')
 
 const instanceId = ref(typeof route.query.instance === 'string' ? route.query.instance : '')
 const target = computed(() => instances.items.find((i) => i.id === instanceId.value) ?? null)
-// Vanilla mit TRS-Optimierung läuft als Fabric und nimmt Fabric-Mods.
+// Vanilla mit Zensai-Optimierung läuft als Fabric und nimmt Fabric-Mods.
 const modsBlocked = computed(
   () => contentKind.value === 'mod' && target.value?.loader.kind === 'vanilla' && target.value.overrides.boost === false,
 )

@@ -242,12 +242,12 @@ describe('Pixel-Art oder HD', () => {
     expect(suggestStyle(pixelArt(300, 300), 300)).toBe('pixel')
   })
 
-  it('entscheidet „glatt oder scharf“ wie der TRS Client', () => {
+  it('entscheidet „glatt oder scharf“ wie der Zensai Client', () => {
     expect(capeLooksSmooth(nearestScale(pixelArt(64, 32), 16))).toBe(false)
     expect(capeLooksSmooth(photo(1024, 512))).toBe(true)
     expect(capeLooksSmooth(photo(64, 32))).toBe(false)
     expect(capeLooksSmooth(photo(100, 50))).toBe(false)
-    // Palette-Pixel-Art ohne exakte Blöcke (~40 Farben, wie die TRS-Studio-Umhänge) bleibt scharf.
+    // Palette-Pixel-Art ohne exakte Blöcke (~40 Farben, wie die Zensai-Studio-Umhänge) bleibt scharf.
     const palette = { width: 512, height: 256, data: new Uint8ClampedArray(512 * 256 * 4) }
     for (let p = 0; p < 512 * 256; p++) {
       palette.data[p * 4 + 1] = ((p * 7) % 40) * 6
@@ -338,7 +338,7 @@ describe('Logo oder Umhang-Streifen?', () => {
     const strip = rgba(1024, 512 * 24)
     for (let f = 0; f < 24; f++) strip.data.set(frame.data, f * frame.data.length)
     expect(guessSheetFor(strip)).toEqual({ cols: 1, rows: 24, count: 24 })
-    // Mit Frame-Zahl aus TRS Studio wird dem Raster immer vertraut.
+    // Mit Frame-Zahl aus Zensai Studio wird dem Raster immer vertraut.
     expect(guessSheetFor(rgba(1600, 1600), 2)).toEqual({ cols: 1, rows: 2, count: 2 })
   })
 })

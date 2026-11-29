@@ -182,7 +182,7 @@ pub struct MobileLaunch {
 }
 
 impl Launcher {
-    /// Bereitet einen Start auf Android/iOS vor: Mods/TRS Client, Version,
+    /// Bereitet einen Start auf Android/iOS vor: Mods/Zensai Client, Version,
     /// Libraries, Assets, Loader (Forge/NeoForge-Processors über `runner`) – und
     /// liefert die Startbeschreibung für die Engine. Startet selbst nichts.
     pub async fn prepare_mobile_launch(
@@ -222,7 +222,7 @@ impl Launcher {
         let join: Option<JoinTarget> = match join_request {
             Some(Join::Server(id)) => Some(servers::join_target(&self.servers.get(id).await?.address).await?),
             Some(Join::Address(address)) => Some(servers::join_target(address).await?),
-            // Gehostete Welten brauchen den TRS-Link – auf Mobilgeräten noch nicht.
+            // Gehostete Welten brauchen den Zensai-Link – auf Mobilgeräten noch nicht.
             Some(Join::World(_)) => {
                 return Err(Error::launch(crate::msg!("game.worldJoinUnsupported", "Gehostete Welten gibt es auf diesem Gerät noch nicht.")));
             }
@@ -241,7 +241,7 @@ impl Launcher {
         };
         let settings = self.settings().await;
 
-        // TRS Client: Am Handy gibt es kein Launcher-Paket, nur den Update-Kanal (signiertes
+        // Zensai Client: Am Handy gibt es kein Launcher-Paket, nur den Update-Kanal (signiertes
         // Manifest, höchstens alle 30 Minuten; der Jar der Instanz wird erst in `sync` geladen).
         self.check_client_mod_updates().await;
         let (client_mod_dir, catalog) = self.client_mod_catalog().await;
@@ -268,7 +268,7 @@ impl Launcher {
             client_mod::sync(&self.http, &self.paths, client_mod_dir.as_deref(), updates, instance, &settings.ui, trs_enabled, &events, &look)
                 .await
         {
-            tracing::warn!("TRS Client konnte nicht eingerichtet werden: {e}");
+            tracing::warn!("Zensai Client konnte nicht eingerichtet werden: {e}");
         }
         if let Some(note) =
             depcheck::versions_for_launch(&self.http, &self.paths, catalog.builds(), instance, skip_mod_check, &mods_progress).await?

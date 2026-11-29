@@ -2,7 +2,7 @@
 //! sich beim Anlegen einer Instanz (oder später) in einem Rutsch installieren
 //! lassen – jeweils nur, was es für Minecraft-Version + Modloader gibt.
 //!
-//! Eigene Presets liegen in `<daten>/presets.json`. Die fertigen TRS-Presets
+//! Eigene Presets liegen in `<daten>/presets.json`. Die fertigen Zensai-Presets
 //! („FPS-Boost“ in drei Stufen – Max FPS, Shader leicht, Shader schön –,
 //! „Nvidium“, „Voice Chat“, „Replay“) stehen im Code; von ihnen merkt sich die
 //! Datei nur Position und „immer automatisch“.
@@ -217,7 +217,7 @@ const fn single(mods: &'static [BuiltinMod]) -> Group {
 
 const IRIS_ID: &str = "YL57xq9U";
 /// `detail` eingebauter Mods im Bericht.
-const BUNDLED_DETAIL: &str = "TRS Client";
+const BUNDLED_DETAIL: &str = "Zensai Client";
 const IRIS_TITLE: &str = "Iris Shaders";
 const NVIDIUM_ID: &str = "SfMw2IZN";
 
@@ -370,7 +370,7 @@ struct StoredPreset {
     icon: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     color: Option<String>,
-    /// Letzte Änderung (nur eigene Presets) – für den Abgleich mit dem TRS-Konto.
+    /// Letzte Änderung (nur eigene Presets) – für den Abgleich mit dem Zensai-Konto.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     updated_at: Option<DateTime<Utc>>,
 }
@@ -550,7 +550,7 @@ fn not_found() -> Error {
 fn read_only() -> Error {
     Error::validation(crate::msg!(
         "presets.builtinReadOnly",
-        "Fertige TRS-Presets lassen sich nicht ändern oder löschen."
+        "Fertige Zensai-Presets lassen sich nicht ändern oder löschen."
     ))
 }
 
@@ -964,7 +964,7 @@ pub async fn import_file(paths: &Paths, file: &Path) -> Result<Preset> {
     import(paths, &bytes).await
 }
 
-// --- Abgleich mit dem TRS-Konto ------------------------------------------------------
+// --- Abgleich mit dem Zensai-Konto ------------------------------------------------------
 //
 // Abgeglichen werden nur die eigenen Presets (IDs, Namen, Projekt-IDs – keine
 // Dateien oder Pfade) sowie Reihenfolge und „immer automatisch“ der fertigen
@@ -972,7 +972,7 @@ pub async fn import_file(paths: &Paths, file: &Path) -> Result<Preset> {
 // Grabsteine löschen ältere Stände. Gleich alt = der Stand vom Konto (damit
 // sich zwei PCs nicht gegenseitig überschreiben).
 
-/// Version des Formats in `data` auf dem TRS-Konto.
+/// Version des Formats in `data` auf dem Zensai-Konto.
 pub const SYNC_VERSION: u32 = 1;
 
 /// Ein eigenes Preset im Abgleich.
@@ -1019,7 +1019,7 @@ fn parse_time(value: Option<&serde_json::Value>) -> Option<DateTime<Utc>> {
 }
 
 impl SyncData {
-    /// Liest `data` vom TRS-Konto nachsichtig: Kaputtes oder Unbekanntes fällt
+    /// Liest `data` vom Zensai-Konto nachsichtig: Kaputtes oder Unbekanntes fällt
     /// einzeln weg, der Rest bleibt.
     pub fn from_value(value: &serde_json::Value) -> Self {
         let mut presets: Vec<SyncPreset> = Vec::new();
@@ -1306,7 +1306,7 @@ fn wanted_of(preset: &Preset) -> Vec<Wanted> {
     }
 }
 
-/// Mod-ID (fabric.mod.json) → Modrinth-Projekt der Optimierungs-Mods, die der TRS
+/// Mod-ID (fabric.mod.json) → Modrinth-Projekt der Optimierungs-Mods, die der Zensai
 /// Client per Jar-in-Jar einbauen kann (`client-mod/fabric/bundled-mods.json`).
 const BUNDLED_PROJECTS: &[(&str, &str)] = &[
     ("lithium", "gvQqBUqZ"),
@@ -1328,9 +1328,9 @@ pub(crate) struct Target {
     pub loaders: &'static [&'static str],
     pub channel: UpdateChannel,
     /// Der Modloader als „Mod“ (z. B. `fabricloader` mit Version) für die Verträglichkeitsprüfung –
-    /// dazu die im TRS Client eingebauten Mods (siehe [`Target::with_bundled`]).
+    /// dazu die im Zensai Client eingebauten Mods (siehe [`Target::with_bundled`]).
     pub builtins: Vec<ModInfo>,
-    /// Modrinth-Projekte, die der TRS Client in dieser Instanz schon eingebaut mitbringt:
+    /// Modrinth-Projekte, die der Zensai Client in dieser Instanz schon eingebaut mitbringt:
     /// werden nicht extra geladen, zählen aber als vorhanden.
     pub bundled: HashSet<String>,
     /// Installierte Mods nie gegen andere Versionen tauschen (nur ergänzen) –
@@ -1343,7 +1343,7 @@ pub(crate) struct Target {
 impl Target {
     fn of(instance: &Instance) -> Self {
         // Vanilla bleibt Vanilla: Mods brauchen einen echten Modloader. Die
-        // TRS-Optimierung von Vanilla-Instanzen kümmert sich selbst um ihre Mods.
+        // Zensai-Optimierung von Vanilla-Instanzen kümmert sich selbst um ihre Mods.
         let loaders = match instance.loader.kind {
             LoaderKind::Vanilla => &[][..],
             kind => modrinth::loader_tags(kind),
@@ -1359,8 +1359,8 @@ impl Target {
         }
     }
 
-    /// Nimmt die eingebauten Mods des TRS Clients auf (leer = keine, z. B. wenn der
-    /// Spieler „Eingebaute Optimierungen“ ausgeschaltet hat oder der TRS Client aus ist).
+    /// Nimmt die eingebauten Mods des Zensai Clients auf (leer = keine, z. B. wenn der
+    /// Spieler „Eingebaute Optimierungen“ ausgeschaltet hat oder der Zensai Client aus ist).
     fn with_bundled(mut self, mods: &[BundledMod]) -> Self {
         for m in mods {
             if let Some(project) = bundled_project(&m.id) {
@@ -1382,7 +1382,7 @@ impl Target {
         self
     }
 
-    /// Bringt der TRS Client dieses Projekt schon mit?
+    /// Bringt der Zensai Client dieses Projekt schon mit?
     fn is_bundled(&self, project_id: &str) -> bool {
         self.bundled.contains(project_id)
     }
@@ -1522,7 +1522,7 @@ pub enum ItemStatus {
     Failed,
     /// Schon installiert, aber gegen eine verträgliche Version getauscht (`compatWith`).
     Swapped,
-    /// Im TRS Client eingebaut – wird nicht extra installiert (`detail` = „TRS Client“).
+    /// Im Zensai Client eingebaut – wird nicht extra installiert (`detail` = „Zensai Client“).
     Bundled,
 }
 
@@ -1651,7 +1651,7 @@ async fn collect<L: VersionLookup>(
         if local_ids.contains(&id) {
             continue;
         }
-        // Bringt der TRS Client schon mit (Jar-in-Jar) – nicht noch einmal laden.
+        // Bringt der Zensai Client schon mit (Jar-in-Jar) – nicht noch einmal laden.
         if target.is_bundled(&id) && !existing.projects.contains_key(&id) {
             continue;
         }
@@ -1820,7 +1820,7 @@ async fn resolve_one<L: VersionLookup>(
         }
         return Ok(outcome(ItemStatus::AlreadyInstalled, Some(c)));
     }
-    // Eingebaut im TRS Client (eine eigene Kopie des Spielers geht oben vor).
+    // Eingebaut im Zensai Client (eine eigene Kopie des Spielers geht oben vor).
     if wanted.kind == ContentKind::Mod
         && let Some(c) = wanted.candidates.iter().find(|c| target.is_bundled(&c.project_id))
     {
@@ -2233,7 +2233,7 @@ async fn run_with(
 ) -> Result<ApplyReport> {
     let mut existing = existing(paths, &instance.id).await?;
     existing.mods = modcompat::installed_entries(paths, &instance.id).await?;
-    // Was der TRS Client hier schon eingebaut mitbringt, lädt das Preset nicht noch einmal.
+    // Was der Zensai Client hier schon eingebaut mitbringt, lädt das Preset nicht noch einmal.
     let bundled = client_mod::builtin_mods(paths, builds, instance).await;
     let skip = crate::pack_heal::skipped(paths, &instance.id, &instance.game_version, instance.loader.kind).await;
     let target = Target { keep_existing, skip, ..Target::of(instance).with_bundled(&bundled) };
@@ -2275,7 +2275,7 @@ pub(crate) async fn install_projects(
 
 /// Installiert die gewählten Presets in die Instanz – jede Mod nur, wenn es
 /// eine passende Version (samt Pflicht-Abhängigkeiten) gibt. `builds`: die
-/// TRS-Client-Builds (im TRS Client eingebaute Mods fallen weg).
+/// Zensai-Client-Builds (im Zensai Client eingebaute Mods fallen weg).
 /// `curseforge`: für CurseForge-Einträge eigener Presets (`None` = kein Schlüssel im Build).
 #[allow(clippy::too_many_arguments)]
 pub async fn apply(
@@ -2548,7 +2548,7 @@ fn has_renderer(existing: &Existing) -> bool {
         || existing.mod_files.iter().any(|f| RENDERER_FILES.iter().any(|r| f.contains(r)))
 }
 
-/// Das FPS-Boost-Preset (für die TRS-Optimierung und den Einrichtungs-
+/// Das FPS-Boost-Preset (für die Zensai-Optimierung und den Einrichtungs-
 /// Assistenten). Liefert die neu installierten Dateien; Fehler nur, wenn es
 /// für diese Version gar nichts davon gibt.
 pub async fn install_fps_boost(
@@ -2561,7 +2561,7 @@ pub async fn install_fps_boost(
 }
 
 /// Wie [`install_fps_boost`], mit Fortschritt und dem ganzen Bericht (für die
-/// TRS-Optimierung: Ist etwas fehlgeschlagen, wird beim nächsten Start erneut ergänzt).
+/// Zensai-Optimierung: Ist etwas fehlgeschlagen, wird beim nächsten Start erneut ergänzt).
 pub async fn install_fps_boost_report(
     http: &reqwest::Client,
     paths: &Paths,
@@ -2599,7 +2599,7 @@ pub async fn install_fps_boost_report(
     Ok(report)
 }
 
-/// Mod Menu (Modrinth) – die Mod-Liste im Spiel; der TRS Client verlinkt sie im Titelbildschirm.
+/// Mod Menu (Modrinth) – die Mod-Liste im Spiel; der Zensai Client verlinkt sie im Titelbildschirm.
 pub const MOD_MENU_ID: &str = "mOgUt4GM";
 /// Mod-ID im Jar (`fabric.mod.json`).
 const MOD_MENU_MOD_ID: &str = "modmenu";
@@ -3159,7 +3159,7 @@ mod tests {
         let wanted = [want("fps", &["sodium"]), want("fps", &[LITHIUM])];
         let plan = plan_for(&mock, &bundled, &Existing::default(), &wanted).await;
         assert_eq!(statuses(&plan), [ItemStatus::Installed, ItemStatus::Bundled]);
-        assert_eq!(plan.items[1].detail.as_deref(), Some("TRS Client"));
+        assert_eq!(plan.items[1].detail.as_deref(), Some("Zensai Client"));
         assert_eq!(plan.items[1].project_id.as_deref(), Some(LITHIUM));
         assert_eq!(step_ids(&plan), ["s1"]);
         assert!(!mock.calls.lock().unwrap().contains(&LITHIUM.to_owned()), "gar nicht erst nachgeschlagen");
@@ -3169,7 +3169,7 @@ mod tests {
         let plan = plan_for(&mock, &bundled, &existing, &wanted[1..]).await;
         assert_eq!(statuses(&plan), [ItemStatus::AlreadyInstalled]);
 
-        // Eingebaute Optimierungen aus bzw. TRS Client aus (leere Liste): wird wieder installiert.
+        // Eingebaute Optimierungen aus bzw. Zensai Client aus (leere Liste): wird wieder installiert.
         let plan = plan_for(&mock, &target("1.21.1").with_bundled(&[]), &Existing::default(), &wanted).await;
         assert_eq!(statuses(&plan), [ItemStatus::Installed, ItemStatus::Installed]);
         assert_eq!(step_ids(&plan), ["s1", "l1"]);
@@ -3214,7 +3214,7 @@ mod tests {
             assert!(FPS_BOOST.iter().any(|g| g.mods.iter().any(|m| m.id == *project)), "{mod_id} fehlt im FPS-Boost");
         }
         assert_eq!(bundled_project("lithium"), Some(LITHIUM));
-        assert_eq!(bundled_project("sodium"), None, "Sodium baut der TRS Client nicht ein");
+        assert_eq!(bundled_project("sodium"), None, "Sodium baut der Zensai Client nicht ein");
     }
 
     #[tokio::test]

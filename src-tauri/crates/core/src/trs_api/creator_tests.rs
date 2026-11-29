@@ -35,7 +35,7 @@ fn card() -> serde_json::Value {
 
 fn dashboard() -> serde_json::Value {
     json!({ "uuid": ACC, "name": "Theredstonee", "tier": "starter", "state": "active", "reason": null, "since": "2026-10-03T00:00:00.000Z",
-        "channels": [], "codes": [{ "code": "TRS-THEREDSTONEE", "kind": "main", "uses": 3, "maxUses": null, "expiresAt": null, "active": true, "createdAt": "2026-10-03T00:00:00.000Z" }],
+        "channels": [], "codes": [{ "code": "Zensai-THEREDSTONEE", "kind": "main", "uses": 3, "maxUses": null, "expiresAt": null, "active": true, "createdAt": "2026-10-03T00:00:00.000Z" }],
         "limits": { "extraCodes": 1, "maxUsesPerCode": 100, "symbolFrames": 1, "fanCape": false },
         "stats": { "activeFans": 3, "redemptions": 3, "fanCapeHolders": 0, "newPlayers": 1, "packInstalls": 0, "daily": [] },
         "milestone": null, "nextMilestone": { "name": "bronze", "at": 100 },
@@ -67,14 +67,14 @@ async fn server(symbol_hits: std::sync::Arc<AtomicUsize>) -> MockServer {
             }
             ("GET", "/v1/capes/u0123456789abcdef0123.png") => Response::png(real_png(512, 256)),
             ("POST", "/v1/me/creator/redeem") => match req.json()["code"].as_str() {
-                Some("TRS-PIXEL") => Response::json(200, json!({ "creator": card(), "supportChanged": false, "switchAvailableAt": "2026-10-31T00:00:00.000Z", "fanCapeGranted": true })),
-                Some("TRS-OLD") => Response::error(410, "creator_code_expired"),
-                Some("TRS-BLOCKED") => Response::error(409, "creator_blocked"),
-                Some("TRS-THEREDSTONEE") => Response::error(409, "creator_self"),
+                Some("Zensai-PIXEL") => Response::json(200, json!({ "creator": card(), "supportChanged": false, "switchAvailableAt": "2026-10-31T00:00:00.000Z", "fanCapeGranted": true })),
+                Some("Zensai-OLD") => Response::error(410, "creator_code_expired"),
+                Some("Zensai-BLOCKED") => Response::error(409, "creator_blocked"),
+                Some("Zensai-THEREDSTONEE") => Response::error(409, "creator_self"),
                 _ => Response::error(404, "creator_code_not_found"),
             },
             ("POST", "/v1/me/creator/blocks") => match req.json()["code"].as_str() {
-                Some("TRS-PIXEL") => Response::error(409, "creator_supported"),
+                Some("Zensai-PIXEL") => Response::error(409, "creator_supported"),
                 _ => Response::json(200, json!({ "blocked": [{ "uuid": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0", "name": "Spammer" }] })),
             },
             ("DELETE", "/v1/me/creator/blocks/c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0") => Response::json(200, json!({ "blocked": [] })),
@@ -83,15 +83,15 @@ async fn server(symbol_hits: std::sync::Arc<AtomicUsize>) -> MockServer {
             ("PUT", "/v1/creator/symbol") => Response::json(200, json!({ "symbol": symbol(4, 16, 1) })),
             ("PUT", "/v1/creator/fan-cape") => Response::error(403, "creator_tier"),
             ("POST", "/v1/creator/codes") => Response::error(403, "creator_code_limit"),
-            ("PATCH", "/v1/creator/codes/TRS-THEREDSTONEE") => Response::json(200, json!({ "codes": dashboard()["codes"] })),
+            ("PATCH", "/v1/creator/codes/Zensai-THEREDSTONEE") => Response::json(200, json!({ "codes": dashboard()["codes"] })),
             ("GET", "/v1/creator/previews") => Response::json(200, json!({ "previews": [
                 { "id": 1, "product": "launcher", "version": "0.22.0-preview.1", "notes": "Erste Vorschau", "url": "https://github.com/x/y/releases/download/a.exe", "sha256": sha(9), "publishedAt": "2026-10-07T00:00:00.000Z" },
                 { "id": 2, "product": "client", "version": "0.18.0-preview.1", "notes": null, "url": "https://example.com/c.jar", "sha256": null, "publishedAt": "2026-10-12T00:00:00.000Z" },
                 { "id": 3, "product": "launcher", "version": "evil", "url": "file:///C:/Windows/x.exe" }
             ] })),
-            ("PUT", "/v1/creator/packs/TRS-AB12-CD34") => Response::empty(204),
+            ("PUT", "/v1/creator/packs/Zensai-AB12-CD34") => Response::empty(204),
             ("GET", "/v1/creators/packs") => Response::json(200, json!({ "total": 1, "packs": [
-                { "code": "TRS-AB12-CD34", "name": "Redstone Pack", "summary": "Alles für Redstone", "mcVersion": "1.21.1", "loader": "fabric", "installs": 42,
+                { "code": "Zensai-AB12-CD34", "name": "Redstone Pack", "summary": "Alles für Redstone", "mcVersion": "1.21.1", "loader": "fabric", "installs": 42,
                   "creator": { "uuid": CREATOR, "name": "Pixelmaus", "tier": "partner" } },
                 { "code": "kaputt", "name": "x", "creator": { "uuid": CREATOR, "name": "Pixelmaus", "tier": "partner" } }
             ] })),
@@ -104,8 +104,8 @@ async fn server(symbol_hits: std::sync::Arc<AtomicUsize>) -> MockServer {
             ("POST", "/v1/admin/creators/queue/7/approve") => Response::empty(204),
             ("POST", "/v1/admin/creators/queue/q8/reject") => Response::empty(204),
             ("GET", "/v1/admin/creators") => Response::json(200, json!({ "creators": [
-                { "uuid": CREATOR, "name": "Pixelmaus", "tier": "partner", "state": "active", "reason": null, "fans": 842, "mainCode": "TRS-PIXEL", "since": "2026-10-03T00:00:00.000Z" },
-                { "uuid": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0", "name": "Spammer42", "tier": "starter", "state": "banned", "reason": "Codes gespammt", "fans": 3, "mainCode": "TRS-SPAM" }
+                { "uuid": CREATOR, "name": "Pixelmaus", "tier": "partner", "state": "active", "reason": null, "fans": 842, "mainCode": "Zensai-PIXEL", "since": "2026-10-03T00:00:00.000Z" },
+                { "uuid": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0", "name": "Spammer42", "tier": "starter", "state": "banned", "reason": "Codes gespammt", "fans": 3, "mainCode": "Zensai-SPAM" }
             ] })),
             ("POST", p) if p == format!("/v1/admin/creators/{CREATOR}/revoke") => Response::empty(204),
             ("POST", "/v1/admin/creators") => Response::error(409, "already_creator"),
@@ -192,13 +192,13 @@ async fn redeeming_blocking_and_settings() {
     let r = launcher.creator_redeem(" trs-pixel ").await.unwrap();
     assert!(!r.support_changed && r.fan_cape_granted);
     assert_eq!(r.switch_available_at.as_deref(), Some("2026-10-31T00:00:00.000Z"));
-    assert_eq!(server.hits("POST", "/v1/me/creator/redeem")[0].json()["code"], "TRS-PIXEL", "groß geschrieben");
+    assert_eq!(server.hits("POST", "/v1/me/creator/redeem")[0].json()["code"], "Zensai-PIXEL", "groß geschrieben");
 
     for (code, expected) in [
-        ("TRS-OLD", "trsApi.creator_code_expired"),
-        ("TRS-BLOCKED", "trsApi.creator_blocked"),
-        ("TRS-THEREDSTONEE", "trsApi.creator_self"),
-        ("TRS-NOPE", "trsApi.creator_code_not_found"),
+        ("Zensai-OLD", "trsApi.creator_code_expired"),
+        ("Zensai-BLOCKED", "trsApi.creator_blocked"),
+        ("Zensai-THEREDSTONEE", "trsApi.creator_self"),
+        ("Zensai-NOPE", "trsApi.creator_code_not_found"),
     ] {
         assert_eq!(launcher.creator_redeem(code).await.unwrap_err().message_code(), expected, "{code}");
     }
@@ -206,7 +206,7 @@ async fn redeeming_blocking_and_settings() {
     assert_eq!(bad.message_code(), "creator.invalidCode");
     assert_eq!(server.hits("POST", "/v1/me/creator/redeem").len(), 5, "ungültige Codes gehen nicht raus");
 
-    assert_eq!(launcher.creator_block("TRS-PIXEL").await.unwrap_err().message_code(), "trsApi.creator_supported");
+    assert_eq!(launcher.creator_block("Zensai-PIXEL").await.unwrap_err().message_code(), "trsApi.creator_supported");
     let blocked = launcher.creator_block("trs-spam").await.unwrap();
     assert_eq!(blocked[0].name, "Spammer");
     assert!(launcher.creator_unblock("c0c0c0c0-c0c0-c0c0-c0c0-c0c0c0c0c0c0").await.unwrap().is_empty());
@@ -244,7 +244,7 @@ async fn dashboard_uploads_and_previews() {
     assert_eq!(previews.iter().map(|p| p.version.as_str()).collect::<Vec<_>>(), ["0.18.0-preview.1", "0.22.0-preview.1"], "neueste zuerst, file:// fällt weg");
 
     launcher.creator_set_pack_listed("trsab12cd34", true, None).await.unwrap();
-    assert_eq!(server.hits("PUT", "/v1/creator/packs/TRS-AB12-CD34")[0].json(), json!({ "listed": true }));
+    assert_eq!(server.hits("PUT", "/v1/creator/packs/Zensai-AB12-CD34")[0].json(), json!({ "listed": true }));
     let packs = launcher.creator_packs(Some("Red stone"), 0, 20).await.unwrap();
     assert_eq!((packs.total, packs.packs.len()), (1, 1));
     assert_eq!(packs.packs[0].creator.tier, "partner");

@@ -21,7 +21,7 @@ group = rootProject.maven_group
 version = rootProject.mod_version
 
 base {
-	archivesName = "trsclient-fabric-${mc}"
+	archivesName = "zensaiclient-fabric-${mc}"
 }
 
 java {
@@ -50,17 +50,17 @@ loom {
 			runDir = '../../../run'
 			// Mixin-Anwendung sichtbar im Log (Nachweis, dass alle Mixins greifen).
 			vmArg '-Dmixin.debug.verbose=true'
-			// ./gradlew :fabric:<v>:runClient -PtrsAutotest → Menü, Testwelt, Screenshots, beendet sich selbst.
-			if (project.hasProperty('trsAutotest')) {
-				vmArg '-Dtrsclient.autotest=true'
+			// ./gradlew :fabric:<v>:runClient -PzensaiAutotest → Menü, Testwelt, Screenshots, beendet sich selbst.
+			if (project.hasProperty('zensaiAutotest')) {
+				vmArg '-Dzensaiclient.autotest=true'
 			}
-			// -PtrsAutotestOnly=redstone → nur den Redstone-Teil des Autotests
-			if (project.hasProperty('trsAutotestOnly')) {
-				vmArg "-Dtrsclient.autotest.only=${project.trsAutotestOnly}"
+			// -PzensaiAutotestOnly=redstone → nur den Redstone-Teil des Autotests
+			if (project.hasProperty('zensaiAutotestOnly')) {
+				vmArg "-Dzensaiclient.autotest.only=${project.zensaiAutotestOnly}"
 			}
-			// -PtrsAutotestServer=127.0.0.1:25599 → Autotest „reload“ tritt diesem Server bei (Server-Ressourcenpaket)
-			if (project.hasProperty('trsAutotestServer')) {
-				vmArg "-Dtrsclient.autotest.server=${project.trsAutotestServer}"
+			// -PzensaiAutotestServer=127.0.0.1:25599 → Autotest „reload“ tritt diesem Server bei (Server-Ressourcenpaket)
+			if (project.hasProperty('zensaiAutotestServer')) {
+				vmArg "-Dzensaiclient.autotest.server=${project.zensaiAutotestServer}"
 			}
 			// -PtrsJvmArgs="-XX:ActiveProcessorCount=8 …" → zusätzliche JVM-Argumente (Messungen, z. B. kleinere CPU nachstellen)
 			if (project.hasProperty('trsJvmArgs')) {
@@ -70,29 +70,29 @@ loom {
 			project.properties.findAll { it.key.toString().startsWith('trsSys.') }.each { k, v ->
 				vmArg "-D${k.toString().substring(7)}=${v}"
 			}
-			// -PtrsApi=http://127.0.0.1:8787 → TRS API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
+			// -PtrsApi=http://127.0.0.1:8787 → Zensai API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
 			if (project.hasProperty('trsApi')) {
-				vmArg "-Dtrsclient.api.url=${project.trsApi}"
-				vmArg "-Dtrsclient.session.url=${project.trsApi}"
+				vmArg "-Dzensaiclient.api.url=${project.trsApi}"
+				vmArg "-Dzensaiclient.session.url=${project.trsApi}"
 			}
-			// Benchmark (-PtrsAutotestOnly=bench) realistisch: VSync/FPS-Grenze aus options.txt statt „alles offen“
+			// Benchmark (-PzensaiAutotestOnly=bench) realistisch: VSync/FPS-Grenze aus options.txt statt „alles offen“
 			// (-PtrsBenchOptions=vanilla|trs|keep, siehe unten), Bezeichnung des Laufs im Log (-PtrsBenchLabel=…).
 			if (project.hasProperty('trsBenchOptions')) {
-				vmArg '-Dtrsclient.bench.keepOptions=true'
+				vmArg '-Dzensaiclient.bench.keepOptions=true'
 			}
 			if (project.hasProperty('trsBenchLabel')) {
-				vmArg "-Dtrsclient.bench.label=${project.trsBenchLabel}"
+				vmArg "-Dzensaiclient.bench.label=${project.trsBenchLabel}"
 			}
-			// Realistischer Benchmark (-PtrsAutotestOnly=realbench): Welt mit festem Seed, Dorf-Mitte (x,z oder „locate“),
-			// Vanilla ohne TRS Client, JFR-Aufnahme der Messung; Fenster groß (wird auf Bildschirm 2 maximiert).
+			// Realistischer Benchmark (-PzensaiAutotestOnly=realbench): Welt mit festem Seed, Dorf-Mitte (x,z oder „locate“),
+			// Vanilla ohne Zensai Client, JFR-Aufnahme der Messung; Fenster groß (wird auf Bildschirm 2 maximiert).
 			['trsBenchSeed': 'seed', 'trsBenchCenter': 'center', 'trsBenchJfr': 'jfr', 'trsBenchSeconds': 'seconds', 'trsBenchOff': 'off',
 			 'trsBenchNoMixins': 'noMixins', 'trsBenchNoHud': 'noHud', 'trsBenchLatency': 'latency'].each { prop, key ->
-				if (project.hasProperty(prop)) vmArg "-Dtrsclient.bench.${key}=${project.property(prop)}"
+				if (project.hasProperty(prop)) vmArg "-Dzensaiclient.bench.${key}=${project.property(prop)}"
 			}
 			if (project.hasProperty('trsBenchVanilla')) {
-				vmArg '-Dtrsclient.bench.vanilla=true'
+				vmArg '-Dzensaiclient.bench.vanilla=true'
 			}
-			if (project.findProperty('trsAutotestOnly') in ['realbench', 'mapcompare', 'threads']) {
+			if (project.findProperty('zensaiAutotestOnly') in ['realbench', 'mapcompare', 'threads']) {
 				programArgs '--width', '1920', '--height', '1080'
 			}
 		}
@@ -115,7 +115,7 @@ def fapiModules = [
 ]
 // HudRenderCallback gibt es erst ab 1.15 – in 1.14 hängt sich der HUD per eigenem Mixin ein.
 if (stonecutter.eval(mc, '>=1.15')) fapiModules << 'fabric-rendering-v1'
-// TRS Server Rules (Kanäle trsclient:rules/hello): Networking API v1 – nur die Fabric API für 1.16.2/1.16.3 hat sie
+// Zensai Server Rules (Kanäle zensaiclient:rules/hello): Networking API v1 – nur die Fabric API für 1.16.2/1.16.3 hat sie
 // noch nicht (dort das alte fabric-networking-v0 ohne Verbindungs-Events, siehe net/ServerRulesNet).
 fapiModules << (stonecutter.eval(mc, '>=1.16') && stonecutter.eval(mc, '<1.16.4') ? 'fabric-networking-v0' : 'fabric-networking-api-v1')
 // Die komplette Fabric API nur, wenn genau diese Version gestartet wird (:fabric:<v>:runClient)
@@ -153,14 +153,14 @@ nestedJars = { File jar, File outDir ->
 }
 
 /**
- * Eingebaute Optimierungs-Mods dieser Version laut fabric/bundled-mods.json: in ~/.gradle/caches/trsclient-bundled
+ * Eingebaute Optimierungs-Mods dieser Version laut fabric/bundled-mods.json: in ~/.gradle/caches/zensaiclient-bundled
  * laden (nur beim ersten Mal), SHA-512 prüfen. Liste [{id, name, version, license, source, path, nested}].
  */
 def bundledMods = { ->
 	if (project.hasProperty('trsNoBundledMods')) return []
 	def pin = rootProject.file('fabric/bundled-mods.json')
 	def all = new groovy.json.JsonSlurper().parse(pin, 'UTF-8')
-	def cache = new File(gradle.gradleUserHomeDir, 'caches/trsclient-bundled')
+	def cache = new File(gradle.gradleUserHomeDir, 'caches/zensaiclient-bundled')
 	(all[mc.toString()] ?: []).collect { e ->
 		File target = new File(cache, "${e.sha512.substring(0, 16)}/${e.file}")
 		if (!target.isFile()) {
@@ -176,27 +176,27 @@ def bundledMods = { ->
 		}
 		// Loom bettet nur Maven-Module ein: geprüfte Datei in ein lokales Repo legen (Version = Hash-Anfang).
 		String sha = e.sha512.substring(0, 16)
-		File repoDir = rootProject.file("build/bundled-repo/trsclient/bundled/${e.id}/${sha}")
+		File repoDir = rootProject.file("build/bundled-repo/zensaiclient/bundled/${e.id}/${sha}")
 		File jar = new File(repoDir, "${e.id}-${sha}.jar")
 		if (!jar.isFile() || jar.length() != target.length()) {
 			repoDir.mkdirs()
 			jar.bytes = target.bytes
 			new File(repoDir, "${e.id}-${sha}.pom").setText("""<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
-<groupId>trsclient.bundled</groupId><artifactId>${e.id}</artifactId><version>${sha}</version></project>
+<groupId>zensaiclient.bundled</groupId><artifactId>${e.id}</artifactId><version>${sha}</version></project>
 """, 'UTF-8')
 		}
 		[id: e.id, name: e.name, version: e.version, modVersion: e.modVersion ?: '', license: e.license, source: e.source, path: target,
-		 coordinate: "trsclient.bundled:${e.id}:${sha}", nested: nestedJars(target, new File(target.parentFile, 'nested'))]
+		 coordinate: "zensaiclient.bundled:${e.id}:${sha}", nested: nestedJars(target, new File(target.parentFile, 'nested'))]
 	}
 }()
 ext.bundledMods = bundledMods
 if (!bundledMods.isEmpty()) {
 	repositories {
 		maven {
-			name = 'TRS bundled mods (lokal, geprüft)'
+			name = 'Zensai bundled mods (lokal, geprüft)'
 			url = rootProject.file('build/bundled-repo')
-			content { includeGroup 'trsclient.bundled' }
+			content { includeGroup 'zensaiclient.bundled' }
 		}
 	}
 }
@@ -246,7 +246,7 @@ dependencies {
 def mixinClasses = ['CameraMixin', 'CrosshairMixin', 'FovMixin', 'LightmapMixin', 'MouseHandlerMixin', 'TitleScreenMixin',
 		'MouseHandlerAccessor', 'KeyboardHandlerAccessor',
 		'AttackMixin', 'ChatComponentAccessor', 'ChatMixin', 'ChatScreenMixin', 'HurtCamMixin', 'OldAnimationsMixin',
-		// TRS API: TRS-Umhang-Textur, Abzeichen in Tabliste und über dem Namen
+		// Zensai API: Zensai-Umhang-Textur, Abzeichen in Tabliste und über dem Namen
 		'CapeTextureMixin', 'TabBadgeMixin', 'NameTagBadgeMixin',
 		// Emotes: Pose auf HumanoidModel#setupAnim; ab 1.21.2 Spieler über den Render-State zuordnen.
 		'EmoteModelMixin',
@@ -271,7 +271,7 @@ mixinClasses += ['MenuScreenMixin', 'MenuButtonMixin', 'MenuEditBoxMixin', 'Serv
 if (stonecutter.eval(mc, '>=1.20.5')) mixinClasses << 'MenuListMixin'
 // Partner-Server über den eigenen Servern der Serverliste (Platz, Zeichnen, Klicks).
 mixinClasses += ['PartnerListMixin', 'PartnerClickMixin']
-// Ladebildschirm mit RRLS: TRS-Fläche über ein eigenes Zeichenziel (ab 1.21.6 auf dem Oberflächen-Zustand des
+// Ladebildschirm mit RRLS: Zensai-Fläche über ein eigenes Zeichenziel (ab 1.21.6 auf dem Oberflächen-Zustand des
 // Bildes), die Ladeleiste von RRLS bleibt dann weg (require = 0 – ohne RRLS ohne Wirkung).
 if (stonecutter.eval(mc, '>=1.20')) mixinClasses << 'RrlsOverlayMixin'
 if (stonecutter.eval(mc, '>=1.21.6') && stonecutter.eval(mc, '<26.1')) mixinClasses << 'GuiStateAccessor'
@@ -303,7 +303,7 @@ mixinClasses << 'WeatherMixin'
 if (stonecutter.eval(mc, '>=1.17') && stonecutter.eval(mc, '<1.21.6')) mixinClasses << 'FogMixin'
 // Umhang-Physik: ab 1.15 (1.14 zeichnet den Umhang mit festen GL-Aufrufen, dort bleibt er starr).
 if (stonecutter.eval(mc, '>=1.15')) mixinClasses << 'CapeLayerMixin'
-// TRS-Kopf-Kosmetik (Quietscheente) am Umhang-Layer – dieselbe Grenze.
+// Zensai-Kopf-Kosmetik (Quietscheente) am Umhang-Layer – dieselbe Grenze.
 if (stonecutter.eval(mc, '>=1.15')) mixinClasses << 'HatLayerMixin'
 // Flügel (v2, attach body) am Körper – wie die Kopf-Kosmetik am Umhang-Layer.
 if (stonecutter.eval(mc, '>=1.15')) mixinClasses << 'WingsLayerMixin'
@@ -346,7 +346,7 @@ processResources {
 			mixinJava   : "JAVA_${javaVersion >= 21 ? 21 : javaVersion}",
 	]
 	inputs.properties(props)
-	filesMatching(['fabric.mod.json', 'trsclient.mixins.json']) {
+	filesMatching(['fabric.mod.json', 'zensaiclient.mixins.json']) {
 		expand props
 	}
 }
@@ -357,28 +357,28 @@ ext.trsModJar = modJar
 
 tasks.withType(Jar).configureEach {
 	from(rootProject.file('LICENSE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../NOTICE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	// Lizenzen und Quellen der eingebauten Mods (die Mod-JARs selbst bringen ihre Lizenztexte mit).
 	from(rootProject.file('fabric/BUNDLED-MODS.md')) {
-		rename { 'THIRD-PARTY_trsclient.md' }
+		rename { 'THIRD-PARTY_zensaiclient.md' }
 	}
 	from(rootProject.file('licenses/chat-heads-MPL-2.0.txt')) {
 		into 'META-INF'
 	}
 }
 
-// Liste der eingebauten Mods für den Mod selbst (Menü „Eingebaute Optimierungen“): assets/trsclient/bundled-mods.json
+// Liste der eingebauten Mods für den Mod selbst (Menü „Eingebaute Optimierungen“): assets/zensaiclient/bundled-mods.json
 def bundledList = layout.buildDirectory.dir('generated/bundled')
 def writeBundledList = tasks.register('writeBundledList') {
 	def list = bundledMods.collect { [id: it.id, name: it.name, version: it.modVersion ?: it.version, license: it.license, source: it.source] }
 	inputs.property('list', groovy.json.JsonOutput.toJson(list))
 	outputs.dir(bundledList)
 	doLast {
-		File out = bundledList.get().file('assets/trsclient/bundled-mods.json').asFile
+		File out = bundledList.get().file('assets/zensaiclient/bundled-mods.json').asFile
 		out.parentFile.mkdirs()
 		out.setText(groovy.json.JsonOutput.toJson(list) + '\n', 'UTF-8')
 	}
@@ -389,9 +389,9 @@ sourceSets.main.resources.srcDir(files(bundledList).builtBy(writeBundledList))
 apply from: new File(buildscript.sourceFile.parentFile, '../gradle/autotest-mute.gradle')
 // Vorschau-Builds (-PtrsPreview=map-v3, siehe gradle/preview-features.gradle).
 apply from: new File(buildscript.sourceFile.parentFile, '../gradle/preview-features.gradle')
-// Optionale private Erweiterungen (nur Release-Builds mit -PtrsPrivate=<ordner> bzw. TRS_PRIVATE_DIR, siehe gradle/trs-private.gradle).
-ext.trsTree = 'fabric'
-apply from: new File(buildscript.sourceFile.parentFile, '../gradle/trs-private.gradle')
+// Optionale private Erweiterungen (nur Release-Builds mit -PzensaiPrivate=<ordner> bzw. TRS_PRIVATE_DIR, siehe gradle/zensai-private.gradle).
+ext.zensaiTree = 'fabric'
+apply from: new File(buildscript.sourceFile.parentFile, '../gradle/zensai-private.gradle')
 
 // Welt-Hosting-Test mit zwei Spielen: -PtrsRunCommandFile=<datei> schreibt die fertige Startzeile (Arbeitsordner,
 // Java, JVM-Argumente, Klassenpfad, Hauptklasse, Programmargumente) als JSON und startet NICHT – das Testskript startet
@@ -412,7 +412,7 @@ if (project.hasProperty('trsRunCommandFile')) {
 
 // -PtrsBenchOptions: mit welchen Bildraten-Einstellungen der Benchmark misst.
 //   vanilla = frische Vanilla-Optionen (VSync an, Max. Bildrate 120)
-//   trs     = Standard neuer TRS-Instanzen (VSync aus, unbegrenzt)
+//   trs     = Standard neuer Zensai-Instanzen (VSync aus, unbegrenzt)
 //   real    = options.txt neu mit Minecraft-Standards, nur unbegrenzt/ohne VSync, Sichtweite 12 (realistischer Benchmark)
 //   keep    = options.txt unverändert lassen
 if (project.hasProperty('trsBenchOptions')) {
@@ -438,14 +438,14 @@ if (project.hasProperty('trsBenchOptions')) {
 	}
 }
 
-// Release-Weg im Spiel prüfen: ./gradlew :fabric:<v>:runProdClient [-PtrsAutotest -PtrsAutotestOnly=…] startet das
+// Release-Weg im Spiel prüfen: ./gradlew :fabric:<v>:runProdClient [-PzensaiAutotest -PzensaiAutotestOnly=…] startet das
 // echte (nicht entwickler-gemappte) Spiel mit Fabric Loader, genau der fertigen Mod-JAR (inkl. Jar-in-Jar der
 // eingebauten Mods, unverändert) und der kompletten Fabric API – wie eine vom Launcher angelegte Instanz.
 // Spielordner: client-mod/run/prod-<v> (eigene Welt, eigene options.txt).
 def prodFabricApi = configurations.detachedConfiguration(
 		dependencies.create("net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"))
 prodFabricApi.transitive = false
-tasks.register('runProdClient', TrsProdClientTask) {
+tasks.register('runProdClient', ZensaiProdClientTask) {
 	group = 'fabric'
 	description = 'Startet das Spiel wie beim Spieler: fertige Mod-JAR + Fabric API, ohne Dev-Umgebung.'
 	mods.from(modJar)
@@ -459,10 +459,10 @@ tasks.register('runProdClient', TrsProdClientTask) {
 }
 
 /** Loom-Start wie beim Spieler, im Autotest ohne Ton (OpenAL ohne Ausgabegerät, siehe autotest-mute.gradle). */
-abstract class TrsProdClientTask extends net.fabricmc.loom.task.prod.ClientProductionRunTask {
+abstract class ZensaiProdClientTask extends net.fabricmc.loom.task.prod.ClientProductionRunTask {
 	@Override
 	protected void configureCommand(org.gradle.process.ExecSpec spec) {
 		super.configureCommand(spec)
-		if (getJvmArgs().get().contains('-Dtrsclient.autotest=true')) spec.environment('ALSOFT_DRIVERS', 'null')
+		if (getJvmArgs().get().contains('-Dzensaiclient.autotest=true')) spec.environment('ALSOFT_DRIVERS', 'null')
 	}
 }

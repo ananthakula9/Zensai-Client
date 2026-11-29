@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "TRS Launcher Messe",
+  "productName": "Zensai Launcher Messe",
   "identifier": "dev.theredstonee.trslauncher.messe",
   "build": {
     "beforeDevCommand": "node scripts/messe/nuxt.mjs dev",
@@ -10,7 +10,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "TRS Launcher Messe",
+        "title": "Zensai Launcher Messe",
         "width": 1280,
         "height": 800,
         "minWidth": 940,

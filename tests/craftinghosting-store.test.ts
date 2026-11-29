@@ -68,7 +68,7 @@ const craftinghosting = {
     kind: 'plugins' as const,
     dir: '/plugins',
     items: [
-      { file: 'TRS-Server-Rules.jar', size: 1, modifiedAt: null, protected: true },
+      { file: 'Zensai-Server-Rules.jar', size: 1, modifiedAt: null, protected: true },
       { file: 'LuckPerms-5.4.jar', size: 2, modifiedAt: null, protected: false },
     ],
   })),
@@ -447,10 +447,10 @@ describe('Alle Einstellungen, Plugins und Dateien', () => {
   it('listet, entfernt und installiert Plugins', async () => {
     const s = await store()
     await s.loadAddons()
-    expect(s.addons?.items.map((a) => a.file)).toEqual(['TRS-Server-Rules.jar', 'LuckPerms-5.4.jar'])
+    expect(s.addons?.items.map((a) => a.file)).toEqual(['Zensai-Server-Rules.jar', 'LuckPerms-5.4.jar'])
     expect(await s.removeAddon('LuckPerms-5.4.jar')).toBe(true)
     expect(craftinghosting.removeAddon).toHaveBeenCalledWith('LuckPerms-5.4.jar')
-    expect(s.addons?.items.map((a) => a.file)).toEqual(['TRS-Server-Rules.jar'])
+    expect(s.addons?.items.map((a) => a.file)).toEqual(['Zensai-Server-Rules.jar'])
 
     craftinghosting.mods.mockResolvedValueOnce({ installed: [], skipped: [{ project: 'sodium', reason: 'client_only' }] })
     const result = await s.installAddons(['sodium'])

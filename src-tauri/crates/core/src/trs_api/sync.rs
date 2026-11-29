@@ -1,9 +1,9 @@
-//! TRS-Synchronisation: eigene Skins („Meine Skins“), eigene Mod-Presets und
+//! Zensai-Synchronisation: eigene Skins („Meine Skins“), eigene Mod-Presets und
 //! Theme/Akzentfarbe/Sprache über alle PCs eines Minecraft-Kontos gleich
 //! halten (Vertrag: `GET /v1/me/sync` und Unterrouten).
 //!
-//! - Läuft nur mit TRS-Einwilligung **und** eingeschalteter Einstellung
-//!   „Mit TRS-Konto synchronisieren“ (`trs_sync`), immer für den aktiven Account.
+//! - Läuft nur mit Zensai-Einwilligung **und** eingeschalteter Einstellung
+//!   „Mit Zensai-Konto synchronisieren“ (`trs_sync`), immer für den aktiven Account.
 //! - Takt: kurz nach dem Start, ~3 s nach lokalen Änderungen (entprellt), alle
 //!   5 Minuten und sofort nach einem Account-Wechsel. Fehler und offline sind
 //!   still und werden mit wachsender Pause erneut versucht. Die Oberfläche
@@ -344,7 +344,7 @@ impl SyncStore {
         .await;
     }
 
-    /// Account entfernt bzw. seine TRS-Daten gelöscht: beim nächsten Mal
+    /// Account entfernt bzw. seine Zensai-Daten gelöscht: beim nächsten Mal
     /// beginnt der Abgleich wie beim ersten Mal (nichts wird hier gelöscht).
     pub async fn forget(&self, account: &str) {
         self.with(|f| ((), f.accounts.remove(account).is_some())).await;
@@ -786,7 +786,7 @@ impl Launcher {
                 if *pending { CONTINUE_AFTER } else { SYNC_INTERVAL }
             }
             Err(e) => {
-                tracing::debug!("TRS-Abgleich nicht fertig: {e}");
+                tracing::debug!("Zensai-Abgleich nicht fertig: {e}");
                 match e.kind() {
                     "trs_disabled" | "trs_no_account" => SYNC_INTERVAL,
                     "trs_offline" => self.trs.sync.failed(&account, "offline", Duration::ZERO),
@@ -884,7 +884,7 @@ impl Launcher {
                             Ok(_) => {
                                 on_server.insert(id.clone());
                             }
-                            Err(Error::TrsApi { code, .. }) if code == "skin_limit" => limit_reached = true,
+                            Err(Error::ZensaiApi { code, .. }) if code == "skin_limit" => limit_reached = true,
                             Err(e) => return Err(e),
                         }
                     }
@@ -895,7 +895,7 @@ impl Launcher {
             match result {
                 Ok(()) => {}
                 Err(e) if aborts(&e) => return Err(e),
-                Err(e) => tracing::warn!("TRS-Abgleich: Skin übersprungen ({action:?}): {e}"),
+                Err(e) => tracing::warn!("Zensai-Abgleich: Skin übersprungen ({action:?}): {e}"),
             }
         }
 
@@ -913,7 +913,7 @@ impl Launcher {
             Ok(Outcome::Stale(current)) => Ok(Blob::from_current(current).map_or(Put::Rejected, Put::Stale)),
             Err(e) if aborts(&e) => Err(e),
             Err(e) => {
-                tracing::warn!("TRS-Abgleich: {path} abgelehnt: {e}");
+                tracing::warn!("Zensai-Abgleich: {path} abgelehnt: {e}");
                 Ok(Put::Rejected)
             }
         }
@@ -932,7 +932,7 @@ impl Launcher {
                 None => presets::sync_local(&paths).await,
             };
             let Some(outgoing) = fit_presets(&local) else {
-                tracing::warn!("TRS-Abgleich: Presets sind zu groß für das Konto – nicht hochgeladen");
+                tracing::warn!("Zensai-Abgleich: Presets sind zu groß für das Konto – nicht hochgeladen");
                 return Ok(());
             };
             if remote.as_ref().is_some_and(|(data, _)| *data == outgoing) {

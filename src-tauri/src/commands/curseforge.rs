@@ -105,7 +105,7 @@ pub struct CurseForgePackResult {
 }
 
 /// Lädt ein CurseForge-Modpack vorab (für die Installation zwischengespeichert)
-/// und sagt, was drin ist – vor allem, ob der TRS Client dazu passt.
+/// und sagt, was drin ist – vor allem, ob der Zensai Client dazu passt.
 #[tauri::command]
 pub async fn preview_curseforge_modpack(
     launcher: State<'_, LauncherState>,

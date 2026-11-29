@@ -884,7 +884,7 @@
       "tooLarge": "Modpack ma ponad 1 GB – wybierz mniej folderów (np. bez resource packów).",
       "changed": "Modpack właśnie się zmienił – spróbuj ponownie.",
       "notFound": "Ten modpack nie istnieje (już).",
-      "invalidCode": "To nie jest prawidłowy kod modpacka (np. TRS-XXXX-XXXX).",
+      "invalidCode": "To nie jest prawidłowy kod modpacka (np. Zensai-XXXX-XXXX).",
       "limit": "Udostępniasz już 10 modpacków – najpierw usuń jeden w „Moje modpacki”.",
       "dailyLimit": "Dziś przesłano już 30 modpacków – spróbuj jutro.",
       "storageFull": "Serwer Zensai nie ma teraz miejsca – spróbuj później.",
@@ -2132,7 +2132,7 @@
       "lowerMemory": "Ustaw RAM na {to}",
       "useJava": "Użyj Javy {major}",
       "autoJava": "Wybieraj Javę automatycznie",
-      "updateTrsClient": "Zaktualizuj Zensai Client"
+      "updateZensaiClient": "Zaktualizuj Zensai Client"
     },
     "confirm": {
       "disable": "{name} zostanie wyłączony (plik dostanie końcówkę .disabled). Możesz to w każdej chwili cofnąć tutaj lub w karcie Zawartość.",
@@ -2141,7 +2141,7 @@
       "memory": "Pamięć tej instancji zmieni się z {from} na {to}.",
       "java": "Java {major} zostanie w razie potrzeby pobrana i ustawiona dla tej instancji.",
       "autoJava": "Własna ścieżka Javy tej instancji zostanie usunięta – launcher sam wybierze właściwą wersję Javy.",
-      "updateTrsClient": "Launcher pobierze najnowszy Zensai Client z kanału aktualizacji i umieści go w tej instancji.",
+      "updateZensaiClient": "Launcher pobierze najnowszy Zensai Client z kanału aktualizacji i umieści go w tej instancji.",
       "fixConflict": "Launcher poszuka pasującej wersji {name} i ją podmieni.",
       "repair": "Launcher sprawdzi wszystkie pliki gry i ponownie pobierze uszkodzone."
     },
@@ -2163,7 +2163,7 @@
           "title": "Znany problem",
           "text": "Ta kombinacja modów znana jest z awarii."
         },
-        "trsclient_essential": {
+        "zensaiclient_essential": {
           "title": "Zensai Client {version} koliduje z Essential",
           "text": "Zensai Client {version} i Essential (z MixinExtras 0.5) zmieniają tę samą część gry – serwer jednoosobowy – i gra ulega awarii przy otwieraniu świata. Zensai Client {fixed} to naprawia: zaktualizuj go albo na razie wyłącz Essential."
         },
@@ -2912,7 +2912,7 @@
     "previewLabel": "Podgląd i szkic",
     "previewHint": "Przeciągnij, aby obrócić · Przewiń, aby przybliżyć",
     "unapplied": "Niezastosowane",
-    "endTrsPreview": "Zakończ podgląd Zensai",
+    "endZensaiPreview": "Zakończ podgląd Zensai",
     "endHeadPreview": "Zakończ podgląd kosmetyku",
     "animation": {
       "walk": "Chód",
@@ -6397,11 +6397,11 @@
       "openPage": "Otwórz stronę",
       "open": "Modpack z kodu",
       "title": "Zainstaluj modpack z kodu",
-      "intro": "Wpisz kod (TRS-XXXX-XXXX) albo wklej link, który ktoś ci wysłał.",
+      "intro": "Wpisz kod (Zensai-XXXX-XXXX) albo wklej link, który ktoś ci wysłał.",
       "check": "Sprawdź",
       "checking": "Sprawdzanie …",
       "loadingHint": "Pack jest pobierany i sprawdzany – to może chwilę potrwać.",
-      "invalid": "To nie jest kod modpacka. Wygląda tak: TRS-XXXX-XXXX.",
+      "invalid": "To nie jest kod modpacka. Wygląda tak: Zensai-XXXX-XXXX.",
       "by": "od {name}",
       "mods": "{n} mod z Modrinth | {n} mody z Modrinth | {n} modów z Modrinth",
       "files": "{n} ustawienie lub inny plik | {n} ustawienia i inne pliki | {n} ustawień i innych plików",
@@ -7204,7 +7204,7 @@
       "allowLaunch": "Uruchamianie i zamykanie gier",
       "allowLaunchHint": "Telefon może uruchamiać i zamykać instancje. Za każdym razem na tym komputerze pojawi się powiadomienie.",
       "allowInstall": "Instalowanie modpacków kodem",
-      "allowInstallHint": "Telefon może zainstalować udostępniony modpack (TRS-XXXX-XXXX). Paczki z własnymi plikami modów i tak wymagają potwierdzenia tutaj.",
+      "allowInstallHint": "Telefon może zainstalować udostępniony modpack (Zensai-XXXX-XXXX). Paczki z własnymi plikami modów i tak wymagają potwierdzenia tutaj.",
       "pairTitle": "Sparuj telefon",
       "pairSteps": "Na telefonie otwórz Zensai Launcher → „PC” i zeskanuj ten kod QR albo wpisz kod.",
       "expiresIn": "Ważny jeszcze {time}",
@@ -7286,7 +7286,7 @@
     "none": "Wszystkie mody teraz do siebie pasują.",
     "or": " lub ",
     "anyVersion": "dowolna wersja",
-    "inTrsClient": "{name} (dołączony do Zensai Client)",
+    "inZensaiClient": "{name} (dołączony do Zensai Client)",
     "inBundle": "{name} (w {bundle})",
     "text": {
       "game": "{name} {version} nie obsługuje Minecrafta {present} (wymaga {required}).",

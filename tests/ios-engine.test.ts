@@ -28,14 +28,14 @@ function swiftFields(source: string, struct: string): string[] {
 describe('iOS-Engine: Swift ↔ Rust', () => {
   it('LaunchRequest (Swift) hat genau die Felder von EngineLaunch (Rust)', () => {
     const rust = rustFields(read('src/ios/args.rs'), 'EngineLaunch')
-    const swift = swiftFields(read('ios/Sources/TrsGame/GameViewController.swift'), 'LaunchRequest')
+    const swift = swiftFields(read('ios/Sources/ZensaiGame/GameViewController.swift'), 'LaunchRequest')
     expect(rust.length).toBeGreaterThan(10)
     expect(swift.sort()).toEqual(rust.sort())
   })
 
   it('DeviceProbe (Swift) liefert alle Felder, die Rust liest', () => {
     const rustSource = read('src/ios/probe.rs')
-    const swiftSource = read('ios/Sources/TrsGame/DeviceProbe.swift')
+    const swiftSource = read('ios/Sources/ZensaiGame/DeviceProbe.swift')
     expect(swiftFields(swiftSource, 'DeviceProbe').sort()).toEqual(rustFields(rustSource, 'DeviceProbe').sort())
     for (const [rustStruct, swiftStruct] of [
       ['JitProbe', 'Jit'],
@@ -54,8 +54,8 @@ describe('iOS-Engine: Swift ↔ Rust', () => {
     const body = rust.split('pub enum EngineEvent {')[1]!.split('\n}')[0]!
     const variants = new Set([...body.matchAll(/^ {4}([A-Z][A-Za-z]+)/gm)].map((m) => m[1]![0]!.toLowerCase() + m[1]!.slice(1)))
     const swift = fs
-      .readdirSync(path.join(plugin, 'ios/Sources/TrsGame'))
-      .map((f) => read(`ios/Sources/TrsGame/${f}`))
+      .readdirSync(path.join(plugin, 'ios/Sources/ZensaiGame'))
+      .map((f) => read(`ios/Sources/ZensaiGame/${f}`))
       .join('\n')
     const sent = new Set([...swift.matchAll(/EngineEventOut\(type: "([a-zA-Z]+)"/g)].map((m) => m[1]!))
     expect(sent.size).toBeGreaterThanOrEqual(7)
@@ -65,7 +65,7 @@ describe('iOS-Engine: Swift ↔ Rust', () => {
   it('Swift lädt jede C-Funktion, die trs_engine.h exportiert', () => {
     const header = read('ios/Engine/trs/trs_engine.h')
     const exported = [...header.matchAll(/^[a-z0-9_ *]+?\b(trs_[a-z0-9_]+)\(/gm)].map((m) => m[1]!).filter((n) => !n.endsWith('_cb'))
-    const swift = read('ios/Sources/TrsGame/Engine.swift')
+    const swift = read('ios/Sources/ZensaiGame/Engine.swift')
     const loaded = new Set([...swift.matchAll(/load\("([a-z0-9_]+)"/g)].map((m) => m[1]!))
     expect(exported.length).toBeGreaterThan(15)
     for (const name of exported) expect(loaded.has(name), name).toBe(true)
@@ -77,7 +77,7 @@ describe('iOS-Engine: Swift ↔ Rust', () => {
     const engine = read('ios/Engine/trs/trs_engine.m')
     const names = [...engine.matchAll(/return "([a-zA-Z]+)";/g)].map((m) => m[1]!)
     expect(names).toContain('jitRequired')
-    const strings = read('ios/Sources/TrsGame/Strings.swift')
+    const strings = read('ios/Sources/ZensaiGame/Strings.swift')
     for (const name of ['notEnoughMemory', 'runtimeBroken', 'restartRequired']) {
       expect(names).toContain(name)
       expect(strings).toContain(`case "${name}"`)
@@ -100,7 +100,7 @@ describe('iOS-Engine: Swift ↔ Rust', () => {
       down: 'GLFW_KEY_DPAD_DOWN',
       up: 'GLFW_KEY_DPAD_UP',
     }
-    const swift = read('ios/Sources/TrsGame/KeyMapping.swift')
+    const swift = read('ios/Sources/ZensaiGame/KeyMapping.swift')
     const constants = [...swift.matchAll(/static let ([a-zA-Z0-9]+) = (0x[0-9a-fA-F]+|\d+)/g)]
     expect(constants.length).toBeGreaterThan(50)
     for (const [, name, value] of constants) {
@@ -139,7 +139,7 @@ describe('AltStore/SideStore-Quelle', () => {
   const base = {
     version: '0.18.0',
     date: '2026-10-03',
-    url: 'https://github.com/theredstonee/TRS-Launcher/releases/download/v0.18.0/TRS-Launcher.ipa',
+    url: 'https://github.com/theredstonee/Zensai-Launcher/releases/download/v0.18.0/Zensai-Launcher.ipa',
     size: 123456,
     sha256: 'a'.repeat(64),
     notes: '  Neu  ',

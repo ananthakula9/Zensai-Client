@@ -43,7 +43,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRS Launcher – Start-Animation</title>
+<title>Zensai Launcher – Start-Animation</title>
 <style>
 @font-face { font-family: "Pixelify Sans Variable"; font-weight: 400 700; src: url(data:font/woff2;base64,${font}) format("woff2"); }
 :root { color-scheme: dark; }
@@ -79,7 +79,7 @@ html, body { margin: 0; height: 100%; background: #0b0c0f; color: #e8e6e3; font:
 ${designs.map((d) => `<script src="audio/${d}.js"></script>`).join('\n')}
 </head>
 <body>
-<div class="app"><div><h1>TRS LAUNCHER</h1><p>(hier übernimmt die App nach der Animation)</p><p id="note" class="note"></p></div></div>
+<div class="app"><div><h1>Zensai LAUNCHER</h1><p>(hier übernimmt die App nach der Animation)</p><p id="note" class="note"></p></div></div>
 <div id="stage"><canvas id="cv"></canvas></div>
 <section id="banner" class="hint" role="dialog" aria-label="Start-Animation" hidden>
   <div class="hint-row"><div class="hint-icon" aria-hidden="true">🎬</div><div>

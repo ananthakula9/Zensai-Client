@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reportReasonIds, type ReportReason } from '~/utils/chat'
 import type { AdminReportSummary } from '~/utils/moderation'
-import type { TrsCape } from '~/utils/trs'
+import type { ZensaiCape } from '~/utils/trs'
 import type { AdminRoom, AdminSanction, PlayerFile } from '~/utils/team'
 
 // Spieler-Akte: Kopf mit Rolle/Online/Anmeldungen, Kennzahlen, und Reiter für
@@ -106,7 +106,7 @@ async function deleteNote(id: number) {
 }
 
 // --- Umhänge vergeben (Recht items.grant) ------------------------------------------------------
-const catalog = ref<TrsCape[]>([])
+const catalog = ref<ZensaiCape[]>([])
 const grantCape = ref('')
 const grantable = computed(() => catalog.value.filter((c) => c.kind === 'builtin' && c.unlock !== 'free'))
 watch(tab, async (v) => {

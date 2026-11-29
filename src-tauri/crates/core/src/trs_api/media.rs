@@ -590,8 +590,8 @@ impl Launcher {
         };
         let failed = |e: Error| {
             let status = match &e {
-                Error::TrsApi { kind: "trs_offline", .. } => 503,
-                Error::TrsApi { kind: "trs_rate_limited", .. } => 429,
+                Error::ZensaiApi { kind: "trs_offline", .. } => 503,
+                Error::ZensaiApi { kind: "trs_rate_limited", .. } => 429,
                 _ => 404,
             };
             tracing::debug!("Chat-Bild nicht geladen: {e}");

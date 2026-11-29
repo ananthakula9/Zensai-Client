@@ -16,7 +16,7 @@ const games = useGamesStore()
 const settings = useSettingsStore()
 const toasts = useToasts()
 const ui = useUiStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const openDocs = useDocs()
 
 type Group = 'instances' | 'mods' | 'servers' | 'settings' | 'pages' | 'actions'

@@ -37,7 +37,7 @@ function offerPackPage(e: unknown) {
  * das Pack schon installiert wird) geht es ohne Dialog direkt los.
  */
 export function requestModpackInstall(pack: { projectId: string; title: string; iconUrl: string | null }, platform: Platform = 'modrinth') {
-  const policy = useSettingsStore().current?.modpackTrsClient ?? 'ask'
+  const policy = useSettingsStore().current?.modpackZensaiClient ?? 'ask'
   const running = useTasksStore().get(modpackTaskKey(projectKey(platform, pack.projectId)))?.status === 'running'
   if (policy !== 'ask' || running) {
     installModpackTask(pack, platform)

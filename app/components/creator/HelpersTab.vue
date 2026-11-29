@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { canInviteHelper, helperLimit, helperRights, invitableFriends, type CreatorHelper, type CreatorSelf, type HelperRight } from '~/utils/creator'
 
-// Helfer (§35.9, nur für den Creator): TRS-Freunde einladen, Rechte je Helfer
+// Helfer (§35.9, nur für den Creator): Zensai-Freunde einladen, Rechte je Helfer
 // als Häkchen (Statistik, Codes, Symbol/Umhang, Packs), ändern und entfernen.
 // Grenze je Stufe: Starter 1, Partner 3, Top 10 (angenommen + eingeladen).
 // Im Team-Modus darf das Team Rechte ändern und Helfer entfernen, aber niemanden
@@ -9,7 +9,7 @@ import { canInviteHelper, helperLimit, helperRights, invitableFriends, type Crea
 const props = defineProps<{ self: CreatorSelf }>()
 const team = computed(() => !!props.self.viewer?.team)
 const store = useCreatorStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 
 const limit = computed(() => helperLimit[props.self.tier])

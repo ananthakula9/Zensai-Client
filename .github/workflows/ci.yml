@@ -313,7 +313,7 @@ jobs:
       app-artifact: ios-unsigned-ipa
 
   # TRS Client: Unit-Tests von common + Kompilieren ausgewählter Bäume (älteste, mittlere und neueste Ära).
-  # Nur kompilieren – kein Spielstart, keine Autotests. -PtrsVersions richtet nur die genannten Minecraft-Versionen
+  # Nur kompilieren – kein Spielstart, keine Autotests. -PzensaiVersions richtet nur die genannten Minecraft-Versionen
   # ein (plus die eingecheckte Stonecutter-Version), statt alle 39 Fabric- bzw. 6 Legacy-Versionen.
   client-mod:
     needs: changes
@@ -344,11 +344,11 @@ jobs:
 
       - name: common tests + Fabric 1.21.11 and 26.3
         working-directory: client-mod
-        run: ./gradlew --no-daemon $GRADLE_TOOLCHAINS -PtrsVersions=1.21.11,26.3 :common:test :fabric:1.21.11:compileJava :fabric:26.3:compileJava
+        run: ./gradlew --no-daemon $GRADLE_TOOLCHAINS -PzensaiVersions=1.21.11,26.3 :common:test :fabric:1.21.11:compileJava :fabric:26.3:compileJava
 
       - name: Legacy Forge 1.8.9
         working-directory: client-mod/legacy
-        run: ./gradlew --no-daemon $GRADLE_TOOLCHAINS -PtrsVersions=1.8.9 :1.8.9:compileJava
+        run: ./gradlew --no-daemon $GRADLE_TOOLCHAINS -PzensaiVersions=1.8.9 :1.8.9:compileJava
 
       - name: Forge 1.7.10
         working-directory: client-mod/legacy-1.7.10

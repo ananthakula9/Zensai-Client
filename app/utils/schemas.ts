@@ -232,7 +232,7 @@ export const settingsSchema = z
     clips: clipSettingsSchema,
     trsSync: z.boolean().default(true),
     social: socialSettingsSchema,
-    modpackTrsClient: z.enum(['ask', 'always', 'never']).default('ask'),
+    modpackZensaiClient: z.enum(['ask', 'always', 'never']).default('ask'),
     showBedrock: z.boolean().default(true),
     sharedFolders: z.array(z.enum(sharedFolderKinds)).max(sharedFolderKinds.length).default([]),
     /** PC-Fernbedienung – fehlt das Feld (älterer Kern), ist sie aus. */

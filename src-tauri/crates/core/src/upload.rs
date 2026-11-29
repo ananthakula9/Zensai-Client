@@ -265,7 +265,7 @@ mod tests {
         zip_file(&jar, &["a"]);
         let r = import_files(&paths, &instance(LoaderKind::Vanilla, Some(false)), vec![jar.clone()]).await.unwrap();
         assert!(r[0].error.is_some());
-        // Vanilla mit TRS-Optimierung läuft als Fabric und nimmt Mods.
+        // Vanilla mit Zensai-Optimierung läuft als Fabric und nimmt Mods.
         let r = import_files(&paths, &instance(LoaderKind::Vanilla, None), vec![jar]).await.unwrap();
         assert!(r[0].error.is_none());
         assert!(import_files(&paths, &instance(LoaderKind::Fabric, None), vec![PathBuf::new(); 51]).await.is_err());

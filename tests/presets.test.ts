@@ -71,7 +71,7 @@ describe('Presets: Auswahl', () => {
 
   it('wählt „immer automatisch“ vor – ohne Unpassendes', () => {
     expect(defaultPresetSelection(all, { loader: 'fabric', context: 'instance' })).toEqual(['trs-fps-boost', 'trs-voice-chat', 'own'])
-    // Vanilla: FPS-Boost kommt über die TRS-Optimierung.
+    // Vanilla: FPS-Boost kommt über die Zensai-Optimierung.
     expect(defaultPresetSelection(all, { loader: 'vanilla', context: 'instance' })).toEqual(['trs-voice-chat', 'own'])
     // Modpacks: nichts, was sich mit den Mods des Packs beißt.
     expect(defaultPresetSelection(all, { loader: 'fabric', context: 'modpack' })).toEqual(['trs-voice-chat', 'own'])
@@ -199,8 +199,8 @@ describe('Presets: Bericht', () => {
     expect(presetReason(swapped, r)).toBe('Gegen eine Version getauscht, die mit Iris 1.10.7+mc1.21.11 läuft')
   })
 
-  it('im TRS Client eingebaute Mods zählen als erledigt', () => {
-    const bundled = { ...outcome('Lithium', 'bundled'), detail: 'TRS Client' }
+  it('im Zensai Client eingebaute Mods zählen als erledigt', () => {
+    const bundled = { ...outcome('Lithium', 'bundled'), detail: 'Zensai Client' }
     const r = report([outcome('Sodium', 'installed'), bundled])
     expect(presetItemOk(bundled)).toBe(true)
     expect(summarizePresetReport(r).problems).toEqual([])

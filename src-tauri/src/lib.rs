@@ -54,8 +54,8 @@ static LOG_DIR: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::n
 #[cfg(desktop)]
 fn startup_failed(error: tauri::Error) -> ! {
     log::error!("Start fehlgeschlagen: {error}");
-    let mut text = format!("TRS Launcher konnte nicht gestartet werden.
-TRS Launcher could not start.
+    let mut text = format!("Zensai Launcher konnte nicht gestartet werden.
+Zensai Launcher could not start.
 
 {error}");
     if let Some(dir) = LOG_DIR.get() {
@@ -65,7 +65,7 @@ Logs: {}", dir.display()));
     }
     rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Error)
-        .set_title("TRS Launcher")
+        .set_title("Zensai Launcher")
         .set_description(text)
         .set_buttons(rfd::MessageButtons::Ok)
         .show();
@@ -74,7 +74,7 @@ Logs: {}", dir.display()));
 
 #[cfg(mobile)]
 fn startup_failed(error: tauri::Error) -> ! {
-    panic!("TRS Launcher konnte nicht gestartet werden: {error}");
+    panic!("Zensai Launcher konnte nicht gestartet werden: {error}");
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -154,7 +154,7 @@ pub fn run() {
                 trs_core::allow_demo_without_account();
             }
             let launcher = tauri::async_runtime::block_on(Launcher::init(root, events))?;
-            // Android/iOS: kein mitgelieferter TRS Client (nur der Update-Kanal, je Instanz ein Jar)
+            // Android/iOS: kein mitgelieferter Zensai Client (nur der Update-Kanal, je Instanz ein Jar)
             // und keine Clips.
             #[cfg(desktop)]
             match app.path().resource_dir() {
@@ -193,7 +193,7 @@ pub fn run() {
                     log::warn!("accounts-changed konnte nicht gesendet werden: {e}");
                 }
             }));
-            // TRS-Synchronisation: nach jedem Abgleich (Änderungen + Status) ans Frontend.
+            // Zensai-Synchronisation: nach jedem Abgleich (Änderungen + Status) ans Frontend.
             let handle = app.handle().clone();
             launcher.set_trs_sync_sink(Arc::new(move |event| {
                 if let Err(e) = handle.emit("trs-sync", &event) {
@@ -227,7 +227,7 @@ pub fn run() {
                     log::warn!("hosting-open konnte nicht gesendet werden: {e}");
                 }
             }));
-            // Echtzeit-Kanal der TRS API: Ereignisse (Chat, Freunde, Präsenz …) und der
+            // Echtzeit-Kanal der Zensai API: Ereignisse (Chat, Freunde, Präsenz …) und der
             // Zustand der Verbindung gehen sofort ans Frontend.
             let handle = app.handle().clone();
             launcher.set_trs_live_sink(Arc::new(move |out| {
@@ -274,7 +274,7 @@ pub fn run() {
             // Logs der Engine in den Spiele-Manager (game-event, Spielzeit, Logs).
             #[cfg(mobile)]
             {
-                use tauri_plugin_trs_game::TrsGameExt;
+                use tauri_plugin_trs_game::ZensaiGameExt;
                 app.trs_game().set_http_client(launcher.http().clone());
                 mobile_game::forward_events(app.handle(), &launcher);
                 // iOS: Das Spielende beendet die App – Ende der letzten Sitzung nachtragen.
@@ -284,7 +284,7 @@ pub fn run() {
                 #[cfg(target_os = "android")]
                 mobile_game::finish_android_sessions(app.handle(), &launcher);
             }
-            // Neuer TRS Client im Update-Kanal? Läuft im Hintergrund, offline egal. Lädt nur das
+            // Neuer Zensai Client im Update-Kanal? Läuft im Hintergrund, offline egal. Lädt nur das
             // signierte Manifest – Jars erst beim Start einer Instanz, die sie braucht.
             let updates = Arc::clone(&launcher);
             tauri::async_runtime::spawn(async move {
@@ -295,7 +295,7 @@ pub fn run() {
             {
                 // Spiele, die beim letzten Schließen noch liefen, wieder aufnehmen.
                 tauri::async_runtime::spawn(Arc::clone(&launcher).resume_clips());
-                // TRS-Präsenz im 60-s-Takt (ohne Einwilligung passiert nichts).
+                // Zensai-Präsenz im 60-s-Takt (ohne Einwilligung passiert nichts).
                 tauri::async_runtime::spawn(Arc::clone(&launcher).run_trs_presence());
                 // CraftingHosting: Heartbeat, solange der eigene Server eine Sitzung hat.
                 let handle = app.handle().clone();
@@ -305,7 +305,7 @@ pub fn run() {
                     }
                 })));
             }
-            // Skins/Presets/Theme/Sprache mit dem TRS-Konto abgleichen (nur mit Einwilligung + Schalter).
+            // Skins/Presets/Theme/Sprache mit dem Zensai-Konto abgleichen (nur mit Einwilligung + Schalter).
             tauri::async_runtime::spawn(Arc::clone(&launcher).run_trs_sync());
             // Echtzeit-Kanal `/v1/events/me` (nur mit Einwilligung und Account).
             tauri::async_runtime::spawn(Arc::clone(&launcher).run_trs_live());
@@ -313,7 +313,7 @@ pub fn run() {
             tauri::async_runtime::spawn(Arc::clone(&launcher).run_achievement_reports());
             #[cfg(desktop)]
             {
-                // Spiele mit verbundenem TRS Client: Der Launcher schweigt dann zu Sozial-Hinweisen.
+                // Spiele mit verbundenem Zensai Client: Der Launcher schweigt dann zu Sozial-Hinweisen.
                 let handle = app.handle().clone();
                 tauri::async_runtime::spawn(Arc::clone(&launcher).run_social_game_clients(Arc::new(move |clients| {
                     if let Err(e) = handle.emit("trs-client-linked", &clients) {
@@ -982,7 +982,7 @@ pub fn run() {
         .build(tauri::generate_context!())
         .unwrap_or_else(|e| startup_failed(e))
         .run(|app, event| {
-            // Beim Beenden die TRS-Präsenz zurücknehmen (kurz, offline egal).
+            // Beim Beenden die Zensai-Präsenz zurücknehmen (kurz, offline egal).
             if let tauri::RunEvent::Exit = event
                 && let Some(launcher) = app.try_state::<LauncherState>()
             {
@@ -994,7 +994,7 @@ pub fn run() {
 
 /// Aufräumen vor dem Beenden, auch vor dem Neustart für ein Update (der Updater beendet den Prozess
 /// selbst, `RunEvent::Exit` kommt dann nicht). Läuft nur einmal.
-/// Laufende Aufnahmen sichern, dann die TRS-Präsenz (eigene kurze Timeouts, höchstens ~3 s) und den
+/// Laufende Aufnahmen sichern, dann die Zensai-Präsenz (eigene kurze Timeouts, höchstens ~3 s) und den
 /// Discord-Status (höchstens ~1,5 s, parallel). Lokale Server bekommen `stop` (Welt speichern) und
 /// werden nach höchstens ~20 s hart beendet, parallel zum Rest.
 pub(crate) async fn shutdown_services(launcher: LauncherState) {

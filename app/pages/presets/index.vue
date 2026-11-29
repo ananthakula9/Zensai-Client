@@ -2,7 +2,7 @@
 import type { Preset } from '~/types'
 import type { PresetTemplateId } from '~/utils/presetTemplates'
 
-// Mod-Presets verwalten: fertige TRS-Presets (nur „immer automatisch“) und
+// Mod-Presets verwalten: fertige Zensai-Presets (nur „immer automatisch“) und
 // eigene (bearbeiten im Editor, Reihenfolge, teilen, löschen).
 const presets = usePresetsStore()
 const toasts = useToasts()

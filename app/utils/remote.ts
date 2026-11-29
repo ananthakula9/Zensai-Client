@@ -78,7 +78,7 @@ export const sentCommandSchema = z.object({
 export const claimedCommandSchema = z.object({
   commandType: z.enum(REMOTE_COMMAND_TYPES),
   instanceId: instanceId.nullable(),
-  code: z.string().regex(/^TRS-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/).nullable(),
+  code: z.string().regex(/^Zensai-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/).nullable(),
 })
 
 export const remoteCommandSchema = z.object({

@@ -1,4 +1,4 @@
-//! TRS Client: unser eigener In-Game-Mod (HUD, Zoom, Fullbright, Menü).
+//! Zensai Client: unser eigener In-Game-Mod (HUD, Zoom, Fullbright, Menü).
 //! Der Launcher bringt die Jars samt `builds.json` mit und legt beim Start
 //! automatisch den passenden Build in jede Instanz – inklusive benötigter
 //! Abhängigkeiten wie Fabric API. Neuere Versionen kommen über den eigenen
@@ -18,14 +18,14 @@ use crate::settings::{Accent, Theme, UiSettings};
 use crate::{Error, Result, fsutil, modrinth};
 
 /// So heißt die Datei im Mods-Ordner – fester Name, damit Updates sie ersetzen.
-const INSTALLED_NAME: &str = "trsclient.jar";
+const INSTALLED_NAME: &str = "zensaiclient.jar";
 const FABRIC_API_PROJECT: &str = "P7dR8mSH";
 const MANIFEST: &str = "builds.json";
-/// Zuletzt in die Instanz gelegte TRS-Client-Version (für den Verlauf).
-const VERSION_MARKER: &str = "trsclient-version";
+/// Zuletzt in die Instanz gelegte Zensai-Client-Version (für den Verlauf).
+const VERSION_MARKER: &str = "zensaiclient-version";
 /// Farben des Launchers für das In-Game-Menü (relativ zum Config-Ordner der Instanz).
-const THEME_FILE: &str = "trsclient/launcher-theme.json";
-const TRS_API_FILE: &str = "trsclient/trs-api.json";
+const THEME_FILE: &str = "zensaiclient/launcher-theme.json";
+const TRS_API_FILE: &str = "zensaiclient/trs-api.json";
 
 /// Ein Build aus dem Manifest (erzeugt von `scripts/publish-client-mod.mjs`
 /// aus den `collectLauncherJars`-Ausgaben).
@@ -52,7 +52,7 @@ pub struct Build {
     pub from_channel: bool,
 }
 
-/// Eine im TRS Client eingebettete Optimierungs-Mod (`id` = Mod-ID aus fabric.mod.json).
+/// Eine im Zensai Client eingebettete Optimierungs-Mod (`id` = Mod-ID aus fabric.mod.json).
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct BundledMod {
     pub id: String,
@@ -89,12 +89,12 @@ pub fn parse_manifest(bytes: &[u8]) -> Option<Manifest> {
     Some(Manifest { version, builds })
 }
 
-/// Eingeschalteter TRS Client im Mods-Ordner der Instanz (fehlt er, lädt das Spiel ihn nicht).
+/// Eingeschalteter Zensai Client im Mods-Ordner der Instanz (fehlt er, lädt das Spiel ihn nicht).
 pub fn installed_jar(paths: &Paths, instance_id: &str) -> PathBuf {
     content::content_dir(paths, instance_id, ContentKind::Mod).join(INSTALLED_NAME)
 }
 
-/// Ist das die Datei, die der Launcher selbst für den TRS Client verwaltet?
+/// Ist das die Datei, die der Launcher selbst für den Zensai Client verwaltet?
 pub fn is_client_mod_file(kind: ContentKind, file_name: &str) -> bool {
     kind == ContentKind::Mod && file_name == INSTALLED_NAME
 }
@@ -109,7 +109,7 @@ pub fn load_manifest(dir: &Path) -> Manifest {
     std::fs::read(dir.join(MANIFEST)).ok().and_then(|b| parse_manifest(&b)).unwrap_or_default()
 }
 
-/// Was der Launcher gerade vom TRS Client kennt: die mitgelieferten Builds und –
+/// Was der Launcher gerade vom Zensai Client kennt: die mitgelieferten Builds und –
 /// falls neuer – die aus dem Update-Kanal.
 #[derive(Debug, Clone, Default)]
 pub struct Catalog {
@@ -181,7 +181,7 @@ impl Catalog {
                     {
                         return Some(resolved(installed.to_owned()));
                     }
-                    tracing::warn!("TRS Client {} nicht ladbar, nehme den mitgelieferten: {e}", channel.version);
+                    tracing::warn!("Zensai Client {} nicht ladbar, nehme den mitgelieferten: {e}", channel.version);
                 }
             }
         }
@@ -189,7 +189,7 @@ impl Catalog {
         let build = build_for(&self.bundled.builds, kind, game_version)?;
         let path = dir.join(&build.file);
         if !path.is_file() {
-            tracing::warn!("TRS Client fehlt im Launcher-Paket: {}", path.display());
+            tracing::warn!("Zensai Client fehlt im Launcher-Paket: {}", path.display());
             return None;
         }
         Some(Resolved { path, version: self.bundled.version.clone(), build: build.clone() })
@@ -238,8 +238,8 @@ pub fn build_for<'a>(builds: &'a [Build], kind: LoaderKind, game_version: &str) 
     builds.iter().find(|b| loader_matches(&b.loader, kind) && b.minecraft.iter().any(|v| v == game_version))
 }
 
-/// Für welchen Loader es einen TRS-Client-Build für diese Version gibt
-/// (bevorzugt Fabric) – für die TRS-Optimierung von Vanilla-Instanzen.
+/// Für welchen Loader es einen Zensai-Client-Build für diese Version gibt
+/// (bevorzugt Fabric) – für die Zensai-Optimierung von Vanilla-Instanzen.
 pub fn boost_loader(builds: &[Build], game_version: &str) -> Option<LoaderKind> {
     [LoaderKind::Fabric, LoaderKind::Forge, LoaderKind::NeoForge]
         .into_iter()
@@ -256,7 +256,7 @@ pub fn availability(builds: &[Build], instance: &Instance) -> Availability {
     }
 }
 
-/// Sorgt vor dem Start dafür, dass der TRS Client (und seine Abhängigkeiten)
+/// Sorgt vor dem Start dafür, dass der Zensai Client (und seine Abhängigkeiten)
 /// in der Instanz liegt – bzw. entfernt ihn, wenn er abgeschaltet wurde oder
 /// für die Version keinen Build mehr hat. Quelle ist die neueste geprüfte
 /// Version: Update-Kanal (falls neuer und ladbar), sonst das Launcher-Paket.
@@ -309,7 +309,7 @@ pub async fn sync(
     else {
         return Ok(());
     };
-    // In der Mod-Liste deaktiviert (trsclient.jar.disabled): Das bleibt so – nur die
+    // In der Mod-Liste deaktiviert (zensaiclient.jar.disabled): Das bleibt so – nur die
     // deaktivierte Kopie wird aktuell gehalten, damit ein späteres Einschalten passt.
     if disabled_copy.is_file() && !target.exists() {
         if !same_file(&source, &disabled_copy).await {
@@ -325,11 +325,11 @@ pub async fn sync(
         fsutil::copy_atomic(&source, &target).await?;
         let _ = tokio::fs::remove_file(&disabled_copy).await;
         let label = if version.is_empty() { build.file.clone() } else { format!("{} {version}", build.file) };
-        tracing::info!("TRS Client ({label}) in '{}' installiert", instance.id);
+        tracing::info!("Zensai Client ({label}) in '{}' installiert", instance.id);
         let previous = tokio::fs::read_to_string(&marker).await.ok().map(|v| v.trim().to_owned());
         if replaced && !version.is_empty() && previous.as_deref() != Some(version.as_str()) {
-            // Im Verlauf der Instanz sichtbar: "TRS Client aktualisiert 0.2.0 → 0.3.0".
-            let mut entry = HistoryEntry::new(HistoryKind::ModUpdated).subject("TRS Client").to(&version);
+            // Im Verlauf der Instanz sichtbar: "Zensai Client aktualisiert 0.2.0 → 0.3.0".
+            let mut entry = HistoryEntry::new(HistoryKind::ModUpdated).subject("Zensai Client").to(&version);
             if let Some(previous) = previous.filter(|p| client_mod_update::is_valid_version(p)) {
                 if client_mod_update::is_newer(&previous, &version) {
                     entry = entry.detail("downgrade");
@@ -345,11 +345,11 @@ pub async fn sync(
 
     // Der Mod übernimmt Thema und Akzentfarbe des Launchers.
     if let Err(e) = write_theme(paths, &instance.id, ui, events, look).await {
-        tracing::warn!("Farben für den TRS Client konnten nicht geschrieben werden: {e}");
+        tracing::warn!("Farben für den Zensai Client konnten nicht geschrieben werden: {e}");
     }
-    // Und ob er die TRS API benutzen darf (Einwilligung im Launcher).
+    // Und ob er die Zensai API benutzen darf (Einwilligung im Launcher).
     if let Err(e) = write_trs_api_config(paths, &instance.id, trs_api).await {
-        tracing::warn!("trs-api.json für den TRS Client konnte nicht geschrieben werden: {e}");
+        tracing::warn!("trs-api.json für den Zensai Client konnte nicht geschrieben werden: {e}");
     }
 
     if build.requires.iter().any(|r| r == "fabric-api") {
@@ -358,7 +358,7 @@ pub async fn sync(
     Ok(())
 }
 
-/// Version des TRS Client, die der Launcher zuletzt in die Instanz kopiert hat
+/// Version des Zensai Client, die der Launcher zuletzt in die Instanz kopiert hat
 /// (`None` = unbekannt, z. B. nie installiert).
 pub async fn installed_version(paths: &Paths, instance_id: &str) -> Option<String> {
     let marker = paths.instance_dir(instance_id).join(VERSION_MARKER);
@@ -367,27 +367,27 @@ pub async fn installed_version(paths: &Paths, instance_id: &str) -> Option<Strin
 }
 
 /// Kennt die installierte Mod nur das alte Clip-Token in `clips.json`
-/// (TRS Client ≤ 0.5.0, Protokoll v1)?
+/// (Zensai Client ≤ 0.5.0, Protokoll v1)?
 pub async fn installed_is_legacy(paths: &Paths, instance_id: &str) -> bool {
     installed_version(paths, instance_id)
         .await
         .is_some_and(|v| !client_mod_update::is_newer(&v, crate::link::LEGACY_MOD_MAX))
 }
 
-/// Erste TRS-Client-Version, die Sozial-Hinweise (Chat, Anfragen, Einladungen …)
+/// Erste Zensai-Client-Version, die Sozial-Hinweise (Chat, Anfragen, Einladungen …)
 /// selbst im Spiel zeigt.
 pub const SOCIAL_MOD_MIN: &str = "0.8.0";
 
-/// Zeigt der TRS Client dieser Version Sozial-Hinweise selbst im Spiel?
+/// Zeigt der Zensai Client dieser Version Sozial-Hinweise selbst im Spiel?
 /// Unbekannte Version (`None`, z. B. von Hand eingelegt) zählt als ja – ein
-/// Spiel, das sich über TRS Link v2 meldet, ist mindestens 0.6.
+/// Spiel, das sich über Zensai Link v2 meldet, ist mindestens 0.6.
 pub fn shows_social_in_game(version: Option<&str>) -> bool {
     version.is_none_or(|v| !client_mod_update::is_newer(SOCIAL_MOD_MIN, v))
 }
 
-/// Modul „Eingebaute Optimierungen“ des TRS Clients (`config/trsclient.json`); fehlt es, ist es an.
+/// Modul „Eingebaute Optimierungen“ des Zensai Clients (`config/zensaiclient.json`); fehlt es, ist es an.
 pub async fn builtin_optimizations_enabled(game_dir: &Path) -> bool {
-    let file = game_dir.join("config").join("trsclient.json");
+    let file = game_dir.join("config").join("zensaiclient.json");
     let Ok(bytes) = tokio::fs::read(&file).await else { return true };
     serde_json::from_slice::<serde_json::Value>(&bytes)
         .ok()
@@ -395,7 +395,7 @@ pub async fn builtin_optimizations_enabled(game_dir: &Path) -> bool {
         .unwrap_or(true)
 }
 
-/// Mod-IDs, die der TRS Client in dieser Instanz eingebaut mitbringt – leer, wenn er
+/// Mod-IDs, die der Zensai Client in dieser Instanz eingebaut mitbringt – leer, wenn er
 /// dort aus ist, es keinen Build gibt oder der Spieler „Eingebaute Optimierungen“
 /// ausgeschaltet hat. Das FPS-Boost-Preset lässt diese Mods weg.
 pub async fn builtin_mod_ids(paths: &Paths, builds: &[Build], instance: &Instance) -> Vec<String> {
@@ -415,7 +415,7 @@ pub async fn builtin_mods(paths: &Paths, builds: &[Build], instance: &Instance) 
     build.bundled.clone()
 }
 
-/// Mod-IDs (fabric.mod.json) der eingeschalteten Mods im Mods-Ordner – ohne den TRS Client selbst.
+/// Mod-IDs (fabric.mod.json) der eingeschalteten Mods im Mods-Ordner – ohne den Zensai Client selbst.
 async fn own_mod_ids(mods: &Path) -> Vec<String> {
     let dir = mods.to_owned();
     tokio::task::spawn_blocking(move || {
@@ -443,7 +443,7 @@ async fn own_mod_ids(mods: &Path) -> Vec<String> {
 }
 
 /// JVM-Argumente für die eingebauten Optimierungen: Hat der Spieler das Modul im
-/// TRS-Menü ausgeschaltet, lässt Fabric die eingebetteten Mods weg
+/// Zensai-Menü ausgeschaltet, lässt Fabric die eingebetteten Mods weg
 /// (`-Dfabric.debug.disableModIds`) – außer denen, die er selbst in den Mods-Ordner
 /// gelegt hat (die IDs sind gleich, Fabric würde sonst auch seine abschalten).
 pub async fn bundled_jvm_args(paths: &Paths, build: &Build, instance: &Instance) -> Vec<String> {
@@ -468,9 +468,9 @@ fn disable_arg(bundled: &[BundledMod], own: &[String]) -> Option<String> {
     (!ids.is_empty()).then(|| format!("-Dfabric.debug.disableModIds={}", ids.join(",")))
 }
 
-/// Grafik-Modus des TRS Clients: „Schön“ (nur Leistungs-Schalter ohne Optik-Verlust)
+/// Grafik-Modus des Zensai Clients: „Schön“ (nur Leistungs-Schalter ohne Optik-Verlust)
 /// oder „Max FPS“. Der Mod wendet ihn beim nächsten Start an (nur Werte, die der
-/// Spieler nicht selbst geändert hat) – Datei `config/trsclient/fps-mode.json`.
+/// Spieler nicht selbst geändert hat) – Datei `config/zensaiclient/fps-mode.json`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum FpsMode {
@@ -478,7 +478,7 @@ pub enum FpsMode {
     Max,
 }
 
-const FPS_MODE_FILE: &str = "trsclient/fps-mode.json";
+const FPS_MODE_FILE: &str = "zensaiclient/fps-mode.json";
 
 fn fps_mode_path(paths: &Paths, instance_id: &str) -> std::path::PathBuf {
     paths.instance_game_dir(instance_id).join("config").join(FPS_MODE_FILE)
@@ -527,7 +527,7 @@ fn connect_hints_path(paths: &Paths, instance_id: &str) -> std::path::PathBuf {
     paths.instance_game_dir(instance_id).join("config").join(crate::connect_hints::FILE)
 }
 
-/// `config/trsclient/connect-hints.json` schreiben (`Some`) bzw. löschen (`None`).
+/// `config/zensaiclient/connect-hints.json` schreiben (`Some`) bzw. löschen (`None`).
 pub async fn write_connect_hints(paths: &Paths, instance_id: &str, json: Option<&str>) -> Result<()> {
     let file = connect_hints_path(paths, instance_id);
     match json {
@@ -539,11 +539,11 @@ pub async fn write_connect_hints(paths: &Paths, instance_id: &str, json: Option<
     }
 }
 
-/// `config/trsclient/trs-api.json`: Darf der Mod die TRS API benutzen?
+/// `config/zensaiclient/trs-api.json`: Darf der Mod die Zensai API benutzen?
 /// `false`, wenn der Nutzer im Launcher nicht zugestimmt hat. Kein Token – der
 /// Mod meldet sich über die Spielsitzung selbst an.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-struct TrsApiConfig {
+struct ZensaiApiConfig {
     version: u32,
     enabled: bool,
 }
@@ -552,7 +552,7 @@ pub async fn write_trs_api_config(paths: &Paths, instance_id: &str, enabled: boo
     let file = trs_api_path(paths, instance_id);
     let dir = file.parent().expect("Elternordner");
     tokio::fs::create_dir_all(dir).await.map_err(|e| Error::io(dir, e))?;
-    let json = serde_json::to_string_pretty(&TrsApiConfig { version: 1, enabled })
+    let json = serde_json::to_string_pretty(&ZensaiApiConfig { version: 1, enabled })
         .map_err(|e| Error::json("trs-api.json", e))?;
     fsutil::write_atomic(&file, json.as_bytes()).await
 }
@@ -585,7 +585,7 @@ struct LauncherTheme {
 /// Events, die der Mod als Theme kennt.
 const THEME_EVENTS: [&str; 1] = ["halloween"];
 
-/// Schreibt `config/trsclient/launcher-theme.json` in die Instanz (nur bekannte, feste Werte).
+/// Schreibt `config/zensaiclient/launcher-theme.json` in die Instanz (nur bekannte, feste Werte).
 pub async fn write_theme(paths: &Paths, instance_id: &str, ui: &UiSettings, events: &[String], look: &[String]) -> Result<()> {
     let file = theme_path(paths, instance_id);
     let dir = file.parent().expect("Elternordner");
@@ -660,7 +660,7 @@ async fn ensure_fabric_api(http: &reqwest::Client, paths: &Paths, instance: &Ins
         return;
     }
     match modrinth::install(http, paths, instance, FABRIC_API_PROJECT, ContentKind::Mod, None).await {
-        Ok(_) => tracing::info!("Fabric API für den TRS Client in '{}' installiert", instance.id),
+        Ok(_) => tracing::info!("Fabric API für den Zensai Client in '{}' installiert", instance.id),
         Err(e) => tracing::warn!("Fabric API konnte nicht installiert werden: {e}"),
     }
 }
@@ -703,7 +703,7 @@ mod tests {
     #[test]
     fn bundled_mods_come_from_the_manifest() {
         let m = parse_manifest(
-            br#"{"version":"0.6.0","builds":[{"loader":"fabric","minecraft":["1.21.1"],"file":"trsclient-fabric-1.21.1.jar",
+            br#"{"version":"0.6.0","builds":[{"loader":"fabric","minecraft":["1.21.1"],"file":"zensaiclient-fabric-1.21.1.jar",
                 "requires":["fabric-api"],"bundled":[{"id":"lithium","name":"Lithium","version":"0.15.4+mc1.21.1"},{"id":"ferritecore"}]}]}"#,
         )
         .unwrap();
@@ -759,7 +759,7 @@ mod tests {
         let build = Build {
             loader: "fabric".into(),
             minecraft: vec!["1.21.1".into()],
-            file: "trsclient-fabric-1.21.1.jar".into(),
+            file: "zensaiclient-fabric-1.21.1.jar".into(),
             requires: Vec::new(),
             bundled: vec![
                 BundledMod { id: "lithium".into(), name: String::new(), version: String::new() },
@@ -776,10 +776,10 @@ mod tests {
         assert_eq!(builtin_mods(&paths, &builds, &inst).await, build.bundled);
         assert!(bundled_jvm_args(&paths, &build, &inst).await.is_empty());
 
-        // Im TRS-Menü ausgeschaltet; der Spieler hat FerriteCore selbst im Mods-Ordner.
+        // Im Zensai-Menü ausgeschaltet; der Spieler hat FerriteCore selbst im Mods-Ordner.
         std::fs::create_dir_all(game.join("config")).unwrap();
         std::fs::write(
-            game.join("config/trsclient.json"),
+            game.join("config/zensaiclient.json"),
             r#"{"configVersion":2,"modules":{"builtinOptimizations":{"enabled":false}}}"#,
         )
         .unwrap();
@@ -799,13 +799,13 @@ mod tests {
         assert_eq!(bundled_jvm_args(&paths, &build, &inst).await, ["-Dfabric.debug.disableModIds=lithium"]);
         // Forge-Instanz: nie (dort gibt es keine eingebauten Mods).
         assert!(bundled_jvm_args(&paths, &build, &instance("1.21.1", LoaderKind::Forge, None)).await.is_empty());
-        // TRS Client in der Instanz aus: keine eingebauten Mods.
+        // Zensai Client in der Instanz aus: keine eingebauten Mods.
         assert!(builtin_mod_ids(&paths, &builds, &instance("1.21.1", LoaderKind::Fabric, Some(false))).await.is_empty());
     }
 
     const MANIFEST_JSON: &str = r#"[
-        {"loader":"fabric","minecraft":["1.21","1.21.1"],"file":"trsclient-fabric-1.21.jar","requires":["fabric-api"]},
-        {"loader":"forge","minecraft":["1.8.9"],"file":"trsclient-forge-1.8.9.jar","requires":[]},
+        {"loader":"fabric","minecraft":["1.21","1.21.1"],"file":"zensaiclient-fabric-1.21.jar","requires":["fabric-api"]},
+        {"loader":"forge","minecraft":["1.8.9"],"file":"zensaiclient-forge-1.8.9.jar","requires":[]},
         {"loader":"fabric","minecraft":["1.20.1"],"file":"../boese.jar"}
     ]"#;
 
@@ -835,7 +835,7 @@ mod tests {
     async fn disabled_in_mod_list_stays_disabled() {
         let bundle = tempfile::tempdir().unwrap();
         bundled(bundle.path());
-        std::fs::write(bundle.path().join("trsclient-forge-1.8.9.jar"), b"neu").unwrap();
+        std::fs::write(bundle.path().join("zensaiclient-forge-1.8.9.jar"), b"neu").unwrap();
         let root = tempfile::tempdir().unwrap();
         let paths = Paths::new(root.path());
         let inst = instance("1.8.9", LoaderKind::Forge, None);
@@ -847,11 +847,11 @@ mod tests {
         assert_eq!(std::fs::read(mods.join(INSTALLED_NAME)).unwrap(), b"neu");
 
         // Nutzer schaltet ihn in der Mod-Liste aus, danach kommt ein Launcher-Update.
-        std::fs::rename(mods.join(INSTALLED_NAME), mods.join("trsclient.jar.disabled")).unwrap();
-        std::fs::write(bundle.path().join("trsclient-forge-1.8.9.jar"), b"neuer").unwrap();
+        std::fs::rename(mods.join(INSTALLED_NAME), mods.join("zensaiclient.jar.disabled")).unwrap();
+        std::fs::write(bundle.path().join("zensaiclient-forge-1.8.9.jar"), b"neuer").unwrap();
         sync(&http, &paths, Some(bundle.path()), None, &inst, &ui, true, &[], &[]).await.unwrap();
         assert!(!mods.join(INSTALLED_NAME).exists(), "darf nicht wieder eingeschaltet werden");
-        assert_eq!(std::fs::read(mods.join("trsclient.jar.disabled")).unwrap(), b"neuer");
+        assert_eq!(std::fs::read(mods.join("zensaiclient.jar.disabled")).unwrap(), b"neuer");
     }
 
     /// Die mitgelieferte `builds.json`: jede Datei existiert, jede (Loader, Version)-Kombination
@@ -1043,7 +1043,7 @@ mod tests {
         let mut ui = UiSettings { accent: Accent::Emerald, theme: Theme::Oled, ..UiSettings::default() };
         write_theme(&paths, "test", &ui, &[], &[]).await.unwrap();
 
-        let file = paths.instance_game_dir("test").join("config/trsclient/launcher-theme.json");
+        let file = paths.instance_game_dir("test").join("config/zensaiclient/launcher-theme.json");
         let json: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
         assert_eq!(json["version"], 1);
         assert_eq!(json["theme"], "oled");
@@ -1120,7 +1120,7 @@ mod tests {
         let res = dir.path().join("bundled");
         tokio::fs::create_dir_all(&res).await.unwrap();
         bundled(&res);
-        tokio::fs::write(res.join("trsclient-fabric-1.21.jar"), b"v1").await.unwrap();
+        tokio::fs::write(res.join("zensaiclient-fabric-1.21.jar"), b"v1").await.unwrap();
 
         // Offline-Client: die Fabric-API-Nachinstallation schlägt fehl, darf aber nichts blockieren.
         let http = reqwest::Client::builder().proxy(reqwest::Proxy::all("http://127.0.0.1:9").unwrap()).build().unwrap();
@@ -1135,7 +1135,7 @@ mod tests {
             serde_json::from_slice(&tokio::fs::read(trs_api_path(&paths, "test")).await.unwrap()).unwrap();
         assert_eq!(trs, serde_json::json!({ "version": 1, "enabled": true }), "Einwilligung für den Mod, kein Token");
 
-        tokio::fs::write(res.join("trsclient-fabric-1.21.jar"), b"v2").await.unwrap();
+        tokio::fs::write(res.join("zensaiclient-fabric-1.21.jar"), b"v2").await.unwrap();
         sync(&http, &paths, Some(&res), None, &on, &ui, false, &[], &[]).await.unwrap();
         let trs: serde_json::Value =
             serde_json::from_slice(&tokio::fs::read(trs_api_path(&paths, "test")).await.unwrap()).unwrap();
@@ -1163,11 +1163,11 @@ mod tests {
     fn bundle_version(dir: &Path, version: &str, jar: &[u8]) {
         let manifest = serde_json::json!({
             "version": version,
-            "builds": [{"loader":"fabric","minecraft":["1.21","1.21.1"],"file":"trsclient-fabric-1.21.jar","requires":["fabric-api"]}]
+            "builds": [{"loader":"fabric","minecraft":["1.21","1.21.1"],"file":"zensaiclient-fabric-1.21.jar","requires":["fabric-api"]}]
         });
         std::fs::create_dir_all(dir).unwrap();
         std::fs::write(dir.join(MANIFEST), manifest.to_string()).unwrap();
-        std::fs::write(dir.join("trsclient-fabric-1.21.jar"), jar).unwrap();
+        std::fs::write(dir.join("zensaiclient-fabric-1.21.jar"), jar).unwrap();
     }
 
     fn offline_http() -> reqwest::Client {
@@ -1222,7 +1222,7 @@ mod tests {
 
         // Zweiter Start: nichts Neues zu laden, nichts Neues im Verlauf.
         sync(&http, &paths, Some(&res), Some(&updater), &inst, &ui, true, &[], &[]).await.unwrap();
-        assert_eq!(server.hits("trsclient-fabric-1.21.jar"), 1);
+        assert_eq!(server.hits("zensaiclient-fabric-1.21.jar"), 1);
         assert_eq!(history::list(&paths, "test").await.unwrap().len(), 1);
 
         // Launcher-Update bringt 0.4.0 mit: das ist neuer als der Kanal.
@@ -1252,17 +1252,17 @@ mod tests {
         // Signiertes Manifest, aber der Jar auf dem Server passt nicht zur Prüfsumme.
         publish(&server, &key, "0.3.0", b"v3");
         updater.check_now(Some("0.2.0")).await;
-        server.put("trsclient-fabric-1.21.jar", b"v3-manipuliert".to_vec());
+        server.put("zensaiclient-fabric-1.21.jar", b"v3-manipuliert".to_vec());
         sync(&http, &paths, Some(&res), Some(&updater), &inst, &ui, true, &[], &[]).await.unwrap();
         assert_eq!(std::fs::read(mods.join(INSTALLED_NAME)).unwrap(), b"v2", "Rückfall auf die mitgelieferte Version");
 
         // In der Mod-Liste deaktiviert: bleibt aus, die deaktivierte Kopie bekommt das Update.
-        std::fs::rename(mods.join(INSTALLED_NAME), mods.join("trsclient.jar.disabled")).unwrap();
-        server.put("trsclient-fabric-1.21.jar", b"v3".to_vec());
+        std::fs::rename(mods.join(INSTALLED_NAME), mods.join("zensaiclient.jar.disabled")).unwrap();
+        server.put("zensaiclient-fabric-1.21.jar", b"v3".to_vec());
         sync(&http, &paths, Some(&res), Some(&updater), &inst, &ui, true, &[], &[]).await.unwrap();
         assert!(!mods.join(INSTALLED_NAME).exists(), "darf nicht wieder eingeschaltet werden");
-        assert_eq!(std::fs::read(mods.join("trsclient.jar.disabled")).unwrap(), b"v3");
-        std::fs::rename(mods.join("trsclient.jar.disabled"), mods.join(INSTALLED_NAME)).unwrap();
+        assert_eq!(std::fs::read(mods.join("zensaiclient.jar.disabled")).unwrap(), b"v3");
+        std::fs::rename(mods.join("zensaiclient.jar.disabled"), mods.join(INSTALLED_NAME)).unwrap();
 
         // Offline: geprüftes Manifest + Jar aus dem Cache reichen.
         let offline = ClientModUpdater::for_tests(paths.client_mod_cache_dir(), "http://127.0.0.1:9/", &key.public);
@@ -1300,9 +1300,9 @@ mod tests {
         let cache = paths.client_mod_cache_dir();
         let updater = ClientModUpdater::for_tests(cache.clone(), &url, &key.public);
         let (http, ui) = (offline_http(), UiSettings::default());
-        const FABRIC: &str = "trsclient-fabric-1.21.1.jar";
-        const FORGE: &str = "trsclient-forge-1.8.9.jar";
-        const NEO: &str = "trsclient-neoforge-1.21.1.jar";
+        const FABRIC: &str = "zensaiclient-fabric-1.21.1.jar";
+        const FORGE: &str = "zensaiclient-forge-1.8.9.jar";
+        const NEO: &str = "zensaiclient-neoforge-1.21.1.jar";
         let publish_all = |version: &str, tag: &str| {
             let builds: Vec<serde_json::Value> = [("fabric", "1.21.1", FABRIC), ("forge", "1.8.9", FORGE), ("neoforge", "1.21.1", NEO)]
                 .iter()
@@ -1332,7 +1332,7 @@ mod tests {
         assert!(server.hits(FABRIC) + server.hits(FORGE) + server.hits(NEO) == 0, "Prüfen lädt keine Jars");
 
         sync(&http, &paths, None, Some(&updater), &inst, &ui, true, &[], &[]).await.unwrap();
-        assert_eq!(std::fs::read(&jar).unwrap(), b"trsclient-fabric-1.21.1.jar-a");
+        assert_eq!(std::fs::read(&jar).unwrap(), b"zensaiclient-fabric-1.21.1.jar-a");
         assert_eq!((server.hits(FABRIC), server.hits(FORGE), server.hits(NEO)), (1, 0, 0), "nur der Jar der Instanz");
         let cached: Vec<_> = std::fs::read_dir(cache.join("0.3.0")).unwrap().map(|e| e.unwrap().file_name()).collect();
         assert_eq!(cached, [FABRIC], "nur dieser Jar im Cache");
@@ -1342,7 +1342,7 @@ mod tests {
         sync(&http, &paths, None, Some(&updater), &inst, &ui, true, &[], &[]).await.unwrap();
         let second = Instance { id: "zwei".into(), ..inst.clone() };
         sync(&http, &paths, None, Some(&updater), &second, &ui, true, &[], &[]).await.unwrap();
-        assert_eq!(std::fs::read(installed_jar(&paths, "zwei")).unwrap(), b"trsclient-fabric-1.21.1.jar-a");
+        assert_eq!(std::fs::read(installed_jar(&paths, "zwei")).unwrap(), b"zensaiclient-fabric-1.21.1.jar-a");
         assert_eq!(server.hits(FABRIC), 1);
 
         // In der Instanz abgeschaltet: nichts geladen, nichts installiert.
@@ -1356,7 +1356,7 @@ mod tests {
         assert_eq!(updater.check_now(None).await, client_mod_update::CheckOutcome::Updated("0.4.0".into()));
         assert!(!cache.join("0.3.0").exists(), "alter Cache weg");
         sync(&http, &paths, None, Some(&updater), &inst, &ui, true, &[], &[]).await.unwrap();
-        assert_eq!(std::fs::read(&jar).unwrap(), b"trsclient-fabric-1.21.1.jar-b");
+        assert_eq!(std::fs::read(&jar).unwrap(), b"zensaiclient-fabric-1.21.1.jar-b");
         assert_eq!((server.hits(FABRIC), server.hits(FORGE), server.hits(NEO)), (2, 0, 0));
 
         // Offline mit Cache: bleibt beim geprüften Jar.
@@ -1364,7 +1364,7 @@ mod tests {
         assert_eq!(offline.check_now(None).await, client_mod_update::CheckOutcome::Failed);
         std::fs::remove_file(&jar).unwrap();
         sync(&http, &paths, None, Some(&offline), &inst, &ui, true, &[], &[]).await.unwrap();
-        assert_eq!(std::fs::read(&jar).unwrap(), b"trsclient-fabric-1.21.1.jar-b");
+        assert_eq!(std::fs::read(&jar).unwrap(), b"zensaiclient-fabric-1.21.1.jar-b");
     }
 
     #[tokio::test]

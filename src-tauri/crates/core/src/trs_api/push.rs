@@ -3,7 +3,7 @@
 //! - **Android:** UnifiedPush. Die App holt sich beim Verteiler (ntfy, NextPush …) eine Adresse und die
 //!   Web-Push-Schlüssel; der Kern meldet sie hier als Gerät an. Entschlüsselt und angezeigt wird im Plugin.
 //! - **iOS (ohne APNs):** Gerät der Art `poll`; die App holt wartende Hinweise im Hintergrund ab
-//!   ([`TrsApi::push_poll`]).
+//!   ([`ZensaiApi::push_poll`]).
 //! - Ein Gerät gehört zur **Sitzung**, die es angemeldet hat. Neue Sitzung (neuer Token) = neues Gerät.
 //! - `<daten>/trs-push.json` hält die Schalter und je Konto das angemeldete Gerät mit einem Abdruck dessen,
 //!   was der Server kennt – geändert wird nur, was sich wirklich unterscheidet. Die Push-Adresse selbst ist
@@ -18,7 +18,7 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use tokio::sync::Mutex;
 
-use super::{Req, SessionSource, TrsApi, encode_query, validate};
+use super::{Req, SessionSource, ZensaiApi, encode_query, validate};
 use crate::{Error, Launcher, Result, fsutil};
 
 /// Kategorien (§33.3) in der Reihenfolge der Einstellungen.
@@ -681,7 +681,7 @@ fn session_fp(token: &str) -> String {
 
 // --- Netz ------------------------------------------------------------------------------------
 
-impl TrsApi {
+impl ZensaiApi {
     /// `GET /v1/push/config` (eine Stunde zwischengespeichert).
     pub(crate) async fn push_config(&self, sessions: &dyn SessionSource, account: &str) -> Result<PushConfig> {
         if let Some(config) = self.push.cached_config() {
@@ -775,7 +775,7 @@ impl TrsApi {
                         Ok(PushSync { device_id: Some(id), kind: Some(want.sent.kind) })
                     }
                     // Beim Server weg (entfernt, zu oft fehlgeschlagen): neu anmelden.
-                    Err(Error::TrsApi { code, .. }) if code == "device_not_found" || code == "not_unifiedpush" => {
+                    Err(Error::ZensaiApi { code, .. }) if code == "device_not_found" || code == "not_unifiedpush" => {
                         self.push.drop_record(account).await;
                         self.push_register(sessions, account, &want, &session).await
                     }
@@ -807,7 +807,7 @@ impl TrsApi {
         }
         match self.call_raw(sessions, account, &Req::delete(format!("/v1/push/devices/{id}"))).await {
             Ok(_) => Ok(()),
-            Err(Error::TrsApi { code, .. }) if code == "device_not_found" => Ok(()),
+            Err(Error::ZensaiApi { code, .. }) if code == "device_not_found" => Ok(()),
             Err(e) => Err(e),
         }
     }
@@ -835,7 +835,7 @@ impl TrsApi {
             let path = format!("/v1/push/pending?device={}&since={}&limit=50", encode_query(&record.id), record.cursor);
             let page: ApiPending = match self.call(sessions, account, &Req::get(path)).await {
                 Ok(page) => page,
-                Err(Error::TrsApi { code, .. }) if code == "device_not_found" || code == "not_poll_device" => {
+                Err(Error::ZensaiApi { code, .. }) if code == "device_not_found" || code == "not_poll_device" => {
                     // Gerät beim Server weg: beim nächsten Abgleich neu anmelden.
                     self.push.drop_record(account).await;
                     return Ok(out);
@@ -937,7 +937,7 @@ impl Launcher {
 }
 
 /// Abholen ohne laufende App (iOS-Hintergrundabruf, Android-Hintergrundarbeit): nur Datenordner, Konto und
-/// TRS-Token – keine Spiele, kein Echtzeit-Kanal.
+/// Zensai-Token – keine Spiele, kein Echtzeit-Kanal.
 pub async fn poll_detached(root: &Path) -> Result<Vec<PushPayload>> {
     let paths = crate::paths::Paths::new(root);
     let key_root = root.to_owned();
@@ -950,7 +950,7 @@ pub async fn poll_detached(root: &Path) -> Result<Vec<PushPayload>> {
         .timeout(Duration::from_secs(20))
         .build()?;
     let accounts = crate::auth::AccountStore::new(paths.clone(), http);
-    let trs = TrsApi::new(paths)?;
+    let trs = ZensaiApi::new(paths)?;
     if !trs.enabled().await {
         return Ok(Vec::new());
     }

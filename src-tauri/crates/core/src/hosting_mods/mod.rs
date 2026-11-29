@@ -1,7 +1,7 @@
 //! Welt-Hosting mit Mods und Resource Pack – Seite des Launchers
 //! (`api/API.md` §21.10, `docs/hosting-files.md`).
 //!
-//! * **Host:** Das Spiel fragt über den TRS-Link `hosting.mods`; der Launcher
+//! * **Host:** Das Spiel fragt über den Zensai-Link `hosting.mods`; der Launcher
 //!   erkennt die Mods der Instanz selbst (SHA-1/SHA-512 bei Modrinth,
 //!   Murmur2-Fingerprint bei CurseForge – der Schlüssel liegt nur hier) und
 //!   antwortet mit Quelle + IDs je SHA-1 ([`Launcher::identify_instance_mods`]).

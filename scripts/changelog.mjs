@@ -90,7 +90,7 @@ if (!banner?.motif || !existsSync(join(root, 'public', banner.motif))) {
     [
       `CHANGELOG.md, Version ${version}: Update-Banner fehlt. Unter der Überschrift eintragen:`,
       `  <!-- banner: accent=#rrggbb motif=/news/${version}/banner.png -->`,
-      `und das Motiv (TRS Studio, Vorlage „Update-Banner“) als public/news/${version}/banner.png ablegen.`,
+      `und das Motiv (Zensai Studio, Vorlage „Update-Banner“) als public/news/${version}/banner.png ablegen.`,
     ].join('\n'),
   )
   process.exit(1)

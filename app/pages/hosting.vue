@@ -5,7 +5,7 @@ import { addonKind } from '~/utils/craftinghosting'
 // Kostenloser Server beim Partner CraftingHosting: ohne Server der Assistent zum Anlegen,
 // sonst Kopfkarte und Reiter (Übersicht, Konsole, Einstellungen, Dateien, Plugins/Mods, Welt).
 const store = useCraftingHostingStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const accounts = useAccountsStore()
 const route = useRoute()
 const router = useRouter()
@@ -126,7 +126,7 @@ function openEula() {
       </div>
     </header>
 
-    <TrsGate what="hosting">
+    <ZensaiGate what="hosting">
       <div v-if="!store.loaded && store.loading" class="grid gap-4 lg:grid-cols-[1fr_19rem]">
         <div class="skeleton h-72" />
         <div class="skeleton h-48" />
@@ -211,7 +211,7 @@ function openEula() {
           </div>
         </div>
       </template>
-    </TrsGate>
+    </ZensaiGate>
 
     <!-- Löschen bestätigen -->
     <BaseDialog v-if="confirmDelete && server" :title="t('craftinghosting.delete.title')" @close="confirmDelete = false">

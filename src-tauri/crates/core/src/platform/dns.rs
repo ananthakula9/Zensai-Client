@@ -47,7 +47,7 @@ pub enum AddrLookup {
 }
 
 /// Der Eintrag, den das Spiel nimmt: kleinste Priorität, darin das größte
-/// Gewicht, bei Gleichstand der erste (wie `SrvRecord.pick` im TRS Client).
+/// Gewicht, bei Gleichstand der erste (wie `SrvRecord.pick` im Zensai Client).
 pub fn pick_srv(records: &[SrvRecord]) -> Option<&SrvRecord> {
     let mut best: Option<&SrvRecord> = None;
     for r in records.iter().filter(|r| r.port != 0 && !r.target.is_empty() && r.target != ".") {

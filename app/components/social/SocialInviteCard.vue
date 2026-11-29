@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { InviteStatus } from '~/utils/chat'
 
-// Status je Adresse kurz merken (der TRS-Server pingt, 60 s Cache dort) –
+// Status je Adresse kurz merken (der Zensai-Server pingt, 60 s Cache dort) –
 // viele Karten mit derselben Adresse fragen nur einmal.
 const cache = new Map<string, { at: number; status: Promise<InviteStatus | null> }>()
 const TTL_MS = 60_000
@@ -20,7 +20,7 @@ import type { ChatInvite } from '~/utils/chat'
 import { versionHint } from '~/stores/join'
 
 // Server-Einladung als Karte: Icon, Name/Adresse, Spielerzahl (live vom
-// TRS-Server geprüft, nie vom Absender) und „Beitreten“ – startet die passende
+// Zensai-Server geprüft, nie vom Absender) und „Beitreten“ – startet die passende
 // Instanz und verbindet direkt.
 const props = defineProps<{ invite: ChatInvite }>()
 const status = ref<InviteStatus | null>(null)

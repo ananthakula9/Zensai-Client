@@ -37,7 +37,7 @@ tasks.register('collectLauncherJars') {
 		distFile.mkdirs()
 		def builds = []
 		entries.each { e ->
-			def name = "trsclient-forge-${e.minecraft}.jar"
+			def name = "zensaiclient-forge-${e.minecraft}.jar"
 			new File(distFile, name).bytes = e.jar.get().asFile.bytes
 			// Maven-Version 1.8.9-11.15.1.2318-1.8.9 → Launcher-Form 1.8.9-11.15.1.2318
 			def forge = e.forge.endsWith("-${e.minecraft}") ? e.forge.substring(0, e.forge.length() - e.minecraft.length() - 1) : e.forge

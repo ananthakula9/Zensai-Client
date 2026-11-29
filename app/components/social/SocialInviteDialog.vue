@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Server-Einladung verschicken: aus der eigenen Serverliste wählen oder eine
-// Adresse eintippen. Der TRS-Server prüft Icon und Spielerzahl selbst.
+// Adresse eintippen. Der Zensai-Server prüft Icon und Spielerzahl selbst.
 const props = defineProps<{ conversationId: string }>()
 const emit = defineEmits<{ close: [] }>()
 const servers = useServersStore()

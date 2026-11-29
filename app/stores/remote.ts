@@ -36,7 +36,7 @@ export interface SentRemoteCommand {
 export const useRemoteStore = defineStore('remote', () => {
   const role = detectRemoteRole()
   const settings = useSettingsStore()
-  const trs = useTrsStore()
+  const trs = useZensaiStore()
 
   // --- PC --------------------------------------------------------------------------------
   const pairCode = ref<PairCode | null>(null)

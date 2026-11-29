@@ -29,7 +29,7 @@ export const serverModSchema = z.object({
 })
 export type ServerMod = z.infer<typeof serverModSchema>
 
-/** Infoseite zu Zensai Server Rules auf der TRS-Website (wie `server_rules::INFO_URL` im Kern). */
+/** Infoseite zu Zensai Server Rules auf der Zensai-Website (wie `server_rules::INFO_URL` im Kern). */
 export const SERVER_RULES_URL = 'https://trs-launcher.theredstonee.de/servers'
 
 /** Option „Zensai Server Rules mitinstallieren“ (`ServerRulesOffer` im Kern). */
@@ -270,7 +270,7 @@ export const offShare: ShareStatus = {
   e4mc: { state: 'off', roomId: null, address: null, error: null },
 }
 
-/** Wie eingeladen wird: über den Relay-Raum (TRS-Freunde, ohne Portfreigabe) oder als Server-Karte mit Adresse. */
+/** Wie eingeladen wird: über den Relay-Raum (Zensai-Freunde, ohne Portfreigabe) oder als Server-Karte mit Adresse. */
 export type InviteMethod = 'relay' | 'e4mc' | 'public'
 
 /** Wege für Einladungen, der beste zuerst. Relay geht immer (wird bei Bedarf eingeschaltet). */

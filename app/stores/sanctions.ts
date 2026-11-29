@@ -77,7 +77,7 @@ export const useSanctionsStore = defineStore('sanctions', () => {
   }
 
   async function load() {
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     if (!trs.enabled || !trs.status?.account) {
       reset()
       return

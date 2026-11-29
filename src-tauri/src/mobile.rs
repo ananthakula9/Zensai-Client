@@ -3,7 +3,7 @@
 //! Die Commands gibt es auf allen Plattformen (eine Liste im Handler);
 //! installieren kann nur Android. Die APK lädt der Kern geprüft (signiertes
 //! Manifest, SHA-256, Größe) nach `<daten>/mobile-update/`, danach übergibt
-//! ein kleines Kotlin-Plugin (`TrsMobilePlugin`) sie dem PackageInstaller –
+//! ein kleines Kotlin-Plugin (`ZensaiMobilePlugin`) sie dem PackageInstaller –
 //! das System fragt den Nutzer, bevor etwas installiert wird.
 
 use serde::{Deserialize, Serialize};
@@ -33,7 +33,7 @@ pub struct InstallOutcome {
     pub status: String,
 }
 
-/// Prüft den Kanal `mobile` (Signatur wie beim TRS-Client-Kanal).
+/// Prüft den Kanal `mobile` (Signatur wie beim Zensai-Client-Kanal).
 #[tauri::command]
 pub async fn mobile_update_check(state: State<'_, UpdateState>) -> CommandResult<UpdateStatus> {
     Ok(state.0.check(Target::current()).await?)
@@ -154,7 +154,7 @@ async fn install(_app: &AppHandle, _path: std::path::PathBuf) -> CommandResult<I
 
 #[cfg(target_os = "android")]
 mod android {
-    /// Zugriff auf das Kotlin-Plugin `dev.theredstonee.trslauncher.TrsMobilePlugin`.
+    /// Zugriff auf das Kotlin-Plugin `dev.theredstonee.trslauncher.ZensaiMobilePlugin`.
     pub struct Installer(pub tauri::plugin::PluginHandle<tauri::Wry>);
 }
 
@@ -168,7 +168,7 @@ pub fn init() -> tauri::plugin::TauriPlugin<tauri::Wry> {
             #[cfg(target_os = "android")]
             {
                 use tauri::Manager;
-                let handle = api.register_android_plugin("dev.theredstonee.trslauncher", "TrsMobilePlugin")?;
+                let handle = api.register_android_plugin("dev.theredstonee.trslauncher", "ZensaiMobilePlugin")?;
                 app.manage(android::Installer(handle));
             }
             #[cfg(not(target_os = "android"))]

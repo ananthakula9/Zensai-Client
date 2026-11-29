@@ -1,6 +1,6 @@
 // Adapted from Amethyst-Android (LGPL-3.0-or-later), app_pojavlauncher/.../MinecraftGLSurface.java
-// at commit 330c6eae3164df64bdc4828e946a9e62cc5169e4. TRS patch: only the SDL switch that the SDL
-// Java glue (org.libsdl.app) reads is kept; the TRS engine (GameActivity/SdlHost) sets it.
+// at commit 330c6eae3164df64bdc4828e946a9e62cc5169e4. Zensai patch: only the SDL switch that the SDL
+// Java glue (org.libsdl.app) reads is kept; the Zensai engine (GameActivity/SdlHost) sets it.
 package net.kdt.pojavlaunch;
 
 import androidx.annotation.Keep;

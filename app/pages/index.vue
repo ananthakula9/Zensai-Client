@@ -208,7 +208,7 @@ function play(instance: Instance) {
       <!-- Neuestes Update als Blog-Karte (Banner aus der Redstone-Szene). -->
       <UpdateNewsCard />
 
-      <!-- Empfohlene Modpacks des TRS-Teams (Karussell, live von der Zensai API; leer = unsichtbar). -->
+      <!-- Empfohlene Modpacks des Zensai-Teams (Karussell, live von der Zensai API; leer = unsichtbar). -->
       <FeaturedPacks ref="featuredPacks" />
 
       <!-- Weiterspielen: breite Banner-Kacheln, am Ende die Kachel für Neues. -->

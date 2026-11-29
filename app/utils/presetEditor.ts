@@ -33,7 +33,7 @@ export function presetColor(color: string | null | undefined): string {
   return (PRESET_COLORS as readonly string[]).includes(color ?? '') ? presetColorHex[color as PresetColorName] : presetColorHex.redstone
 }
 
-/** Pfad des Symbols – auch die festen Symbole der TRS-Presets (z. B. `chat`). */
+/** Pfad des Symbols – auch die festen Symbole der Zensai-Presets (z. B. `chat`). */
 export function presetIconPath(icon: string | null | undefined): string {
   return icon && icon in icons ? icons[icon as IconName] : icons.presets
 }

@@ -40,7 +40,7 @@ fn trs_client_and_known_mods_are_client_only() {
     assert!(sides::is_known_client(&["xyz".into(), "AANobbMI".into()]));
     assert!(!sides::is_known_client(&["lithium".into(), "fabric-api".into()]));
     assert!(sides::is_trs_client_file("TRSClient.jar"));
-    assert!(!sides::is_trs_client_file("trsclient.jar.disabled"));
+    assert!(!sides::is_trs_client_file("zensaiclient.jar.disabled"));
 }
 
 #[test]
@@ -116,7 +116,7 @@ fn offline_plan_picks_server_mods() {
     write_mod(&mods, "lithium.jar", &[("fabric.mod.json", r#"{"id":"lithium","name":"Lithium","version":"1","environment":"*"}"#)]);
     write_mod(&mods, "hud.jar", &[("fabric.mod.json", r#"{"id":"myhud","version":"1","environment":"client"}"#)]);
     write_mod(&mods, "old.jar", &[("mcmod.info", "[]")]);
-    write_mod(&mods, "trsclient.jar", &[("fabric.mod.json", r#"{"id":"trsclient","version":"1"}"#)]);
+    write_mod(&mods, "zensaiclient.jar", &[("fabric.mod.json", r#"{"id":"zensaiclient","version":"1"}"#)]);
     std::fs::write(mods.join("off.jar.disabled"), b"x").unwrap();
     std::fs::write(mods.join("readme.txt"), b"x").unwrap();
 
@@ -132,7 +132,7 @@ fn offline_plan_picks_server_mods() {
     assert!(!by_file("hud.jar").included);
     assert_eq!(by_file("old.jar").side, ModSide::Unknown);
     assert!(by_file("old.jar").included);
-    let trs = by_file("trsclient.jar");
+    let trs = by_file("zensaiclient.jar");
     assert!(trs.locked && !trs.included);
 }
 
@@ -171,7 +171,7 @@ fn options_are_checked_and_normalised() {
     assert_eq!(code(ServerExportOptions { port: 80, ..options() }), "serverExport.invalidPort");
     assert_eq!(code(ServerExportOptions { max_players: 0, ..options() }), "serverExport.invalidMaxPlayers");
     assert_eq!(code(ServerExportOptions { ram_mb: 1, ..options() }), "settings.memoryRange");
-    for bad in ["../x.jar", "x.zip", "trsclient.jar", "a/b.jar"] {
+    for bad in ["../x.jar", "x.zip", "zensaiclient.jar", "a/b.jar"] {
         assert_eq!(code(ServerExportOptions { mods: vec![bad.into()], ..options() }), "serverExport.invalidMods", "{bad}");
     }
     assert_eq!(code(ServerExportOptions { world: Some("../saves".into()), ..options() }), "serverExport.invalidWorld");
@@ -181,17 +181,17 @@ fn options_are_checked_and_normalised() {
 fn copy_tree_skips_private_files_and_session_lock() {
     let tmp = tempfile::tempdir().unwrap();
     let src = tmp.path().join("config");
-    std::fs::create_dir_all(src.join("trsclient")).unwrap();
+    std::fs::create_dir_all(src.join("zensaiclient")).unwrap();
     std::fs::create_dir_all(src.join("sub")).unwrap();
     std::fs::write(src.join("a.toml"), b"a").unwrap();
     std::fs::write(src.join("sub/b.json"), b"b").unwrap();
-    std::fs::write(src.join("trsclient.json"), b"geheim").unwrap();
-    std::fs::write(src.join("trsclient/keys.json"), b"geheim").unwrap();
+    std::fs::write(src.join("zensaiclient.json"), b"geheim").unwrap();
+    std::fs::write(src.join("zensaiclient/keys.json"), b"geheim").unwrap();
     let dest = tmp.path().join("out/config");
     let copied = copy_tree(&src, Path::new("config"), &dest, &modpack_export::is_private_file, &|| false).unwrap();
     assert_eq!(copied, 2);
     assert!(dest.join("a.toml").is_file() && dest.join("sub/b.json").is_file());
-    assert!(!dest.join("trsclient.json").exists() && !dest.join("trsclient").exists());
+    assert!(!dest.join("zensaiclient.json").exists() && !dest.join("zensaiclient").exists());
 
     let world = tmp.path().join("saves/Welt");
     std::fs::create_dir_all(world.join("region")).unwrap();
@@ -286,7 +286,7 @@ fn readme_mentions_eula_state_and_left_out_mods() {
         server_rules: None,
     };
     let text = files::readme(&info);
-    assert!(!text.contains("TRS Server Rules"));
+    assert!(!text.contains("Zensai Server Rules"));
     assert!(text.contains("Fabric 0.16.9"));
     assert!(text.contains("NOT been accepted"));
     assert!(text.contains("  - Sodium"));
@@ -296,7 +296,7 @@ fn readme_mentions_eula_state_and_left_out_mods() {
     assert!(accepted.contains("was accepted"));
     assert!(!accepted.contains("needs internet"));
     let rules = files::readme(&ReadmeInfo { server_rules: Some("trs-server-rules-fabric-1.21.1-1.0.0.jar"), ..info });
-    assert!(rules.contains("TRS Server Rules: mods/trs-server-rules-fabric-1.21.1-1.0.0.jar"));
+    assert!(rules.contains("Zensai Server Rules: mods/trs-server-rules-fabric-1.21.1-1.0.0.jar"));
     assert!(rules.contains("config/trs-server-rules.yml"));
     assert!(rules.contains("https://trs-launcher.theredstonee.de/servers"));
 }

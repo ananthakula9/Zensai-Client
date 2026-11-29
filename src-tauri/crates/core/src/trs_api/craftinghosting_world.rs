@@ -1,5 +1,5 @@
 //! Welt auf den Partner-Server: packen (`world/` bzw. `<name>/` oben im ZIP), direkt zu
-//! CraftingHosting hochladen (kurzlebige URL von der TRS API) und einspielen lassen.
+//! CraftingHosting hochladen (kurzlebige URL von der Zensai API) und einspielen lassen.
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -45,7 +45,7 @@ pub(crate) fn partner_url(input: &str, allow_local: bool) -> Option<reqwest::Url
 }
 
 fn upload_failed() -> Error {
-    Error::TrsApi {
+    Error::ZensaiApi {
         kind: "trs_api",
         code: "upload_failed".into(),
         msg: crate::msg!("craftinghosting.uploadFailed", "Die Welt konnte nicht hochgeladen werden – bitte erneut versuchen."),

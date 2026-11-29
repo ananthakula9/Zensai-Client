@@ -1,4 +1,4 @@
-//! Kostenloser Server beim Partner CraftingHosting – nur über die TRS API.
+//! Kostenloser Server beim Partner CraftingHosting – nur über die Zensai API.
 
 use tauri::ipc::Channel;
 use tauri::{AppHandle, State};
@@ -289,7 +289,7 @@ pub async fn craftinghosting_remove_addon(launcher: State<'_, LauncherState>, fi
     Ok(launcher.craftinghosting_remove_addon(&file).await?)
 }
 
-// --- Versionswechsel und Backups (nur mit Funktions-Schalter der TRS API) ------------------
+// --- Versionswechsel und Backups (nur mit Funktions-Schalter der Zensai API) ------------------
 
 #[tauri::command]
 pub async fn craftinghosting_change_version(launcher: State<'_, LauncherState>, change: VersionChange) -> CommandResult<Server> {

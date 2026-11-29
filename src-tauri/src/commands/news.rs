@@ -39,7 +39,7 @@ pub async fn patch_notes_body(launcher: State<'_, LauncherState>, content_path: 
     Ok(launcher.patch_notes_body(&content_path).await?)
 }
 
-/// Empfohlene Modpacks für die Startseite (vom TRS-Team gewählt). Leer, solange die TRS-Dienste aus sind.
+/// Empfohlene Modpacks für die Startseite (vom Zensai-Team gewählt). Leer, solange die Zensai-Dienste aus sind.
 #[tauri::command]
 pub async fn trs_featured_packs(launcher: State<'_, LauncherState>, force: bool) -> CommandResult<Vec<FeaturedPack>> {
     Ok(launcher.trs_featured_packs(force).await?)

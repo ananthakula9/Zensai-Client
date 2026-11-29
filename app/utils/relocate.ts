@@ -58,4 +58,4 @@ export function moveBlocker(plan: MovePlan, gamesRunning: boolean): MessageKey |
 }
 
 /** Download-Seite für die portable Version (Updates von Hand; Releases sind Vorabversionen, daher nicht `/latest`). */
-export const releasesUrl = 'https://github.com/theredstonee/TRS-Launcher/releases'
+export const releasesUrl = 'https://github.com/theredstonee/Zensai-Launcher/releases'

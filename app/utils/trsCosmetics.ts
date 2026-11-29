@@ -3,13 +3,13 @@
 
 import { hasKey, i18n, tKey } from './i18n'
 import { modelOptions, optionName, petCount, resolveOptions, type CosmeticOption, type OptionChoices } from './cosmetic-v2/format'
-import type { TrsHeadCosmetic } from './trs'
+import type { ZensaiHeadCosmetic } from './trs'
 
 /**
  * „2 Pinguine – Creator-Stufe“: Anzahl des getragenen Begleiters am Boden. Für bekannte Teile
  * (Pinguin) mit eigener Mehrzahl, sonst „2 × Name“. Fehlt die Anzahl (ältere API), gilt 1.
  */
-export function petCountText(item: Pick<TrsHeadCosmetic, 'id' | 'name' | 'count' | 'creator'>): string {
+export function petCountText(item: Pick<ZensaiHeadCosmetic, 'id' | 'name' | 'count' | 'creator'>): string {
   const n = petCount(item.count ?? 1)
   const key = `headCosmetics.pet.counts.${item.id}`
   const count = hasKey(key) ? tKey(key, n) : tKey('headCosmetics.pet.count', { name: item.name }, n)

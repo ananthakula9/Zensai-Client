@@ -63,7 +63,7 @@
     "shortDescription": "Minecraft-Launcher",
     "longDescription": "Zensai Launcher: Minecraft launcher for every version and mod loader (Fabric, Quilt, Forge, NeoForge) with Modrinth, modpacks and the Zensai Client.",
     "category": "Game",
-    "homepage": "https://github.com/theredstonee/TRS-Launcher",
+    "homepage": "https://github.com/theredstonee/Zensai-Launcher",
     "license": "GPL-3.0-only",
     "icon": [
       "icons/32x32.png",
@@ -126,7 +126,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQxOEQ3OUEwNjk2NTQxRjkKUldUNVFXVnBvSG1OUVRQZk5iYnpLcVdXbndGbVhxbDZaa1F2VnYrNm1rUzVzTG1NTmcyQWpiYVkK",
       "endpoints": [
-        "https://github.com/theredstonee/TRS-Launcher/releases/download/updater/latest.json"
+        "https://github.com/theredstonee/Zensai-Launcher/releases/download/updater/latest.json"
       ],
       "windows": {
         "installMode": "quiet"

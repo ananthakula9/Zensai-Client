@@ -115,15 +115,15 @@ pub enum Error {
     #[error("Vorgang abgebrochen")]
     Cancelled,
 
-    /// Gibt es auf Android/iOS nicht (Spielstart, Java, Clips, TRS Client …).
+    /// Gibt es auf Android/iOS nicht (Spielstart, Java, Clips, Zensai Client …).
     #[error("Auf diesem Gerät nicht verfügbar – nur in der Desktop-Version.")]
     UnsupportedOnMobile,
 
-    /// Fehler der TRS API. `kind` ist stabil (`trs_offline`, `trs_banned`, …),
+    /// Fehler der Zensai API. `kind` ist stabil (`trs_offline`, `trs_banned`, …),
     /// `code` der Fehlercode der API (z. B. `cape_locked`), `msg` die
     /// Meldung für den Nutzer (mit eigenem Übersetzungs-Code).
     #[error("{msg}")]
-    TrsApi { kind: &'static str, code: String, msg: Msg },
+    ZensaiApi { kind: &'static str, code: String, msg: Msg },
 
     #[error("Interner Fehler: {0}")]
     Internal(String),
@@ -140,7 +140,7 @@ pub struct UserError {
     #[serde(skip_serializing_if = "serde_json::Map::is_empty")]
     pub params: serde_json::Map<String, serde_json::Value>,
     pub message: String,
-    /// Fehlercode der TRS API (z. B. `cape_locked`), falls vorhanden.
+    /// Fehlercode der Zensai API (z. B. `cape_locked`), falls vorhanden.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub api_code: Option<String>,
 }
@@ -208,15 +208,15 @@ impl Error {
             Self::AuthNotApproved => "auth_not_approved",
             Self::Cancelled => "cancelled",
             Self::UnsupportedOnMobile => "unsupported_on_mobile",
-            Self::TrsApi { kind, .. } => kind,
+            Self::ZensaiApi { kind, .. } => kind,
             Self::Internal(_) => "internal",
         }
     }
 
-    /// Fehlercode der TRS API (z. B. `cape_locked`).
+    /// Fehlercode der Zensai API (z. B. `cape_locked`).
     pub fn code(&self) -> Option<&str> {
         match self {
-            Self::TrsApi { code, .. } if !code.is_empty() => Some(code),
+            Self::ZensaiApi { code, .. } if !code.is_empty() => Some(code),
             _ => None,
         }
     }
@@ -234,7 +234,7 @@ impl Error {
             Self::Cancelled => "cancelled",
             Self::UnsupportedOnMobile => "unsupportedOnMobile",
             Self::Internal(_) => "internal",
-            Self::Validation(m) | Self::Launch(m) | Self::Auth(m) | Self::TrsApi { msg: m, .. } => m.code,
+            Self::Validation(m) | Self::Launch(m) | Self::Auth(m) | Self::ZensaiApi { msg: m, .. } => m.code,
         }
     }
 
@@ -245,7 +245,7 @@ impl Error {
             Self::UnknownGameVersion(v) => {
                 [("version".to_owned(), serde_json::Value::String(v.clone()))].into_iter().collect()
             }
-            Self::Validation(m) | Self::Launch(m) | Self::Auth(m) | Self::TrsApi { msg: m, .. } => m.params_json(),
+            Self::Validation(m) | Self::Launch(m) | Self::Auth(m) | Self::ZensaiApi { msg: m, .. } => m.params_json(),
             _ => serde_json::Map::new(),
         }
     }
@@ -270,7 +270,7 @@ impl Error {
             | Self::UnknownGameVersion(_)
             | Self::Launch(_)
             | Self::Auth(_)
-            | Self::TrsApi { .. }
+            | Self::ZensaiApi { .. }
             | Self::Cancelled
             | Self::UnsupportedOnMobile => self.to_string(),
         }
@@ -340,7 +340,7 @@ mod tests {
 
     #[test]
     fn trs_api_error_exposes_api_code() {
-        let err = Error::TrsApi {
+        let err = Error::ZensaiApi {
             kind: "trs_api",
             code: "cape_locked".into(),
             msg: crate::msg!("test.capeLocked", "Gesperrt"),

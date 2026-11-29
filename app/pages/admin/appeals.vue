@@ -6,7 +6,7 @@ import type { AdminAppeal } from '~/utils/team'
 // Enter (entscheiden), a (aufheben), r (bestätigen).
 const toasts = useToasts()
 const team = useTeam()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const status = ref<'open' | 'decided' | 'all'>('open')
 const appeals = ref<AdminAppeal[] | null>(null)
 const cursor = ref<string | null>(null)

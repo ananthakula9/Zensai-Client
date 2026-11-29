@@ -11,7 +11,7 @@ stonecutter.active '1.16.5'
 
 /*
  * ./gradlew collectLauncherJars
- * Baut alle Versionen und legt trsclient-forge-<minecraft>.jar + builds-forge-mojmap-legacy.json
+ * Baut alle Versionen und legt zensaiclient-forge-<minecraft>.jar + builds-forge-mojmap-legacy.json
  * in client-mod/dist/ ab (die JAR-Liste führt der Koordinator mit den anderen Manifesten zusammen).
  * Nur über Task-Pfade verknüpft, damit "configure on demand" die Versionsprojekte nicht vorzeitig braucht.
  */
@@ -35,9 +35,9 @@ tasks.register('collectLauncherJars') {
 			def props = new Properties()
 			rootProject.file("versions/${mc}/gradle.properties").withInputStream { props.load(it) }
 			def forge = props.getProperty('forge_version')
-			def jar = rootProject.file("versions/${mc}/build/libs/trsclient-forge-${mc}-${modVersion}.jar")
+			def jar = rootProject.file("versions/${mc}/build/libs/zensaiclient-forge-${mc}-${modVersion}.jar")
 			if (!jar.isFile()) throw new GradleException("Fehlende JAR: ${jar}")
-			def name = "trsclient-forge-${mc}.jar"
+			def name = "zensaiclient-forge-${mc}.jar"
 			new File(distDir, name).bytes = jar.bytes
 			// Keine weiteren Mods nötig – nur Forge (kompiliert/getestet gegen genau diese Version).
 			builds << [loader: 'forge', minecraft: [mc], file: name, requires: [], forge: "${mc}-${forge}".toString()]

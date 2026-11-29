@@ -64,7 +64,7 @@ pub enum CapeSource {
         duration_ms: u32,
         source_frames: u32,
     },
-    /// JSON eines TRS-Studio-Exports (Frames + Faktor des zugehörigen PNG-Streifens).
+    /// JSON eines Zensai-Studio-Exports (Frames + Faktor des zugehörigen PNG-Streifens).
     Studio { name: String, frames: u32, scale: u32 },
 }
 
@@ -117,7 +117,7 @@ fn sniff(bytes: &[u8], json_ext: bool) -> Option<Kind> {
 fn unsupported(name: &str) -> Error {
     Error::validation(crate::msg!(
         "trsCapeImport.unsupported",
-        "„{name}“ ist kein unterstütztes Bild (PNG, APNG, JPEG, WebP, GIF oder TRS-Studio-JSON).",
+        "„{name}“ ist kein unterstütztes Bild (PNG, APNG, JPEG, WebP, GIF oder Zensai-Studio-JSON).",
         name = name
     ))
 }
@@ -233,7 +233,7 @@ fn studio_meta(name: String, bytes: &[u8]) -> Result<CapeSource> {
     let invalid = |name: &str| {
         Error::validation(crate::msg!(
             "trsCapeImport.studioInvalid",
-            "„{name}“ ist kein Umhang-Export aus TRS Studio.",
+            "„{name}“ ist kein Umhang-Export aus Zensai Studio.",
             name = name
         ))
     };

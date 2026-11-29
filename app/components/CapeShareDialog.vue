@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import type { TrsCape, TrsCapeHolder, TrsCapeHolders } from '~/utils/trs'
+import type { ZensaiCape, ZensaiCapeHolder, ZensaiCapeHolders } from '~/utils/trs'
 
 // Einen Umhang mit Freunden teilen: Freund wählen → Angebot. Darunter, wer ihn
 // schon hat (oder ein offenes Angebot) – mit Entziehen. Entziehen nimmt ihn
 // auch allen weg, an die dieser Spieler ihn weitergegeben hat.
-const props = defineProps<{ cape: TrsCape }>()
+const props = defineProps<{ cape: ZensaiCape }>()
 const emit = defineEmits<{ close: []; changed: [] }>()
 
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const accounts = useAccountsStore()
 const toasts = useToasts()
 
-const holders = ref<TrsCapeHolders | null>(null)
+const holders = ref<ZensaiCapeHolders | null>(null)
 const loading = ref(true)
 const busy = ref<string | null>(null)
 const armed = ref<string | null>(null)
@@ -63,7 +63,7 @@ const share = (uuid: string, name: string) =>
     emit('changed')
   })
 
-function revoke(h: TrsCapeHolder) {
+function revoke(h: ZensaiCapeHolder) {
   // Zweiter Klick bestätigt (wie beim Löschen in der Garderobe).
   if (armed.value !== h.uuid) {
     armed.value = h.uuid

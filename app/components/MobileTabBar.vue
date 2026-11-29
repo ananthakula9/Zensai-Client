@@ -5,7 +5,7 @@ import type { MobileNavItem } from '~/utils/mobileNav'
 // Handy: Tab-Leiste unten statt Seitenleiste. „Mehr“ öffnet ein Sheet mit den übrigen Seiten.
 const route = useRoute()
 const router = useRouter()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const chat = useChatStore()
 const games = useGamesStore()
 const settings = useSettingsStore()
@@ -15,7 +15,7 @@ const openDocs = useDocs()
 const socialCount = computed(() => trs.incomingCount + chat.unreadTotal)
 const active = computed(() => activeMobileTab(route.path))
 const moreOpen = ref(false)
-// Hosting nur mit TRS-Diensten und eingeschaltetem Reiter.
+// Hosting nur mit Zensai-Diensten und eingeschaltetem Reiter.
 const moreItems = computed(() =>
   mobileMoreItems(platformCaps.value).filter((i) => i.to !== '/hosting' || (trs.enabled && settings.current?.ui.hostingTab !== false)),
 )

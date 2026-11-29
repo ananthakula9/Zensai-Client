@@ -4,7 +4,7 @@ import type { ThumbRequest } from '~/utils/skinThumbs'
 // Eine Karte der Skins-Seite: 3D-Figur als fertiges Bild (einmal gerendert,
 // siehe utils/skinThumbs), Name nur als Tooltip, Haken bei der Auswahl und
 // Aktionen beim Drüberfahren. Statt der Figur kann auch ein eigenes Bild
-// kommen (`image`, z. B. Kopf-Kosmetik-Karten vom TRS-Server).
+// kommen (`image`, z. B. Kopf-Kosmetik-Karten vom Zensai-Server).
 const props = withDefaults(
   defineProps<{
     /** Was gerendert werden soll; `null` = Platzhalter bzw. `image`. */

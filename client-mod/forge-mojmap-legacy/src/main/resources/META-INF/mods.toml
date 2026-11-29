@@ -1,20 +1,20 @@
 modLoader = "javafml"
 loaderVersion = "[${loaderMajor},)"
 license = "GPL-3.0-only"
-issueTrackerURL = "https://github.com/theredstonee/TRS-Launcher/issues"
+issueTrackerURL = "https://github.com/theredstonee/Zensai-Launcher/issues"
 
 [[mods]]
-modId = "trsclient"
+modId = "zensaiclient"
 version = "${version}"
 displayName = "Zensai Client"
 authors = "theredstonee"
-displayURL = "https://github.com/theredstonee/TRS-Launcher"
+displayURL = "https://github.com/theredstonee/Zensai-Launcher"
 description = '''
 In-Game-Client des Zensai Launchers: HUD (FPS, CPS, Tastenanzeige, Ping, Rüstung, Effekte, Koordinaten …), Zoom, Fullbright, Fadenkreuz und ein eigenes Menü (Rechte Umschalttaste).
 '''
 ${displayTest}
 
-[[dependencies.trsclient]]
+[[dependencies.zensaiclient]]
 modId = "forge"
 mandatory = true
 versionRange = "[${forgeMin},)"
@@ -22,7 +22,7 @@ ordering = "NONE"
 side = "CLIENT"
 
 # Eine JAR je Minecraft-Version – bewusst keine breitere Spanne.
-[[dependencies.trsclient]]
+[[dependencies.zensaiclient]]
 modId = "minecraft"
 mandatory = true
 versionRange = "[${minecraft}]"

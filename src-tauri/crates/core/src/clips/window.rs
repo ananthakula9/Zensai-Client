@@ -207,7 +207,7 @@ pub fn screen_rect(_hwnd: u64) -> Option<ScreenRect> {
 }
 
 /// Lage des Clip-Overlays (Größe `size`, physische Pixel) im Client-Bereich `client`: an der Stelle
-/// des HUD-Elements „Clips“ – dieselbe Formel wie das HUD des TRS Client (`Anker × (Fläche −
+/// des HUD-Elements „Clips“ – dieselbe Formel wie das HUD des Zensai Client (`Anker × (Fläche −
 /// Größe) + Versatz × Fläche`), also bei rechtem Anker rechtsbündig, unten verankert unten bündig.
 /// Ohne Angabe oben links. Immer vollständig im Client-Bereich (zu große Overlays werden kleiner).
 pub fn overlay_rect(client: ScreenRect, size: (u32, u32), place: Option<crate::link::HudPlace>) -> ScreenRect {
@@ -281,7 +281,7 @@ mod tests {
         let place = |ax, ay, ox, oy| Some(HudPlace { anchor_x: ax, anchor_y: ay, offset_x: ox, offset_y: oy });
         // Ohne Angabe: oben links.
         assert_eq!(overlay_rect(client, (440, 100), None), ScreenRect { x: -1600, y: 167, width: 440, height: 100 });
-        // Standard des TRS Client: rechts, Mitte, 20 % nach oben → rechtsbündig, (720−100)/2 − 144 = 166.
+        // Standard des Zensai Client: rechts, Mitte, 20 % nach oben → rechtsbündig, (720−100)/2 − 144 = 166.
         let r = overlay_rect(client, (440, 100), place(1000, 500, 0, -200));
         assert_eq!((r.x - client.x, r.y - client.y, r.width), (840, 166, 440));
         // Unten links mit Versatz nach innen.

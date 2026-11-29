@@ -102,7 +102,7 @@ const MAX_PIXEL_ART_COLORS = 256
 
 export function capeLooksSmooth(img: Rgba): boolean {
   if (img.width <= 64 || img.width % 64 !== 0) return false
-  // Palette-Pixel-Art (TRS-Studio-/eingebaute Umhänge: 12–250 Farben ohne exakte Blöcke) bleibt scharf.
+  // Palette-Pixel-Art (Zensai-Studio-/eingebaute Umhänge: 12–250 Farben ohne exakte Blöcke) bleibt scharf.
   if (countColors(img, MAX_PIXEL_ART_COLORS + 1) <= MAX_PIXEL_ART_COLORS) return false
   const g = gcd(img.width, img.height)
   for (let p = 2; p <= g; p++) {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TrsAdminCape, TrsReportReason, TrsReviewList } from '~/utils/trs'
+import type { ZensaiAdminCape, ZensaiReportReason, ZensaiReviewList } from '~/utils/trs'
 import type { AdminCosmetic } from '~/utils/team'
 
 // Umhänge und Kosmetik prüfen: Listen (wartend, gemeldet, freigegeben,
@@ -11,10 +11,10 @@ const team = useTeam()
 const route = useRoute()
 
 const kind = ref<'capes' | 'cosmetics'>(route.query.kind === 'cosmetics' ? 'cosmetics' : 'capes')
-const list = ref<TrsReviewList>('pending')
-const lists: TrsReviewList[] = ['pending', 'reported', 'approved', 'rejected']
+const list = ref<ZensaiReviewList>('pending')
+const lists: ZensaiReviewList[] = ['pending', 'reported', 'approved', 'rejected']
 const q = ref('')
-const capes = ref<TrsAdminCape[] | null>(null)
+const capes = ref<ZensaiAdminCape[] | null>(null)
 const cosmetics = ref<AdminCosmetic[] | null>(null)
 const reviewing = ref<string | null>(null)
 const { selected, toggle, setAll, clear, limit } = useSelection()
@@ -23,10 +23,10 @@ const bulkBusy = ref(false)
 const deleting = ref<AdminCosmetic | null>(null)
 
 const items = computed<{ id: string; status: string }[]>(() => (kind.value === 'capes' ? (capes.value ?? []) : (cosmetics.value ?? [])))
-const reportReasons: readonly string[] = ['inappropriate', 'copyright', 'impersonation', 'other'] satisfies TrsReportReason[]
+const reportReasons: readonly string[] = ['inappropriate', 'copyright', 'impersonation', 'other'] satisfies ZensaiReportReason[]
 function reportSummary(reasons: Record<string, number>): string {
   return Object.entries(reasons)
-    .map(([r, n]) => `${reportReasons.includes(r) ? t(`admin.review.reasons.${r as TrsReportReason}`) : r} (${n})`)
+    .map(([r, n]) => `${reportReasons.includes(r) ? t(`admin.review.reasons.${r as ZensaiReportReason}`) : r} (${n})`)
     .join(', ')
 }
 
@@ -209,7 +209,7 @@ const { active } = useListKeys(items, {
       <button class="btn btn-primary" @click="ask('approve')"><SocialIcon name="check" class="size-4" />{{ t('team.uploads.approveSelected') }}</button>
     </AdminBulkBar>
 
-    <TrsCapeReviewDialog v-if="reviewing && capes" :capes="capes" :start-id="reviewing" :reload="reload" @close="reviewing = null" />
+    <ZensaiCapeReviewDialog v-if="reviewing && capes" :capes="capes" :start-id="reviewing" :reload="reload" @close="reviewing = null" />
     <AdminConfirm
       v-if="bulk"
       :title="bulk.action === 'approve' ? t('team.uploads.approveSelected') : t('team.uploads.rejectSelected')"

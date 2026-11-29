@@ -622,7 +622,7 @@ pub(crate) async fn installed_entries(paths: &Paths, instance_id: &str) -> Resul
     .await;
     let mut out = Vec::new();
     for (item, (mods, nested_mods)) in read {
-        // Den TRS Client tauscht nur sein eigenes Update.
+        // Den Zensai Client tauscht nur sein eigenes Update.
         let own = crate::client_mod::is_client_mod_file(ContentKind::Mod, &item.file_name);
         let source = item
             .source

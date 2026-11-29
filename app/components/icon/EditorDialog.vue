@@ -15,7 +15,7 @@ import {
 import { loadImage, renderIconPng } from '~/utils/iconRender'
 
 /*
- * Symbol-Editor (wiederverwendbar): Pixel-Editor, Minecraft-Items/-Blöcke, TRS-Symbole, eigenes Bild –
+ * Symbol-Editor (wiederverwendbar): Pixel-Editor, Minecraft-Items/-Blöcke, Zensai-Symbole, eigenes Bild –
  * dazu Hintergrund und Vorschau in allen Größen. Speichert nichts selbst: `save` liefert das fertige
  * 128-px-PNG + die Quelle (Format docs/icon-format.md); Instanzen nutzen `IconInstanceEditor`.
  */
@@ -155,7 +155,7 @@ async function save() {
           <IconPixelEditor :model-value="grid" :export-name="exportName" @update:model-value="onPixels" />
         </template>
         <IconMcPicker v-else-if="tab === 'mc'" :selected="origin.kind === 'mc' ? origin.ref : null" @pick="(p) => setPixels(p.grid, { kind: 'mc', ref: p.key })" />
-        <IconTrsPicker v-else-if="tab === 'trs'" :selected="origin.kind === 'trs' ? origin.ref : null" @pick="(p) => setPixels(p.grid, { kind: 'trs', ref: p.id })" />
+        <IconZensaiPicker v-else-if="tab === 'trs'" :selected="origin.kind === 'trs' ? origin.ref : null" @pick="(p) => setPixels(p.grid, { kind: 'trs', ref: p.id })" />
         <IconUploadPanel v-else @apply="onUpload" />
       </div>
 

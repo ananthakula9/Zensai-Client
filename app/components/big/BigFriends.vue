@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { TrsFriend } from '~/utils/trs'
+import type { ZensaiFriend } from '~/utils/trs'
 
-// Big Picture „Freunde“: wer online ist (TRS-Dienste). Spielt ein Freund auf einem
+// Big Picture „Freunde“: wer online ist (Zensai-Dienste). Spielt ein Freund auf einem
 // Server, tritt A bei – über denselben Weg wie „Beitreten“ in Sozial.
-const trs = useTrsStore()
+const trs = useZensaiStore()
 
 const online = computed(() => trsSortFriends((trs.friends?.friends ?? []).filter((f) => f.presence)))
 const offline = computed(() => (trs.friends?.friends.length ?? 0) - online.value.length)
@@ -12,11 +12,11 @@ onMounted(() => {
   if (trs.enabled && !trs.friends) void trs.loadFriends()
 })
 
-function server(f: TrsFriend): string | null {
+function server(f: ZensaiFriend): string | null {
   return f.presence?.game?.server ?? null
 }
 
-function join(f: TrsFriend) {
+function join(f: ZensaiFriend) {
   const address = server(f)
   if (address) void useJoinStore().request(address, f.presence?.game?.version ?? null)
 }

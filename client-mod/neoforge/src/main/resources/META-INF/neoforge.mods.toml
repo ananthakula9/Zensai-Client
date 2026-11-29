@@ -3,19 +3,19 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "GPL-3.0-only"
-issueTrackerURL = "https://github.com/theredstonee/TRS-Launcher/issues"
+issueTrackerURL = "https://github.com/theredstonee/Zensai-Launcher/issues"
 
 # BadOptimizations-Cache-Hook: lässt die eingebaute Lightmap-Zwischenspeicherung neu rechnen, wenn das
 # Modul „Gamma" seinen Wert ändert (sonst bliebe die Aufhellung unsichtbar). Ältere Fassungen ignorieren es.
 ["badoptimizations:cache_hooks"]
-lightmap = "dev.theredstonee.trsclient.compat.BadOptLightmapHook"
+lightmap = "dev.theredstonee.zensaiclient.compat.BadOptLightmapHook"
 
 [[mods]]
-modId = "trsclient"
+modId = "zensaiclient"
 version = "${version}"
 displayName = "Zensai Client"
 authors = "theredstonee"
-displayURL = "https://github.com/theredstonee/TRS-Launcher"
+displayURL = "https://github.com/theredstonee/Zensai-Launcher"
 description = '''
 In-Game-Client des Zensai Launchers: HUD (FPS, CPS, Tastenanzeige, Ping, Rüstung, Effekte, …) mit Editor, Zoom, Fullbright, eigenes Fadenkreuz, Freelook, Zensai-Startbildschirm und ein eigenes Menü (Rechte Umschalttaste).
 '''
@@ -23,17 +23,17 @@ In-Game-Client des Zensai Launchers: HUD (FPS, CPS, Tastenanzeige, Ping, Rüstun
 displayTest = "IGNORE_ALL_VERSION"
 
 [[mixins]]
-config = "trsclient.mixins.json"
+config = "zensaiclient.mixins.json"
 
 # Jede NeoForge-Version dieser Minecraft-Version (gebaut gegen die neueste, siehe versions/<mc>).
-[[dependencies.trsclient]]
+[[dependencies.zensaiclient]]
 modId = "neoforge"
 ${required}
 versionRange = "[${neoforge},)"
 ordering = "NONE"
 side = "CLIENT"
 
-[[dependencies.trsclient]]
+[[dependencies.zensaiclient]]
 modId = "minecraft"
 ${required}
 versionRange = "[${minecraft}]"

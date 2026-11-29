@@ -8,7 +8,7 @@ import { partnerRedeemText, type RedeemOutcome } from '~/utils/partner'
 export function useCodeRedeem() {
   const creator = useCreatorStore()
   const partner = usePartnerStore()
-  const trs = useTrsStore()
+  const trs = useZensaiStore()
 
   async function redeem(code: string): Promise<{ outcome: RedeemOutcome; text: string }> {
     const creatorBefore = creator.me?.support.creator?.uuid ?? null

@@ -2,7 +2,7 @@
 // „An dich geschickt“: Modpacks, die Freunde dir geschickt haben – ansehen &
 // installieren oder aus der Liste nehmen. Unsichtbar, solange die Liste leer ist.
 const packs = usePacksStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 
 onMounted(() => {
   if (trs.enabled) void packs.loadInbox()

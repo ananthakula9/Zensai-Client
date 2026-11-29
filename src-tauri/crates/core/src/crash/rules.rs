@@ -9,7 +9,7 @@ use super::{CrashAction, CrashInput, CrashKind, Finding};
 use crate::client_mod_update;
 use crate::modcompat::version::SemVer;
 
-/// Ab dieser TRS-Client-Version ist der Absturz mit Essential/MixinExtras 0.5 behoben
+/// Ab dieser Zensai-Client-Version ist der Absturz mit Essential/MixinExtras 0.5 behoben
 /// (@Redirect in `IntegratedServer#publishServer` → @Inject, Hotfix 0.9.1).
 pub(crate) const TRS_ESSENTIAL_FIXED: &str = "0.9.1";
 
@@ -94,8 +94,8 @@ fn mentioned_mods(text: &Text, index: &ModIndex<'_>) -> Vec<String> {
 // --- Bekannte Kombi-Probleme ------------------------------------------------------
 
 fn known_issues(text: &Text, index: &ModIndex<'_>, out: &mut Vec<Finding>) {
-    // TRS Client ≤ 0.9.0 + Essential bzw. MixinExtras 0.5: @Redirect in IntegratedServer.
-    if let Some(version) = index.version_of("trsclient")
+    // Zensai Client ≤ 0.9.0 + Essential bzw. MixinExtras 0.5: @Redirect in IntegratedServer.
+    if let Some(version) = index.version_of("zensaiclient")
         && client_mod_update::is_newer(TRS_ESSENTIAL_FIXED, &version)
     {
         let essential = index.find_present(|id| id == "essential" || id.starts_with("essential-"));
@@ -104,12 +104,12 @@ fn known_issues(text: &Text, index: &ModIndex<'_>, out: &mut Vec<Finding>) {
             || (has_mixin_failure(text) && (text.has("class_1132") || text.has("IntegratedServer")));
         if signature && (essential.is_some() || extras_05) {
             let mut f = Finding::new(CrashKind::KnownIssue, 100)
-                .variant("trsclient_essential")
+                .variant("zensaiclient_essential")
                 .param("version", version)
                 .param("fixed", TRS_ESSENTIAL_FIXED)
-                .with_mods(["trsclient".to_owned()])
+                .with_mods(["zensaiclient".to_owned()])
                 .with_mods(essential.clone())
-                .action(CrashAction::UpdateTrsClient);
+                .action(CrashAction::UpdateZensaiClient);
             if index.present("mixinextras") {
                 f = f.with_mods(["mixinextras".to_owned()]);
             }
@@ -573,7 +573,7 @@ fn memory(input: &CrashInput<'_>, text: &Text, out: &mut Vec<Finding>) {
         "Native memory allocation (mmap) failed",
         "Native memory allocation (malloc) failed",
         // Android-Engine: vom System wegen Speichermangel beendet (CrashInfo.kt).
-        "[TRS] Spielprozess beendet: zu wenig Arbeitsspeicher",
+        "[Zensai] Spielprozess beendet: zu wenig Arbeitsspeicher",
     ]);
     let current = heap_mb(input, text);
     if let Some(line) = reserve {
@@ -841,7 +841,7 @@ pub(super) fn unknown(text: &Text, index: &ModIndex<'_>, frame: Option<&Frame>) 
         f = f.evidence(&frame.line);
     }
     // Android-Engine: Ende-Bericht (Grund, Signal, oberste Stack-Zeilen) zeigen.
-    let engine = ["[TRS] Spielprozess beendet", "[TRS] signal ", "[TRS] Abbruch", "[TRS]   #0"];
+    let engine = ["[Zensai] Spielprozess beendet", "[Zensai] signal ", "[Zensai] Abbruch", "[Zensai]   #0"];
     for line in text.lines.iter().filter(|l| engine.iter().any(|m| l.trim_start().starts_with(m.trim_start()))).take(6) {
         f = f.evidence(line);
     }

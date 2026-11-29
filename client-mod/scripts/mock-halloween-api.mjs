@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lokale Attrappe der TRS API für Halloween 2026 im TRS Client (API.md §36) – nur für Tests, nur 127.0.0.1.
+// Lokale Attrappe der Zensai API für Halloween 2026 im Zensai Client (API.md §36) – nur für Tests, nur 127.0.0.1.
 //
 //   node client-mod/scripts/mock-halloween-api.mjs [port=8796]
 //   → Spiel mit -PtrsApi=http://127.0.0.1:<port> -PtrsAutotest -PtrsAutotestOnly=halloween starten.
@@ -363,4 +363,4 @@ const server = http.createServer(async (req, res) => {
 		if (!res.headersSent) fail(res, 500, 'internal');
 	}
 });
-server.listen(port, '127.0.0.1', () => say(`TRS Halloween-Attrappe auf http://127.0.0.1:${port}`));
+server.listen(port, '127.0.0.1', () => say(`Zensai Halloween-Attrappe auf http://127.0.0.1:${port}`));

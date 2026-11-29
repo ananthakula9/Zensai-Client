@@ -19,7 +19,7 @@ const MAX_LOCATIONS_SIZE: u64 = 1024 * 1024;
 ///   assets/{indexes,objects}/
 ///   java/<component>/     von uns installierte Runtimes
 ///   accounts.json         Accounts (Tokens DPAPI-verschlüsselt)
-///   client-mod/           TRS-Client-Updates (signiertes Manifest + <version>/*.jar)
+///   client-mod/           Zensai-Client-Updates (signiertes Manifest + <version>/*.jar)
 ///   shared-folders/<art>/ gemeinsame Ordner (Instanzen zeigen per Link darauf)
 ///   instances/<id>/
 ///     instance.json
@@ -157,7 +157,7 @@ impl Paths {
         self.shared_folders_dir().join(kind.key())
     }
 
-    /// Aus dem Update-Kanal geladene TRS-Client-Versionen (siehe [`crate::client_mod_update`]).
+    /// Aus dem Update-Kanal geladene Zensai-Client-Versionen (siehe [`crate::client_mod_update`]).
     pub fn client_mod_cache_dir(&self) -> PathBuf {
         self.root.join("client-mod")
     }

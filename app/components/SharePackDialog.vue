@@ -7,7 +7,7 @@ import { PACK_DURATIONS, type OwnPack, type PackDuration, type SharePackOutcome 
 const props = defineProps<{ instance: Instance }>()
 const emit = defineEmits<{ close: [] }>()
 
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const packs = usePacksStore()
 const tasks = useTasksStore()
 const toasts = useToasts()

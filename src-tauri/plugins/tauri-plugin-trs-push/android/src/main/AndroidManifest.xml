@@ -5,7 +5,7 @@
     <application>
         <!-- UnifiedPush: Adressen und Nachrichten vom Verteiler (nur innerhalb der App erreichbar). -->
         <service
-            android:name="dev.theredstonee.trs.push.TrsPushService"
+            android:name="dev.theredstonee.trs.push.ZensaiPushService"
             android:exported="false">
             <intent-filter>
                 <action android:name="org.unifiedpush.android.connector.PUSH_EVENT" />

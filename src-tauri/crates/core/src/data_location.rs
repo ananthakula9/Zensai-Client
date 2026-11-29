@@ -2,9 +2,9 @@
 //!
 //! Reihenfolge: `TRS_LAUNCHER_HOME` (Entwicklung/Tests) > portabel (`portable.txt`
 //! bzw. `.portable` neben der EXE → `<exe-ordner>/data`) > eigener Ordner aus der
-//! Zeiger-Datei > Standard `<app-daten>/TRS-Launcher` (Messe-Build: `<app-daten>/TRS-Launcher-Messe`).
+//! Zeiger-Datei > Standard `<app-daten>/Zensai-Launcher` (Messe-Build: `<app-daten>/Zensai-Launcher-Messe`).
 //!
-//! Die Zeiger-Datei (`<app-daten>/TRS-Launcher-location.json`) liegt bewusst
+//! Die Zeiger-Datei (`<app-daten>/Zensai-Launcher-location.json`) liegt bewusst
 //! außerhalb des Datenordners – sonst fände der Launcher sie nach dem Umzug nicht.
 
 use std::ffi::OsString;
@@ -22,7 +22,7 @@ pub const PORTABLE_MARKERS: [&str; 2] = ["portable.txt", ".portable"];
 /// Datenordner im portablen Modus (neben der EXE).
 pub const PORTABLE_DATA_DIR: &str = "data";
 /// Zeiger auf einen eigenen Datenordner (im Standard-App-Datenordner, nicht darin).
-pub const POINTER_FILE: &str = "TRS-Launcher-location.json";
+pub const POINTER_FILE: &str = "Zensai-Launcher-location.json";
 /// Liegt nach einem Umzug im ALTEN Ordner und nennt den neuen – nur dann darf der alte gelöscht werden.
 pub const MOVED_MARKER: &str = ".trs-moved-to";
 
@@ -127,7 +127,7 @@ pub fn sandbox(root: PathBuf) -> DataLocation {
 }
 
 /// Datenordner des Messe-Builds (eigener Ordner + eigene Zeiger-Datei – die echten Launcher-Daten bleiben unberührt).
-pub const MESSE_DATA_NAME: &str = "TRS-Launcher-Messe";
+pub const MESSE_DATA_NAME: &str = "Zensai-Launcher-Messe";
 /// Kennung (Tauri-Identifier) des Messe-Builds endet hierauf.
 pub const MESSE_IDENTIFIER_SUFFIX: &str = ".messe";
 
@@ -240,7 +240,7 @@ mod tests {
         let messe = resolve_named(None, None, &app_data, MESSE_DATA_NAME);
         assert_eq!(messe.source, RootSource::Default);
         assert_eq!(messe.root, app_data.join(MESSE_DATA_NAME));
-        assert_eq!(messe.pointer_file, app_data.join("TRS-Launcher-Messe-location.json"));
+        assert_eq!(messe.pointer_file, app_data.join("Zensai-Launcher-Messe-location.json"));
         assert_eq!(resolve(None, None, &app_data).root, custom);
     }
 
@@ -342,6 +342,6 @@ mod tests {
     #[test]
     fn compares_paths_like_the_file_system() {
         assert!(same_path(Path::new("/a/b/"), Path::new("/a/b")));
-        assert_eq!(same_path(Path::new(r"C:\Data\TRS"), Path::new("c:/data/trs")), cfg!(windows));
+        assert_eq!(same_path(Path::new(r"C:\Data\Zensai"), Path::new("c:/data/trs")), cfg!(windows));
     }
 }

@@ -1,7 +1,7 @@
-# TRS Launcher – iOS-Spiel-Engine. Gebaut von scripts/ios/build-engine.sh (nur macOS).
+# Zensai Launcher – iOS-Spiel-Engine. Gebaut von scripts/ios/build-engine.sh (nur macOS).
 #
 # Ergebnis (alles kommt nach <App>.app/Frameworks):
-#   libtrsengine.dylib    Amethyst-Engine-Teile (vendor/) + TRS-Anbindung (trs/)
+#   libtrsengine.dylib    Amethyst-Engine-Teile (vendor/) + Zensai-Anbindung (trs/)
 #   libawt_xawt.dylib     AWT-Attrappe für Caciocavallo (wird in die Java-Laufzeit kopiert)
 #   libtinygl4angle.dylib OpenGL-auf-ANGLE-Hülle (Renderer "auto" ab 1.17)
 #
@@ -19,7 +19,7 @@ if(NOT EXISTS "${AMETHYST_DIR}/Natives/external/fishhook/fishhook.c")
 endif()
 
 set(VENDOR "${CMAKE_CURRENT_LIST_DIR}/vendor/amethyst-ios/Natives")
-set(TRS "${CMAKE_CURRENT_LIST_DIR}/trs")
+set(Zensai "${CMAKE_CURRENT_LIST_DIR}/trs")
 set(UPSTREAM "${AMETHYST_DIR}/Natives")
 set(PREBUILT_FRAMEWORKS "${UPSTREAM}/resources/Frameworks")
 
@@ -30,10 +30,10 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fcommon -Wno-deprecated-declarations ${CRYP
 set(CMAKE_OBJC_FLAGS "${CMAKE_OBJC_FLAGS} -fcommon -fobjc-arc -Wno-deprecated-declarations ${CRYPTEX_FRAMEWORKS}")
 set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} ${CRYPTEX_FRAMEWORKS}")
 
-# Reihenfolge wichtig: TRS-Ersatzheader vor den Amethyst-Headern.
+# Reihenfolge wichtig: Zensai-Ersatzheader vor den Amethyst-Headern.
 set(ENGINE_INCLUDES
-  "${TRS}/shim"
-  "${TRS}"
+  "${Zensai}/shim"
+  "${Zensai}"
   "${VENDOR}"
   "${UPSTREAM}/external/mesa"
   "${UPSTREAM}/external/mach"
@@ -52,8 +52,8 @@ add_library(trsengine SHARED
   "${VENDOR}/ctxbridges/osm_bridge.m"
   "${UPSTREAM}/external/fishhook/fishhook.c"
   "${UPSTREAM}/external/mach/mach_excServer.c"
-  "${TRS}/trs_engine.m"
-  "${TRS}/trs_shims.m"
+  "${Zensai}/trs_engine.m"
+  "${Zensai}/trs_shims.m"
 )
 target_include_directories(trsengine PRIVATE ${ENGINE_INCLUDES})
 # main_hook.m nutzt Mach-Funktionen ohne eigenes #include (bei Amethyst kam <mach/mach.h> über den

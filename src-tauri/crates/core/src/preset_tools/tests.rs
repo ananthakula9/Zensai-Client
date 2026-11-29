@@ -222,7 +222,7 @@ fn known_conflicts_by_id_name_and_declaration() {
             ("Xaero's Minimap", Some("JourneyMap"), ConflictReason::Minimap),
             ("Iris Shaders", Some("Nvidium"), ConflictReason::Nvidium),
             ("Some Mod", Some("Other Mod"), ConflictReason::Declared),
-            ("Essential", None, ConflictReason::TrsClient),
+            ("Essential", None, ConflictReason::ZensaiClient),
         ]
     );
 

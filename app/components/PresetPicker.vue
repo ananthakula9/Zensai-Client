@@ -43,7 +43,7 @@ onMounted(async () => {
   }
 })
 
-// Beim Wechsel auf Vanilla fällt FPS-Boost weg (dort übernimmt die TRS-Optimierung),
+// Beim Wechsel auf Vanilla fällt FPS-Boost weg (dort übernimmt die Zensai-Optimierung),
 // auf Forge wird eine Shader-Stufe zu „Max FPS“ (Iris gibt es dort nicht).
 watch(
   () => props.loader,

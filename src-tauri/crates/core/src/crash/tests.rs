@@ -13,7 +13,7 @@ use crate::process::GameEvent;
 
 fn fixture(name: &str) -> &'static str {
     match name {
-        "01" => include_str!("fixtures/01-fabric-trsclient-essential-mixinextras.txt"),
+        "01" => include_str!("fixtures/01-fabric-zensaiclient-essential-mixinextras.txt"),
         "02" => include_str!("fixtures/02-fabric-missing-cloth-config.log"),
         "03" => include_str!("fixtures/03-fabric-sodium-iris-incompatible.log"),
         "04" => include_str!("fixtures/04-forge-missing-dependencies.log"),
@@ -73,7 +73,7 @@ fn no_private_data(a: &Analysis) {
 
 fn real_case_mods(trs_version: &str) -> Vec<InstalledMod> {
     vec![
-        jar("trsclient.jar", "trsclient", "TRS Client", trs_version, &["dev.theredstonee.trsclient"]),
+        jar("zensaiclient.jar", "zensaiclient", "Zensai Client", trs_version, &["dev.theredstonee.zensaiclient"]),
         InstalledMod {
             nested: vec!["mixinextras".into()],
             ..jar("Essential-fabric_1-21-11.jar", "essential", "Essential", "1.3.10.4", &["gg.essential.loader", "gg.essential.mixins"])
@@ -87,21 +87,21 @@ fn real_case_trs_client_0_9_0_with_essential_and_mixinextras() {
     let mods = real_case_mods("0.9.0");
     let a = report(fixture("01"), &mods);
     let f = a.primary();
-    assert_eq!((f.kind, f.variant.as_deref()), (CrashKind::KnownIssue, Some("trsclient_essential")));
+    assert_eq!((f.kind, f.variant.as_deref()), (CrashKind::KnownIssue, Some("zensaiclient_essential")));
     assert_eq!(f.score, 100);
     assert_eq!(f.params["version"], "0.9.0");
     assert_eq!(f.params["fixed"], rules::TRS_ESSENTIAL_FIXED);
-    assert_eq!(f.actions[0], CrashAction::UpdateTrsClient, "Hauptknopf: TRS Client aktualisieren");
+    assert_eq!(f.actions[0], CrashAction::UpdateZensaiClient, "Hauptknopf: Zensai Client aktualisieren");
     assert!(has_disable(f, "Essential-fabric_1-21-11.jar"), "Ausweg: Essential deaktivieren");
-    for id in ["trsclient", "essential", "mixinextras"] {
+    for id in ["zensaiclient", "essential", "mixinextras"] {
         assert!(f.mods.iter().any(|m| m == id), "{id} fehlt in {:?}", f.mods);
     }
     // Mods mit Namen/Dateien aus der Instanz; MixinExtras steckt in Essential.
     let extras = a.mods.iter().find(|m| m.id == "mixinextras").unwrap();
     assert_eq!(extras.bundled_in.as_deref(), Some("Essential"));
     assert_eq!(extras.version.as_deref(), Some("0.5.0"));
-    let trs = a.mods.iter().find(|m| m.id == "trsclient").unwrap();
-    assert_eq!((trs.file.as_deref(), trs.name.as_str()), (Some("trsclient.jar"), "TRS Client"));
+    let trs = a.mods.iter().find(|m| m.id == "zensaiclient").unwrap();
+    assert_eq!((trs.file.as_deref(), trs.name.as_str()), (Some("zensaiclient.jar"), "Zensai Client"));
     // Dazu der allgemeine Mixin-Befund mit lesbarer Zielklasse.
     let mixin = a.findings.iter().find(|f| f.kind == CrashKind::MixinConflict).unwrap();
     assert_eq!(mixin.params["target"], "IntegratedServer (class_1132)");
@@ -112,8 +112,8 @@ fn real_case_trs_client_0_9_0_with_essential_and_mixinextras() {
 
     // Auch ohne Mod-Dateien – nur mit der Mod-Liste des Crash-Reports.
     let listed_only = report(fixture("01"), &[]);
-    assert_eq!(listed_only.primary().variant.as_deref(), Some("trsclient_essential"));
-    assert_eq!(listed_only.primary().actions, vec![CrashAction::UpdateTrsClient]);
+    assert_eq!(listed_only.primary().variant.as_deref(), Some("zensaiclient_essential"));
+    assert_eq!(listed_only.primary().actions, vec![CrashAction::UpdateZensaiClient]);
 
     // Mit dem Hotfix ist es kein bekanntes Problem mehr – dann bleibt der Mixin-Befund.
     let fixed = report(fixture("01"), &real_case_mods("0.9.1"));
@@ -297,9 +297,9 @@ fn jvm_cannot_reserve_memory() {
 #[test]
 fn android_engine_exit_report_is_shown_for_unknown_crashes() {
     let log = "[12:00:00] [Render thread/INFO]: hi
-[TRS] Spielprozess beendet: nativer Absturz (Status 11)
-[TRS] signal 11 (SIGSEGV), SEGV_MAPERR
-[TRS]   #00 pc 1a2b libmobileglues.so (glDrawElements+12)
+[Zensai] Spielprozess beendet: nativer Absturz (Status 11)
+[Zensai] signal 11 (SIGSEGV), SEGV_MAPERR
+[Zensai]   #00 pc 1a2b libmobileglues.so (glDrawElements+12)
 ";
     let a = analyze(&CrashInput { log, ..Default::default() });
     let f = a.primary();
@@ -311,7 +311,7 @@ fn android_engine_exit_report_is_shown_for_unknown_crashes() {
 #[test]
 fn android_low_memory_kill_is_out_of_memory() {
     let log = "[12:00:00] [Render thread/INFO]: Loading 70 mods
-[TRS] Spielprozess beendet: zu wenig Arbeitsspeicher (vom System beendet) (Status 9)
+[Zensai] Spielprozess beendet: zu wenig Arbeitsspeicher (vom System beendet) (Status 9)
 ";
     let a = analyze(&CrashInput { log, memory_mb: Some(4096), system_memory_mb: Some(12_288), ..Default::default() });
     assert_eq!((a.primary().kind, a.primary().variant.as_deref()), (CrashKind::OutOfMemory, Some("reserve")));
@@ -370,7 +370,7 @@ fn corrupt_mod_jar() {
     let game = log("Caused by: java.util.zip.ZipException: zip END header not found", &[]);
     assert_eq!(game.primary().variant.as_deref(), Some("game_files"));
     assert_eq!(game.primary().actions, vec![CrashAction::Repair]);
-    let assets = log("java.io.FileNotFoundException: C:\\Users\\x\\TRS\\assets\\indexes\\17.json (Das System kann die Datei nicht finden)", &[]);
+    let assets = log("java.io.FileNotFoundException: C:\\Users\\x\\Zensai\\assets\\indexes\\17.json (Das System kann die Datei nicht finden)", &[]);
     assert_eq!(assets.primary().variant.as_deref(), Some("assets"));
 }
 
@@ -461,14 +461,14 @@ fn parsing_helpers() {
     assert_eq!(strip_log_prefix("[26Sep2026 14:22:12.004] [main/ERROR] [net.minecraftforge.fml.loading.ModSorter/LOADING]: Missing"), "Missing");
     assert_eq!(strip_log_prefix("[Essential Loader] Starting"), "[Essential Loader] Starting");
     assert_eq!(handler_mod("handler$zza000$sodium$onInit"), Some("sodium".into()));
-    assert_eq!(handler_mod("wrapOperation$bcd012$trsclient$render"), Some("trsclient".into()));
+    assert_eq!(handler_mod("wrapOperation$bcd012$zensaiclient$render"), Some("zensaiclient".into()));
     assert_eq!(handler_mod("method_1523"), None);
     assert_eq!(handler_mod("lambda$static$0"), None);
     assert_eq!(parse::mixin_configs("[sodium.mixins.json:core.X from mod sodium] and mixins.jei.json"), ["sodium.mixins.json", "mixins.jei.json"]);
     assert_eq!(parse::from_mod("Mixin [a.mixins.json:X from mod moda] vs [b.mixins.json:Y from mod modb]"), ["moda", "modb"]);
     // Fabric-Log-Mod-Liste mit eingebetteten Mods.
     let text = Text::new(
-        "[09:41:02] [main/INFO]: Loading 3 mods:\n\t- essential 1.3.10.4\n\t   \\-- mixinextras 0.5.0\n\t- trsclient 0.9.0\n[09:41:03] [main/INFO]: weiter",
+        "[09:41:02] [main/INFO]: Loading 3 mods:\n\t- essential 1.3.10.4\n\t   \\-- mixinextras 0.5.0\n\t- zensaiclient 0.9.0\n[09:41:03] [main/INFO]: weiter",
         None,
     );
     assert_eq!(text.listed.len(), 3);
@@ -484,8 +484,8 @@ fn serialized_shape_for_the_frontend() {
     let a = report(fixture("01"), &real_case_mods("0.9.0"));
     let json = serde_json::to_value(&a).unwrap();
     assert_eq!(json["findings"][0]["kind"], "known_issue");
-    assert_eq!(json["findings"][0]["variant"], "trsclient_essential");
-    assert_eq!(json["findings"][0]["actions"][0]["type"], "updateTrsClient");
+    assert_eq!(json["findings"][0]["variant"], "zensaiclient_essential");
+    assert_eq!(json["findings"][0]["actions"][0]["type"], "updateZensaiClient");
     assert_eq!(json["findings"][0]["actions"][1]["type"], "disableMods");
     assert_eq!(json["findings"][0]["actions"][1]["files"][0], "Essential-fabric_1-21-11.jar");
     let mem = serde_json::to_value(CrashAction::SetMemory { from_mb: 2048, to_mb: 4096 }).unwrap();
@@ -537,10 +537,10 @@ async fn analyzes_after_exit_saves_and_reports() {
     let mods = paths.instance_game_dir(&instance.id).join("mods");
     std::fs::create_dir_all(&mods).unwrap();
     write_jar(
-        &mods.join("trsclient.jar"),
-        r#"{"schemaVersion":1,"id":"trsclient","version":"0.9.0","name":"TRS Client"}"#,
-        &["dev/theredstonee/trsclient/core/Main.class", "com/google/gson/Gson.class"],
-        &["trsclient.mixins.json"],
+        &mods.join("zensaiclient.jar"),
+        r#"{"schemaVersion":1,"id":"zensaiclient","version":"0.9.0","name":"Zensai Client"}"#,
+        &["dev/theredstonee/zensaiclient/core/Main.class", "com/google/gson/Gson.class"],
+        &["zensaiclient.mixins.json"],
     );
     write_jar(
         &mods.join("Essential-fabric.jar"),
@@ -575,14 +575,14 @@ async fn analyzes_after_exit_saves_and_reports() {
         tokio::time::sleep(std::time::Duration::from_millis(50)).await;
     }
     let crash = crash.expect("crashAnalyzed kommt");
-    assert_eq!(crash.analysis.primary().variant.as_deref(), Some("trsclient_essential"));
+    assert_eq!(crash.analysis.primary().variant.as_deref(), Some("zensaiclient_essential"));
     assert!(crash.analysis.primary().actions.contains(&CrashAction::DisableMods { files: vec!["Essential-fabric.jar".into()] }));
     assert_eq!(crash.sources, ["crash-reports/crash-2026-09-26_21.58.44-client.txt", "live"]);
     // Pakete aus dem Jar gelesen (Gson als Bibliothek nicht).
     let installed = store::installed_mods(&paths, &instance.id).await;
-    let trs = installed.iter().find(|m| m.id.as_deref() == Some("trsclient")).unwrap();
-    assert_eq!(trs.packages, ["dev.theredstonee.trsclient"]);
-    assert_eq!(trs.mixin_configs, ["trsclient.mixins.json"]);
+    let trs = installed.iter().find(|m| m.id.as_deref() == Some("zensaiclient")).unwrap();
+    assert_eq!(trs.packages, ["dev.theredstonee.zensaiclient"]);
+    assert_eq!(trs.mixin_configs, ["zensaiclient.mixins.json"]);
 
     // Gespeichert, im Verlauf mit Verweis, wieder abrufbar.
     let saved: CrashAnalysis =

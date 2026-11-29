@@ -14,19 +14,19 @@ describe('Update-Kanal (latest.json)', () => {
     const manifest = merge({
       version: '1.2.3',
       notes: '  Neu \n',
-      repo: 'theredstonee/TRS-Launcher',
+      repo: 'theredstonee/Zensai-Launcher',
       tag: 'v1.2.3',
       now: new Date('2026-09-24T12:00:00.123Z'),
       parts: [
-        { platform: 'windows-x86_64', file: 'TRS-Launcher_1.2.3_x64-setup.exe', signature: 'win' },
-        { platform: 'linux-x86_64', file: 'TRS-Launcher_1.2.3_amd64.AppImage', signature: 'lin' },
+        { platform: 'windows-x86_64', file: 'Zensai-Launcher_1.2.3_x64-setup.exe', signature: 'win' },
+        { platform: 'linux-x86_64', file: 'Zensai-Launcher_1.2.3_amd64.AppImage', signature: 'lin' },
       ],
     })
     expect(manifest.pub_date).toBe('2026-09-24T12:00:00Z')
     expect(manifest.notes).toBe('Neu')
     expect(Object.keys(manifest.platforms).sort()).toEqual(['linux-x86_64', 'linux-x86_64-appimage', 'windows-x86_64'])
     expect(manifest.platforms['windows-x86_64'].url).toBe(
-      'https://github.com/theredstonee/TRS-Launcher/releases/download/v1.2.3/TRS-Launcher_1.2.3_x64-setup.exe',
+      'https://github.com/theredstonee/Zensai-Launcher/releases/download/v1.2.3/Zensai-Launcher_1.2.3_x64-setup.exe',
     )
     expect(manifest.platforms['linux-x86_64-appimage']).toEqual(manifest.platforms['linux-x86_64'])
   })
@@ -48,7 +48,7 @@ describe('AUR-Paket', () => {
     expect(vars.pkgrel).toBe('2')
     expect(vars.sha256sums_x86_64).toEqual([sha])
     expect(vars.source_x86_64[0]).toBe(
-      'trs-launcher-9.8.7_amd64.deb::https://github.com/theredstonee/TRS-Launcher/releases/download/v9.8.7/TRS-Launcher_9.8.7_amd64.deb',
+      'trs-launcher-9.8.7_amd64.deb::https://github.com/theredstonee/Zensai-Launcher/releases/download/v9.8.7/Zensai-Launcher_9.8.7_amd64.deb',
     )
     expect(vars.depends).toContain('webkit2gtk-4.1')
     expect(vars.optdepends.some((d: string) => d.startsWith('xorg-xrandr:'))).toBe(true)

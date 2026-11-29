@@ -4,7 +4,7 @@
 // keine zufälligen Seeds ausser dem deterministischen random(1) von FFmpeg.
 //
 //   node client-mod/scripts/gen-scare-sounds.mjs
-//   -> schreibt common/src/main/resources/assets/trsclient/sounds/scare_{scream,whisper,heartbeat}.ogg
+//   -> schreibt common/src/main/resources/assets/zensaiclient/sounds/scare_{scream,whisper,heartbeat}.ogg
 //
 // FFmpeg muss erreichbar sein (PATH oder Umgebungsvariable FFMPEG).
 import { execFileSync } from 'node:child_process';
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const out = path.resolve(here, '..', 'common', 'src', 'main', 'resources', 'assets', 'trsclient', 'sounds');
+const out = path.resolve(here, '..', 'common', 'src', 'main', 'resources', 'assets', 'zensaiclient', 'sounds');
 mkdirSync(out, { recursive: true });
 const ff = process.env.FFMPEG || 'ffmpeg';
 

@@ -85,11 +85,11 @@ pub(crate) fn auth_routes(req: &Request, issued: &AtomicUsize, accept_mc: &str) 
     })
 }
 
-async fn api(server: &MockServer) -> (tempfile::TempDir, TrsApi) {
+async fn api(server: &MockServer) -> (tempfile::TempDir, ZensaiApi) {
     let dir = tempfile::tempdir().unwrap();
     let paths = Paths::new(dir.path());
     paths.ensure().await.unwrap();
-    let trs = TrsApi::with_endpoints(paths, &server.base, &server.base, &server.base).unwrap();
+    let trs = ZensaiApi::with_endpoints(paths, &server.base, &server.base, &server.base).unwrap();
     trs.store.set_consent(Consent::Accepted).await;
     (dir, trs)
 }
@@ -232,7 +232,7 @@ async fn offline_is_a_quiet_error() {
     // Port ohne Server.
     let dir = tempfile::tempdir().unwrap();
     let paths = Paths::new(dir.path());
-    let trs = TrsApi::with_endpoints(paths, "http://127.0.0.1:9", "http://127.0.0.1:9", "http://127.0.0.1:9").unwrap();
+    let trs = ZensaiApi::with_endpoints(paths, "http://127.0.0.1:9", "http://127.0.0.1:9", "http://127.0.0.1:9").unwrap();
     trs.store.set_consent(Consent::Accepted).await;
     trs.store.put_token(ACC, &token(b'A'), chrono::Utc::now() + chrono::Duration::days(3)).await.unwrap();
     let err = trs.call_raw(&FakeSessions::new("x"), ACC, &Req::get("/v1/me")).await.unwrap_err();
@@ -245,7 +245,7 @@ struct World {
     requests: Arc<Mutex<Vec<String>>>,
 }
 
-/// Launcher mit einem angemeldeten Account und TRS-Endpunkten auf dem Mock.
+/// Launcher mit einem angemeldeten Account und Zensai-Endpunkten auf dem Mock.
 pub(crate) async fn launcher(server: &MockServer, accounts: &[&str]) -> (tempfile::TempDir, Arc<Launcher>) {
     let dir = tempfile::tempdir().unwrap();
     let list: Vec<_> = accounts
@@ -261,7 +261,7 @@ pub(crate) async fn launcher(server: &MockServer, accounts: &[&str]) -> (tempfil
         .collect();
     std::fs::write(dir.path().join("accounts.json"), json!({ "active": accounts[0], "accounts": list }).to_string()).unwrap();
     let mut launcher = Launcher::init(dir.path(), Arc::new(|_| {})).await.unwrap();
-    launcher.trs = TrsApi::with_endpoints(launcher.paths.clone(), &server.base, &server.base, &server.base).unwrap();
+    launcher.trs = ZensaiApi::with_endpoints(launcher.paths.clone(), &server.base, &server.base, &server.base).unwrap();
     launcher.trs.store.set_consent(Consent::Accepted).await;
     (dir, Arc::new(launcher))
 }
@@ -293,7 +293,7 @@ fn full_api(base: Arc<std::sync::OnceLock<String>>, world: &World) -> impl Fn(&R
             ("GET", "/v1/capes") => Response::json(
                 200,
                 json!({ "capes": [
-                    { "id": "team", "name": "TRS Team", "kind": "builtin", "unlock": "admin", "status": "approved",
+                    { "id": "team", "name": "Zensai Team", "kind": "builtin", "unlock": "admin", "status": "approved",
                       "url": format!("{base}/v1/capes/team.png?v=abc123"), "width": 128, "height": 64, "scale": 2,
                       "animated": true, "frames": 4, "frameTimeMs": 150, "owned": true, "active": true },
                     { "id": "u0123456789abcdef0123", "name": "Mein Umhang", "kind": "upload", "unlock": "owner", "status": "pending",
@@ -329,14 +329,14 @@ fn full_api(base: Arc<std::sync::OnceLock<String>>, world: &World) -> impl Fn(&R
                 200,
                 json!({ "templates": [], "cosmetics": [
                     { "id": "rubber_duck", "name": "Quietscheente", "slot": "hat", "template": "duck", "owned": true, "equipped": false },
-                    { "id": "trs_cap", "name": "TRS-Cap", "slot": "hat", "template": "cap", "owned": true, "equipped": false },
+                    { "id": "trs_cap", "name": "Zensai-Cap", "slot": "hat", "template": "cap", "owned": true, "equipped": false },
                     { "id": "halo", "name": "Heiligenschein", "slot": "aura", "template": "halo", "owned": false, "equipped": false }
                 ] }),
             ),
             ("PUT", "/v1/me/cosmetics") => Response::json(200, json!({ "equipped": {}, "emotes": [] })),
             ("POST", "/v1/capes/redeem") => Response::json(
                 200,
-                json!({ "cape": { "id": "team", "name": "TRS Team", "kind": "builtin", "unlock": "admin", "status": "approved",
+                json!({ "cape": { "id": "team", "name": "Zensai Team", "kind": "builtin", "unlock": "admin", "status": "approved",
                     "url": format!("{base}/v1/capes/team.png?v=abc123"), "width": 128, "height": 64, "scale": 2,
                     "frames": 4, "frameTimeMs": 150 }, "alreadyOwned": false }),
             ),
@@ -499,7 +499,7 @@ async fn cape_code_and_settings_calls() {
     let duck = launcher.trs_redeem("DKCKQ-M2XPA-9RTVB-C4HJN").await.unwrap();
     assert_eq!((duck.kind.as_str(), duck.cosmetic_id.as_deref(), duck.cape_id), ("cosmetic", Some("rubber_duck"), None));
     assert!(duck.wearable_hat);
-    // Nur Kopf-Kosmetik, die der TRS Client zeichnet (die Kappe noch nicht).
+    // Nur Kopf-Kosmetik, die der Zensai Client zeichnet (die Kappe noch nicht).
     let hats = launcher.trs_hats().await.unwrap();
     assert_eq!(hats.iter().map(|h| h.id.as_str()).collect::<Vec<_>>(), vec!["rubber_duck"]);
     launcher.trs_set_hat(Some("rubber_duck".into())).await.unwrap();
@@ -632,9 +632,9 @@ fn both_api_addresses_are_trusted_for_textures() {
     assert_eq!(DEFAULT_BASE, "https://trs-launcher.theredstonee.de");
     assert!(KNOWN_BASES.contains(&"https://api.theredstonee.de"), "alte Adresse bleibt erlaubt");
     let dir = tempfile::tempdir().unwrap();
-    let real = TrsApi::with_endpoints(Paths::new(dir.path()), DEFAULT_BASE, MOJANG_SESSION, MOJANG_API).unwrap();
+    let real = ZensaiApi::with_endpoints(Paths::new(dir.path()), DEFAULT_BASE, MOJANG_SESSION, MOJANG_API).unwrap();
     assert_eq!(real.trusted_bases(), KNOWN_BASES.to_vec(), "keine doppelten Einträge");
-    let local = TrsApi::with_endpoints(Paths::new(dir.path()), "http://127.0.0.1:8787/", MOJANG_SESSION, MOJANG_API).unwrap();
+    let local = ZensaiApi::with_endpoints(Paths::new(dir.path()), "http://127.0.0.1:8787/", MOJANG_SESSION, MOJANG_API).unwrap();
     assert_eq!(local.trusted_bases(), ["http://127.0.0.1:8787", DEFAULT_BASE, LEGACY_BASE]);
 }
 

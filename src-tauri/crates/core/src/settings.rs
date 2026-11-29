@@ -64,7 +64,7 @@ pub struct Settings {
     pub ui: UiSettings,
     /// Logs dürfen (geschwärzt) auf mclo.gs hochgeladen werden.
     pub allow_log_upload: bool,
-    /// Discord-Status („Spielt TRS Launcher“) zeigen – ab Werk an.
+    /// Discord-Status („Spielt Zensai Launcher“) zeigen – ab Werk an.
     pub discord_presence: bool,
     /// Eigene Java-Installationen je Hauptversion; leer = automatisch.
     pub java: JavaPaths,
@@ -72,15 +72,15 @@ pub struct Settings {
     #[serde(deserialize_with = "crate::clips::settings::lenient")]
     pub clips: ClipSettings,
     /// Eigene Skins, eigene Presets sowie Theme, Akzentfarbe und Sprache mit
-    /// dem TRS-Konto abgleichen – nur mit eingeschalteten TRS-Diensten. Ab
+    /// dem Zensai-Konto abgleichen – nur mit eingeschalteten Zensai-Diensten. Ab
     /// Werk an; ältere Dateien ohne Feld ebenfalls an.
     pub trs_sync: bool,
     /// Benachrichtigungen aus „Sozial“ (Nachrichten, Einladungen, Anfragen …).
     pub social: SocialSettings,
-    /// TRS Client bei Modpacks und importierten Instanzen mit Mods: fragen
+    /// Zensai Client bei Modpacks und importierten Instanzen mit Mods: fragen
     /// (Standard) oder immer mit bzw. ohne.
     #[serde(deserialize_with = "crate::trs_choice::lenient_policy")]
-    pub modpack_trs_client: crate::trs_choice::ModpackTrsPolicy,
+    pub modpack_trs_client: crate::trs_choice::ModpackZensaiPolicy,
     /// „Minecraft Bedrock“ in der Bibliothek zeigen, wenn es installiert ist (nur Windows) – ab Werk an.
     pub show_bedrock: bool,
     /// Ordner, die neue Instanzen von Anfang an mit den anderen teilen
@@ -91,7 +91,7 @@ pub struct Settings {
     pub remote: RemoteSettings,
 }
 
-/// PC-Fernbedienung (API §33): das Handy desselben TRS-Kontos darf diesen PC steuern.
+/// PC-Fernbedienung (API §33): das Handy desselben Zensai-Kontos darf diesen PC steuern.
 /// Ab Werk aus; jede Befehlsart hat ihren eigenen Schalter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -334,10 +334,10 @@ pub struct UiSettings {
     pub event_icons: bool,
     /// Event-Design (Look & Effekte, z. B. Halloween) anzeigen. Aus = normales Aussehen;
     /// Event-Inhalte (Kürbis-Suche, Süßes oder Saures, Belohnungen) bleiben nutzbar.
-    /// Der TRS Client bekommt den Wert über `launcher-theme.json` (`eventLook`).
+    /// Der Zensai Client bekommt den Wert über `launcher-theme.json` (`eventLook`).
     pub event_look: bool,
     /// Halloween: Filmkorn-Rauschen und kurzes Aufflackern bei Blitzen (ab Werk an).
-    /// Der TRS Client übernimmt den Wert über `launcher-theme.json` als Vorgabe.
+    /// Der Zensai Client übernimmt den Wert über `launcher-theme.json` als Vorgabe.
     pub halloween_flicker: bool,
     /// Der Erst-Hinweis zu „Flackern & Rauschen“ wurde schon gezeigt.
     pub halloween_flicker_hint_seen: bool,
@@ -457,7 +457,7 @@ impl Default for Settings {
             clips: ClipSettings::default(),
             trs_sync: true,
             social: SocialSettings::default(),
-            modpack_trs_client: crate::trs_choice::ModpackTrsPolicy::Ask,
+            modpack_trs_client: crate::trs_choice::ModpackZensaiPolicy::Ask,
             show_bedrock: true,
             shared_folders: Vec::new(),
             remote: RemoteSettings::default(),
@@ -710,7 +710,7 @@ mod tests {
         assert!(old.show_bedrock);
         let off: Settings = serde_json::from_str(r#"{"showBedrock":false}"#).unwrap();
         assert!(!off.show_bedrock);
-        // TRS-Synchronisation: ohne Feld (ältere Versionen) an, abschaltbar.
+        // Zensai-Synchronisation: ohne Feld (ältere Versionen) an, abschaltbar.
         assert!(old.trs_sync && Settings::default().trs_sync);
         let off: Settings = serde_json::from_str(r#"{"trsSync":false}"#).unwrap();
         assert!(!off.trs_sync);

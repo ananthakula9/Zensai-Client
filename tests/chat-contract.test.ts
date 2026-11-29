@@ -17,7 +17,7 @@ import {
 } from '../app/utils/moderation'
 import { trsAdminStatsSchema } from '../app/utils/trs'
 // Echte Daten: so, wie der Kern sie nach einem Durchlauf gegen die lokale
-// TRS API ans Webview gibt (Rust-Test `live_local_api`, TRS_LIVE_SAMPLES).
+// Zensai API ans Webview gibt (Rust-Test `live_local_api`, TRS_LIVE_SAMPLES).
 import samples from './fixtures/chat-live.json'
 
 function ok<S extends z.ZodType>(schema: S, value: unknown) {

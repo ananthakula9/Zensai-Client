@@ -143,7 +143,7 @@ export const builtinHints: Record<BuiltinId, MessageKey> = {
 
 // --- Sichtbarkeit ----------------------------------------------------------------
 
-/** Ohne `show`: Menü, Tastatur, Chat und TRS-Menü immer, der Rest nur im Spiel. */
+/** Ohne `show`: Menü, Tastatur, Chat und Zensai-Menü immer, der Rest nur im Spiel. */
 export function defaultShow(action: ControlAction): ShowMode {
   if (action.type === 'special' && ['keyboard', 'menu', 'chat', 'trsMenu'].includes(action.special)) return 'always'
   if (action.type === 'key' && action.key === KEY.ESCAPE) return 'always'

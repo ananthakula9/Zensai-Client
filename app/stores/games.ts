@@ -208,7 +208,7 @@ export const useGamesStore = defineStore('games', () => {
   /**
    * `joinServer`: ID aus der Server-Liste – das Spiel verbindet sich nach dem Start direkt.
    * `joinAddress`: freie Adresse (Server eines Freundes); prüft der Kern.
-   * `joinWorld`: gehostete Welt eines Freundes – geht über den TRS-Link ans Spiel.
+   * `joinWorld`: gehostete Welt eines Freundes – geht über den Zensai-Link ans Spiel.
    * Die Vorbereitung läuft als Aufgabe (Titelleiste: Fortschritt, Pause, Abbrechen).
    * `skipModCheck`: „Trotzdem starten“ aus dem Mod-Konflikt-Helfer (einmal ohne Versions-Prüfung).
    * Liefert, ob das Spiel gestartet wurde.

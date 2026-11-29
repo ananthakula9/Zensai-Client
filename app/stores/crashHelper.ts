@@ -135,10 +135,10 @@ export const useCrashHelperStore = defineStore('crashHelper', () => {
         if (result.ok) useInstancesStore().load()
         return result.ok
       }
-      case 'updateTrsClient':
+      case 'updateZensaiClient':
         try {
-          const version = await backend.updateTrsClientNow(instance.id)
-          const before = crash.mods.find((m) => m.id === 'trsclient')?.version
+          const version = await backend.updateZensaiClientNow(instance.id)
+          const before = crash.mods.find((m) => m.id === 'zensaiclient')?.version
           if (version && version !== before) {
             toasts.ok(t('crashHelper.done.trsClient', { version }))
             return true

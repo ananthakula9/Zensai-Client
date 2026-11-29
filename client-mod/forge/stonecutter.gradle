@@ -12,7 +12,7 @@ stonecutter.active '1.21.1'
 
 /*
  * ./gradlew collectLauncherJars
- * Baut alle Forge-Versionen und legt trsclient-forge-<minecraft>.jar + builds-forge.json in client-mod/dist/ ab.
+ * Baut alle Forge-Versionen und legt zensaiclient-forge-<minecraft>.jar + builds-forge.json in client-mod/dist/ ab.
  * SRG-Versionen (1.20 – 1.20.4) liefern die reobfuskierte JAR, alle anderen die normale JAR.
  */
 def distDir = file('../dist')
@@ -45,7 +45,7 @@ tasks.register('collectLauncherJars') {
 		distFile.mkdirs()
 		def builds = []
 		entries.each { e ->
-			def name = "trsclient-forge-${e.minecraft}.jar"
+			def name = "zensaiclient-forge-${e.minecraft}.jar"
 			new File(distFile, name).bytes = e.jar.get().asFile.bytes
 			builds << [loader: 'forge', minecraft: [e.minecraft], file: name, requires: [],
 					   forge: "${e.minecraft}-${e.forge}".toString()]

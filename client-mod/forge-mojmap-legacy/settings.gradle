@@ -1,4 +1,4 @@
-// TRS Client für Forge 1.14.4 – 1.19.4 (Mojang-Namen im Code, SRG in Produktion) – eigenständiger Gradle-Build.
+// Zensai Client für Forge 1.14.4 – 1.19.4 (Mojang-Namen im Code, SRG in Produktion) – eigenständiger Gradle-Build.
 // EIN Quellbaum (src/), ein Unterprojekt je Minecraft-Version (:<version>), vorverarbeitet von Stonecutter.
 // Versionsspezifische Werte: versions/<minecraft>/gradle.properties
 pluginManagement {
@@ -26,7 +26,7 @@ plugins {
 	id 'dev.kikugie.stonecutter' version '0.9.8'
 }
 
-rootProject.name = 'trsclient-forge-mojmap-legacy'
+rootProject.name = 'zensaiclient-forge-mojmap-legacy'
 
 stonecutter {
 	create(rootProject) {

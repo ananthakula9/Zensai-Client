@@ -22,7 +22,7 @@ import {
 // zu einem Erfolg (z. B. aus der Benachrichtigung).
 const route = useRoute()
 const store = useAchievementsStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const accounts = useAccountsStore()
 
 const filter = ref<AchievementFilter>('all')
@@ -130,7 +130,7 @@ function progressText(item: AchievementItem): string {
       </button>
     </PageHeader>
 
-    <TrsGate what="achievements">
+    <ZensaiGate what="achievements">
       <!-- Laden / Fehler -->
       <div v-if="(store.loading && !store.data) || (friendUuid && friendLoading && !friend)" class="space-y-3">
         <div class="skeleton h-24" />
@@ -277,7 +277,7 @@ function progressText(item: AchievementItem): string {
           </div>
         </section>
       </template>
-    </TrsGate>
+    </ZensaiGate>
   </div>
 </template>
 

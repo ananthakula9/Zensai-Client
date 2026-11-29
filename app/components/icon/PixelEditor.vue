@@ -53,7 +53,7 @@ const revision = ref(0)
 const canUndo = computed(() => (revision.value, history.canUndo))
 const canRedo = computed(() => (revision.value, history.canRedo))
 
-// Von außen gesetztes Raster (Item gewählt, TRS-Symbol …) kommt in den Verlauf.
+// Von außen gesetztes Raster (Item gewählt, Zensai-Symbol …) kommt in den Verlauf.
 watch(
   () => props.modelValue,
   (grid) => {

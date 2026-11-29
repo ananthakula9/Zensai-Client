@@ -32,9 +32,9 @@ export const usePacksStore = defineStore('packs', () => {
     }
   }
 
-  /** Neue Versionen installierter Packs (braucht die TRS-Dienste). */
+  /** Neue Versionen installierter Packs (braucht die Zensai-Dienste). */
   async function checkUpdates(force = false) {
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     if (!trs.enabled) return
     if (!force && Date.now() - lastUpdateCheck < UPDATE_CHECK_MS) return
     lastUpdateCheck = Date.now()
@@ -51,7 +51,7 @@ export const usePacksStore = defineStore('packs', () => {
   }
 
   async function loadInbox() {
-    if (!useTrsStore().enabled) return
+    if (!useZensaiStore().enabled) return
     try {
       inbox.value = await backend.packs.inbox()
       inboxLoaded.value = true

@@ -10,18 +10,18 @@
     de: {
       cta: 'Jetzt selbst ausprobieren',
       slides: [
-        ['TRS Launcher', 'Ein Launcher für jede Minecraft-Version', 'Fabric, Quilt, Forge und NeoForge – alles an einem Ort.'],
+        ['Zensai Launcher', 'Ein Launcher für jede Minecraft-Version', 'Fabric, Quilt, Forge und NeoForge – alles an einem Ort.'],
         ['Modpacks', 'Mit einem Klick installiert', 'Modrinth und CurseForge, teilen per Code oder Link.'],
-        ['TRS Client', 'Mehr FPS, eigene Umhänge', 'Minimap, Emotes, Clips und Redstone-Werkzeuge im Spiel.'],
+        ['Zensai Client', 'Mehr FPS, eigene Umhänge', 'Minimap, Emotes, Clips und Redstone-Werkzeuge im Spiel.'],
         ['Gemeinsam', 'Freunde, Chat und Welten', 'Welten hosten ohne Server – direkt aus dem Launcher.'],
       ],
     },
     en: {
       cta: 'Try it yourself',
       slides: [
-        ['TRS Launcher', 'One launcher for every Minecraft version', 'Fabric, Quilt, Forge and NeoForge – all in one place.'],
+        ['Zensai Launcher', 'One launcher for every Minecraft version', 'Fabric, Quilt, Forge and NeoForge – all in one place.'],
         ['Modpacks', 'Installed in one click', 'Modrinth and CurseForge, share by code or link.'],
-        ['TRS Client', 'More FPS, your own capes', 'Minimap, emotes, clips and redstone tools in game.'],
+        ['Zensai Client', 'More FPS, your own capes', 'Minimap, emotes, clips and redstone tools in game.'],
         ['Together', 'Friends, chat and worlds', 'Host worlds without a server – right from the launcher.'],
       ],
     },

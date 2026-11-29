@@ -9,7 +9,7 @@ import { messeRestricted } from '~/utils/messe'
 // jede Änderung). Oben stehen offene Einladungen, Helfer zu werden. Daten und
 // Bilder kommen aus dem Kern (Token bleibt dort).
 const store = useCreatorStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const accounts = useAccountsStore()
 const route = useRoute()
 // Messe-PC: Creator-Dashboard (Konto-Daten) gesperrt
@@ -166,7 +166,7 @@ async function leave() {
       </button>
     </PageHeader>
 
-    <TrsGate what="creator">
+    <ZensaiGate what="creator">
       <div v-if="store.loading && !store.me" class="space-y-3">
         <div class="grid gap-3 md:grid-cols-2">
           <div class="skeleton h-36" />
@@ -212,7 +212,7 @@ async function leave() {
           </div>
         </template>
       </template>
-    </TrsGate>
+    </ZensaiGate>
 
     <CapeUploadDialog v-if="store.fanCapeWorkshop" fan-cape @close="store.fanCapeWorkshop = false" @fan-uploaded="store.fanCapeWorkshop = false" />
 

@@ -38,7 +38,7 @@
   const news = {
     fetchedAt: new Date().toISOString(),
     stale: false,
-    items: [{ id: `trs-${version}`, source: 'launcher', title: `TRS Launcher v${version}`, summary: 'New version of the TRS Launcher.', date: iso(2 * H), tag: null, link: null }],
+    items: [{ id: `trs-${version}`, source: 'launcher', title: `Zensai Launcher v${version}`, summary: 'New version of the Zensai Launcher.', date: iso(2 * H), tag: null, link: null }],
   }
   const opened = []
   window.__opened = opened
@@ -59,7 +59,7 @@
       return null
     },
     'plugin:app|version': () => version,
-    'plugin:app|name': () => 'TRS Launcher',
+    'plugin:app|name': () => 'Zensai Launcher',
     'plugin:event|listen': ({ handler }) => handler,
     'plugin:event|unlisten': () => null,
     'plugin:window|is_maximized': () => false,

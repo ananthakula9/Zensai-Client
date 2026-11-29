@@ -1,6 +1,6 @@
 use tauri::{AppHandle, Runtime, command};
 
-use crate::{GameLaunchSpec, Result, RuntimeInfo, SessionId, TrsGameExt};
+use crate::{GameLaunchSpec, Result, RuntimeInfo, SessionId, ZensaiGameExt};
 
 #[command]
 pub(crate) async fn prepare_runtime<R: Runtime>(app: AppHandle<R>, java_major: u8) -> Result<RuntimeInfo> {

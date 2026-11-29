@@ -1,4 +1,4 @@
-//! Brücke zur nativen Engine (Kotlin `TrsGamePlugin` / Swift `TrsGamePlugin`).
+//! Brücke zur nativen Engine (Kotlin `ZensaiGamePlugin` / Swift `ZensaiGamePlugin`).
 // iOS startet über `crate::ios` – der Android-Weg bleibt dort ungenutzt.
 #![cfg_attr(target_os = "ios", allow(dead_code))]
 
@@ -27,7 +27,7 @@ pub struct Engine<R: Runtime> {
 impl<R: Runtime> Engine<R> {
     pub fn init<C: serde::de::DeserializeOwned>(app: &AppHandle<R>, api: PluginApi<R, C>) -> Result<Self> {
         #[cfg(target_os = "android")]
-        let handle = api.register_android_plugin(PLUGIN_IDENTIFIER, "TrsGamePlugin")?;
+        let handle = api.register_android_plugin(PLUGIN_IDENTIFIER, "ZensaiGamePlugin")?;
         #[cfg(target_os = "ios")]
         let handle = api.register_ios_plugin(init_plugin_trs_game)?;
         Ok(Self { app: app.clone(), handle })

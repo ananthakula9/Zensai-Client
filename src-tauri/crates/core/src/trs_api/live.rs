@@ -32,7 +32,7 @@ use super::hosting::{self, ApiRoom, HostingRoom as Room};
 use super::moderation::MyReport;
 use super::sanctions::{MyAppeal, MySanction};
 use super::types::{PresenceView, PrivacySettings, UserRef, clean_user};
-use super::{SessionSource, TrsApi, validate};
+use super::{SessionSource, ZensaiApi, validate};
 use crate::Error;
 
 /// Größte Zeile/größtes Ereignis im Strom.
@@ -317,7 +317,7 @@ struct ApiIssueRef {
 
 const ISSUE_STATUSES: [&str; 7] = ["open", "planned", "in_progress", "in_review", "done", "rejected", "duplicate"];
 
-/// Link nur, wenn er genau auf `…/issues/<nr>` einer bekannten TRS-Adresse zeigt – sonst selbst gebaut.
+/// Link nur, wenn er genau auf `…/issues/<nr>` einer bekannten Zensai-Adresse zeigt – sonst selbst gebaut.
 fn clean_issue_ref(raw: ApiIssueRef, bases: &[&str], own: &str) -> Option<IssueRef> {
     if raw.number == 0 || raw.number > 1_000_000_000 {
         return None;
@@ -821,7 +821,7 @@ enum Ended {
     Retry { at_least: Duration, was_live: bool },
 }
 
-impl TrsApi {
+impl ZensaiApi {
     /// Zustand des Echtzeit-Kanals.
     pub fn live_status(&self) -> LiveStatus {
         self.live.status()
@@ -871,8 +871,8 @@ impl TrsApi {
     /// Fehler beim Anmelden/Verbinden → wie lange mindestens warten.
     fn retry_after_error(e: &Error, cfg: &LiveConfig) -> Ended {
         let at_least = match e {
-            Error::TrsApi { kind: "trs_banned", .. } => cfg.banned_wait,
-            Error::TrsApi { kind: "trs_auth" | "trs_no_account", .. } => cfg.backoff(u32::MAX),
+            Error::ZensaiApi { kind: "trs_banned", .. } => cfg.banned_wait,
+            Error::ZensaiApi { kind: "trs_auth" | "trs_no_account", .. } => cfg.backoff(u32::MAX),
             _ => Duration::ZERO,
         };
         Ended::Retry { at_least, was_live: false }
@@ -895,7 +895,7 @@ impl TrsApi {
                     relogged = true;
                     match self.login(sessions, account).await {
                         Ok(t) => t,
-                        Err(Error::TrsApi { kind: "trs_disabled", .. }) => return Ended::Switch,
+                        Err(Error::ZensaiApi { kind: "trs_disabled", .. }) => return Ended::Switch,
                         Err(e) => return Self::retry_after_error(&e, cfg),
                     }
                 }

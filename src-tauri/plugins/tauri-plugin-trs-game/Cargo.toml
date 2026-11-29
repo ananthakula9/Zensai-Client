@@ -1,6 +1,6 @@
 [package]
 name = "tauri-plugin-trs-game"
-description = "TRS Launcher – Minecraft: Java Edition auf Android/iOS (eingebettete JVM, Renderer, Touch-Eingabe)"
+description = "Zensai Launcher – Minecraft: Java Edition auf Android/iOS (eingebettete JVM, Renderer, Touch-Eingabe)"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

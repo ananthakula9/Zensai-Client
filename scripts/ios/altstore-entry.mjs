@@ -4,14 +4,14 @@
 // passen – deshalb werden beide aus der IPA gelesen (package-ipa.sh/CI liefert sie als JSON).
 //
 //   node scripts/ios/altstore-entry.mjs app \
-//     --version 0.18.0 --date 2026-10-03 --url https://…/TRS-Launcher.ipa --ipa TRS-Launcher.ipa \
+//     --version 0.18.0 --date 2026-10-03 --url https://…/Zensai-Launcher.ipa --ipa Zensai-Launcher.ipa \
 //     --info-plist info.json --entitlements entitlements.json [--notes notes.md] [--min-os 14.0]
 //       → App-Objekt (für "apps" einer Quelle) auf stdout
 //   node scripts/ios/altstore-entry.mjs source <app.json> [--source-url https://…/altstore.json]
 //       → komplette Quelle mit genau dieser App
 //
-// info.json:         `plutil -convert json -o info.json Payload/TRS.app/Info.plist`
-// entitlements.json: `ldid -e Payload/TRS.app/<exe> > e.plist && plutil -convert json -o entitlements.json e.plist`
+// info.json:         `plutil -convert json -o info.json Payload/Zensai.app/Info.plist`
+// entitlements.json: `ldid -e Payload/Zensai.app/<exe> > e.plist && plutil -convert json -o entitlements.json e.plist`
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -20,9 +20,9 @@ import { pathToFileURL } from 'node:url'
 export const BUNDLE_ID = 'dev.theredstonee.trslauncher'
 const SOURCE_ID = 'dev.theredstonee.trslauncher.source'
 const TINT = '#E5322D'
-const ICON_URL = 'https://raw.githubusercontent.com/theredstonee/TRS-Launcher/main/src-tauri/icons/icon.png'
+const ICON_URL = 'https://raw.githubusercontent.com/theredstonee/Zensai-Launcher/main/src-tauri/icons/icon.png'
 const DESCRIPTION =
-  'TRS Launcher for iPhone and iPad: Minecraft Java Edition with your instances, modpacks and the TRS Client – plus friends, chat and your wardrobe. ' +
+  'Zensai Launcher for iPhone and iPad: Minecraft Java Edition with your instances, modpacks and the Zensai Client – plus friends, chat and your wardrobe. ' +
   'Playing needs JIT (SideStore + StikDebug, AltServer or TrollStore) and your own Minecraft account.'
 
 function fail(message) {
@@ -55,7 +55,7 @@ export function versionEntry({ version, buildVersion, date, notes, url, size, sh
   const entry = {
     version,
     date,
-    localizedDescription: (notes ?? '').trim() || `TRS Launcher ${version}`,
+    localizedDescription: (notes ?? '').trim() || `Zensai Launcher ${version}`,
     downloadURL: url,
     size,
     sha256,
@@ -68,10 +68,10 @@ export function versionEntry({ version, buildVersion, date, notes, url, size, sh
 export function appEntry({ info, entitlements, ...version }) {
   if (info?.CFBundleIdentifier && info.CFBundleIdentifier !== BUNDLE_ID) fail(`Falsche Bundle-ID: ${info.CFBundleIdentifier}`)
   return {
-    name: 'TRS Launcher',
+    name: 'Zensai Launcher',
     bundleIdentifier: BUNDLE_ID,
     developerName: 'TheRedstonee',
-    subtitle: 'Minecraft Java launcher with TRS Client',
+    subtitle: 'Minecraft Java launcher with Zensai Client',
     localizedDescription: DESCRIPTION,
     iconURL: ICON_URL,
     tintColor: TINT,
@@ -86,9 +86,9 @@ export function appEntry({ info, entitlements, ...version }) {
 
 export function sourceJson(app, { sourceURL } = {}) {
   const source = {
-    name: 'TRS Launcher',
+    name: 'Zensai Launcher',
     identifier: SOURCE_ID,
-    subtitle: 'Official TRS Launcher builds',
+    subtitle: 'Official Zensai Launcher builds',
     iconURL: ICON_URL,
     tintColor: TINT,
     apps: [app],

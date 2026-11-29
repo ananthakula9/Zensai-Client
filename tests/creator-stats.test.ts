@@ -207,7 +207,7 @@ describe('Store im Team-Modus', () => {
     }))
     const team = myTeamSchema.parse({ rank: 900, roles: [{ id: 'admin' }], permissions: ['creators.manage'], limits: {} })
     const trs = reactive<{ enabled: boolean; status: { account: string }; team: unknown }>({ enabled: true, status: { account: A }, team })
-    vi.stubGlobal('useTrsStore', () => trs)
+    vi.stubGlobal('useZensaiStore', () => trs)
     const { useCreatorStore } = await import('../app/stores/creator')
     const store = useCreatorStore()
     await store.actAs(B)

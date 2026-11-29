@@ -1,11 +1,11 @@
-//! „TRS Server Rules“ beim Server-Export mitinstallieren: das Server-Plugin bzw.
-//! die Server-Mod, mit der ein Server TRS-Client-Module sperren oder erzwingen kann
+//! „Zensai Server Rules“ beim Server-Export mitinstallieren: das Server-Plugin bzw.
+//! die Server-Mod, mit der ein Server Zensai-Client-Module sperren oder erzwingen kann
 //! (Quelltext in `server-plugin/`).
 //!
 //! Verteilt wird über das GitHub-Release `server-plugin`: Manifest
 //! `server-plugin.json` (Version + alle Jars mit Plattform, Minecraft-Version,
 //! SHA-256 und Größe), dessen Minisign-Signatur `server-plugin.json.sig` (Schlüssel
-//! des Tauri-Updaters, wie beim TRS-Client-Kanal) und die Jars. Der Launcher
+//! des Tauri-Updaters, wie beim Zensai-Client-Kanal) und die Jars. Der Launcher
 //!
 //! 1. lädt Manifest + Signatur, wenn der Export-Dialog aufgeht (höchstens alle
 //!    zehn Minuten neu, kurzer Timeout – offline gibt es die Option einfach nicht);
@@ -29,10 +29,10 @@ use crate::instance::LoaderKind;
 use crate::{Error, Result};
 
 /// Fester Release-Kanal auf GitHub.
-pub const CHANNEL_URL: &str = "https://github.com/theredstonee/TRS-Launcher/releases/download/server-plugin/";
+pub const CHANNEL_URL: &str = "https://github.com/theredstonee/Zensai-Launcher/releases/download/server-plugin/";
 pub const MANIFEST_FILE: &str = "server-plugin.json";
 pub const SIGNATURE_FILE: &str = "server-plugin.json.sig";
-/// Infoseite auf der TRS-Website (Link im Dialog).
+/// Infoseite auf der Zensai-Website (Link im Dialog).
 pub const INFO_URL: &str = "https://trs-launcher.theredstonee.de/servers";
 /// Jeder Jar im Kanal heißt so (`trs-server-rules-<plattform>[-<mc>]-<version>.jar`).
 pub const FILE_PREFIX: &str = "trs-server-rules-";
@@ -130,7 +130,7 @@ fn valid_file(f: &PluginFile) -> bool {
 /// Plattform fallen weg.
 pub fn verify_manifest(public_key: &str, bytes: &[u8], signature: &[u8]) -> Result<Manifest> {
     channel::verify_signature(public_key, bytes, signature, MANIFEST_FILE)?;
-    let unreadable = || Error::validation(crate::msg!("serverRules.manifestUnreadable", "Das Manifest von TRS Server Rules ist unlesbar."));
+    let unreadable = || Error::validation(crate::msg!("serverRules.manifestUnreadable", "Das Manifest von Zensai Server Rules ist unlesbar."));
     let raw: RawManifest = serde_json::from_slice(bytes).map_err(|_| unreadable())?;
     if !channel::is_valid_version(&raw.version) {
         return Err(unreadable());
@@ -254,12 +254,12 @@ impl ServerRulesChannel {
         let fetched = self.fetch().await;
         let manifest = match (fetched, cache.take()) {
             (Ok(new), Some((_, old))) if channel::is_newer(&old.version, &new.version) => {
-                tracing::warn!("TRS-Server-Rules-Kanal liefert {} – älter als bekanntes {}, ignoriert", new.version, old.version);
+                tracing::warn!("Zensai-Server-Rules-Kanal liefert {} – älter als bekanntes {}, ignoriert", new.version, old.version);
                 old
             }
             (Ok(new), _) => new,
             (Err(e), Some((_, old))) => {
-                tracing::info!("TRS-Server-Rules-Kanal nicht erreichbar, nehme bekannten Stand: {e}");
+                tracing::info!("Zensai-Server-Rules-Kanal nicht erreichbar, nehme bekannten Stand: {e}");
                 old
             }
             (Err(e), None) => return Err(e),
@@ -278,7 +278,7 @@ impl ServerRulesChannel {
     /// den Pfad zurück. Bei Fehler bleibt nichts liegen.
     pub async fn install(&self, file: &PluginFile, server_dir: &Path) -> Result<PathBuf> {
         if !valid_file(file) {
-            return Err(Error::validation(crate::msg!("serverRules.manifestUnreadable", "Das Manifest von TRS Server Rules ist unlesbar.")));
+            return Err(Error::validation(crate::msg!("serverRules.manifestUnreadable", "Das Manifest von Zensai Server Rules ist unlesbar.")));
         }
         let dir = server_dir.join(file.platform.folder());
         crate::fsutil::ensure_dir(&dir).await?;
@@ -346,7 +346,7 @@ mod tests {
         tampered[3] ^= 1;
         assert!(verify_manifest(&key.public, &tampered, &key.sign(&data, MANIFEST_FILE)).is_err());
         assert!(verify_manifest(&other.public, &data, &key.sign(&data, MANIFEST_FILE)).is_err());
-        // Signatur des TRS-Client-Manifests gilt hier nicht.
+        // Signatur des Zensai-Client-Manifests gilt hier nicht.
         assert!(verify_manifest(&key.public, &data, &key.sign(&data, "client-mod.json")).is_err());
         assert!(verify_manifest(&key.public, &data, b"").is_err());
     }

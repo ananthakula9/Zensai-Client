@@ -1200,7 +1200,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
      */
     public static void setOrientation(int w, int h, boolean resizable, String hint)
     {
-        // TRS: The game activity stays in landscape; SDL must not rotate it to the window's shape.
+        // Zensai: The game activity stays in landscape; SDL must not rotate it to the window's shape.
     }
 
     /**
@@ -1308,7 +1308,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         // thus SDK version 27.  If we are in DeX mode and not API 27 or higher, as a result,
         // we should stick to relative mode.
         //
-        // TRS: Relative Bewegungen liefert die Engine (Touch-Kamera, Pointer-Capture) selbst.
+        // Zensai: Relative Bewegungen liefert die Engine (Touch-Kamera, Pointer-Capture) selbst.
         return true;
     }
 
@@ -1317,7 +1317,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
      */
     public static boolean setRelativeMouseEnabled(boolean enabled)
     {
-        // TRS: Mausfang an die Engine melden (Overlay Kamera/Menü, Pointer-Capture der Spielfläche).
+        // Zensai: Mausfang an die Engine melden (Overlay Kamera/Menü, Pointer-Capture der Spielfläche).
         org.lwjgl.glfw.CallbackBridge.onSdlRelativeMouse(enabled);
         return true;
     }

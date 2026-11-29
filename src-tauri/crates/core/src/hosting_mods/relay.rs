@@ -1,4 +1,4 @@
-//! Dateien direkt vom Host holen: eigene Verbindung über das TRS Relay
+//! Dateien direkt vom Host holen: eigene Verbindung über das Zensai Relay
 //! (`relay/PROTOCOL.md` §2, Gast-Handschlag) und darauf der Datei-Kanal
 //! (`docs/hosting-files.md`). Der Host liefert nur Dateien aus seiner
 //! Freigabeliste, angefragt per SHA-256 – nie per Pfad.

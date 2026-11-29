@@ -10,7 +10,7 @@ group = maven_group
 version = mod_version
 
 base {
-	archivesName = "trsclient-forge-${minecraft_version}"
+	archivesName = "zensaiclient-forge-${minecraft_version}"
 }
 
 java {
@@ -36,16 +36,16 @@ minecraft {
 			// Eigenes Spielverzeichnis je Loader/Version: client-mod/run/forge-1.13.2 (git-ignoriert).
 			workingDirectory project.file('../run/forge-1.13.2')
 			property 'forge.logging.console.level', 'info'
-			// ./gradlew runClient -PtrsAutotest → Menü, Testwelt, Screenshots, beendet das Spiel.
-			if (project.hasProperty('trsAutotest')) {
-				property 'trsclient.autotest', 'true'
+			// ./gradlew runClient -PzensaiAutotest → Menü, Testwelt, Screenshots, beendet das Spiel.
+			if (project.hasProperty('zensaiAutotest')) {
+				property 'zensaiclient.autotest', 'true'
 			}
-			// -PtrsAutotestOnly=effects → nur ein Teil des Autotests
-			if (project.hasProperty('trsAutotestOnly')) {
-				property 'trsclient.autotest.only', project.trsAutotestOnly
+			// -PzensaiAutotestOnly=effects → nur ein Teil des Autotests
+			if (project.hasProperty('zensaiAutotestOnly')) {
+				property 'zensaiclient.autotest.only', project.zensaiAutotestOnly
 			}
 			mods {
-				trsclient {
+				zensaiclient {
 					source sourceSets.main
 				}
 			}
@@ -89,14 +89,14 @@ processResources {
 
 jar {
 	manifest.attributes(
-			'Implementation-Title': 'TRS Client',
+			'Implementation-Title': 'Zensai Client',
 			'Implementation-Version': project.version,
 			'Implementation-Vendor': 'theredstonee')
 	from(file('../LICENSE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(file('../../NOTICE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(file('../licenses/chat-heads-MPL-2.0.txt')) {
 		into 'META-INF'
@@ -108,7 +108,7 @@ jar {
 // Forge 1.13.2 läuft in Produktion mit SRG-Namen → reobfJar schreibt die JAR mit SRG-Namen neu
 // (in-place, build/libs/). Diese wird nach client-mod/dist/ kopiert, dazu builds-forge-1.13.2.json.
 def distDir = file('../dist')
-def launcherJarName = "trsclient-forge-${minecraft_version}.jar"
+def launcherJarName = "zensaiclient-forge-${minecraft_version}.jar"
 
 tasks.register('collectLauncherJars', Copy) {
 	group = 'build'

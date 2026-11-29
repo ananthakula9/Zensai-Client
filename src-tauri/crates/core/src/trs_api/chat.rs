@@ -1,4 +1,4 @@
-//! Chat über die TRS API (Vertrag: `api/API.md` §18): Direktnachrichten und
+//! Chat über die Zensai API (Vertrag: `api/API.md` §18): Direktnachrichten und
 //! Gruppen, Reaktionen, Lesestatus, Server-Einladungen und Bilder.
 //!
 //! Alles, was von der API kommt, wird hier noch einmal geprüft und gesäubert:
@@ -889,7 +889,7 @@ impl OutgoingMessage {
     }
 }
 
-/// Status eines eingeladenen Servers (der TRS-Server pingt ihn, §18.6).
+/// Status eines eingeladenen Servers (der Zensai-Server pingt ihn, §18.6).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct InviteStatus {
@@ -1165,7 +1165,7 @@ impl Launcher {
         self.trs_do(Req::post(format!("/v1/chat/conversations/{id}/typing"), json!({ "typing": typing }))).await
     }
 
-    /// Status eines Servers für eine Einladungskarte (der TRS-Server pingt ihn).
+    /// Status eines Servers für eine Einladungskarte (der Zensai-Server pingt ihn).
     pub async fn chat_server_status(&self, address: &str) -> Result<InviteStatus> {
         let address = address.trim().to_ascii_lowercase();
         crate::servers::parse_address(&address)?;

@@ -194,7 +194,7 @@ const isCli = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(
 if (isCli) {
   try {
     const opts = args(process.argv.slice(2))
-    const repo = opts.repo ?? process.env.GITHUB_REPOSITORY ?? 'theredstonee/TRS-Launcher'
+    const repo = opts.repo ?? process.env.GITHUB_REPOSITORY ?? 'theredstonee/Zensai-Launcher'
     if (!opts.tag) throw new Error('Usage: contributors.mjs --tag <tag|ref> [--prev <tag>] [--repo owner/name] [--exclude a,b] [--format csv|json|lines]')
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error(`Invalid --repo: ${repo}`)
     const prev = opts.prev ?? previousTag(localTags(), opts.tag)

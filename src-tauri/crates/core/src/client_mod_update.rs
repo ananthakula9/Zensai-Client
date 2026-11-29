@@ -1,4 +1,4 @@
-//! Eigener Update-Kanal für den TRS Client: neue Versionen des In-Game-Mods
+//! Eigener Update-Kanal für den Zensai Client: neue Versionen des In-Game-Mods
 //! kommen ohne Launcher-Release in die Instanzen.
 //!
 //! Auf GitHub liegt im Release `client-mod` ein Manifest `client-mod.json`
@@ -35,7 +35,7 @@ use crate::paths::Paths;
 use crate::{Error, Result, fsutil};
 
 /// Fester Release-Kanal (wie `updater` für den Launcher selbst).
-pub const CHANNEL_URL: &str = "https://github.com/theredstonee/TRS-Launcher/releases/download/client-mod/";
+pub const CHANNEL_URL: &str = "https://github.com/theredstonee/Zensai-Launcher/releases/download/client-mod/";
 /// Öffentlicher Schlüssel des Tauri-Updaters (`plugins.updater.pubkey` in
 /// `tauri.conf.json`, Base64 einer Minisign-Schlüsseldatei). Ein Test stellt
 /// sicher, dass beide übereinstimmen.
@@ -122,7 +122,7 @@ impl ClientModUpdater {
     pub async fn check_now(&self, bundled_version: Option<&str>) -> CheckOutcome {
         let outcome = match self.fetch_verified().await {
             Err(e) => {
-                tracing::info!("TRS-Client-Update-Kanal nicht verfügbar: {e}");
+                tracing::info!("Zensai-Client-Update-Kanal nicht verfügbar: {e}");
                 CheckOutcome::Failed
             }
             Ok((bytes, signature, manifest)) => match self.stored().await {
@@ -130,7 +130,7 @@ impl ClientModUpdater {
                 // dem Wiedereinspielen alter Manifeste.
                 Some(stored) if is_newer(&stored.version, &manifest.version) => {
                     tracing::warn!(
-                        "TRS-Client-Kanal liefert {} – älter als gespeichertes {}, ignoriert",
+                        "Zensai-Client-Kanal liefert {} – älter als gespeichertes {}, ignoriert",
                         manifest.version,
                         stored.version
                     );
@@ -141,11 +141,11 @@ impl ClientModUpdater {
                 }
                 _ => match self.store(&bytes, &signature).await {
                     Ok(()) => {
-                        tracing::info!("TRS-Client-Kanal: Version {} verfügbar", manifest.version);
+                        tracing::info!("Zensai-Client-Kanal: Version {} verfügbar", manifest.version);
                         CheckOutcome::Updated(manifest.version)
                     }
                     Err(e) => {
-                        tracing::warn!("TRS-Client-Manifest konnte nicht gespeichert werden: {e}");
+                        tracing::warn!("Zensai-Client-Manifest konnte nicht gespeichert werden: {e}");
                         CheckOutcome::Failed
                     }
                 },
@@ -185,7 +185,7 @@ impl ClientModUpdater {
         match verify_manifest(&self.public_key, &bytes, &signature) {
             Ok(manifest) => Some(manifest),
             Err(e) => {
-                tracing::warn!("Gespeichertes TRS-Client-Manifest ungültig: {e}");
+                tracing::warn!("Gespeichertes Zensai-Client-Manifest ungültig: {e}");
                 None
             }
         }
@@ -195,11 +195,11 @@ impl ClientModUpdater {
     /// herunter und prüft Größe + SHA-256.
     pub async fn jar(&self, manifest: &Manifest, build: &Build) -> Result<PathBuf> {
         let (Some(sha256), Some(size)) = (build.sha256.as_deref(), build.size) else {
-            return Err(Error::validation(crate::msg!("clientModUpdate.missingChecksum", "TRS-Client-Build ohne Prüfsumme")));
+            return Err(Error::validation(crate::msg!("clientModUpdate.missingChecksum", "Zensai-Client-Build ohne Prüfsumme")));
         };
         client_mod::validate_build_file(&build.file)?;
         if !is_valid_version(&manifest.version) {
-            return Err(Error::validation(crate::msg!("clientModUpdate.invalidVersion", "Ungültige TRS-Client-Version")));
+            return Err(Error::validation(crate::msg!("clientModUpdate.invalidVersion", "Ungültige Zensai-Client-Version")));
         }
         let dir = self.dir.join(&manifest.version);
         let path = dir.join(&build.file);
@@ -248,7 +248,7 @@ impl ClientModUpdater {
             if keep.as_deref() == Some(name.as_str()) {
                 remove_partial_downloads(&path).await;
             } else if let Err(e) = tokio::fs::remove_dir_all(&path).await {
-                tracing::debug!("Alter TRS-Client-Cache {} bleibt vorerst: {e}", path.display());
+                tracing::debug!("Alter Zensai-Client-Cache {} bleibt vorerst: {e}", path.display());
             }
         }
     }
@@ -303,7 +303,7 @@ pub(crate) async fn download_verified(http: &reqwest::Client, url: &str, tmp: &P
         let result = download_attempt(http, url, tmp, sha256, size, attempt < JAR_ATTEMPTS, &mut written).await;
         match result {
             Err(e) if attempt < JAR_ATTEMPTS && !matches!(e, Error::Cancelled) => {
-                tracing::warn!("TRS-Client-Download, Versuch {attempt}/{JAR_ATTEMPTS}: {e}");
+                tracing::warn!("Zensai-Client-Download, Versuch {attempt}/{JAR_ATTEMPTS}: {e}");
                 crate::task::add_done(-i64::try_from(written).unwrap_or(i64::MAX));
                 attempt += 1;
                 tokio::time::sleep(Duration::from_secs(1)).await;
@@ -405,9 +405,9 @@ fn hex(bytes: &[u8]) -> String {
 /// signierten Kommentar, eine gültige Version und je Build Prüfsumme + Größe.
 pub fn verify_manifest(public_key: &str, bytes: &[u8], signature: &[u8]) -> Result<Manifest> {
     verify_signature(public_key, bytes, signature, MANIFEST_FILE)?;
-    let manifest = client_mod::parse_manifest(bytes).ok_or_else(|| Error::validation(crate::msg!("clientModUpdate.manifestUnreadable", "TRS-Client-Manifest unlesbar")))?;
+    let manifest = client_mod::parse_manifest(bytes).ok_or_else(|| Error::validation(crate::msg!("clientModUpdate.manifestUnreadable", "Zensai-Client-Manifest unlesbar")))?;
     if !is_valid_version(&manifest.version) {
-        return Err(Error::validation(crate::msg!("clientModUpdate.manifestWithoutVersion", "TRS-Client-Manifest ohne gültige Version")));
+        return Err(Error::validation(crate::msg!("clientModUpdate.manifestWithoutVersion", "Zensai-Client-Manifest ohne gültige Version")));
     }
     let builds = manifest
         .builds
@@ -582,7 +582,7 @@ pub(crate) mod tests {
             "builds": [{
                 "loader": "fabric",
                 "minecraft": ["1.21", "1.21.1"],
-                "file": "trsclient-fabric-1.21.jar",
+                "file": "zensaiclient-fabric-1.21.jar",
                 "requires": ["fabric-api"],
                 "sha256": sha256_hex(jar),
                 "size": jar.len(),
@@ -597,7 +597,7 @@ pub(crate) mod tests {
         let manifest = manifest_json(version, jar);
         server.put(SIGNATURE_FILE, key.sign(&manifest, MANIFEST_FILE));
         server.put(MANIFEST_FILE, manifest);
-        server.put("trsclient-fabric-1.21.jar", jar.to_vec());
+        server.put("zensaiclient-fabric-1.21.jar", jar.to_vec());
     }
 
     #[test]
@@ -730,22 +730,22 @@ pub(crate) mod tests {
         let build = &manifest.builds[0];
 
         let path = updater.jar(&manifest, build).await.unwrap();
-        assert_eq!(path, dir.path().join("0.3.0").join("trsclient-fabric-1.21.jar"));
+        assert_eq!(path, dir.path().join("0.3.0").join("zensaiclient-fabric-1.21.jar"));
         assert_eq!(std::fs::read(&path).unwrap(), b"jar-v3");
         // Liegt er schon da, wird nichts mehr geladen.
         updater.jar(&manifest, build).await.unwrap();
-        assert_eq!(server.hits("trsclient-fabric-1.21.jar"), 1);
+        assert_eq!(server.hits("zensaiclient-fabric-1.21.jar"), 1);
 
         // Jar auf dem Server ausgetauscht (andere Prüfsumme): abgelehnt, nichts bleibt liegen.
         std::fs::remove_file(&path).unwrap();
-        server.put("trsclient-fabric-1.21.jar", b"jar-XX".to_vec());
+        server.put("zensaiclient-fabric-1.21.jar", b"jar-XX".to_vec());
         assert!(updater.jar(&manifest, build).await.is_err());
-        server.put("trsclient-fabric-1.21.jar", b"jar-v3-aber-laenger".to_vec());
+        server.put("zensaiclient-fabric-1.21.jar", b"jar-v3-aber-laenger".to_vec());
         assert!(updater.jar(&manifest, build).await.is_err());
         assert_eq!(std::fs::read_dir(dir.path().join("0.3.0")).unwrap().count(), 0, "keine halben Dateien");
 
         // Lokal beschädigt: wird neu geladen.
-        server.put("trsclient-fabric-1.21.jar", b"jar-v3".to_vec());
+        server.put("zensaiclient-fabric-1.21.jar", b"jar-v3".to_vec());
         std::fs::write(&path, b"jar-v?").unwrap();
         assert_eq!(std::fs::read(updater.jar(&manifest, build).await.unwrap()).unwrap(), b"jar-v3");
     }
@@ -769,7 +769,7 @@ pub(crate) mod tests {
         updater.jar(&m4, &m4.builds[0]).await.unwrap();
         updater.cleanup(Some("0.2.0")).await;
         assert!(!dir.path().join("0.3.0").exists(), "alte Version weg");
-        assert!(dir.path().join("0.4.0").join("trsclient-fabric-1.21.jar").is_file());
+        assert!(dir.path().join("0.4.0").join("zensaiclient-fabric-1.21.jar").is_file());
 
         std::fs::write(dir.path().join("0.4.0").join("y.jar.part-1"), b"halb").unwrap();
         updater.cleanup(Some("0.2.0")).await;
@@ -783,18 +783,18 @@ pub(crate) mod tests {
 
     /// Prüft ein mit `scripts/publish-client-mod.mjs --dry-run` erzeugtes Manifest
     /// gegen den echten Schlüssel:
-    /// `TRS_CLIENT_MOD_CHANNEL_DIR=<ordner> cargo test -p trs-core published_manifest -- --ignored`
-    /// Mit `TRS_CLIENT_MOD_DIST=<ordner mit den Jars>` auch alle Prüfsummen.
+    /// `ZENSAI_CLIENT_MOD_CHANNEL_DIR=<ordner> cargo test -p trs-core published_manifest -- --ignored`
+    /// Mit `ZENSAI_CLIENT_MOD_DIST=<ordner mit den Jars>` auch alle Prüfsummen.
     #[test]
-    #[ignore = "braucht ein erzeugtes client-mod.json (TRS_CLIENT_MOD_CHANNEL_DIR)"]
+    #[ignore = "braucht ein erzeugtes client-mod.json (ZENSAI_CLIENT_MOD_CHANNEL_DIR)"]
     fn published_manifest_verifies_with_the_real_key() {
-        let dir = PathBuf::from(std::env::var("TRS_CLIENT_MOD_CHANNEL_DIR").expect("TRS_CLIENT_MOD_CHANNEL_DIR"));
+        let dir = PathBuf::from(std::env::var("ZENSAI_CLIENT_MOD_CHANNEL_DIR").expect("ZENSAI_CLIENT_MOD_CHANNEL_DIR"));
         let bytes = std::fs::read(dir.join(MANIFEST_FILE)).unwrap();
         let sig = std::fs::read(dir.join(SIGNATURE_FILE)).unwrap();
         let manifest = verify_manifest(PUBLIC_KEY, &bytes, &sig).expect("Signatur");
         let raw: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
         assert_eq!(manifest.builds.len(), raw["builds"].as_array().unwrap().len(), "Builds verworfen");
-        if let Ok(dist) = std::env::var("TRS_CLIENT_MOD_DIST") {
+        if let Ok(dist) = std::env::var("ZENSAI_CLIENT_MOD_DIST") {
             for b in &manifest.builds {
                 let data = std::fs::read(Path::new(&dist).join(&b.file)).unwrap();
                 assert_eq!(Some(data.len() as u64), b.size, "{}", b.file);

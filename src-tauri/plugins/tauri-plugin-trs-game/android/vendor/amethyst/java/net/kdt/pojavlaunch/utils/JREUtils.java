@@ -1,5 +1,5 @@
 // Adapted from Amethyst-Android (LGPL-3.0-or-later), app_pojavlauncher/.../utils/JREUtils.java
-// at commit 330c6eae3164df64bdc4828e946a9e62cc5169e4. TRS patch: only the native entry points
+// at commit 330c6eae3164df64bdc4828e946a9e62cc5169e4. Zensai patch: only the native entry points
 // remain here (the launch logic lives in dev.theredstonee.trs.game.engine.JvmLauncher);
 // the AWT bridge natives are not built.
 package net.kdt.pojavlaunch.utils;

@@ -25,7 +25,7 @@ async fn send(w: &mut W, value: serde_json::Value) {
 /// `2:<port>:<sid>:<schlüssel>` zerlegen, wie die Mod es tut.
 fn parse_env(handoff: &Handoff) -> (u16, String, Vec<u8>) {
     let (name, value) = handoff.env();
-    assert_eq!(name, "TRS_CLIENT_LINK");
+    assert_eq!(name, "ZENSAI_CLIENT_LINK");
     let parts: Vec<&str> = value.split(':').collect();
     assert_eq!(parts.len(), 4);
     assert_eq!(parts[0], "2");
@@ -147,8 +147,8 @@ impl AccountsHandler for FakeAccounts {
     }
 }
 
-fn link_with_accounts() -> (TrsLink, Arc<FakeAccounts>) {
-    let link = TrsLink::new(None);
+fn link_with_accounts() -> (ZensaiLink, Arc<FakeAccounts>) {
+    let link = ZensaiLink::new(None);
     let fake = Arc::new(FakeAccounts::default());
     link.set_handler(fake.clone());
     (link, fake)
@@ -284,7 +284,7 @@ async fn fremder_prozess_wird_abgewiesen() {
 
 #[tokio::test]
 async fn erste_anmeldung_nur_innerhalb_der_frist() {
-    let link = TrsLink::with_ttl(None, Duration::from_millis(200));
+    let link = ZensaiLink::with_ttl(None, Duration::from_millis(200));
     let handoff = link.open_session("survival", false).await.unwrap();
     tokio::time::sleep(Duration::from_millis(400)).await;
     assert_eq!(v2_login(&handoff, false).await.err().unwrap()["type"], "denied");
@@ -337,7 +337,7 @@ async fn altes_protokoll_nur_fuer_clips() {
 
 #[tokio::test]
 async fn zu_lange_zeilen_beenden_die_verbindung() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let port = link.ensure_started().await.unwrap();
     let (mut r, mut w) = connect(port).await;
     let _ = w.write_all(&[b'a'; 4000]).await;
@@ -351,7 +351,7 @@ async fn zu_lange_zeilen_beenden_die_verbindung() {
 async fn sitzungen_ueberleben_einen_launcher_neustart() {
     let dir = tempfile::tempdir().unwrap();
     let file = dir.path().join("link-sessions.json");
-    let first = TrsLink::new(Some(file.clone()));
+    let first = ZensaiLink::new(Some(file.clone()));
     let handoff = first.open_session("survival", false).await.unwrap();
     let me = std::process::id();
     first.set_pid("survival", me);
@@ -370,7 +370,7 @@ async fn sitzungen_ueberleben_einen_launcher_neustart() {
     assert!(!raw.contains(handoff.secret()) && !raw.is_empty(), "Schlüssel nie im Klartext");
 
     // Neuer Launcher: nur „survival“ läuft noch (gleiche PID).
-    let second = TrsLink::new(Some(file.clone()));
+    let second = ZensaiLink::new(Some(file.clone()));
     let restored = second.restore(&[("survival".into(), me), ("creative".into(), 1)]).await.unwrap();
     assert_eq!(restored, vec!["survival".to_owned()]);
     assert!(second.has_session("survival") && !second.has_session("creative"));
@@ -394,7 +394,7 @@ fn clips_enabler(calls: Arc<AtomicUsize>, result: HandlerResult<u32>) -> ClipsEn
 #[tokio::test]
 async fn clips_einschalten_aus_dem_spiel() {
     // Ohne Kontenzugriff (kein AccountsHandler) – Clips gehen trotzdem.
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let calls = Arc::new(AtomicUsize::new(0));
     link.set_clips_enabler(clips_enabler(calls.clone(), Ok(30)));
     let handoff = link.open_session("survival", false).await.unwrap();
@@ -429,7 +429,7 @@ async fn clips_einschalten_aus_dem_spiel() {
 
 #[tokio::test]
 async fn clips_einschalten_nur_vom_spielprozess_und_nie_mit_altem_token() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let calls = Arc::new(AtomicUsize::new(0));
     link.set_clips_enabler(clips_enabler(calls.clone(), Ok(30)));
     // PID unbekannt → Gegenstelle nicht geprüft → abgelehnt.
@@ -452,7 +452,7 @@ async fn clips_einschalten_nur_vom_spielprozess_und_nie_mit_altem_token() {
 
 #[tokio::test]
 async fn clips_einschalten_meldet_fehlercodes() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let handoff = link.open_session("survival", false).await.unwrap();
     link.set_pid("survival", std::process::id());
     let mut c = v2_login(&handoff, false).await.unwrap();
@@ -517,7 +517,7 @@ impl ClipsHandler for FakeClips {
 
 #[tokio::test]
 async fn clip_vorschau_und_oeffnen_aus_dem_spiel() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let clips = Arc::new(FakeClips::default());
     link.set_clips_handler(clips.clone());
     let handoff = link.open_session("survival", false).await.unwrap();
@@ -587,7 +587,7 @@ impl HostingHandler for FakeHosting {
 
 #[tokio::test]
 async fn welt_mods_erkennen_und_im_launcher_oeffnen() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let hosting = Arc::new(FakeHosting::default());
     link.set_hosting_handler(hosting.clone());
     let handoff = link.open_session("modded", false).await.unwrap();
@@ -623,7 +623,7 @@ async fn welt_mods_erkennen_und_im_launcher_oeffnen() {
 
 #[tokio::test]
 async fn welt_mods_ohne_anbindung_unsupported() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let handoff = link.open_session("x", false).await.unwrap();
     link.set_pid("x", std::process::id());
     let mut c = v2_login(&handoff, false).await.expect("Anmeldung");
@@ -633,7 +633,7 @@ async fn welt_mods_ohne_anbindung_unsupported() {
 
 #[tokio::test]
 async fn clip_anfragen_nie_mit_altem_token() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let clips = Arc::new(FakeClips::default());
     link.set_clips_handler(clips.clone());
     link.open_session("survival", true).await.unwrap();
@@ -692,7 +692,7 @@ async fn line_of(r: &mut R, kind: &str) -> serde_json::Value {
 
 #[tokio::test]
 async fn welt_beitritt_kommt_nach_der_anmeldung_genau_einmal() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let handoff = link.open_session("survival", false).await.unwrap();
     assert!(link.queue_hosting_join("survival", world()));
     assert_eq!(link.hosting_delivery("survival"), HostingDelivery::Pending { room_id: world().room_id });
@@ -729,7 +729,7 @@ async fn welt_beitritt_kommt_nach_der_anmeldung_genau_einmal() {
 
 #[tokio::test]
 async fn welt_beitritt_abholen_statt_push() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let handoff = link.open_session("survival", false).await.unwrap();
     let mut c = v2_login_with(&handoff, false, Some(&["hosting.join"])).await.expect("Anmeldung");
     // Direkt vormerken, ohne Push (z. B. zwischen zwei Verbindungen).
@@ -747,11 +747,11 @@ async fn welt_beitritt_abholen_statt_push() {
 
 #[tokio::test]
 async fn alte_mod_ohne_merkmal_bekommt_keinen_welt_beitritt() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let handoff = link.open_session("survival", false).await.unwrap();
     link.queue_hosting_join("survival", world());
     let mut c = v2_login(&handoff, false).await.expect("Anmeldung");
-    // Kein Push – stattdessen weiß die Oberfläche: TRS Client zu alt.
+    // Kein Push – stattdessen weiß die Oberfläche: Zensai Client zu alt.
     let mut rest = Vec::new();
     for _ in 0..2 {
         rest.push(line(&mut c.r).await);
@@ -767,7 +767,7 @@ async fn alte_mod_ohne_merkmal_bekommt_keinen_welt_beitritt() {
 
 #[tokio::test]
 async fn welt_beitritt_nie_fuer_fremde_oder_alte_sitzungen() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     assert!(!link.queue_hosting_join("gibt-es-nicht", world()));
     link.open_session("legacy", true).await.unwrap();
     assert!(!link.queue_hosting_join("legacy", world()), "Mods ≤ 0.5.0 (v1) können es nicht");
@@ -794,7 +794,7 @@ async fn welt_beitritt_nie_fuer_fremde_oder_alte_sitzungen() {
 }
 
 /// Wartet, bis die Liste der verbundenen Spiele `expected` ist.
-async fn linked_becomes(link: &TrsLink, expected: &[&str]) {
+async fn linked_becomes(link: &ZensaiLink, expected: &[&str]) {
     let mut rx = link.subscribe_linked();
     let wanted = |ids: &Vec<String>| ids.iter().map(String::as_str).eq(expected.iter().copied());
     tokio::time::timeout(Duration::from_secs(10), rx.wait_for(wanted)).await.expect("verbundene Spiele").unwrap();
@@ -802,7 +802,7 @@ async fn linked_becomes(link: &TrsLink, expected: &[&str]) {
 
 #[tokio::test]
 async fn verbundene_spiele_folgen_der_verbindung() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let handoff = link.open_session("survival", false).await.unwrap();
     let other = link.open_session("vanilla", false).await.unwrap();
     // Gestartet, aber (noch) nicht verbunden: zählt nicht.
@@ -836,7 +836,7 @@ async fn verbundene_spiele_folgen_der_verbindung() {
 
 #[tokio::test]
 async fn alte_mods_und_abgewiesene_zaehlen_nicht_als_verbunden() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let handoff = link.open_session("survival", false).await.unwrap();
     assert!(v2_login(&handoff, true).await.is_err(), "falscher Beweis");
     link.open_session("legacy", true).await.unwrap();
@@ -852,7 +852,7 @@ async fn launcher_meldet_spiele_mit_sozial_hinweisen_im_spiel() {
     let dir = tempfile::tempdir().unwrap();
     let launcher = Arc::new(crate::Launcher::init(dir.path(), Arc::new(|_| {})).await.unwrap());
     for (id, version) in [("neu", "0.8.0"), ("alt", "0.7.1")] {
-        let marker = launcher.paths().instance_dir(id).join("trsclient-version");
+        let marker = launcher.paths().instance_dir(id).join("zensaiclient-version");
         std::fs::create_dir_all(marker.parent().unwrap()).unwrap();
         std::fs::write(marker, version).unwrap();
     }
@@ -864,7 +864,7 @@ async fn launcher_meldet_spiele_mit_sozial_hinweisen_im_spiel() {
     let alt = launcher.link.open_session("alt", false).await.unwrap();
     let c = v2_login(&neu, false).await.expect("Anmeldung");
     let _a = v2_login(&alt, false).await.expect("Anmeldung");
-    // TRS Client 0.7.x zeigt im Spiel keine Sozial-Hinweise – dort meldet weiter der Launcher.
+    // Zensai Client 0.7.x zeigt im Spiel keine Sozial-Hinweise – dort meldet weiter der Launcher.
     assert_eq!(launcher.social_game_clients().await, vec!["neu".to_owned()]);
     drop(c);
     linked_becomes(&launcher.link, &["alt"]).await;
@@ -878,7 +878,7 @@ async fn launcher_meldet_spiele_mit_sozial_hinweisen_im_spiel() {
 // --- Clip-Overlay (`clips.overlay`, `clips.hud`) ------------------------------------
 
 /// Sammelt die Instanzen, für die der Link „Overlay-Stand geändert“ meldet.
-fn hud_events(link: &TrsLink) -> Arc<Mutex<Vec<String>>> {
+fn hud_events(link: &ZensaiLink) -> Arc<Mutex<Vec<String>>> {
     let seen = Arc::new(Mutex::new(Vec::new()));
     let sink = seen.clone();
     link.set_hud_sink(Arc::new(move |id: &str| sink.lock().unwrap().push(id.to_owned())));
@@ -886,7 +886,7 @@ fn hud_events(link: &TrsLink) -> Arc<Mutex<Vec<String>>> {
 }
 
 /// Wartet, bis `hud()` der Instanz `expected` ist (der Abbau einer Verbindung läuft asynchron).
-async fn hud_becomes(link: &TrsLink, instance_id: &str, expected: LinkHud) {
+async fn hud_becomes(link: &ZensaiLink, instance_id: &str, expected: LinkHud) {
     for _ in 0..200 {
         if link.hud(instance_id) == expected {
             return;
@@ -898,7 +898,7 @@ async fn hud_becomes(link: &TrsLink, instance_id: &str, expected: LinkHud) {
 
 #[tokio::test]
 async fn overlay_nur_fuer_mods_mit_merkmal_und_solange_verbunden() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let seen = hud_events(&link);
     let handoff = link.open_session("survival", false).await.unwrap();
     assert_eq!(link.hud("survival"), LinkHud { overlay: false, buffer: true, place: None }, "Standard: Puffer an, Mod zeichnet selbst");
@@ -932,7 +932,7 @@ async fn overlay_nur_fuer_mods_mit_merkmal_und_solange_verbunden() {
 
 #[tokio::test]
 async fn puffer_anzeige_per_anfrage_mit_bremse() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let seen = hud_events(&link);
     let handoff = link.open_session("survival", false).await.unwrap();
     link.set_pid("survival", std::process::id());
@@ -971,7 +971,7 @@ async fn puffer_anzeige_per_anfrage_mit_bremse() {
 
 #[tokio::test]
 async fn puffer_anzeige_nur_vom_spielprozess() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let seen = hud_events(&link);
     // PID unbekannt → Gegenstelle nicht geprüft → abgelehnt.
     let handoff = link.open_session("survival", false).await.unwrap();
@@ -1019,7 +1019,7 @@ fn lage_des_clips_elements_wird_streng_gelesen() {
 
 #[tokio::test]
 async fn lage_des_clips_elements_kommt_mit_clips_hud() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let seen = hud_events(&link);
     let handoff = link.open_session("survival", false).await.unwrap();
     link.set_pid("survival", std::process::id());
@@ -1050,7 +1050,7 @@ async fn lage_des_clips_elements_kommt_mit_clips_hud() {
 #[cfg(windows)]
 #[tokio::test]
 async fn fremder_prozess_bekommt_kein_overlay() {
-    let link = TrsLink::new(None);
+    let link = ZensaiLink::new(None);
     let seen = hud_events(&link);
     let handoff = link.open_session("survival", false).await.unwrap();
     // Gegenstelle gehört nicht zum Spiel (System-Leerlaufprozess als „Spiel“): schon die Anmeldung scheitert.

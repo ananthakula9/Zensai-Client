@@ -1,4 +1,4 @@
-//! Umhang-Texturen der TRS API → Data-URL fürs Webview (CSP bleibt eng, WebGL
+//! Umhang-Texturen der Zensai API → Data-URL fürs Webview (CSP bleibt eng, WebGL
 //! braucht kein CORS). Freigegebene Texturen landen im Cache
 //! `<daten>/cache/trs-capes/<id>-<v>.png`; noch nicht freigegebene (nur für
 //! Uploader/Admin sichtbar) werden nie auf die Platte geschrieben.
@@ -9,7 +9,7 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 
 use super::types::{ApiCape, CapeStatus};
-use super::{TrsApi, png, validate};
+use super::{ZensaiApi, png, validate};
 use crate::fsutil;
 
 /// Animierte HD-Umhänge können groß werden (bis 1024 × 512·32 px, Upload ≤ 20 MiB).
@@ -67,7 +67,7 @@ impl<'a> TextureSpec<'a> {
     }
 }
 
-impl TrsApi {
+impl ZensaiApi {
     fn texture_dir(&self) -> PathBuf {
         self.paths.root().join("cache").join("trs-capes")
     }

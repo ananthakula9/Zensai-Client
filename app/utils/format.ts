@@ -217,7 +217,7 @@ export function javaMajorFor(gameVersion: string): 8 | 17 | 21 | 25 {
   return 21
 }
 
-/** Vanilla mit TRS-Optimierung läuft als Fabric – Suche und Filter richten sich danach. */
+/** Vanilla mit Zensai-Optimierung läuft als Fabric – Suche und Filter richten sich danach. */
 export function effectiveLoader(instance: Instance | null | undefined): LoaderKind | null {
   if (!instance) return null
   return instance.loader.kind === "vanilla" && instance.overrides.boost !== false ? "fabric" : instance.loader.kind

@@ -5,7 +5,7 @@ import { decide, defaultSocialPrefs, type Situation, type SocialToastKind } from
 import type { ChatConversation, ChatMessage } from '../app/utils/chat'
 import { HOST, ROOM_ID, room } from './fixtures/hosting'
 
-// Läuft ein Spiel mit verbundenem TRS Client, zeigt der die Sozial-Hinweise im
+// Läuft ein Spiel mit verbundenem Zensai Client, zeigt der die Sozial-Hinweise im
 // Spiel – der Launcher schweigt dann (kein Hinweis, kein Ton, keine Windows-
 // Benachrichtigung), zählt aber weiter als ungelesen und holt nichts nach.
 
@@ -107,7 +107,7 @@ const KINDS: SocialToastKind[] = ['message', 'invite', 'friendRequest', 'capeOff
 const here: Situation = { focused: false, visible: true, fullscreen: false, looking: false, muted: false, clientInGame: false }
 const toast = (key: string) => ({ key, title: 'Bob', body: 'hi', face: HOST, actions: [] })
 
-describe('Spiel mit TRS Client läuft', () => {
+describe('Spiel mit Zensai Client läuft', () => {
   it('Regel: nichts im Launcher – kein Hinweis, kein Ton, keine Systembenachrichtigung (alle Arten)', () => {
     for (const kind of KINDS) {
       expect(decide(kind, defaultSocialPrefs, here).toast, kind).toBe(true)
@@ -167,7 +167,7 @@ describe('Spiel mit TRS Client läuft', () => {
     expect(store.items).toHaveLength(0)
   })
 
-  it('Welt-Hosting: Einladung und „rausgeworfen“ nur ohne verbundenen TRS Client', async () => {
+  it('Welt-Hosting: Einladung und „rausgeworfen“ nur ohne verbundenen Zensai Client', async () => {
     const store = useSocialToasts()
     const toasts = useToasts()
     const worlds = useHostingStore()

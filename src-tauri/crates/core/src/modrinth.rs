@@ -319,7 +319,7 @@ pub struct UpdateInfo {
     pub compat_with: Option<String>,
 }
 
-/// Für welchen Loader Mods passen müssen: Vanilla mit TRS-Optimierung läuft
+/// Für welchen Loader Mods passen müssen: Vanilla mit Zensai-Optimierung läuft
 /// als Fabric und nimmt deshalb Fabric-Mods.
 pub(crate) fn content_loader(instance: &Instance) -> LoaderKind {
     if crate::boost::wants_boost(instance) { LoaderKind::Fabric } else { instance.loader.kind }

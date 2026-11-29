@@ -9,7 +9,7 @@ stonecutter.active '1.21.1'
 
 /*
  * ./gradlew collectLauncherJars
- * Baut alle NeoForge-Versionen und legt trsclient-neoforge-<mc>.jar + builds-neoforge.json in ../dist/ ab.
+ * Baut alle NeoForge-Versionen und legt zensaiclient-neoforge-<mc>.jar + builds-neoforge.json in ../dist/ ab.
  * Der Koordinator führt builds-neoforge.json mit den Manifesten der anderen Loader zu builds.json zusammen.
  */
 def distDir = rootProject.layout.projectDirectory.dir('../dist')
@@ -34,7 +34,7 @@ tasks.register('collectLauncherJars') {
 		distFile.mkdirs()
 		def builds = []
 		entries.each { e ->
-			def name = "trsclient-neoforge-${e.minecraft}.jar"
+			def name = "zensaiclient-neoforge-${e.minecraft}.jar"
 			new File(distFile, name).bytes = e.jar.get().asFile.bytes
 			// Keine weiteren Mods nötig – nur NeoForge selbst (kompiliert/getestet gegen e.neoforge).
 			builds << [loader: 'neoforge', minecraft: [e.minecraft], file: name, requires: [], neoforge: e.neoforge]

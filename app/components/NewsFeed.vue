@@ -5,7 +5,7 @@ import type { NewsItem, NewsSource, NewsTexts } from '~/types'
 
 // Neuigkeiten für die Startseite im Blog-Stil: jede Meldung als Karte mit Titelbild, die neueste
 // groß als Aufmacher. Quellen: Minecraft-Patchnotes, Mojang-News, gerade beliebte Modrinth-Projekte,
-// neue Launcher-Versionen und die News des TRS-Teams (Website-Blog, nur mit TRS-Diensten). Geholt, geprüft und zwischengespeichert wird alles im Kern; Bilder
+// neue Launcher-Versionen und die News des Zensai-Teams (Website-Blog, nur mit Zensai-Diensten). Geholt, geprüft und zwischengespeichert wird alles im Kern; Bilder
 // kommen aus dessen Cache. Ohne Bild: Launcher-Versionen bekommen ihre Redstone-Szene als Banner,
 // Modrinth-Projekte ihr Icon groß auf einem weichgezeichneten Hintergrund aus sich selbst.
 // listLimit = Blockgröße: so viele Karten zeigt der Feed zuerst, und „Mehr ansehen“ lädt jeweils einen weiteren Block.
@@ -43,7 +43,7 @@ function sourceLabel(source: NewsSource): string {
 // In „Alles“ zählt vom Launcher nur die neueste Version – ältere Releases
 // würden sonst die Liste füllen. Unter „Launcher“ stehen alle.
 const visible = computed(() => {
-  // Unter „Launcher“ stehen auch die News des TRS-Teams.
+  // Unter „Launcher“ stehen auch die News des Zensai-Teams.
   if (filter.value === 'launcher') return items.value.filter((i) => i.source === 'launcher' || i.source === 'trs')
   if (filter.value !== 'all') return items.value.filter((i) => i.source === filter.value)
   let launcherShown = false
@@ -87,7 +87,7 @@ function tagOf(item: NewsItem): string | null {
   return item.tagInfo ? userErrorText(item.tagInfo) : (item.tag ?? null)
 }
 
-/** TRS-News: Texte in der Launcher-Sprache, sonst Englisch. */
+/** Zensai-News: Texte in der Launcher-Sprache, sonst Englisch. */
 function trsTexts(item: NewsItem): NewsTexts | null {
   if (item.source !== 'trs' || !item.texts) return null
   const lang = currentLocale.value.split('-')[0]!
@@ -170,7 +170,7 @@ function actionLabel(item: NewsItem) {
 
 /** Launcher-Version: Beitrag im Dialog (Banner, Screenshots, Hinweise, „Auf Website ansehen“). */
 const reading = ref<ChangelogEntry | null>(null)
-/** TRS-News: Beitrag im Dialog (Titelbild, Text, „Auf Website ansehen“). */
+/** Zensai-News: Beitrag im Dialog (Titelbild, Text, „Auf Website ansehen“). */
 const trsReading = ref<NewsItem | null>(null)
 const notes = ref<{ title: string; cover: string | null; body: string | null; error: string | null } | null>(null)
 
@@ -280,7 +280,7 @@ async function showPatchNotes(item: NewsItem) {
     </div>
 
     <UpdatePostDialog v-if="reading" :entries="[reading]" @close="reading = null" />
-    <TrsNewsDialog v-if="trsReading" :item="trsReading" :cover="images[trsReading.id] ?? null" @close="trsReading = null" />
+    <ZensaiNewsDialog v-if="trsReading" :item="trsReading" :cover="images[trsReading.id] ?? null" @close="trsReading = null" />
 
     <BaseDialog v-if="notes" :title="notes.title" wide @close="notes = null">
       <img v-if="notes.cover" :src="notes.cover" alt="" class="-mx-5 -mt-4 mb-4 aspect-[21/9] w-[calc(100%+2.5rem)] max-w-none object-cover" />

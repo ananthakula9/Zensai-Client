@@ -21,7 +21,7 @@ pub const EVENT_ICONS: [&str; 1] = ["halloween"];
 pub const DEFAULT_ICON: &str = "default";
 
 /// Eigener Eintrag in der `.desktop`-Datei: das Symbol von vorher (Linux).
-const ORIGINAL_KEY: &str = "X-TRS-Launcher-Original-Icon";
+const ORIGINAL_KEY: &str = "X-Zensai-Launcher-Original-Icon";
 
 /// Welches Event-Symbol gelten soll: das erste laufende Event mit eigenem Symbol – außer der Schalter ist aus.
 pub fn pick(events: &[String], enabled: bool) -> Option<&'static str> {
@@ -133,7 +133,7 @@ impl EventIcons {
     }
 
     /// Verknüpfungen (Windows) bzw. eigene `.desktop`-Dateien (Linux) aufs Event-Symbol stellen
-    /// oder zurück. `product` ist der Name der Verknüpfungen („TRS Launcher“). Blockiert (Shell/Dateien);
+    /// oder zurück. `product` ist der Name der Verknüpfungen („Zensai Launcher“). Blockiert (Shell/Dateien);
     /// liefert die Zahl der geänderten Verknüpfungen.
     pub fn apply_shortcuts(&self, icon: Option<&str>, product: &str) -> Result<usize> {
         let _guard = self.lock.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -645,11 +645,11 @@ mod tests {
 
     #[test]
     fn links_switch_once_and_restore_the_original() {
-        let dir = Path::new("C:\\Users\\x\\AppData\\Roaming\\TRS\\event-icons");
+        let dir = Path::new("C:\\Users\\x\\AppData\\Roaming\\Zensai\\event-icons");
         let file = dir.join("halloween.ico");
-        let desktop = PathBuf::from("C:\\Users\\x\\Desktop\\TRS Launcher.lnk");
-        let start = PathBuf::from("C:\\Start\\TRS Launcher.lnk");
-        let missing = PathBuf::from("C:\\Nirgends\\TRS Launcher.lnk");
+        let desktop = PathBuf::from("C:\\Users\\x\\Desktop\\Zensai Launcher.lnk");
+        let start = PathBuf::from("C:\\Start\\Zensai Launcher.lnk");
+        let missing = PathBuf::from("C:\\Nirgends\\Zensai Launcher.lnk");
         let links = FakeLinks {
             icons: RefCell::new(HashMap::from([(desktop.clone(), String::new()), (start.clone(), "D:\\eigen.ico,3".into())])),
             writes: RefCell::new(0),
@@ -678,7 +678,7 @@ mod tests {
     #[test]
     fn restore_leaves_icons_the_user_changed() {
         let dir = Path::new("C:\\data\\event-icons");
-        let link = PathBuf::from("C:\\Desktop\\TRS Launcher.lnk");
+        let link = PathBuf::from("C:\\Desktop\\Zensai Launcher.lnk");
         let links = FakeLinks { icons: RefCell::new(HashMap::from([(link.clone(), "C:\\mine.ico,0".into())])), writes: RefCell::new(0) };
         let mut originals = BTreeMap::from([(link.to_string_lossy().into_owned(), String::new())]);
         assert_eq!(sync_links(&links, std::slice::from_ref(&link), None, dir, &mut originals), 0);
@@ -696,7 +696,7 @@ mod tests {
         assert!(is_ours("c:\\data\\EVENT-ICONS\\halloween.ico,0", dir));
         assert!(!is_ours("C:\\Data\\event-icons-x\\a.ico,0", dir));
         assert!(!is_ours("", dir));
-        assert!(same_exe(Path::new("C:\\A\\trs-launcher.exe"), Path::new("c:/a/TRS-launcher.exe"), false));
+        assert!(same_exe(Path::new("C:\\A\\trs-launcher.exe"), Path::new("c:/a/Zensai-launcher.exe"), false));
         assert!(!same_exe(Path::new("C:\\B\\trs-launcher.exe"), Path::new("C:\\A\\trs-launcher.exe"), false));
         assert!(same_exe(Path::new("C:\\B\\trs-launcher.exe"), Path::new("C:\\A\\trs-launcher.exe"), true), "Debug: Dateiname");
         assert!(!same_exe(Path::new("C:\\B\\other.exe"), Path::new("C:\\A\\trs-launcher.exe"), true));
@@ -705,7 +705,7 @@ mod tests {
     #[test]
     fn desktop_file_switches_and_restores() {
         use linux_desktop::with_icon;
-        let orig = "[Desktop Entry]\nName=TRS Launcher\nExec=\"/home/u/Apps/TRS Launcher.AppImage\" %U\nIcon=appimagekit_abc_trs\nType=Application\n\n[Desktop Action New]\nIcon=other\n";
+        let orig = "[Desktop Entry]\nName=Zensai Launcher\nExec=\"/home/u/Apps/Zensai Launcher.AppImage\" %U\nIcon=appimagekit_abc_trs\nType=Application\n\n[Desktop Action New]\nIcon=other\n";
         let on = with_icon(orig, Some("/home/u/.local/share/trs/event-icons/halloween.png")).unwrap();
         assert!(on.contains("\nIcon=/home/u/.local/share/trs/event-icons/halloween.png\n"));
         assert!(on.contains(&format!("\n{ORIGINAL_KEY}=appimagekit_abc_trs\n")));
@@ -724,11 +724,11 @@ mod tests {
     #[test]
     fn desktop_file_must_launch_us() {
         use linux_desktop::launches;
-        let exes = [PathBuf::from("/home/u/Apps/TRS Launcher.AppImage")];
-        assert!(launches("[Desktop Entry]\nExec=\"/home/u/Apps/TRS Launcher.AppImage\" %U\n", &exes));
-        assert!(launches("[Desktop Entry]\nExec=env APPIMAGELAUNCHER_DISABLE=1 \"/home/u/Apps/TRS Launcher.AppImage\"\n", &exes));
+        let exes = [PathBuf::from("/home/u/Apps/Zensai Launcher.AppImage")];
+        assert!(launches("[Desktop Entry]\nExec=\"/home/u/Apps/Zensai Launcher.AppImage\" %U\n", &exes));
+        assert!(launches("[Desktop Entry]\nExec=env APPIMAGELAUNCHER_DISABLE=1 \"/home/u/Apps/Zensai Launcher.AppImage\"\n", &exes));
         assert!(!launches("[Desktop Entry]\nExec=/usr/bin/firefox %u\n", &exes));
-        assert!(!launches("[Desktop Action x]\nExec=\"/home/u/Apps/TRS Launcher.AppImage\"\n", &exes));
+        assert!(!launches("[Desktop Action x]\nExec=\"/home/u/Apps/Zensai Launcher.AppImage\"\n", &exes));
     }
 
     #[test]
@@ -757,7 +757,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let exe = dir.path().join("trs-launcher.exe");
         std::fs::write(&exe, b"MZ").unwrap();
-        let link = dir.path().join("TRS Launcher.lnk");
+        let link = dir.path().join("Zensai Launcher.lnk");
         let stranger = dir.path().join("Fremd.lnk");
         windows_links::create_link(&link, &exe, "--flag \"a b\"").unwrap();
         windows_links::create_link(&stranger, &dir.path().join("other.exe"), "").unwrap();

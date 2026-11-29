@@ -19,7 +19,7 @@ impl From<trs_core::Error> for CommandError {
             | trs_core::Error::Launch(_)
             | trs_core::Error::Auth(_)
             | trs_core::Error::AuthNotApproved
-            | trs_core::Error::TrsApi { .. }
+            | trs_core::Error::ZensaiApi { .. }
             | trs_core::Error::Cancelled => log::debug!("{err}"),
             _ => log::error!("{err:?}"),
         }

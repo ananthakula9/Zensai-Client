@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lokale Attrappe der TRS API für das Creator-Programm im TRS Client (Vertrag §35.4/§35.5) – nur für Tests, nur 127.0.0.1.
+// Lokale Attrappe der Zensai API für das Creator-Programm im Zensai Client (Vertrag §35.4/§35.5) – nur für Tests, nur 127.0.0.1.
 //
 //   node client-mod/scripts/mock-creator-api.mjs [port=8795]
 //   → Spiel mit -PtrsApi=http://127.0.0.1:<port> -PtrsAutotest -PtrsAutotestOnly=creator starten.
@@ -7,7 +7,7 @@
 // Kann: Anmeldung wie die echte API (challenge → Mojang-Join → verify, Token trs_…), die Aufrufe, die der Client beim
 // Start ohnehin macht (me, presence, friends … mit leeren Antworten) und:
 //   POST /v1/players/lookup
-//     - eigener Spieler: TRS-Abzeichen, Creator-Stern (partner) und Fan von „Pixelmaus“ (Symbol 16 px, 4 Bilder,
+//     - eigener Spieler: Zensai-Abzeichen, Creator-Stern (partner) und Fan von „Pixelmaus“ (Symbol 16 px, 4 Bilder,
 //       150 ms, Meilenstein gold)
 //     - Testspieler FAN_UUID (der Autotest stellt ihn als Figur in die Welt): Creator-Stern (top) und Fan von „Redfox“
 //       (Symbol 32 px, 1 Bild, Meilenstein diamond)
@@ -224,4 +224,4 @@ const server = http.createServer(async (req, res) => {
 		if (!res.headersSent) fail(res, 500, 'internal');
 	}
 });
-server.listen(port, '127.0.0.1', () => say(`TRS Creator-Attrappe auf http://127.0.0.1:${port} (Testspieler ${FAN_UUID})`));
+server.listen(port, '127.0.0.1', () => say(`Zensai Creator-Attrappe auf http://127.0.0.1:${port} (Testspieler ${FAN_UUID})`));

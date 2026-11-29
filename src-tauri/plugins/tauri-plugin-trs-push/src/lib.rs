@@ -1,14 +1,14 @@
-//! Push-Benachrichtigungen der TRS-Apps (Vertrag `api/API.md` §33).
+//! Push-Benachrichtigungen der Zensai-Apps (Vertrag `api/API.md` §33).
 //!
 //! - **Android:** UnifiedPush über den Verteiler des Nutzers (ntfy, NextPush …). Die Bibliothek
 //!   `org.unifiedpush.android:connector` erzeugt die Web-Push-Schlüssel (privater Schlüssel mit einem
 //!   Android-Keystore-Schlüssel versiegelt), entschlüsselt Nachrichten (RFC 8291) und das Plugin zeigt sie
 //!   als Benachrichtigung – auch bei geschlossener App. Die Adresse und die öffentlichen Schlüssel holt sich
-//!   der Kern über [`TrsPush::state`] und meldet das Gerät beim Server an.
-//! - **iOS:** kein APNs (Sideload). Der Kern meldet ein Abhol-Gerät an; [`TrsPush::set_poll`] plant den
-//!   Hintergrundabruf, [`TrsPush::notify`] zeigt geholte Hinweise als lokale Benachrichtigung.
+//!   der Kern über [`ZensaiPush::state`] und meldet das Gerät beim Server an.
+//! - **iOS:** kein APNs (Sideload). Der Kern meldet ein Abhol-Gerät an; [`ZensaiPush::set_poll`] plant den
+//!   Hintergrundabruf, [`ZensaiPush::notify`] zeigt geholte Hinweise als lokale Benachrichtigung.
 //!
-//! Auf dem Desktop gibt es nichts davon: [`TrsPush::state`] meldet „nicht unterstützt“.
+//! Auf dem Desktop gibt es nichts davon: [`ZensaiPush::state`] meldet „nicht unterstützt“.
 
 use serde::{Deserialize, Serialize};
 use tauri::plugin::{Builder, TauriPlugin};
@@ -103,14 +103,14 @@ struct AppIconArgs<'a> {
 }
 
 /// Zugriff auf den nativen Teil.
-pub struct TrsPush<R: Runtime> {
+pub struct ZensaiPush<R: Runtime> {
     #[cfg(mobile)]
     mobile: mobile::Native<R>,
     #[cfg(not(mobile))]
     _marker: std::marker::PhantomData<fn() -> R>,
 }
 
-impl<R: Runtime> TrsPush<R> {
+impl<R: Runtime> ZensaiPush<R> {
     /// Verteiler, Adresse und Schlüssel (Android); Gerätename (beide).
     pub fn state(&self) -> Result<PushState> {
         #[cfg(mobile)]
@@ -176,7 +176,7 @@ impl<R: Runtime> TrsPush<R> {
 
     /// iOS: Event-Symbol auf dem Home-Bildschirm (`"default"` oder `"halloween"`); `true`, wenn
     /// gewechselt wurde. Steht hier, weil dieses Plugin ohnehin das Swift-Paket der App mitbringt –
-    /// Android schaltet das Startsymbol im App-Plugin (`TrsMobilePlugin`).
+    /// Android schaltet das Startsymbol im App-Plugin (`ZensaiMobilePlugin`).
     pub fn set_app_icon(&self, icon: &str) -> Result<bool> {
         #[derive(Deserialize)]
         struct Changed {
@@ -204,13 +204,13 @@ impl<R: Runtime> TrsPush<R> {
     }
 }
 
-pub trait TrsPushExt<R: Runtime> {
-    fn trs_push(&self) -> &TrsPush<R>;
+pub trait ZensaiPushExt<R: Runtime> {
+    fn trs_push(&self) -> &ZensaiPush<R>;
 }
 
-impl<R: Runtime, T: Manager<R>> TrsPushExt<R> for T {
-    fn trs_push(&self) -> &TrsPush<R> {
-        self.state::<TrsPush<R>>().inner()
+impl<R: Runtime, T: Manager<R>> ZensaiPushExt<R> for T {
+    fn trs_push(&self) -> &ZensaiPush<R> {
+        self.state::<ZensaiPush<R>>().inner()
     }
 }
 
@@ -218,11 +218,11 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
     Builder::new("trs-push")
         .setup(|app, api| {
             #[cfg(mobile)]
-            app.manage(TrsPush { mobile: mobile::Native::init(api)? });
+            app.manage(ZensaiPush { mobile: mobile::Native::init(api)? });
             #[cfg(not(mobile))]
             {
                 let _ = api;
-                app.manage(TrsPush::<R> { _marker: std::marker::PhantomData });
+                app.manage(ZensaiPush::<R> { _marker: std::marker::PhantomData });
             }
             Ok(())
         })

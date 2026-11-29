@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useTrsStore` bleibt Auto-Import).
+// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useZensaiStore` bleibt Auto-Import).
 import { backend, errorMessage } from '../utils/backend'
 import type { CreatorEvent, CreatorRedeem, CreatorSelf, HelperRight, MyCreator } from '../utils/creator'
 import { teamActionKey } from '../utils/creatorStats'
@@ -33,7 +33,7 @@ export const useCreatorStore = defineStore('creator', () => {
   /** Eigener Creator-Status aktiv? */
   const active = computed(() => me.value?.creator?.state === 'active')
   /** Darf man jedes Creator-Dashboard öffnen (Team mit `creators.manage`, Owner automatisch)? */
-  const canTeamMode = computed(() => teamCan(useTrsStore().team, 'creators.manage'))
+  const canTeamMode = computed(() => teamCan(useZensaiStore().team, 'creators.manage'))
   /** Team-Modus aktiv (der Server bestätigt ihn in `viewer.team`). */
   const teamMode = computed(() => !!actingAs.value && !!dashboard.value?.viewer?.team)
   /** Rechte als Helfer (`null` = man ist selbst der Creator). */
@@ -47,7 +47,7 @@ export const useCreatorStore = defineStore('creator', () => {
   })
 
   async function load() {
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     if (!trs.enabled || !trs.status?.account) {
       me.value = null
       dashboard.value = null

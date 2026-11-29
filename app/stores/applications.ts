@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useTrsStore` bleibt Auto-Import).
+// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useZensaiStore` bleibt Auto-Import).
 import { applicationToast, isOpenApplication, type MyApplication } from '../utils/applications'
 import { backend, errorMessage } from '../utils/backend'
 import type { LiveEvent } from '../utils/chat'
@@ -28,7 +28,7 @@ export const useApplicationsStore = defineStore('applications', () => {
   }
 
   async function load() {
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     if (!trs.enabled || !trs.status?.account) {
       list.value = []
       loaded.value = false

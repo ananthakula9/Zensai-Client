@@ -4,12 +4,12 @@ import type { WebLoginAccount, WebLoginRequest } from '~/utils/webLogin'
 
 // „Auf der Website anmelden“ (API §29): Die Website zeigt einen Code; hier stehen derselbe Code, die Website, der
 // Browser und die Uhrzeit der Anfrage und das Konto, mit dem angemeldet wird (aktives vorausgewählt, andere Konten
-// mit TRS-Anmeldung wählbar). Bestätigt wird NUR mit einem Klick auf „Bestätigen“ – nie automatisch, auch nicht per
+// mit Zensai-Anmeldung wählbar). Bestätigt wird NUR mit einem Klick auf „Bestätigen“ – nie automatisch, auch nicht per
 // Enter. Ohne Token (anderer PC) tippt man den Code von der Website ein.
 const props = defineProps<{ token: string | null }>()
 const emit = defineEmits<{ close: [] }>()
 
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 
 type Step = 'code' | 'loading' | 'confirm' | 'sending' | 'done' | 'denied' | 'error'
@@ -80,7 +80,7 @@ function openWebsite() {
   backend.openExternalUrl(WEBSITE_LOGIN_URL).catch((e) => toasts.error(e))
 }
 
-/** Nachschlagen per Link erst, wenn die TRS-Dienste sicher an sind (beim Start per Link lädt der Status noch). */
+/** Nachschlagen per Link erst, wenn die Zensai-Dienste sicher an sind (beim Start per Link lädt der Status noch). */
 let started = false
 function start() {
   if (started || !trs.enabled || !props.token) return
@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
 
 <template>
   <BaseDialog :title="t('webLogin.title')" wide @close="emit('close')">
-    <!-- TRS-Dienste aus: ohne Einwilligung geht keine Anfrage raus -->
+    <!-- Zensai-Dienste aus: ohne Einwilligung geht keine Anfrage raus -->
     <div v-if="trs.status && !trs.enabled" class="space-y-3 text-sm">
       <p class="text-base-200">{{ t('webLogin.needsServices') }}</p>
       <button class="btn btn-primary" @click="trs.askConsent()">{{ t('webLogin.enableServices') }}</button>

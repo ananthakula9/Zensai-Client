@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // „Erfolge für Freunde sichtbar“ – Schalter auf der Erfolge-Seite und unter
-// Einstellungen → Datenschutz. Liegt auf dem TRS-Server je Minecraft-Account.
+// Einstellungen → Datenschutz. Liegt auf dem Zensai-Server je Minecraft-Account.
 const store = useAchievementsStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 
 onMounted(() => {
   if (trs.enabled && !store.data) void store.load()

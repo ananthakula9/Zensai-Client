@@ -84,8 +84,8 @@ export function actionLabel(a: CrashAction, crash: CrashAnalysis): string {
         : t('crashHelper.actions.lowerMemory', { to: formatMb(a.toMb) })
     case 'switchJava':
       return a.major ? t('crashHelper.actions.useJava', { major: a.major }) : t('crashHelper.actions.autoJava')
-    case 'updateTrsClient':
-      return t('crashHelper.actions.updateTrsClient')
+    case 'updateZensaiClient':
+      return t('crashHelper.actions.updateZensaiClient')
     case 'fixConflict':
       return t('crash.fixConflict', { name: crash.mods.find((m) => m.id === a.modId)?.name ?? a.modId })
     case 'repair':
@@ -106,8 +106,8 @@ export function actionConfirm(a: CrashAction, crash: CrashAnalysis): string {
       return t('crashHelper.confirm.memory', { from: formatMb(a.fromMb), to: formatMb(a.toMb) })
     case 'switchJava':
       return a.major ? t('crashHelper.confirm.java', { major: a.major }) : t('crashHelper.confirm.autoJava')
-    case 'updateTrsClient':
-      return t('crashHelper.confirm.updateTrsClient')
+    case 'updateZensaiClient':
+      return t('crashHelper.confirm.updateZensaiClient')
     case 'fixConflict':
       return t('crashHelper.confirm.fixConflict', { name: crash.mods.find((m) => m.id === a.modId)?.name ?? a.modId })
     case 'repair':

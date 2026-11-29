@@ -10,7 +10,7 @@ const props = defineProps<{ search: string; refresh?: () => unknown }>()
 const emit = defineEmits<{ open: [id: string]; openFriend: [uuid: string] }>()
 
 const chat = useChatStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 
 const conversations = computed(() => chat.list.filter((c) => matchesSearch(c, props.search, chat.me)))
 /** Freunde, mit denen es noch keine Unterhaltung gibt. */

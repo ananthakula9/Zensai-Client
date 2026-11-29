@@ -131,8 +131,8 @@ fn new_server(name: &str) -> NewServer {
 
 fn api_code(e: &Error) -> (&str, &str) {
     match e {
-        Error::TrsApi { kind, code, .. } => (kind, code.as_str()),
-        other => panic!("kein TRS-Fehler: {other:?}"),
+        Error::ZensaiApi { kind, code, .. } => (kind, code.as_str()),
+        other => panic!("kein Zensai-Fehler: {other:?}"),
     }
 }
 
@@ -307,7 +307,7 @@ fn extras_api(base: Arc<std::sync::OnceLock<String>>) -> impl Fn(&Request) -> Re
         if let Some(r) = auth_routes(req, &issued, "mc-token") {
             return r;
         }
-        // Upload geht direkt an den Partner – ohne TRS-Token.
+        // Upload geht direkt an den Partner – ohne Zensai-Token.
         if req.path == "/upload" {
             return if req.bearer().is_none() { Response::empty(200) } else { Response::error(400, "token_leak") };
         }
@@ -586,7 +586,7 @@ fn files_api() -> impl Fn(&Request) -> Response + Send + Sync + 'static {
             "PUT" if path == format!("{FILES}/content?path=%2Fwhitelist.json") => Response::error(403, "file_protected"),
             "POST" if path == format!("{FILES}/delete") => {
                 let paths = req.json()["paths"].clone();
-                if paths.as_array().is_some_and(|a| a.iter().any(|p| p == "/plugins/TRS-Server-Rules.jar")) {
+                if paths.as_array().is_some_and(|a| a.iter().any(|p| p == "/plugins/Zensai-Server-Rules.jar")) {
                     return Response::error(403, "file_protected");
                 }
                 Response::empty(204)
@@ -611,13 +611,13 @@ fn files_api() -> impl Fn(&Request) -> Response + Send + Sync + 'static {
             "GET" if path == "/v1/craftinghosting/server/addons" => Response::json(
                 200,
                 json!({ "kind": "plugins", "dir": "/plugins", "items": [
-                    { "file": "TRS-Server-Rules.jar", "size": 2048, "modifiedAt": "2026-11-18T10:00:00.000Z", "protected": true },
+                    { "file": "Zensai-Server-Rules.jar", "size": 2048, "modifiedAt": "2026-11-18T10:00:00.000Z", "protected": true },
                     { "file": "LuckPerms-Bukkit-5.4.102.jar", "size": 1_500_000, "protected": false },
                     { "file": "../x.jar", "size": 1 }
                 ] }),
             ),
             "DELETE" if path == "/v1/craftinghosting/server/addons?file=LuckPerms-Bukkit-5.4.102.jar" => Response::empty(204),
-            "DELETE" if path == "/v1/craftinghosting/server/addons?file=TRS-Server-Rules.jar" => Response::error(403, "file_protected"),
+            "DELETE" if path == "/v1/craftinghosting/server/addons?file=Zensai-Server-Rules.jar" => Response::error(403, "file_protected"),
             _ => Response::error(404, "not_found"),
         }
     }
@@ -694,7 +694,7 @@ async fn files_are_deleted_and_folders_created() {
 
     launcher.craftinghosting_delete_files(&["/a.txt".into(), "/logs/".into(), "/a.txt".into()]).await.unwrap();
     assert_eq!(server.hits("POST", &delete)[0].json(), json!({ "paths": ["/a.txt", "/logs"] }));
-    let e = launcher.craftinghosting_delete_files(&["/plugins/TRS-Server-Rules.jar".into()]).await.unwrap_err();
+    let e = launcher.craftinghosting_delete_files(&["/plugins/Zensai-Server-Rules.jar".into()]).await.unwrap_err();
     assert_eq!(e.message_code(), "trsApi.file_protected");
 
     launcher.craftinghosting_create_folder("/plugins/Neu").await.unwrap();
@@ -737,12 +737,12 @@ async fn addons_are_listed_and_removed() {
     assert_eq!(addons.kind.as_deref(), Some("plugins"));
     assert_eq!(addons.dir, "/plugins");
     let files: Vec<&str> = addons.items.iter().map(|a| a.file.as_str()).collect();
-    assert_eq!(files, ["TRS-Server-Rules.jar", "LuckPerms-Bukkit-5.4.102.jar"]);
+    assert_eq!(files, ["Zensai-Server-Rules.jar", "LuckPerms-Bukkit-5.4.102.jar"]);
     assert!(addons.items[0].protected);
 
     launcher.craftinghosting_remove_addon("LuckPerms-Bukkit-5.4.102.jar").await.unwrap();
     assert_eq!(server.hits("DELETE", "/v1/craftinghosting/server/addons")[0].path, "/v1/craftinghosting/server/addons?file=LuckPerms-Bukkit-5.4.102.jar");
-    let e = launcher.craftinghosting_remove_addon("TRS-Server-Rules.jar").await.unwrap_err();
+    let e = launcher.craftinghosting_remove_addon("Zensai-Server-Rules.jar").await.unwrap_err();
     assert_eq!(e.message_code(), "trsApi.file_protected");
     assert!(matches!(launcher.craftinghosting_remove_addon("../x.jar").await, Err(Error::Validation(_))));
 }
@@ -755,7 +755,7 @@ fn worlds_api(base: Arc<std::sync::OnceLock<String>>, running: Arc<AtomicBool>) 
         if let Some(r) = auth_routes(req, &issued, "mc-token") {
             return r;
         }
-        // Dateien kommen direkt vom Partner – nie mit TRS-Token.
+        // Dateien kommen direkt vom Partner – nie mit Zensai-Token.
         if req.path.starts_with("/dl/") || req.path == "/upload" {
             if req.bearer().is_some() {
                 return Response::error(400, "token_leak");
@@ -1026,7 +1026,7 @@ async fn switched_off_features_answer_not_available() {
     base.set(server.base.clone()).unwrap();
     let (dir, launcher) = launcher(&server, &[ACC]).await;
 
-    // Schalter aus: eigener Fehler, kein „TRS-Server offline“.
+    // Schalter aus: eigener Fehler, kein „Zensai-Server offline“.
     let e = launcher.craftinghosting_backups().await.unwrap_err();
     assert_eq!(api_code(&e), ("trs_api", "feature_unavailable"));
     assert_eq!(e.message_code(), "trsApi.feature_unavailable");

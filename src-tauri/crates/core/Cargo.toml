@@ -1,6 +1,6 @@
 [package]
 name = "trs-core"
-description = "UI-unabhängiger Kern des TRS Launchers"
+description = "UI-unabhängiger Kern des Zensai Launchers"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

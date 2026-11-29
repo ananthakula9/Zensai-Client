@@ -1,7 +1,7 @@
-//! Die Wahl „mit/ohne TRS Client“ landet auf allen Wegen in der Instanz:
+//! Die Wahl „mit/ohne Zensai Client“ landet auf allen Wegen in der Instanz:
 //! Modrinth-Pack (Datei), CurseForge-Pack (Datei), Import aus einem anderen
 //! Launcher – jeweils mit Dialog-Wahl, Vorauswahl und Einstellung „immer …“.
-//! Alles offline: Manifest aus dem Cache, TRS-Client-Builds aus einer
+//! Alles offline: Manifest aus dem Cache, Zensai-Client-Builds aus einer
 //! eigenen `builds.json`, CurseForge auf einer unerreichbaren Adresse.
 
 use std::io::Write;
@@ -26,7 +26,7 @@ const MANIFEST: &str = r#"{
 }"#;
 
 const BUILDS: &str =
-    r#"{"version":"0.10.0","builds":[{"loader":"fabric","minecraft":["1.21.1"],"file":"trsclient-fabric-1.21.1.jar"}]}"#;
+    r#"{"version":"0.10.0","builds":[{"loader":"fabric","minecraft":["1.21.1"],"file":"zensaiclient-fabric-1.21.1.jar"}]}"#;
 
 async fn launcher() -> (tempfile::TempDir, Launcher) {
     let dir = tempfile::tempdir().unwrap();
@@ -43,7 +43,7 @@ async fn launcher() -> (tempfile::TempDir, Launcher) {
     (dir, launcher)
 }
 
-async fn set_policy(launcher: &Launcher, policy: ModpackTrsPolicy) {
+async fn set_policy(launcher: &Launcher, policy: ModpackZensaiPolicy) {
     let settings = Settings { modpack_trs_client: policy, ..launcher.settings().await };
     launcher.update_settings(settings).await.unwrap();
 }
@@ -160,20 +160,20 @@ async fn policy_setting_skips_the_question() {
     let none = |_| {};
     let clash = mrpack(dir.path(), "Clash", "1.21.1", Some("Essential (fabric_1.21.1).jar"));
 
-    set_policy(&launcher, ModpackTrsPolicy::Always).await;
+    set_policy(&launcher, ModpackZensaiPolicy::Always).await;
     let preview = launcher.preview_pack_file(&clash).await.unwrap();
     assert!(!preview.trs_client.asks());
     let i = launcher.import_modpack_file(&clash, Some(false), &none).await.unwrap();
     assert_eq!(stored(&launcher, &i).await, Some(true), "„immer mit“ gewinnt");
 
-    set_policy(&launcher, ModpackTrsPolicy::Never).await;
+    set_policy(&launcher, ModpackZensaiPolicy::Never).await;
     let plain = mrpack(dir.path(), "Plain", "1.21.1", None);
     let i = launcher.import_modpack_file(&plain, Some(true), &none).await.unwrap();
     assert_eq!(stored(&launcher, &i).await, Some(false), "„immer ohne“ gewinnt");
 
     // Die Einstellung übersteht Speichern und Laden.
     let reloaded = Settings::load(&launcher.paths().settings_file()).await.unwrap();
-    assert_eq!(reloaded.modpack_trs_client, ModpackTrsPolicy::Never);
+    assert_eq!(reloaded.modpack_trs_client, ModpackZensaiPolicy::Never);
 }
 
 /// Import kopiert per `block_in_place` – braucht die Laufzeit mit mehreren Threads.
@@ -213,7 +213,7 @@ async fn launcher_import_stores_the_choice() {
 #[tokio::test]
 async fn new_instances_without_pack_stay_as_before() {
     let (_dir, launcher) = launcher().await;
-    set_policy(&launcher, ModpackTrsPolicy::Never).await;
+    set_policy(&launcher, ModpackZensaiPolicy::Never).await;
     let i = launcher
         .create_instance(crate::instance::NewInstance {
             name: "Neu".into(),

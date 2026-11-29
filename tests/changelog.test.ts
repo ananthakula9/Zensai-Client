@@ -93,7 +93,7 @@ describe('Changelog', () => {
     const notes = releaseNotes(entry!)
     expect(notes.startsWith('# The Clip Update')).toBe(true)
     expect(notes).toContain('# Das Clip-Update')
-    expect(notes).toContain('https://raw.githubusercontent.com/theredstonee/TRS-Launcher/v0.5.0/public/news/0.5.0/emote-wheel.png')
+    expect(notes).toContain('https://raw.githubusercontent.com/theredstonee/Zensai-Launcher/v0.5.0/public/news/0.5.0/emote-wheel.png')
     // Ohne „|“ gilt der Name für beide Sprachen; ohne Namen bleibt es null.
     expect(parseChangelog('## 1.0.0 – 2026-01-01 – Big One\n### English\n- a\n### Deutsch\n- b')[0]!.title).toEqual({ en: 'Big One', de: 'Big One' })
     expect(parseChangelog('## 1.0.0 – 2026-01-01\n### English\n- a\n### Deutsch\n- b')[0]!.title).toBeNull()
@@ -244,7 +244,7 @@ describe('Changelog', () => {
     const many = { en: '', de: '', shots: Array.from({ length: 12 }, (_, i) => ({ src: `/news/1.0.0/${i}.png`, caption: null })) }
     expect(postContent(many, 'en').shots).toHaveLength(SHOTS_MAX)
     const notes = releaseNotes(entry!)
-    const raw = 'https://raw.githubusercontent.com/theredstonee/TRS-Launcher/v0.6.5/public/news/0.6.5'
+    const raw = 'https://raw.githubusercontent.com/theredstonee/Zensai-Launcher/v0.6.5/public/news/0.6.5'
     expect(notes).toContain(`![Gallery](${raw}/a.png)`)
     expect(notes).toContain(`![Galerie](${raw}/a.png)`)
     expect(notes).toContain(`![](${raw}/b.png)`)

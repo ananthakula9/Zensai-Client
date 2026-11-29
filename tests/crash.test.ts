@@ -16,11 +16,11 @@ const realCase: CrashAnalysis = {
   findings: [
     finding({
       kind: 'known_issue',
-      variant: 'trsclient_essential',
+      variant: 'zensaiclient_essential',
       score: 100,
       params: { version: '0.9.0', fixed: '0.9.1' },
-      mods: ['trsclient', 'essential', 'mixinextras'],
-      actions: [{ type: 'updateTrsClient' }, { type: 'disableMods', files: ['Essential-fabric_1-21-11.jar'] }],
+      mods: ['zensaiclient', 'essential', 'mixinextras'],
+      actions: [{ type: 'updateZensaiClient' }, { type: 'disableMods', files: ['Essential-fabric_1-21-11.jar'] }],
     }),
     finding({
       kind: 'mixin_conflict',
@@ -32,7 +32,7 @@ const realCase: CrashAnalysis = {
     }),
   ],
   mods: [
-    { id: 'trsclient', name: 'TRS Client', version: '0.9.0', file: 'trsclient.jar', enabled: true },
+    { id: 'zensaiclient', name: 'Zensai Client', version: '0.9.0', file: 'zensaiclient.jar', enabled: true },
     { id: 'essential', name: 'Essential', version: '1.3.10.4', file: 'Essential-fabric_1-21-11.jar', enabled: true },
     { id: 'mixinextras', name: 'MixinExtras', version: '0.5.0', enabled: true, bundledIn: 'Essential' },
   ],
@@ -46,15 +46,15 @@ describe('Absturz-Helfer', () => {
   it('erklärt den echten Fall und bietet das Update zuerst an', async () => {
     await setLocale('de')
     const primary = realCase.findings[0]!
-    expect(findingKey(primary)).toBe('crashHelper.findings.known_issue.trsclient_essential')
+    expect(findingKey(primary)).toBe('crashHelper.findings.known_issue.zensaiclient_essential')
     expect(findingTitle(primary)).toBe('Zensai Client 0.9.0 verträgt sich nicht mit Essential')
     expect(findingText(primary)).toContain('Zensai Client 0.9.1 behebt das')
-    expect(findingMods(primary, realCase).map((m) => m.name)).toEqual(['TRS Client', 'Essential', 'MixinExtras'])
+    expect(findingMods(primary, realCase).map((m) => m.name)).toEqual(['Zensai Client', 'Essential', 'MixinExtras'])
     expect(actionLabel(primary.actions[0]!, realCase)).toBe('Zensai Client aktualisieren')
     expect(actionLabel(primary.actions[1]!, realCase)).toBe('Essential deaktivieren')
     expect(actionConfirm(primary.actions[1]!, realCase)).toContain('.disabled')
     // Dieselbe Aktion aus zwei Befunden nur einmal.
-    expect(allActions(realCase).map((a) => a.action.type)).toEqual(['updateTrsClient', 'disableMods'])
+    expect(allActions(realCase).map((a) => a.action.type)).toEqual(['updateZensaiClient', 'disableMods'])
   })
 
   it('fällt auf allgemeine Texte zurück und lässt keine Platzhalter stehen', async () => {

@@ -19,7 +19,7 @@ import {
 // unter /admin/*. Jede Team-Rolle sieht ihn – Bereiche und Knöpfe nach
 // `me.team.permissions`; Rollen, Bewerbungen und Stellen öffnen die Website.
 // Der Server prüft jede Anfrage selbst.
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const team = useTeam()
 const route = useRoute()
 const router = useRouter()

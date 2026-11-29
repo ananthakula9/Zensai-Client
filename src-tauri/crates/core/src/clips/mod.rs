@@ -7,7 +7,7 @@
 //! - Ton: WASAPI-Loopback (Systemton), optional Mikrofon, über stdin.
 //! - Sofort-Clip: Ringpuffer aus 2-s-Segmenten auf der Platte (kein RAM-Puffer),
 //!   Export ohne Neukodierung. Normale Aufnahme: dieselben Segmente von Start bis Stopp.
-//! - Kanal zur Mod: der gemeinsame [`crate::link::TrsLink`] (nur 127.0.0.1, Schlüssel je Spielstart).
+//! - Kanal zur Mod: der gemeinsame [`crate::link::ZensaiLink`] (nur 127.0.0.1, Schlüssel je Spielstart).
 //!
 //! Aufgenommen wird nur, solange ein Spiel dieses Launchers läuft und Clips
 //! eingeschaltet sind. Nichts verlässt den PC.
@@ -38,7 +38,7 @@ use tokio::sync::mpsc;
 use crate::paths::Paths;
 use crate::{Error, Result};
 use encoder::Codec;
-use crate::link::{self, LinkCommand, LinkConfig, LinkEvent, LinkState, TrsLink};
+use crate::link::{self, LinkCommand, LinkConfig, LinkEvent, LinkState, ZensaiLink};
 use session::Command;
 use settings::ClipSettings;
 
@@ -75,7 +75,7 @@ pub struct ClipState {
     /// Länge eines Sofort-Clips in Sekunden (Puffer-Anzeige im Overlay).
     pub clip_seconds: u32,
     /// Das Spiel überlässt Puffer-Anzeige und Clip-Meldungen dem Overlay des Launchers
-    /// (TRS Client mit `clips.overlay`); sonst zeichnet die Mod sie selbst.
+    /// (Zensai Client mit `clips.overlay`); sonst zeichnet die Mod sie selbst.
     pub overlay: bool,
     /// Puffer-Anzeige im Overlay gewünscht (Einstellung der Mod, Standard an).
     pub buffer_hud: bool,
@@ -94,7 +94,7 @@ struct SessionEntry {
 pub struct Shared {
     pub(crate) paths: Paths,
     pub(crate) ffmpeg: ffmpeg::Ffmpeg,
-    link: Arc<TrsLink>,
+    link: Arc<ZensaiLink>,
     sink: RwLock<Option<ClipSink>>,
     sessions: Mutex<HashMap<String, SessionEntry>>,
     states: Mutex<HashMap<String, ClipState>>,
@@ -306,8 +306,8 @@ fn remove_stale_buffers(buffers: &Path) {
 }
 
 impl ClipService {
-    /// `link`: der gemeinsame TRS-Link (Clips melden darüber Status und empfangen die Tasten).
-    pub fn new(paths: &Paths, link: Arc<TrsLink>) -> Self {
+    /// `link`: der gemeinsame Zensai-Link (Clips melden darüber Status und empfangen die Tasten).
+    pub fn new(paths: &Paths, link: Arc<ZensaiLink>) -> Self {
         // Reste alter Sitzungen (Absturz, hartes Beenden) entfernen. Frische Ordner bleiben: die gehören
         // evtl. noch einem Launcher, der gerade beim Beenden eine Aufnahme sichert.
         remove_stale_buffers(&paths.root().join("cache").join("clip-buffer"));
@@ -357,7 +357,7 @@ impl ClipService {
         &self.shared.paths
     }
 
-    /// Vor dem Spielstart (bzw. beim Einschalten): `config/trsclient/clips.json`
+    /// Vor dem Spielstart (bzw. beim Einschalten): `config/zensaiclient/clips.json`
     /// schreiben – mit Port (v2) bzw. altem Token für Mods ≤ 0.5.0 – und den
     /// Clip-Status im Link setzen. Die Link-Sitzung selbst öffnet der Launcher.
     /// Fehler verhindern den Start nie.
@@ -552,9 +552,9 @@ mod tests {
 
     use crate::link::LinkConfig;
 
-    fn service(dir: &Path) -> (ClipService, Arc<TrsLink>) {
+    fn service(dir: &Path) -> (ClipService, Arc<ZensaiLink>) {
         let paths = Paths::new(dir);
-        let link = Arc::new(TrsLink::new(None));
+        let link = Arc::new(ZensaiLink::new(None));
         (ClipService::new(&paths, link.clone()), link)
     }
 
@@ -564,7 +564,7 @@ mod tests {
         let (service, _link) = service(dir.path());
         let game = dir.path().join("game");
         service.prepare("survival", &game, &ClipSettings::default()).await;
-        let text = std::fs::read_to_string(game.join("config/trsclient/clips.json")).unwrap();
+        let text = std::fs::read_to_string(game.join("config/zensaiclient/clips.json")).unwrap();
         let config: LinkConfig = serde_json::from_str(&text).unwrap();
         assert_eq!(config, LinkConfig::disabled());
         // Ohne Clips wird auch keine Sitzung gestartet.
@@ -584,7 +584,7 @@ mod tests {
         let game = dir.path().join("game");
         let settings = ClipSettings { enabled: true, ..Default::default() };
         service.prepare("survival", &game, &settings).await;
-        let text = std::fs::read_to_string(game.join("config/trsclient/clips.json")).unwrap();
+        let text = std::fs::read_to_string(game.join("config/zensaiclient/clips.json")).unwrap();
         assert!(!text.contains(handoff.secret()), "der Link-Schlüssel steht nie in der Datei");
         let config: LinkConfig = serde_json::from_str(&text).unwrap();
         let dir = config.clips_dir.clone().expect("Clip-Ordner");
@@ -600,12 +600,12 @@ mod tests {
         let handoff = link.open_session("survival", true).await.unwrap();
         let game = dir.path().join("game");
         service.prepare("survival", &game, &ClipSettings { enabled: true, ..Default::default() }).await;
-        let text = std::fs::read_to_string(game.join("config/trsclient/clips.json")).unwrap();
+        let text = std::fs::read_to_string(game.join("config/zensaiclient/clips.json")).unwrap();
         let config: LinkConfig = serde_json::from_str(&text).unwrap();
         assert_eq!((config.version, config.enabled, config.port), (1, true, Some(handoff.port)));
         assert_eq!(config.token.as_deref().map(str::len), Some(64));
         service.prepare("survival", &game, &ClipSettings::default()).await;
-        let text = std::fs::read_to_string(game.join("config/trsclient/clips.json")).unwrap();
+        let text = std::fs::read_to_string(game.join("config/zensaiclient/clips.json")).unwrap();
         assert_eq!(serde_json::from_str::<LinkConfig>(&text).unwrap(), LinkConfig { version: 1, enabled: false, port: None, token: None, clips_dir: None });
     }
 
@@ -649,7 +649,7 @@ mod tests {
         let saved = crate::settings::Settings::load(&launcher.paths().settings_file()).await.unwrap();
         assert!(saved.clips.enabled, "dauerhaft gespeichert");
         assert!(events.lock().unwrap().contains(&ClipEvent::Enabled { instance_id: "survival".into() }), "Oberfläche lädt neu");
-        let text = std::fs::read_to_string(launcher.paths().instance_game_dir("survival").join("config/trsclient/clips.json")).unwrap();
+        let text = std::fs::read_to_string(launcher.paths().instance_game_dir("survival").join("config/zensaiclient/clips.json")).unwrap();
         let config: LinkConfig = serde_json::from_str(&text).unwrap();
         assert!(config.enabled && config.version == 2, "{text}");
         // Die Aufnahme-Sitzung läuft (wartet auf das Spielfenster).
@@ -710,7 +710,7 @@ mod tests {
         assert_eq!(v["hudPlace"], serde_json::json!({ "anchorX": 1000, "anchorY": 500, "offsetX": 0, "offsetY": -200 }));
     }
 
-    /// Verbindet sich ein TRS Client mit `clips.overlay` bzw. schaltet er die Puffer-Anzeige um,
+    /// Verbindet sich ein Zensai Client mit `clips.overlay` bzw. schaltet er die Puffer-Anzeige um,
     /// bekommt die Oberfläche (Overlay) einen neuen Stand – nur für Spiele mit Aufnahme-Sitzung.
     #[tokio::test]
     async fn overlay_stand_folgt_dem_link() {

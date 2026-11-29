@@ -1,6 +1,6 @@
 [package]
 name = "tauri-plugin-trs-push"
-description = "TRS Launcher – Push-Benachrichtigungen auf Android (UnifiedPush) und iOS (Abholen im Hintergrund)"
+description = "Zensai Launcher – Push-Benachrichtigungen auf Android (UnifiedPush) und iOS (Abholen im Hintergrund)"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

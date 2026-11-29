@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { BuiltinSkins, Cape, LibrarySkin, SelectableSkin, SkinPack, SkinProfile, SkinSyncStatus, SkinVariant } from '~/types'
-import type { TrsCape, TrsHeadCosmetic } from '~/utils/trs'
+import type { ZensaiCape, ZensaiHeadCosmetic } from '~/utils/trs'
 import { PET_GRAB_MS, PET_STATES, petCount, petScale, petStateAvailable, type OptionChoices, type PetState, type ViewerCosmetic, type WingState } from '~/utils/cosmetic-v2/format'
-import type { TrsCosmeticSlot } from '~/utils/trs'
+import type { ZensaiCosmeticSlot } from '~/utils/trs'
 import { optionToggles, toggleOption, type OptionToggle } from '~/utils/trsCosmetics'
 import type { ThumbRequest } from '~/utils/skinThumbs'
 import {
@@ -202,13 +202,13 @@ const previewVariant = computed<SkinVariant>(() => {
   if (source === 'default' || (source === 'current' && !profile.value?.skin)) return accountDefaultVariant.value
   return draft.value.variant
 })
-/** Angeprobter TRS-Umhang (ersetzt in der Vorschau den Mojang-Umhang, ändert aber nichts am Konto). */
-const trsPreview = ref<TrsCape | null>(null)
-/** Getragener TRS-Umhang – im Spiel sehen TRS-Spieler ihn statt des Mojang-Umhangs. */
-const trsActive = ref<TrsCape | null>(null)
-/** Bewusst einen Mojang-Umhang angeklickt: dann zeigt die Vorschau den, nicht den TRS-Umhang. */
+/** Angeprobter Zensai-Umhang (ersetzt in der Vorschau den Mojang-Umhang, ändert aber nichts am Konto). */
+const trsPreview = ref<ZensaiCape | null>(null)
+/** Getragener Zensai-Umhang – im Spiel sehen Zensai-Spieler ihn statt des Mojang-Umhangs. */
+const trsActive = ref<ZensaiCape | null>(null)
+/** Bewusst einen Mojang-Umhang angeklickt: dann zeigt die Vorschau den, nicht den Zensai-Umhang. */
 const mojangFocus = ref(false)
-/** TRS-Umhang in der Vorschau: angeprobt, sonst der getragene (außer ein Mojang-Umhang wird angesehen). */
+/** Zensai-Umhang in der Vorschau: angeprobt, sonst der getragene (außer ein Mojang-Umhang wird angesehen). */
 const shownTrs = computed(() => trsPreview.value ?? (mojangFocus.value ? null : trsActive.value))
 const previewCape = computed(
   () => shownTrs.value?.texture ?? profile.value?.capes.find((c) => c.id === draft.value.cape)?.texture ?? null,
@@ -217,23 +217,23 @@ const previewCape = computed(
 // --- Kopf-Kosmetik (v2): in der großen Vorschau anprobieren -----------------------------
 
 /** Angeprobtes Teil (ändert nichts am Konto). */
-const headPreview = ref<TrsHeadCosmetic | null>(null)
+const headPreview = ref<ZensaiHeadCosmetic | null>(null)
 /** Aufgesetztes Teil – so sehen andere den Spieler im Spiel. */
-const headEquipped = ref<TrsHeadCosmetic | null>(null)
+const headEquipped = ref<ZensaiHeadCosmetic | null>(null)
 const shownHead = computed(() => headPreview.value ?? headEquipped.value)
 /** Begleiter, unabhängig vom Hut. */
-const companionPreview = ref<TrsHeadCosmetic | null>(null)
-const companionEquipped = ref<TrsHeadCosmetic | null>(null)
+const companionPreview = ref<ZensaiHeadCosmetic | null>(null)
+const companionEquipped = ref<ZensaiHeadCosmetic | null>(null)
 const shownCompanion = computed(() => companionPreview.value ?? companionEquipped.value)
 /** Flügel am Rumpf (seit Halloween 2026), unabhängig von Hut und Begleiter. */
-const wingsPreview = ref<TrsHeadCosmetic | null>(null)
-const wingsEquipped = ref<TrsHeadCosmetic | null>(null)
+const wingsPreview = ref<ZensaiHeadCosmetic | null>(null)
+const wingsEquipped = ref<ZensaiHeadCosmetic | null>(null)
 const shownWings = computed(() => wingsPreview.value ?? wingsEquipped.value)
 /** Vorschau der Flügel-Zustände: am Boden, in der Luft, beim Schleichen. */
 const wingState = ref<WingState>('idle')
 /** Begleiter am Boden (Pinguin, seit Winter 2026): steht neben dem Spieler, eigene Zustände. */
-const petPreview = ref<TrsHeadCosmetic | null>(null)
-const petEquipped = ref<TrsHeadCosmetic | null>(null)
+const petPreview = ref<ZensaiHeadCosmetic | null>(null)
+const petEquipped = ref<ZensaiHeadCosmetic | null>(null)
 const shownPet = computed(() => petPreview.value ?? petEquipped.value)
 const petState = ref<PetState>('idle')
 /** So viele Begleiter zeigt die Vorschau: beim getragenen die Anzahl vom Server (Creator-Stufe), sonst einer. */
@@ -264,7 +264,7 @@ const night = ref(false)
 const focus = ref<'body' | 'head'>('body')
 const cosmeticModels = new Map<string, ViewerCosmetic>()
 
-function bindCosmetic(pick: () => TrsHeadCosmetic | null, target: typeof viewerCosmetic) {
+function bindCosmetic(pick: () => ZensaiHeadCosmetic | null, target: typeof viewerCosmetic) {
   let token = 0
   watch(
     () => {
@@ -345,11 +345,11 @@ watch(
 /** Lokale Wahl je Teil (angeprobt oder getragen); getragene Teile speichern sie sofort beim Server. */
 const optionDraft = ref<Record<string, OptionChoices>>({})
 /** Wahl für ein Teil: lokal geändert, sonst (getragen) die vom Server, sonst Standard des Modells. */
-function choicesFor(item: TrsHeadCosmetic | null): OptionChoices {
+function choicesFor(item: ZensaiHeadCosmetic | null): OptionChoices {
   if (!item) return {}
   return optionDraft.value[item.id] ?? (item.equipped ? item.options : {})
 }
-const viewerOptions = computed<Partial<Record<TrsCosmeticSlot, OptionChoices>>>(() => ({
+const viewerOptions = computed<Partial<Record<ZensaiCosmeticSlot, OptionChoices>>>(() => ({
   hat: choicesFor(shownHead.value),
   companion: choicesFor(shownCompanion.value),
   wings: choicesFor(shownWings.value),
@@ -357,8 +357,8 @@ const viewerOptions = computed<Partial<Record<TrsCosmeticSlot, OptionChoices>>>(
 }))
 /** Schalter unter der Vorschau: je gezeigtem Teil mit Optionen (Modell geladen). */
 const optionRows = computed(() => {
-  const rows: { slot: TrsCosmeticSlot; item: TrsHeadCosmetic; model: Record<string, unknown>; toggles: OptionToggle[] }[] = []
-  const add = (slot: TrsCosmeticSlot, item: TrsHeadCosmetic | null, view: ViewerCosmetic | null) => {
+  const rows: { slot: ZensaiCosmeticSlot; item: ZensaiHeadCosmetic; model: Record<string, unknown>; toggles: OptionToggle[] }[] = []
+  const add = (slot: ZensaiCosmeticSlot, item: ZensaiHeadCosmetic | null, view: ViewerCosmetic | null) => {
     if (!item || !view) return
     const toggles = optionToggles(view.model, choicesFor(item))
     if (toggles.length) rows.push({ slot, item, model: view.model, toggles })
@@ -393,24 +393,24 @@ async function flipOption(row: (typeof optionRows.value)[number], toggle: Option
   }
 }
 
-function previewHead(item: TrsHeadCosmetic | null) {
+function previewHead(item: ZensaiHeadCosmetic | null) {
   headPreview.value = item
   // Anprobieren: Kamera auf den Kopf, damit man das Teil auch sieht.
   if (item) focus.value = 'head'
 }
 
-function previewCompanion(item: TrsHeadCosmetic | null) {
+function previewCompanion(item: ZensaiHeadCosmetic | null) {
   companionPreview.value = item
   if (item) focus.value = 'head'
 }
 
-function previewWings(item: TrsHeadCosmetic | null) {
+function previewWings(item: ZensaiHeadCosmetic | null) {
   wingsPreview.value = item
   // Flügel sieht man am ganzen Spieler.
   if (item) focus.value = 'body'
 }
 
-function previewPet(item: TrsHeadCosmetic | null) {
+function previewPet(item: ZensaiHeadCosmetic | null) {
   petPreview.value = item
   // Begleiter am Boden stehen neben den Füßen – ganzer Spieler.
   if (item) focus.value = 'body'
@@ -621,10 +621,10 @@ async function load() {
   }
 }
 
-// --- Synchronisation mit dem TRS-Konto ------------------------------------------------
+// --- Synchronisation mit dem Zensai-Konto ------------------------------------------------
 // Läuft still im Kern; hier nur ein dezenter Hinweis und Neuladen, wenn ein
 // Abgleich die Sammlung geändert hat.
-const trs = useTrsStore()
+const trs = useZensaiStore()
 /** Tickt alle 30 s, damit „vor 2 Minuten“ weiterzählt. */
 const syncTick = ref(Date.now())
 let syncTimer: ReturnType<typeof setInterval> | null = null
@@ -869,7 +869,7 @@ const packSkinCount = computed(() => packs.value?.reduce((n, p) => n + p.skins.l
                 <button
                   v-if="trsPreview"
                   class="badge max-w-full truncate bg-redstone-900/70 text-redstone-300 hover:text-base-50"
-                  :title="t('skins.endTrsPreview')"
+                  :title="t('skins.endZensaiPreview')"
                   @click="trsPreview = null"
                 >
                   Zensai: {{ trsPreview.name }} ✕
@@ -1332,7 +1332,7 @@ const packSkinCount = computed(() => packs.value?.reduce((n, p) => n + p.skins.l
               <div v-for="i in 6" :key="i" class="skeleton h-32" />
             </div>
 
-            <TrsCapes
+            <ZensaiCapes
               ref="capesSection"
               class="mt-6"
               :preview-id="trsPreview?.id ?? null"
@@ -1343,7 +1343,7 @@ const packSkinCount = computed(() => packs.value?.reduce((n, p) => n + p.skins.l
 
           <!-- Kosmetik: altes Kartenbild, nur im Reiter. -->
           <div v-show="tab === 'cosmetics'" id="skins-panel-cosmetics" role="tabpanel" aria-labelledby="skins-tab-cosmetics">
-            <TrsHeadCosmetics
+            <ZensaiHeadCosmetics
               cosmetic-slot="hat"
               :preview-id="headPreview?.id ?? null"
               :night="night"
@@ -1352,7 +1352,7 @@ const packSkinCount = computed(() => packs.value?.reduce((n, p) => n + p.skins.l
               @equipped="headEquipped = $event"
               @redeem="openRedeem"
             />
-            <TrsHeadCosmetics
+            <ZensaiHeadCosmetics
               class="mt-8"
               cosmetic-slot="wings"
               :preview-id="wingsPreview?.id ?? null"
@@ -1362,7 +1362,7 @@ const packSkinCount = computed(() => packs.value?.reduce((n, p) => n + p.skins.l
               @equipped="wingsEquipped = $event"
               @redeem="openRedeem"
             />
-            <TrsHeadCosmetics
+            <ZensaiHeadCosmetics
               class="mt-8"
               cosmetic-slot="companion"
               :preview-id="companionPreview?.id ?? null"
@@ -1372,7 +1372,7 @@ const packSkinCount = computed(() => packs.value?.reduce((n, p) => n + p.skins.l
               @equipped="companionEquipped = $event"
               @redeem="openRedeem"
             />
-            <TrsHeadCosmetics
+            <ZensaiHeadCosmetics
               class="mt-8"
               cosmetic-slot="pet"
               :preview-id="petPreview?.id ?? null"

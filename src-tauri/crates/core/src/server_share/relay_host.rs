@@ -1,4 +1,4 @@
-//! Host-Seite des TRS Relay (`relay/PROTOCOL.md` §2) für lokale Server: Der Launcher hält
+//! Host-Seite des Zensai Relay (`relay/PROTOCOL.md` §2) für lokale Server: Der Launcher hält
 //! die Steuerverbindung des Raums, koppelt je Gast eine Datenverbindung (`PAIR`) und
 //! reicht die Bytes roh an `127.0.0.1:<Port>` durch – der Server sieht ganz normale
 //! Minecraft-Verbindungen (von 127.0.0.1).

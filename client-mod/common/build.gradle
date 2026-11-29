@@ -31,7 +31,7 @@ tasks.named('compileJava') {
 	options.compilerArgs << '-Xlint:-options'
 }
 
-// Schaltungs-Bibliothek: die mitgelieferten Schaltungen liegen als Quelldaten der TRS API in <repo>/data/circuits –
+// Schaltungs-Bibliothek: die mitgelieferten Schaltungen liegen als Quelldaten der Zensai API in <repo>/data/circuits –
 // nicht im Mod-Jar (die Bibliothek kommt vom Server), aber im Test-Classpath (Simulation, Validierung).
 sourceSets {
 	test {
@@ -41,13 +41,13 @@ sourceSets {
 
 test {
 	useJUnitPlatform()
-	// Opt-in-Tests mit Netz (z. B. -Dtrsclient.test.e4mc=true) an die Test-JVM durchreichen.
-	System.properties.findAll { it.key.toString().startsWith('trsclient.test.') }.each { k, v -> systemProperty k, v }
+	// Opt-in-Tests mit Netz (z. B. -Dzensaiclient.test.e4mc=true) an die Test-JVM durchreichen.
+	System.properties.findAll { it.key.toString().startsWith('zensaiclient.test.') }.each { k, v -> systemProperty k, v }
 	testLogging {
 		events 'passed', 'skipped', 'failed'
 	}
 }
 
-// Optionale private Erweiterungen: deren Logik und Unit-Tests laufen mit (-PtrsPrivate=<ordner>, siehe gradle/trs-private.gradle).
-ext.trsTree = 'common'
-apply from: new File(buildscript.sourceFile.parentFile, '../gradle/trs-private.gradle')
+// Optionale private Erweiterungen: deren Logik und Unit-Tests laufen mit (-PzensaiPrivate=<ordner>, siehe gradle/zensai-private.gradle).
+ext.zensaiTree = 'common'
+apply from: new File(buildscript.sourceFile.parentFile, '../gradle/zensai-private.gradle')

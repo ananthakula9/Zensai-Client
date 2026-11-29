@@ -1,4 +1,4 @@
-# Flatpak-Manifest für den TRS Launcher.
+# Flatpak-Manifest für den Zensai Launcher.
 #
 # Verpackt den fertigen Build aus dem .deb des GitHub-Releases (wie viele
 # Tauri-Apps auf Flathub). Version + Prüfsumme bei jedem Release anpassen
@@ -54,7 +54,7 @@ modules:
     sources:
       - type: file
         dest-filename: trs-launcher.deb
-        url: https://github.com/theredstonee/TRS-Launcher/releases/download/v0.4.3/TRS-Launcher_0.4.3_amd64.deb
+        url: https://github.com/theredstonee/Zensai-Launcher/releases/download/v0.4.3/Zensai-Launcher_0.4.3_amd64.deb
         sha256: 0000000000000000000000000000000000000000000000000000000000000000
         only-arches: [x86_64]
       - type: file
@@ -66,8 +66,8 @@ modules:
       - tar -xf data.tar.gz
       - install -Dm755 usr/bin/trs-launcher /app/bin/trs-launcher
       # Tauri sucht Ressourcen neben /app/bin unter /app/lib/<Produktname>.
-      - mkdir -p "/app/lib/TRS Launcher"
-      - cp -r "usr/lib/TRS Launcher/client-mod" "/app/lib/TRS Launcher/"
+      - mkdir -p "/app/lib/Zensai Launcher"
+      - cp -r "usr/lib/Zensai Launcher/client-mod" "/app/lib/Zensai Launcher/"
       - install -Dm644 usr/share/icons/hicolor/32x32/apps/trs-launcher.png /app/share/icons/hicolor/32x32/apps/dev.theredstonee.trslauncher.png
       - install -Dm644 usr/share/icons/hicolor/128x128/apps/trs-launcher.png /app/share/icons/hicolor/128x128/apps/dev.theredstonee.trslauncher.png
       - install -Dm644 usr/share/icons/hicolor/256x256@2/apps/trs-launcher.png /app/share/icons/hicolor/256x256/apps/dev.theredstonee.trslauncher.png

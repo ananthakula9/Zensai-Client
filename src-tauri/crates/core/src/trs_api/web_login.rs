@@ -1,8 +1,8 @@
-//! Anmeldung auf der Website per TRS Launcher (Vertrag `api/API.md` §29).
+//! Anmeldung auf der Website per Zensai Launcher (Vertrag `api/API.md` §29).
 //!
 //! Die Website zeigt einen kurzen Code und öffnet `trs-launcher://web-login/<token>`. Der Launcher schlägt die Anfrage
 //! nach (per Link-Token oder – anderer PC – per eingetipptem Code), zeigt Website, Code, Browser und Zeit und bestätigt
-//! sie **nur nach einem Klick** mit dem TRS-Token des gewählten Kontos. Nie automatisch.
+//! sie **nur nach einem Klick** mit dem Zensai-Token des gewählten Kontos. Nie automatisch.
 //!
 //! Alles vom Server wird gesäubert: IDs und Codes nach festem Muster, Texte gekürzt und ohne Steuerzeichen.
 
@@ -132,7 +132,7 @@ fn invalid_code() -> Error {
 
 /// Eigene Texte für die Fehler der Anmelde-Anfragen.
 fn web_login_error(e: Error) -> Error {
-    let Error::TrsApi { kind, code, msg } = e else { return e };
+    let Error::ZensaiApi { kind, code, msg } = e else { return e };
     let msg = match code.as_str() {
         "login_request_expired" | "not_found" => crate::msg!(
             "trsWebLogin.expired",
@@ -142,11 +142,11 @@ fn web_login_error(e: Error) -> Error {
         "invalid_code" => crate::msg!("trsWebLogin.invalidCode", "Das ist kein gültiger Code (Form: XXX-XXX)."),
         _ => msg,
     };
-    Error::TrsApi { kind, code, msg }
+    Error::ZensaiApi { kind, code, msg }
 }
 
 impl Launcher {
-    /// Konten, mit denen bestätigt werden kann: das aktive (vorausgewählt) und alle mit TRS-Anmeldung.
+    /// Konten, mit denen bestätigt werden kann: das aktive (vorausgewählt) und alle mit Zensai-Anmeldung.
     pub async fn trs_web_login_accounts(&self) -> Result<Vec<WebLoginAccount>> {
         self.trs.ensure_enabled().await?;
         let mut out = Vec::new();
@@ -208,7 +208,7 @@ mod tests {
     fn link_is_parsed_strictly() {
         assert_eq!(TOKEN.len(), 43);
         assert_eq!(web_login_token_from_link(&format!("trs-launcher://web-login/{TOKEN}")).as_deref(), Some(TOKEN));
-        assert_eq!(web_login_token_from_link(&format!("TRS-LAUNCHER://Web-Login/{TOKEN}/")).as_deref(), Some(TOKEN));
+        assert_eq!(web_login_token_from_link(&format!("Zensai-LAUNCHER://Web-Login/{TOKEN}/")).as_deref(), Some(TOKEN));
         assert_eq!(web_login_token_from_link(&format!("  trs-launcher://web-login/{TOKEN}  ")).as_deref(), Some(TOKEN));
         for bad in [
             format!("trs-launcher://web-login/{TOKEN}?x=1"),

@@ -935,7 +935,7 @@
       "tooLarge": "The modpack is larger than 1 GB – pick fewer folders (for example without resource packs).",
       "changed": "The modpack just changed – please try again.",
       "notFound": "This modpack doesn’t exist (anymore).",
-      "invalidCode": "That’s not a valid modpack code (like TRS-XXXX-XXXX).",
+      "invalidCode": "That’s not a valid modpack code (like Zensai-XXXX-XXXX).",
       "limit": "You already share 10 modpacks – delete one under “My modpacks” first.",
       "dailyLimit": "You uploaded 30 modpacks today – try again tomorrow.",
       "storageFull": "The Zensai server is out of space right now – please try again later.",
@@ -2211,7 +2211,7 @@
       "lowerMemory": "Set RAM to {to}",
       "useJava": "Use Java {major}",
       "autoJava": "Choose Java automatically",
-      "updateTrsClient": "Update Zensai Client"
+      "updateZensaiClient": "Update Zensai Client"
     },
     "confirm": {
       "disable": "{name} will be disabled (the file gets the ending .disabled). You can undo this at any time here or in the Content tab.",
@@ -2220,7 +2220,7 @@
       "memory": "The memory of this instance changes from {from} to {to}.",
       "java": "Java {major} will be downloaded if needed and set for this instance.",
       "autoJava": "The custom Java path of this instance will be removed – the launcher then picks the right Java version itself.",
-      "updateTrsClient": "The launcher fetches the newest Zensai Client from the update channel and puts it into this instance.",
+      "updateZensaiClient": "The launcher fetches the newest Zensai Client from the update channel and puts it into this instance.",
       "fixConflict": "The launcher looks for a version of {name} that fits and swaps it.",
       "repair": "The launcher checks all game files and downloads broken ones again."
     },
@@ -2242,7 +2242,7 @@
           "title": "Known problem",
           "text": "This combination of mods is known to crash."
         },
-        "trsclient_essential": {
+        "zensaiclient_essential": {
           "title": "Zensai Client {version} clashes with Essential",
           "text": "Zensai Client {version} and Essential (with MixinExtras 0.5) change the same part of the game – the singleplayer server – and the game crashes when a world opens. Zensai Client {fixed} fixes this: update it, or disable Essential for now."
         },
@@ -2507,9 +2507,9 @@
   "settings": {
     "title": "Settings",
     "about": {
-      "title": "About TRS Launcher",
+      "title": "About Zensai Launcher",
       "notice": "Original TRS Launcher by Ohev Tamerin (theredstonee). This notice must remain visible in every copy and every modified version. It must not be removed under any circumstances, except with an additional written, signed confirmation from the author.",
-      "license": "TRS Launcher is free software under the GNU General Public License version 3 (GPL-3.0-only): you may share and change it under that license. It comes with no warranty.",
+      "license": "Zensai Launcher is free software under the GNU General Public License version 3 (GPL-3.0-only): you may share and change it under that license. It comes with no warranty.",
       "thirdParty": "Parts of the process handling are adapted from Polyfrost OneLauncher (GPL-3.0-only). All third-party notices are in the NOTICE file.",
       "openLicense": "Open license",
       "openNotice": "Open NOTICE",
@@ -3022,7 +3022,7 @@
     "previewLabel": "Preview and draft",
     "previewHint": "Drag to rotate · Scroll to zoom",
     "unapplied": "Not applied",
-    "endTrsPreview": "End Zensai preview",
+    "endZensaiPreview": "End Zensai preview",
     "endHeadPreview": "End head cosmetic preview",
     "animation": {
       "walk": "Walk",
@@ -6617,11 +6617,11 @@
       "openPage": "Open page",
       "open": "Modpack by code",
       "title": "Install modpack by code",
-      "intro": "Enter the code (TRS-XXXX-XXXX) or paste the link someone shared with you.",
+      "intro": "Enter the code (Zensai-XXXX-XXXX) or paste the link someone shared with you.",
       "check": "Check",
       "checking": "Checking …",
       "loadingHint": "The pack is downloaded and checked – this can take a moment.",
-      "invalid": "That’s not a modpack code. It looks like TRS-XXXX-XXXX.",
+      "invalid": "That’s not a modpack code. It looks like Zensai-XXXX-XXXX.",
       "by": "by {name}",
       "mods": "{n} mod from Modrinth | {n} mods from Modrinth",
       "files": "{n} setting or other file | {n} settings and other files",
@@ -7424,7 +7424,7 @@
       "allowLaunch": "Start and stop games",
       "allowLaunchHint": "Your phone may start and quit instances. A notice appears on this PC each time.",
       "allowInstall": "Install modpacks by code",
-      "allowInstallHint": "Your phone may install a shared modpack (TRS-XXXX-XXXX). Packs with their own mod files still need your confirmation here.",
+      "allowInstallHint": "Your phone may install a shared modpack (Zensai-XXXX-XXXX). Packs with their own mod files still need your confirmation here.",
       "pairTitle": "Pair a phone",
       "pairSteps": "On your phone, open the Zensai Launcher → “PC” and scan this QR code, or type the code.",
       "expiresIn": "Valid for {time}",
@@ -7506,7 +7506,7 @@
     "none": "All mods fit together now.",
     "or": " or ",
     "anyVersion": "any version",
-    "inTrsClient": "{name} (comes with the Zensai Client)",
+    "inZensaiClient": "{name} (comes with the Zensai Client)",
     "inBundle": "{name} (inside {bundle})",
     "text": {
       "game": "{name} {version} doesn't support Minecraft {present} (needs {required}).",

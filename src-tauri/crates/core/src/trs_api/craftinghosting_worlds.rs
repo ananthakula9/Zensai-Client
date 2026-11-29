@@ -2,7 +2,7 @@
 //! (Vertrag: `docs/craftinghosting.md`, Abschnitt „Worlds“). Hochladen: [`super::craftinghosting_world`].
 //!
 //! Beim Herunterladen laufen die Dateien direkt von CraftingHosting in ein ZIP – nie über die
-//! TRS API und nie mit dem TRS-Token.
+//! Zensai API und nie mit dem Zensai-Token.
 
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -47,7 +47,7 @@ fn world_name_ok(name: &str) -> bool {
 }
 
 fn download_failed() -> Error {
-    Error::TrsApi {
+    Error::ZensaiApi {
         kind: "trs_api",
         code: "download_failed".into(),
         msg: crate::msg!("craftinghosting.downloadFailed", "Die Welt konnte nicht heruntergeladen werden – bitte erneut versuchen."),
@@ -259,7 +259,7 @@ impl Launcher {
         let mut zip = zip::ZipWriter::new(std::io::BufWriter::new(file));
         let options = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated).large_file(true);
 
-        // Eigener Client ohne TRS-Token, ohne Weiterleitungen.
+        // Eigener Client ohne Zensai-Token, ohne Weiterleitungen.
         let client = crate::net::client_builder()
             .user_agent(USER_AGENT)
             .connect_timeout(Duration::from_secs(15))

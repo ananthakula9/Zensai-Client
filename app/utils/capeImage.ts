@@ -65,7 +65,7 @@ export interface TextureLayout {
 
 /**
  * Ist das Bild schon eine Umhang-Textur (ggf. Streifen)? Mit `frames` (z. B. aus
- * dem TRS-Studio-JSON) wird nur geprüft, ohne wird die Frame-Zahl erkannt.
+ * dem Zensai-Studio-JSON) wird nur geprüft, ohne wird die Frame-Zahl erkannt.
  */
 export function detectTexture(width: number, height: number, frames?: number): TextureLayout | null {
   if (width < 22 || height < 17) return null
@@ -111,7 +111,7 @@ export interface SheetGrid {
  * Sprite-Sheet automatisch erkennen: Umhang-Texturen (64:32, 22:17) oder Motive
  * im Seitenverhältnis der Außenseite (10:16) – untereinander oder nebeneinander.
  * Raster (mehrere Spalten UND Zeilen) nur von Hand: sonst sähe z. B. ein 1280×1024-
- * Foto wie 5×8 Texturen aus. `frames` (z. B. aus dem TRS-Studio-JSON) muss passen. Sonst 1×1.
+ * Foto wie 5×8 Texturen aus. `frames` (z. B. aus dem Zensai-Studio-JSON) muss passen. Sonst 1×1.
  */
 export function guessSheet(width: number, height: number, frames?: number): SheetGrid {
   const single: SheetGrid = { cols: 1, rows: 1, count: 1 }
@@ -200,7 +200,7 @@ export function plausibleTexture(img: Rgba, layout: Pick<TextureLayout, 'kind' |
  * Wie {@link guessSheet}, aber mit Blick ins Bild: Ein Raster aus Umhang-Texturen gilt nur,
  * wenn die erste Zelle wie eine aussieht ({@link plausibleTexture}) – sonst bleibt es ein
  * Bild (ein quadratisches Logo wird nicht in zwei „Frames“ zerschnitten). Mit `frames`
- * (TRS-Studio-JSON) wird dem Raster vertraut.
+ * (Zensai-Studio-JSON) wird dem Raster vertraut.
  */
 export function guessSheetFor(img: Rgba, frames?: number): SheetGrid {
   const grid = guessSheet(img.width, img.height, frames)
@@ -324,7 +324,7 @@ function inner(face: Rgba, shade = 0.6): Rgba {
 /**
  * Ganze Umhang-Textur (64·s × 32·s) aus einem Motiv für die Außenseite
  * (10·s × 16·s): Innenseite gespiegelt und dunkler, Kanten aus den Rändern des
- * Motivs. Der Elytra-Bereich bleibt durchsichtig (TRS-Umhänge werden nie als
+ * Motivs. Der Elytra-Bereich bleibt durchsichtig (Zensai-Umhänge werden nie als
  * Elytra genutzt).
  */
 export function textureFromFace(face: Rgba, s: number): Rgba {

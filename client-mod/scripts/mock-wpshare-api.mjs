@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lokale Attrappe der TRS API für die Live-Wegpunkte (API.md §41) im TRS Client – nur für Tests, nur 127.0.0.1.
+// Lokale Attrappe der Zensai API für die Live-Wegpunkte (API.md §41) im Zensai Client – nur für Tests, nur 127.0.0.1.
 //
 //   node client-mod/scripts/mock-wpshare-api.mjs [port=8798]
 //   → Spiel mit -PtrsApi=http://127.0.0.1:<port> -PtrsAutotest -PtrsAutotestOnly=maps starten (der Karten-Test erkennt
@@ -221,4 +221,4 @@ const server = http.createServer(async (req, res) => {
 		if (!res.headersSent) fail(res, 500, 'internal');
 	}
 });
-server.listen(port, '127.0.0.1', () => say(`TRS Live-Wegpunkte-Attrappe auf http://127.0.0.1:${port} (Freund ${FRIEND_NAME} ${FRIEND})`));
+server.listen(port, '127.0.0.1', () => say(`Zensai Live-Wegpunkte-Attrappe auf http://127.0.0.1:${port} (Freund ${FRIEND_NAME} ${FRIEND})`));

@@ -1,5 +1,5 @@
-//! „TRS-Optimierung“ für Vanilla-Instanzen: Sie starten unter der Haube mit
-//! Fabric, dem TRS Client und bewährten Performance-Mods (Sodium & Co.) –
+//! „Zensai-Optimierung“ für Vanilla-Instanzen: Sie starten unter der Haube mit
+//! Fabric, dem Zensai Client und bewährten Performance-Mods (Sodium & Co.) –
 //! wie bei Lunar oder Badlion. Abschaltbar pro Instanz, dann echtes Vanilla.
 
 use serde::{Deserialize, Serialize};
@@ -28,7 +28,7 @@ pub fn wants_boost(instance: &Instance) -> bool {
 
 /// Liefert die Instanz so, wie sie gestartet werden soll: bei aktiver
 /// Optimierung mit Fabric statt Vanilla. Gibt es für die Version kein Fabric
-/// (vor 1.14), aber einen TRS-Client-Build für Forge (z. B. 1.8.9), dann mit
+/// (vor 1.14), aber einen Zensai-Client-Build für Forge (z. B. 1.8.9), dann mit
 /// Forge. Sonst – oder offline ohne Cache – bleibt es bei Vanilla.
 pub async fn effective_instance(http: &reqwest::Client, paths: &Paths, builds: &[Build], instance: &Instance) -> Instance {
     if !wants_boost(instance) {
@@ -62,17 +62,17 @@ pub async fn ensure_performance(
     let previous: Marker = fsutil::read_json(&marker_file).await.ok().flatten().unwrap_or_default();
     if !previous.game_version.is_empty() && previous.game_version != effective.game_version {
         match refresh_pack(http, paths, effective).await {
-            Ok(n) => tracing::info!("TRS-Optimierung für '{}': {n} Mods auf {} gehoben", effective.id, effective.game_version),
+            Ok(n) => tracing::info!("Zensai-Optimierung für '{}': {n} Mods auf {} gehoben", effective.id, effective.game_version),
             Err(Error::Cancelled) => return Err(Error::Cancelled),
             Err(e) => tracing::warn!("Performance-Mods konnten nicht aktualisiert werden: {e}"),
         }
     }
     match presets::install_fps_boost_report(http, paths, builds, effective, progress).await {
         Ok(report) => {
-            tracing::info!("TRS-Optimierung für '{}': {} Dateien", effective.id, report.files.len());
+            tracing::info!("Zensai-Optimierung für '{}': {} Dateien", effective.id, report.files.len());
             if report.items.iter().any(|i| i.status == ItemStatus::Failed) {
                 // Nicht als erledigt merken: Beim nächsten Start wird ergänzt, was fehlt.
-                tracing::warn!("TRS-Optimierung für '{}' unvollständig – nächster Start versucht es erneut", effective.id);
+                tracing::warn!("Zensai-Optimierung für '{}' unvollständig – nächster Start versucht es erneut", effective.id);
                 return Ok(());
             }
             fsutil::write_json(
@@ -150,7 +150,7 @@ struct ModMenuMarker {
     game_version: String,
 }
 
-/// Mod Menu gibt es nur für Fabric – auch für Vanilla mit TRS-Optimierung (`effective`).
+/// Mod Menu gibt es nur für Fabric – auch für Vanilla mit Zensai-Optimierung (`effective`).
 /// Aufgerufen wird es nur beim Start über die Engine (Android/iOS).
 pub fn wants_mod_menu(effective: &Instance) -> bool {
     effective.loader.kind == LoaderKind::Fabric
@@ -222,7 +222,7 @@ mod tests {
     }
 
     /// Gegen das echte Modrinth: Erststart einer frischen Vanilla-1.21.11-Instanz mit
-    /// TRS-Optimierung. Kein Mod darf ohne seine Pflicht-Abhängigkeit liegen.
+    /// Zensai-Optimierung. Kein Mod darf ohne seine Pflicht-Abhängigkeit liegen.
     /// `cargo test -p trs-core real_modrinth_vanilla_boost -- --ignored --nocapture`
     #[tokio::test]
     #[ignore = "braucht Internet (Modrinth), lädt ~15 MB"]

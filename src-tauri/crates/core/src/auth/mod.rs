@@ -344,7 +344,7 @@ impl AccountStore {
     }
 
     /// Ob ein Account ein Offline-Konto ist – solche Konten haben keine
-    /// TRS-Dienste (Freunde, Chat, Umhänge), weil es kein Mojang-Token gibt.
+    /// Zensai-Dienste (Freunde, Chat, Umhänge), weil es kein Mojang-Token gibt.
     pub async fn is_offline(&self, id: &str) -> Result<bool> {
         let file = self.read().await?;
         Ok(file

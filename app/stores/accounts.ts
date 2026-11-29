@@ -7,7 +7,7 @@ export const useAccountsStore = defineStore('accounts', () => {
   const items = ref<Account[]>([])
   const loaded = ref(false)
   const active = computed(() => items.value.find((a) => a.active) ?? null)
-  /** Aktives Konto ist ein Offline-Konto: TRS-Dienste (Cloud, Freunde, Umhänge) bleiben aus. */
+  /** Aktives Konto ist ein Offline-Konto: Zensai-Dienste (Cloud, Freunde, Umhänge) bleiben aus. */
   const isOffline = computed(() => active.value?.accountType === 'offline')
   /** Mindestens ein Offline-Konto vorhanden (für Hinweise in den Einstellungen). */
   const hasOffline = computed(() => items.value.some((a) => a.accountType === 'offline'))

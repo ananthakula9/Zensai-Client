@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { capeOrigin, filterCapes } from '../app/utils/capeFilter'
-import type { TrsCape } from '../app/utils/trs'
+import type { ZensaiCape } from '../app/utils/trs'
 
-function cape(id: string, name: string, extra: Partial<TrsCape> = {}): TrsCape {
+function cape(id: string, name: string, extra: Partial<ZensaiCape> = {}): ZensaiCape {
   return {
     id,
     name,
@@ -32,7 +32,7 @@ const list = [
   cape('c', 'Gamma', { kind: 'upload' }),
   cape('d', 'Delta', { shared: { from: { uuid: 'x', name: 'Fred' }, creator: { uuid: 'y', name: 'Gina' } }, kind: 'upload' }),
 ]
-const ids = (l: TrsCape[]) => l.map((c) => c.id)
+const ids = (l: ZensaiCape[]) => l.map((c) => c.id)
 
 describe('Umhang-Galerie', () => {
   it('sucht im Namen ohne Groß-/Kleinschreibung', () => {

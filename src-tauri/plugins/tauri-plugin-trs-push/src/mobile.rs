@@ -1,4 +1,4 @@
-//! Brücke zum nativen Teil (Kotlin `PushPlugin` / Swift `TrsPushPlugin`).
+//! Brücke zum nativen Teil (Kotlin `PushPlugin` / Swift `ZensaiPushPlugin`).
 
 use serde::Serialize;
 use serde::de::DeserializeOwned;

@@ -1,8 +1,8 @@
-//! Discord-Status („Spielt TRS Launcher“) über die lokale Discord-App.
+//! Discord-Status („Spielt Zensai Launcher“) über die lokale Discord-App.
 //!
 //! Der Launcher spricht nur mit der Discord-App auf diesem Rechner (IPC, siehe
 //! [`ipc`]) – kein Netzwerk, kein Konto. Gezeigt wird:
-//! - nur der Launcher offen: „Im TRS Launcher“ mit Logo,
+//! - nur der Launcher offen: „Im Zensai Launcher“ mit Logo,
 //! - Spiel läuft: „Minecraft <Version>“, der Modloader und die Spielzeit.
 //!
 //! Nie Server-Adressen, Instanz- oder Spielernamen. Läuft Discord nicht, passiert
@@ -22,7 +22,7 @@ use tokio::sync::Notify;
 use crate::instance::LoaderKind;
 use crate::settings::Language;
 
-/// Application ID der Discord-App „TRS Launcher“ (öffentlich, kein Secret).
+/// Application ID der Discord-App „Zensai Launcher“ (öffentlich, kein Secret).
 /// Ein Build kann sie über die Umgebungsvariable `TRS_DISCORD_APP_ID` ersetzen
 /// (leer = eingebaute ID, z. B. wenn die GitHub-Variable fehlt). Etwas anderes
 /// als eine Ziffernfolge – etwa `off` – schaltet den Discord-Status im Build ab.
@@ -36,7 +36,7 @@ pub const DOWNLOAD_URL: &str = "https://trs-launcher.theredstonee.de";
 
 /// Asset-Key des Logos (im Discord-Developer-Portal hochgeladen).
 const LOGO_KEY: &str = "logo";
-const LOGO_TEXT: &str = "TRS Launcher";
+const LOGO_TEXT: &str = "Zensai Launcher";
 
 /// Discord begrenzt Texte auf 128 Zeichen, Knopf-Beschriftungen auf 32.
 const MAX_TEXT: usize = 128;
@@ -129,8 +129,8 @@ pub fn loader_label(kind: LoaderKind) -> (&'static str, &'static str) {
 /// Texte in der Sprache des Launchers (Deutsch, sonst Englisch).
 fn texts(language: Language) -> (&'static str, &'static str) {
     match language {
-        Language::De => ("Im TRS Launcher", "TRS Launcher holen"),
-        _ => ("In the TRS Launcher", "Get TRS Launcher"),
+        Language::De => ("Im Zensai Launcher", "Zensai Launcher holen"),
+        _ => ("In the Zensai Launcher", "Get Zensai Launcher"),
     }
 }
 

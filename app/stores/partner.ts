@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useTrsStore` bleibt Auto-Import).
+// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useZensaiStore` bleibt Auto-Import).
 import { BackendError, backend, errorMessage } from '../utils/backend'
 import { t } from '../utils/i18n'
 import type { MyPartner, PartnerEvent } from '../utils/partner'
@@ -17,7 +17,7 @@ export const usePartnerStore = defineStore('partner', () => {
 
   let seq = 0
   async function load() {
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     const n = ++seq
     if (!trs.enabled || !trs.status?.account) {
       me.value = null
@@ -47,7 +47,7 @@ export const usePartnerStore = defineStore('partner', () => {
 
   /** Laden, wenn noch nicht für das aktuelle Konto geschehen (Garderobe). */
   function ensure() {
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     if (!loading.value && trs.enabled && trs.status?.account && account.value !== trs.status.account) void load()
   }
 

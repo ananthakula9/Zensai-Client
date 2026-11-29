@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lokale Attrappe der TRS API für die Partner-Server im TRS Client (API.md §44.3/§44.10) – nur für Tests, nur 127.0.0.1.
+// Lokale Attrappe der Zensai API für die Partner-Server im Zensai Client (API.md §44.3/§44.10) – nur für Tests, nur 127.0.0.1.
 //
 //   node client-mod/scripts/mock-partner-api.mjs [port=8796]
 //   → Spiel mit -PtrsApi=http://127.0.0.1:<port> -PtrsAutotest -PtrsAutotestOnly=partnerservers starten.
@@ -230,7 +230,7 @@ const server = http.createServer(async (req, res) => {
 		if (!res.headersSent) fail(res, 500, 'internal');
 	}
 });
-server.listen(port, '127.0.0.1', () => say(`TRS Partner-Attrappe auf http://127.0.0.1:${port}`));
+server.listen(port, '127.0.0.1', () => say(`Zensai Partner-Attrappe auf http://127.0.0.1:${port}`));
 
 // ---------- Minecraft-Status (Server List Ping) ----------
 function varint(n) {
@@ -286,14 +286,14 @@ for (const [p, info] of Object.entries(STATUS)) {
 					const [next] = readVarint(pkt, a3 + hl + 2);
 					state = next;
 				} else if (state === 1 && id === 0) {
-					const status = { version: { name: 'TRS Mock', protocol }, players: { online: info.online, max: info.max, sample: [] },
+					const status = { version: { name: 'Zensai Mock', protocol }, players: { online: info.online, max: info.max, sample: [] },
 						description: { text: info.motd } };
 					sock.write(packet(0, mcString(JSON.stringify(status))));
 				} else if (state === 1 && id === 1) {
 					sock.write(packet(1, pkt.subarray(at, at + 8)));
 					sock.end();
 				} else if (state === 2) {
-					sock.write(packet(0, mcString(JSON.stringify({ text: 'TRS-Attrappe: nur Status-Ping' }))));
+					sock.write(packet(0, mcString(JSON.stringify({ text: 'Zensai-Attrappe: nur Status-Ping' }))));
 					sock.end();
 				}
 			}

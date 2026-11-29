@@ -247,7 +247,7 @@ pub async fn install_missing_dependencies(
 ) -> CommandResult<DependencyFix> {
     let instance = launcher.instances().get(&id).await?;
     let builds = launcher.client_mod_builds().await;
-    // Vanilla mit TRS-Optimierung startet als Fabric – die Abhängigkeit muss dazu passen.
+    // Vanilla mit Zensai-Optimierung startet als Fabric – die Abhängigkeit muss dazu passen.
     let effective = trs_core::boost::effective_instance(launcher.http(), launcher.paths(), &builds, &instance).await;
     let work = depcheck::install_missing(
         launcher.http(),
@@ -266,7 +266,7 @@ pub async fn install_missing_dependencies(
 pub async fn mod_conflicts(launcher: State<'_, LauncherState>, id: String) -> CommandResult<depcheck::ConflictReport> {
     let instance = launcher.instances().get(&id).await?;
     let builds = launcher.client_mod_builds().await;
-    // Vanilla mit TRS-Optimierung startet als Fabric – geprüft wird wie beim Start.
+    // Vanilla mit Zensai-Optimierung startet als Fabric – geprüft wird wie beim Start.
     let effective = trs_core::boost::effective_instance(launcher.http(), launcher.paths(), &builds, &instance).await;
     Ok(depcheck::conflict_report(launcher.paths(), &builds, &effective).await?)
 }
@@ -354,7 +354,7 @@ pub async fn install_performance_pack(
 }
 
 /// Lädt ein Modrinth-Modpack vorab (für die Installation zwischengespeichert)
-/// und sagt, was drin ist – vor allem, ob der TRS Client dazu passt.
+/// und sagt, was drin ist – vor allem, ob der Zensai Client dazu passt.
 #[tauri::command]
 pub async fn preview_modpack(
     launcher: State<'_, LauncherState>,

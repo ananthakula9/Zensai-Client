@@ -92,9 +92,9 @@ pub enum Special {
     Keyboard,
     /// Esc.
     Menu,
-    /// TRS-Menü (rechte Umschalttaste).
-    TrsMenu,
-    /// Emote-Rad des TRS Clients (gedrückt halten).
+    /// Zensai-Menü (rechte Umschalttaste).
+    ZensaiMenu,
+    /// Emote-Rad des Zensai Clients (gedrückt halten).
     EmoteWheel,
     /// Chat öffnen + Tastatur.
     Chat,

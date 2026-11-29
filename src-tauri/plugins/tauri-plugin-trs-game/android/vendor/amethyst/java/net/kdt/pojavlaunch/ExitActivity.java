@@ -1,5 +1,5 @@
 // Adapted from Amethyst-Android (LGPL-3.0-or-later), app_pojavlauncher/.../ExitActivity.java
-// at commit 330c6eae3164df64bdc4828e946a9e62cc5169e4. TRS patch: no activity/dialog any more –
+// at commit 330c6eae3164df64bdc4828e946a9e62cc5169e4. Zensai patch: no activity/dialog any more –
 // libpojavexec's exit trap (stdio_is.c nominal_exit) calls showExitMessage(), which now reports
 // the exit to the launcher process through dev.theredstonee.trs.game.engine.ExitBridge.
 package net.kdt.pojavlaunch;

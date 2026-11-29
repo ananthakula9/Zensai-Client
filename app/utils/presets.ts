@@ -120,7 +120,7 @@ export function presetHasMods(preset: Pick<Preset, 'builtin' | 'items'>): boolea
 }
 
 /**
- * Vanilla-Instanzen bekommen die Performance-Mods über die TRS-Optimierung –
+ * Vanilla-Instanzen bekommen die Performance-Mods über die Zensai-Optimierung –
  * dort ist der FPS-Boost (alle Stufen) nicht wählbar. Shader-Stufen brauchen
  * einen Loader mit Iris.
  */

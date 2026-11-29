@@ -1,7 +1,7 @@
 import { Circuit, DX, DY, parseStencil, type Cell, type Dir, type StencilOptions } from './sim'
 
 // Aufbau der Hintergrund-Szene: eine Hauptleitung zur Spielen-Lampe, dazu lange
-// Redstone-Kabel quer über die Fläche (wie im TRS-Startbildschirm im Spiel) und
+// Redstone-Kabel quer über die Fläche (wie im Zensai-Startbildschirm im Spiel) und
 // kleine Schaltungen: Verstärker-Ringe mit kreisendem Impuls, Lauflicht,
 // Fackel-Sterne, Inverter, Lampen und Kolben. Alles aus einem Seed – dieselbe
 // Fenstergröße ergibt immer dieselbe Szene.

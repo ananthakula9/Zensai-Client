@@ -204,7 +204,7 @@ const toasts = { ok: vi.fn(), error: vi.fn(), info: vi.fn() }
 describe('Halloween-Store', () => {
   beforeAll(() => {
     vi.stubGlobal('useEventsStore', () => events)
-    vi.stubGlobal('useTrsStore', () => trs)
+    vi.stubGlobal('useZensaiStore', () => trs)
     vi.stubGlobal('useToasts', () => toasts)
   })
   beforeEach(() => {

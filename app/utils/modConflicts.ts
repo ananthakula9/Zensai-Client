@@ -63,7 +63,7 @@ export function formatRanges(ranges: string[]): string {
 
 /** Name einer Seite, wie er im Satz steht („Fabric API (in Sodium)“). */
 export function partyName(p: ConflictParty): string {
-  if (p.kind === 'bundled') return t('modConflicts.inTrsClient', { name: p.name })
+  if (p.kind === 'bundled') return t('modConflicts.inZensaiClient', { name: p.name })
   if (p.bundledIn) return t('modConflicts.inBundle', { name: p.name, bundle: p.bundledIn })
   return p.name
 }

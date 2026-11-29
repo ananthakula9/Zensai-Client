@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { z } from 'zod'
-import type { TrsAdminEvent } from '~/utils/trs'
+import type { ZensaiAdminEvent } from '~/utils/trs'
 import { isEventPlayer } from '~/utils/halloween'
 
 // Team-Bereich Events (API §31, Recht events.manage): global an/aus, Allowlist und
@@ -9,7 +9,7 @@ import { isEventPlayer } from '~/utils/halloween'
 const toasts = useToasts()
 const team = useTeam()
 
-const events = ref<TrsAdminEvent[] | null>(null)
+const events = ref<ZensaiAdminEvent[] | null>(null)
 const shown = computed(() => events.value ?? [])
 const names = reactive<Record<string, string>>({})
 const formError = ref<Record<string, string>>({})
@@ -44,7 +44,7 @@ async function load() {
 }
 onMounted(load)
 
-async function toggle(ev: TrsAdminEvent) {
+async function toggle(ev: ZensaiAdminEvent) {
   if (!team.can('events.manage') || busy.value) return
   busy.value = ev.id
   try {
@@ -58,7 +58,7 @@ async function toggle(ev: TrsAdminEvent) {
   }
 }
 
-async function add(ev: TrsAdminEvent) {
+async function add(ev: ZensaiAdminEvent) {
   if (!team.can('events.manage') || busy.value) return
   const parsed = playerSchema.safeParse(names[ev.id] ?? '')
   if (!parsed.success) {
@@ -80,7 +80,7 @@ async function add(ev: TrsAdminEvent) {
 }
 
 /** Look (Design & Effekte) des Events für einen Spieler abschalten – Kürbis-Suche & Co. bleiben. */
-async function addLook(ev: TrsAdminEvent) {
+async function addLook(ev: ZensaiAdminEvent) {
   if (!team.can('events.manage') || busy.value) return
   const parsed = playerSchema.safeParse(lookNames[ev.id] ?? '')
   if (!parsed.success) {

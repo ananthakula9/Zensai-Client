@@ -1,13 +1,13 @@
-//! „Mit TRS Client“ oder „Ohne“? Die Frage beim Installieren bzw. Importieren
+//! „Mit Zensai Client“ oder „Ohne“? Die Frage beim Installieren bzw. Importieren
 //! eines Modpacks oder einer Instanz mit Mods.
 //!
 //! Der Kern entscheidet hier drei Dinge:
 //! - ob die Frage überhaupt passt (Vanilla ohne Modloader: nein – dort bleibt
 //!   alles wie bisher),
-//! - ob es für Loader + Version einen TRS-Client-Build gibt (sonst ausgegraut),
+//! - ob es für Loader + Version einen Zensai-Client-Build gibt (sonst ausgegraut),
 //! - was vorausgewählt ist: „Mit“, außer das Pack bringt Mods mit, die sich mit
-//!   dem TRS Client beißen (andere Client-Mods, eigene Minimap/HUD). Zoom- und
-//!   Freelook-Mods sind nur ein Hinweis – die TRS-Module dafür lassen sich im
+//!   dem Zensai Client beißen (andere Client-Mods, eigene Minimap/HUD). Zoom- und
+//!   Freelook-Mods sind nur ein Hinweis – die Zensai-Module dafür lassen sich im
 //!   Spiel einzeln abschalten und stören sich höchstens über die Tastenbelegung.
 //!
 //! Erkannt wird über Modrinth-/CurseForge-Projekt-IDs (Packs nennen sie bzw.
@@ -21,25 +21,25 @@ use crate::instance::{Loader, LoaderKind};
 /// Globale Einstellung: bei Modpacks fragen oder immer gleich entscheiden.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
-pub enum ModpackTrsPolicy {
+pub enum ModpackZensaiPolicy {
     /// Im Installations-/Import-Dialog fragen (Standard).
     #[default]
     Ask,
-    /// Immer mit TRS Client (sofern es einen Build gibt).
+    /// Immer mit Zensai Client (sofern es einen Build gibt).
     Always,
-    /// Immer ohne TRS Client.
+    /// Immer ohne Zensai Client.
     Never,
 }
 
 /// Unbekannter Wert (z. B. aus einer neueren Version) → wieder „fragen“.
 pub(crate) fn lenient_policy<'de, D: serde::Deserializer<'de>>(
     deserializer: D,
-) -> std::result::Result<ModpackTrsPolicy, D::Error> {
+) -> std::result::Result<ModpackZensaiPolicy, D::Error> {
     let value = serde_json::Value::deserialize(deserializer)?;
     Ok(serde_json::from_value(value).unwrap_or_default())
 }
 
-/// Wie stark sich eine Mod mit dem TRS Client beißt.
+/// Wie stark sich eine Mod mit dem Zensai Client beißt.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum ConflictKind {
@@ -265,46 +265,46 @@ pub fn detect(hints: &[ModHint]) -> Vec<Conflict> {
     found
 }
 
-/// Warum „Mit TRS Client“ ausgegraut ist.
+/// Warum „Mit Zensai Client“ ausgegraut ist.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase", tag = "kind")]
 pub enum Unsupported {
-    /// Für diesen Loader + diese Version gibt es keinen TRS-Client-Build.
+    /// Für diesen Loader + diese Version gibt es keinen Zensai-Client-Build.
     NoBuild { loader: LoaderKind, game_version: String },
 }
 
-/// Was der Dialog zur Frage „Mit oder ohne TRS Client“ anzeigt.
+/// Was der Dialog zur Frage „Mit oder ohne Zensai Client“ anzeigt.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TrsOffer {
+pub struct ZensaiOffer {
     /// `false` = keine Frage (Vanilla ohne Modloader bleibt wie bisher).
     pub applies: bool,
     /// Es gibt einen passenden Build.
     pub supported: bool,
     pub unsupported: Option<Unsupported>,
-    /// Vorauswahl: `true` = „Mit TRS Client“.
+    /// Vorauswahl: `true` = „Mit Zensai Client“.
     pub recommended: bool,
     pub conflicts: Vec<Conflict>,
     /// Globale Einstellung – bei „immer …“ fragt das Frontend nicht.
-    pub policy: ModpackTrsPolicy,
+    pub policy: ModpackZensaiPolicy,
 }
 
-impl TrsOffer {
+impl ZensaiOffer {
     /// Muss der Dialog fragen?
     pub fn asks(&self) -> bool {
-        self.applies && self.supported && self.policy == ModpackTrsPolicy::Ask
+        self.applies && self.supported && self.policy == ModpackZensaiPolicy::Ask
     }
 }
 
 /// Angebot für ein Pack bzw. eine Instanz mit diesem Loader, dieser Version und diesen Dateien.
-pub fn offer(builds: &[Build], loader: &Loader, game_version: &str, hints: &[ModHint], policy: ModpackTrsPolicy) -> TrsOffer {
+pub fn offer(builds: &[Build], loader: &Loader, game_version: &str, hints: &[ModHint], policy: ModpackZensaiPolicy) -> ZensaiOffer {
     let applies = loader.kind != LoaderKind::Vanilla;
     let supported = applies && client_mod::build_for(builds, loader.kind, game_version).is_some();
     let conflicts = if applies { detect(hints) } else { Vec::new() };
     let recommended = supported && !conflicts.iter().any(|c| c.kind.is_strong());
     let unsupported = (applies && !supported)
         .then(|| Unsupported::NoBuild { loader: loader.kind, game_version: game_version.to_owned() });
-    TrsOffer { applies, supported, unsupported, recommended, conflicts, policy }
+    ZensaiOffer { applies, supported, unsupported, recommended, conflicts, policy }
 }
 
 /// Was in `overrides.trsClient` der neuen Instanz landet.
@@ -314,7 +314,7 @@ pub fn offer(builds: &[Build], loader: &Loader, game_version: &str, hints: &[Mod
 ///   Instanz-Einstellungen einschaltbar, falls es einen Build gibt.
 /// - „immer mit/ohne“: das, egal was angefragt wurde.
 /// - „fragen“: die Wahl aus dem Dialog, ohne Wahl die Vorauswahl.
-pub fn decide(offer: &TrsOffer, requested: Option<bool>) -> Option<bool> {
+pub fn decide(offer: &ZensaiOffer, requested: Option<bool>) -> Option<bool> {
     if !offer.applies {
         return None;
     }
@@ -322,9 +322,9 @@ pub fn decide(offer: &TrsOffer, requested: Option<bool>) -> Option<bool> {
         return Some(false);
     }
     Some(match offer.policy {
-        ModpackTrsPolicy::Always => true,
-        ModpackTrsPolicy::Never => false,
-        ModpackTrsPolicy::Ask => requested.unwrap_or(offer.recommended),
+        ModpackZensaiPolicy::Always => true,
+        ModpackZensaiPolicy::Never => false,
+        ModpackZensaiPolicy::Ask => requested.unwrap_or(offer.recommended),
     })
 }
 
@@ -338,8 +338,8 @@ mod tests {
     fn builds() -> Vec<Build> {
         client_mod::parse_manifest(
             br#"{"version":"0.10.0","builds":[
-                {"loader":"fabric","minecraft":["1.21.1","1.21.11"],"file":"trsclient-fabric-1.21.1.jar"},
-                {"loader":"forge","minecraft":["1.8.9"],"file":"trsclient-forge-1.8.9.jar"}]}"#,
+                {"loader":"fabric","minecraft":["1.21.1","1.21.11"],"file":"zensaiclient-fabric-1.21.1.jar"},
+                {"loader":"forge","minecraft":["1.8.9"],"file":"zensaiclient-forge-1.8.9.jar"}]}"#,
         )
         .unwrap()
         .builds
@@ -352,7 +352,7 @@ mod tests {
     #[test]
     fn plain_pack_recommends_the_client() {
         let hints = [ModHint::file("sodium-fabric-0.6.0+mc1.21.1.jar"), ModHint::file("lithium-fabric-0.15.0.jar")];
-        let o = offer(&builds(), &fabric(), "1.21.1", &hints, ModpackTrsPolicy::Ask);
+        let o = offer(&builds(), &fabric(), "1.21.1", &hints, ModpackZensaiPolicy::Ask);
         assert!(o.applies && o.supported && o.recommended && o.asks());
         assert!(o.conflicts.is_empty());
         assert_eq!(decide(&o, None), Some(true));
@@ -361,7 +361,7 @@ mod tests {
 
     #[test]
     fn quilt_uses_the_fabric_build() {
-        let o = offer(&builds(), &Loader { kind: LoaderKind::Quilt, version: None }, "1.21.11", &[], ModpackTrsPolicy::Ask);
+        let o = offer(&builds(), &Loader { kind: LoaderKind::Quilt, version: None }, "1.21.11", &[], ModpackZensaiPolicy::Ask);
         assert!(o.supported);
     }
 
@@ -378,7 +378,7 @@ mod tests {
             ModHint { curseforge: Some(263_420), ..ModHint::default() },
             ModHint::from_pack_file("mods/whatever.jar", &["https://cdn.modrinth.com/data/lfHFW1mp/versions/abc/x.jar".into()]),
         ] {
-            let o = offer(&builds(), &fabric(), "1.21.1", std::slice::from_ref(&hint), ModpackTrsPolicy::Ask);
+            let o = offer(&builds(), &fabric(), "1.21.1", std::slice::from_ref(&hint), ModpackZensaiPolicy::Ask);
             assert!(!o.recommended, "{hint:?}");
             assert!(o.supported && o.asks(), "{hint:?}: trotzdem wählbar");
             assert_eq!(o.conflicts.len(), 1, "{hint:?}");
@@ -390,12 +390,12 @@ mod tests {
     #[test]
     fn zoom_mods_are_only_a_hint() {
         let hints = [ModHint::file("zoomify-2.14.2+1.21.jar"), ModHint { curseforge: Some(354_047), ..ModHint::default() }];
-        let o = offer(&builds(), &fabric(), "1.21.1", &hints, ModpackTrsPolicy::Ask);
+        let o = offer(&builds(), &fabric(), "1.21.1", &hints, ModpackZensaiPolicy::Ask);
         assert!(o.recommended);
         assert_eq!(o.conflicts.iter().map(|c| c.name).collect::<Vec<_>>(), ["Ok Zoomer", "Zoomify"]);
         // Starke Überschneidungen stehen vorn.
         let mixed = [ModHint::file("zoomify-2.14.jar"), ModHint::file("voxelmap-1.21.1-1.15.2.jar")];
-        let o = offer(&builds(), &fabric(), "1.21.1", &mixed, ModpackTrsPolicy::Ask);
+        let o = offer(&builds(), &fabric(), "1.21.1", &mixed, ModpackZensaiPolicy::Ask);
         assert!(!o.recommended);
         assert_eq!(o.conflicts[0].kind, ConflictKind::Minimap);
     }
@@ -418,17 +418,17 @@ mod tests {
 
     #[test]
     fn unsupported_versions_are_greyed_out() {
-        let o = offer(&builds(), &fabric(), "1.12.2", &[], ModpackTrsPolicy::Ask);
+        let o = offer(&builds(), &fabric(), "1.12.2", &[], ModpackZensaiPolicy::Ask);
         assert!(o.applies && !o.supported && !o.recommended && !o.asks());
         assert_eq!(o.unsupported, Some(Unsupported::NoBuild { loader: LoaderKind::Fabric, game_version: "1.12.2".into() }));
         assert_eq!(decide(&o, Some(true)), Some(false), "ohne Build gibt es kein „Mit“");
-        let neo = offer(&builds(), &Loader { kind: LoaderKind::NeoForge, version: None }, "1.21.1", &[], ModpackTrsPolicy::Always);
+        let neo = offer(&builds(), &Loader { kind: LoaderKind::NeoForge, version: None }, "1.21.1", &[], ModpackZensaiPolicy::Always);
         assert_eq!(decide(&neo, None), Some(false));
     }
 
     #[test]
     fn vanilla_stays_as_before() {
-        let o = offer(&builds(), &Loader::vanilla(), "1.21.1", &[ModHint::file("essential.jar")], ModpackTrsPolicy::Never);
+        let o = offer(&builds(), &Loader::vanilla(), "1.21.1", &[ModHint::file("essential.jar")], ModpackZensaiPolicy::Never);
         assert!(!o.applies && !o.asks());
         assert!(o.conflicts.is_empty());
         assert_eq!(decide(&o, Some(false)), None);
@@ -437,10 +437,10 @@ mod tests {
     #[test]
     fn policy_overrides_the_question() {
         let hints = [ModHint::file("Essential-fabric_1-21-1.jar")];
-        let always = offer(&builds(), &fabric(), "1.21.1", &hints, ModpackTrsPolicy::Always);
+        let always = offer(&builds(), &fabric(), "1.21.1", &hints, ModpackZensaiPolicy::Always);
         assert!(!always.asks());
         assert_eq!(decide(&always, Some(false)), Some(true));
-        let never = offer(&builds(), &fabric(), "1.21.1", &[], ModpackTrsPolicy::Never);
+        let never = offer(&builds(), &fabric(), "1.21.1", &[], ModpackZensaiPolicy::Never);
         assert_eq!(decide(&never, Some(true)), Some(false));
     }
 
@@ -449,11 +449,11 @@ mod tests {
         #[derive(Deserialize)]
         struct S {
             #[serde(deserialize_with = "lenient_policy")]
-            p: ModpackTrsPolicy,
+            p: ModpackZensaiPolicy,
         }
         let read = |json: &str| serde_json::from_str::<S>(json).unwrap().p;
-        assert_eq!(read(r#"{"p":"always"}"#), ModpackTrsPolicy::Always);
-        assert_eq!(read(r#"{"p":"never"}"#), ModpackTrsPolicy::Never);
-        assert_eq!(read(r#"{"p":"sometimes"}"#), ModpackTrsPolicy::Ask);
+        assert_eq!(read(r#"{"p":"always"}"#), ModpackZensaiPolicy::Always);
+        assert_eq!(read(r#"{"p":"never"}"#), ModpackZensaiPolicy::Never);
+        assert_eq!(read(r#"{"p":"sometimes"}"#), ModpackZensaiPolicy::Ask);
     }
 }

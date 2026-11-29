@@ -1,6 +1,6 @@
 //! Kopf-Kosmetik für die Skins-Seite: alle Teile (besessen und gesperrt) mit
 //! Vorschaubildern und – für das Kosmetik-Format v2 – Modell + Texturen für die
-//! 3D-Vorschau. Alles kommt nur von der TRS API (vertrauenswürdige Adressen,
+//! 3D-Vorschau. Alles kommt nur von der Zensai API (vertrauenswürdige Adressen,
 //! feste Pfade), mit Größenlimits, und landet nach Inhalts-Hash im Cache
 //! `<daten>/cache/trs-cosmetics/<id>/<version>-<datei>`. Das Webview bekommt
 //! nur geprüftes JSON und PNG-Data-URLs (CSP bleibt eng, WebGL braucht kein CORS).
@@ -16,10 +16,10 @@ use super::types::{
     ApiCosmeticCatalog, ApiCosmeticRef, CosmeticUnlock, HeadCosmetic, HeadCosmeticModel, MAX_OPTIONS, MAX_PET_EXTRAS, PetExtra,
     clean_count, clean_options, clean_scale, option_id,
 };
-use super::{Req, TrsApi, png, validate};
+use super::{Req, ZensaiApi, png, validate};
 use crate::{Error, Launcher, Result, fsutil};
 
-/// Kopf-Vorlagen (v1), die der TRS Client zeichnen kann – v2-Modelle kann er alle.
+/// Kopf-Vorlagen (v1), die der Zensai Client zeichnen kann – v2-Modelle kann er alle.
 pub const WEARABLE_HAT_TEMPLATES: &[&str] = &["duck"];
 
 /// Größtes `model.json` (64 Würfel mit UVs brauchen gut 60 KB).
@@ -38,7 +38,7 @@ const MAX_STRIP: u32 = 4096;
 const MAX_FRAMES: u32 = 16;
 const SCALES: [u32; 5] = [1, 2, 4, 8, 16];
 
-/// Kann der TRS Client dieses Teil zeichnen (Kopf-Kosmetik oder Begleiter)?
+/// Kann der Zensai Client dieses Teil zeichnen (Kopf-Kosmetik oder Begleiter)?
 pub(crate) fn wearable_hat(c: &ApiCosmeticRef) -> bool {
     match c.slot.as_str() {
         "hat" => c.is_v2() || c.template.as_deref().is_some_and(|t| WEARABLE_HAT_TEMPLATES.contains(&t)),
@@ -289,7 +289,7 @@ fn preview_failed() -> Error {
     )
 }
 
-impl TrsApi {
+impl ZensaiApi {
     fn cosmetic_dir(&self, id: &str) -> PathBuf {
         self.paths.root().join("cache").join("trs-cosmetics").join(id)
     }
@@ -427,7 +427,7 @@ pub(crate) struct Worn {
     pub creator: bool,
     /// Größe des Begleiters am Boden (`equipped.pet.petScale`).
     pub pet_scale: Option<f32>,
-    /// Gefolge (`equipped.pet.extras`), roh – geprüft wird in [`TrsApi::remember_extras`].
+    /// Gefolge (`equipped.pet.extras`), roh – geprüft wird in [`ZensaiApi::remember_extras`].
     pub extras: Vec<Value>,
 }
 
@@ -471,7 +471,7 @@ async fn prune_versions(dir: &std::path::Path, asset: Asset, keep: &std::path::P
 }
 
 impl Launcher {
-    /// Alle Kopf-Kosmetik-Teile, die der TRS Client zeichnen kann – besessene und
+    /// Alle Kopf-Kosmetik-Teile, die der Zensai Client zeichnen kann – besessene und
     /// gesperrte (versteckte nur, wenn man sie hat) – mit Vorschaubildern.
     pub async fn trs_head_cosmetics(&self) -> Result<Vec<HeadCosmetic>> {
         // Getragenes mit Optionen/Anzahl kommt aus `me/cosmetics` – fehlt das (ältere API), geht es ohne.

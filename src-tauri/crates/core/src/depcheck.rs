@@ -1,5 +1,5 @@
 //! Fehlende Pflicht-Abhängigkeiten ergänzen – vor jedem Start (Fabric, auch
-//! Vanilla mit TRS-Optimierung) und als Ein-Klick-Lösung der Absturz-Diagnose
+//! Vanilla mit Zensai-Optimierung) und als Ein-Klick-Lösung der Absturz-Diagnose
 //! („Mod 'More Culling' … requires … cloth-config, which is missing!“).
 //!
 //! Was fehlt, sagen die Jars selbst (`depends`, siehe
@@ -309,7 +309,7 @@ async fn disabled_mods(paths: &Paths, instance_id: &str) -> Result<Vec<DisabledM
     Ok(out)
 }
 
-/// Loader und eingebaute Mods des TRS Clients als „Mods“.
+/// Loader und eingebaute Mods des Zensai Clients als „Mods“.
 async fn builtins(paths: &Paths, builds: &[Build], instance: &Instance) -> Vec<ModInfo> {
     let mut out = modcompat::loader_builtins(instance);
     for b in client_mod::builtin_mods(paths, builds, instance).await {
@@ -397,7 +397,7 @@ fn checks(instance: &Instance) -> bool {
 
 /// Vor dem Start: Fehlt einer eingeschalteten Mod eine Pflicht-Abhängigkeit, wird
 /// sie ergänzt (eingeschaltet oder von Modrinth geladen). `instance` ist die
-/// Instanz, wie sie startet (Vanilla mit TRS-Optimierung also als Fabric).
+/// Instanz, wie sie startet (Vanilla mit Zensai-Optimierung also als Fabric).
 /// Ohne Fund bleibt alles, wie es ist – das Spiel meldet es dann selbst.
 pub async fn ensure_before_launch(
     http: &reqwest::Client,
@@ -455,7 +455,7 @@ pub fn blocks_launch(instance: &Instance) -> bool {
 /// zusammen (Iris verlangt Sodium 0.9.x, da liegt 0.8.9; eine Mod für eine
 /// andere Minecraft-Version), werden passende Versionen von Modrinth
 /// getauscht – erst die verlangte Mod, sonst die, die sie verlangt. Zählt
-/// auch eingebettete Mods und die des TRS Clients (der selbst nie getauscht
+/// auch eingebettete Mods und die des Zensai Clients (der selbst nie getauscht
 /// wird). Was sich nicht lösen lässt, steht in `unresolved`.
 pub async fn ensure_versions_before_launch(
     http: &reqwest::Client,
@@ -549,7 +549,7 @@ pub async fn versions_for_launch(
 #[serde(rename_all = "camelCase")]
 pub struct ConflictParty {
     /// `mod` (Datei der Instanz), `game` (Minecraft), `loader` oder `bundled`
-    /// (kommt mit dem TRS Client).
+    /// (kommt mit dem Zensai Client).
     pub kind: &'static str,
     pub mod_id: String,
     pub name: String,

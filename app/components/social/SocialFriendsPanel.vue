@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { TrsFriend, TrsPlayerCape, TrsReportReason, TrsUserRef } from '~/utils/trs'
+import type { ZensaiFriend, ZensaiPlayerCape, ZensaiReportReason, ZensaiUserRef } from '~/utils/trs'
 
 // Reiter „Freunde“ in drei Spalten: Freundesliste (online/zuletzt online,
 // Menü), Anfragen (ein- und ausgehend, Umhang-Angebote) und Blockiert.
 // Alles aktualisiert sich über den Echtzeit-Kanal.
 const props = defineProps<{ search: string }>()
-const emit = defineEmits<{ message: [uuid: string]; report: [friend: TrsUserRef] }>()
+const emit = defineEmits<{ message: [uuid: string]; report: [friend: ZensaiUserRef] }>()
 
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 const busy = ref<string | null>(null)
-const capes = ref<Record<string, TrsPlayerCape>>({})
+const capes = ref<Record<string, ZensaiPlayerCape>>({})
 let capesFor = ''
 
 const q = computed(() => props.search.trim().toLocaleLowerCase())
@@ -44,13 +44,13 @@ onMounted(() => {
   if (!trs.capeOffers) void trs.loadCapeOffers()
 })
 
-function statusLine(f: TrsFriend): string {
+function statusLine(f: ZensaiFriend): string {
   if (f.presence) return trsPresenceText(f.presence)
   const seen = trs.lastSeen[f.uuid]
   return seen ? t('social.friends.lastOnline', { time: formatRelative(seen, true) }) : t('common.status.offline')
 }
 
-function dotClass(f: TrsFriend) {
+function dotClass(f: ZensaiFriend) {
   if (f.presence?.state === 'in-game') return 'bg-lamp-400 animate-lamp'
   if (f.presence) return 'bg-ok'
   return 'bg-base-600'
@@ -108,23 +108,23 @@ async function confirmAction() {
   })
 }
 
-const shareWith = ref<TrsUserRef | null>(null)
+const shareWith = ref<ZensaiUserRef | null>(null)
 
 /** Aufgeklappte Erfolge eines Freundes (Klick auf Kopf/Name). */
 const achievementsFor = ref<string | null>(null)
-function openAchievements(f: TrsFriend) {
+function openAchievements(f: ZensaiFriend) {
   void navigateTo({ path: '/achievements', query: { friend: f.uuid, name: f.name } })
 }
 
 // --- Umhang melden (hochgeladene Umhänge von Freunden) ----------------------------------------
 
-const reportingCape = ref<{ friend: TrsFriend; capeId: string } | null>(null)
-const capeReason = ref<TrsReportReason>('inappropriate')
+const reportingCape = ref<{ friend: ZensaiFriend; capeId: string } | null>(null)
+const capeReason = ref<ZensaiReportReason>('inappropriate')
 const capeNote = ref('')
 const capeError = ref<string | null>(null)
-const capeReasons: TrsReportReason[] = ['inappropriate', 'copyright', 'impersonation', 'other']
+const capeReasons: ZensaiReportReason[] = ['inappropriate', 'copyright', 'impersonation', 'other']
 
-function startCapeReport(friend: TrsFriend) {
+function startCapeReport(friend: ZensaiFriend) {
   const cape = capes.value[friend.uuid]
   if (!cape?.capeId || !cape.upload) return
   reportingCape.value = { friend, capeId: cape.capeId }
@@ -157,7 +157,7 @@ function refreshAll() {
   return Promise.allSettled([trs.loadFriends(), trs.loadBlocked()])
 }
 
-function join(f: TrsFriend) {
+function join(f: ZensaiFriend) {
   const server = f.presence?.game?.server
   if (server) void useJoinStore().request(server, f.presence?.game?.version ?? null)
 }

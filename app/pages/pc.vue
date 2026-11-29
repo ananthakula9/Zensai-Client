@@ -2,11 +2,11 @@
 import { invoke, isTauri } from '@tauri-apps/api/core'
 import type { RemotePeer, StatusInstance } from '~/utils/remote'
 
-// „PC“ am Handy: gekoppelte PCs (gleiches TRS-Konto) mit ihren Instanzen – Spielen/Beenden, laufende Aufgaben,
+// „PC“ am Handy: gekoppelte PCs (gleiches Zensai-Konto) mit ihren Instanzen – Spielen/Beenden, laufende Aufgaben,
 // Modpack per Code auf dem PC installieren. Koppeln per QR-Code (Kamera) oder eingetipptem Code. Was erlaubt ist,
 // entscheidet der PC (Einstellungen → Fernbedienung); ausgegraute Knöpfe zeigen das.
 const remote = useRemoteStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 const route = useRoute()
 const router = useRouter()
@@ -167,7 +167,7 @@ function loaderLine(i: StatusInstance): string {
       </button>
     </PageHeader>
 
-    <TrsGate what="remote">
+    <ZensaiGate what="remote">
       <!-- Koppeln -->
       <section v-if="pairOpen" class="card mb-5 p-4" data-testid="remote-pair-form">
         <h2 class="text-sm font-semibold text-base-50">{{ t('remote.pc.pairTitle') }}</h2>
@@ -283,7 +283,7 @@ function loaderLine(i: StatusInstance): string {
               v-model="packCodes[pc.id]"
               class="field display min-w-0 flex-1 tracking-wider uppercase"
               maxlength="120"
-              placeholder="TRS-XXXX-XXXX"
+              placeholder="Zensai-XXXX-XXXX"
               spellcheck="false"
               autocomplete="off"
               autocapitalize="characters"
@@ -299,6 +299,6 @@ function loaderLine(i: StatusInstance): string {
       </section>
 
       <RedstoneEmpty v-if="remote.pcsLoaded && !remote.pcs.length && !pairOpen" :title="t('remote.pc.emptyTitle')" :text="t('remote.pc.emptyText')" />
-    </TrsGate>
+    </ZensaiGate>
   </div>
 </template>

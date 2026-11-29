@@ -1,4 +1,4 @@
-// TRS Client für Forge (MinecraftForge) 1.20 – 26.3 – eigenständiger Gradle-Build.
+// Zensai Client für Forge (MinecraftForge) 1.20 – 26.3 – eigenständiger Gradle-Build.
 // EIN Quellbaum (src/), ein Unterprojekt je Minecraft-Version (:<version>), vorverarbeitet von Stonecutter.
 // Versionsspezifische Werte: versions/<minecraft>/gradle.properties (forge_version).
 // Die versionsunabhängige Logik kommt als Quellordner aus ../common (siehe build.gradle).
@@ -17,7 +17,7 @@ plugins {
 	id 'dev.kikugie.stonecutter' version '0.9.8'
 }
 
-rootProject.name = 'trsclient-forge'
+rootProject.name = 'zensaiclient-forge'
 
 // Jede Minecraft-Version, für die es Forge gibt (files.minecraftforge.net, Stand 2026-09-22).
 // 1.20.5 und 1.21.2 fehlen absichtlich: für sie wurde nie ein Forge veröffentlicht.

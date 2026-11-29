@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Erzeugt PKGBUILD + .SRCINFO für das AUR-Paket `trs-launcher-bin`.
 //
-//   node scripts/aur.mjs --version 0.4.3 --deb out/TRS-Launcher_0.4.3_amd64.deb [--pkgrel 1] [--out <ordner>]
+//   node scripts/aur.mjs --version 0.4.3 --deb out/Zensai-Launcher_0.4.3_amd64.deb [--pkgrel 1] [--out <ordner>]
 //   node scripts/aur.mjs --srcinfo packaging/aur/trs-launcher-bin/PKGBUILD   (nur .SRCINFO ausgeben)
 //
 // Vorlage ist packaging/aur/trs-launcher-bin/PKGBUILD; ersetzt werden pkgver,

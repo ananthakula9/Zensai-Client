@@ -1,4 +1,4 @@
-//! TRS-Funktionen des Launchers: immer für den **aktiven** Minecraft-Account.
+//! Zensai-Funktionen des Launchers: immer für den **aktiven** Minecraft-Account.
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -12,10 +12,10 @@ use super::types::{
     AdminCape, AdminStats, AdminUser, ApiActiveCape, ApiAdminCapes, ApiAdminUser, ApiBlocks, ApiCapeEnvelope,
     ApiCapeOffers, ApiCatalog, ApiCodes, ApiGrant, ApiLookup, ApiMe, ApiRedeem, BlockedUser, CapeHolders, CapeItem,
     CapeOffers, CodeView, Friend, FriendRequestResult, FriendsView, IncomingCapeOffer, Me, NewCodes,
-    OutgoingCapeOffer, PlayerCape, ReportReason, ReviewList, SettingsPatch, TrsStatus, UserRef,
+    OutgoingCapeOffer, PlayerCape, ReportReason, ReviewList, SettingsPatch, ZensaiStatus, UserRef,
 };
 use super::head_cosmetics::wearable_hat;
-use super::{Consent, PRESENCE_INTERVAL, Req, TrsApi, me_view, no_account, png, validate};
+use super::{Consent, PRESENCE_INTERVAL, Req, ZensaiApi, me_view, no_account, png, validate};
 use crate::{Error, Launcher, Result};
 
 /// Antwort von `POST /v1/capes/redeem` (auch `kind: "cape"` beim gemeinsamen Einlösen, §44.2).
@@ -50,8 +50,8 @@ const PRESENCE_BACKOFF: Duration = Duration::from_secs(5 * 60);
 fn presence_retry(error: Option<Error>) -> Duration {
     match error {
         None
-        | Some(Error::TrsApi { kind: "trs_offline" | "trs_disabled", .. }) => PRESENCE_INTERVAL,
-        Some(Error::TrsApi { kind: "trs_rate_limited", .. }) => Duration::from_secs(120),
+        | Some(Error::ZensaiApi { kind: "trs_offline" | "trs_disabled", .. }) => PRESENCE_INTERVAL,
+        Some(Error::ZensaiApi { kind: "trs_rate_limited", .. }) => Duration::from_secs(120),
         Some(e) => {
             tracing::debug!("Präsenz nicht gesendet: {e}");
             PRESENCE_BACKOFF
@@ -117,7 +117,7 @@ pub(crate) fn encode_query(value: &str) -> String {
     out
 }
 
-async fn catalog_item(trs: &TrsApi, entry: super::types::ApiCatalogCape, token: Option<&str>) -> CapeItem {
+async fn catalog_item(trs: &ZensaiApi, entry: super::types::ApiCatalogCape, token: Option<&str>) -> CapeItem {
     let texture = trs.texture(&TextureSpec::of(&entry.cape), token).await;
     let mut item = CapeItem::from_api(&entry.cape, entry.owned, entry.active, entry.reject_reason.as_deref(), texture);
     item.shared = entry.shared.and_then(super::types::CapeShareSource::cleaned);
@@ -127,12 +127,12 @@ async fn catalog_item(trs: &TrsApi, entry: super::types::ApiCatalogCape, token: 
 }
 
 /// Umhang eines Angebots mit Vorschau (freigegeben → öffentlich, ohne Token).
-async fn offer_cape(trs: &TrsApi, cape: &super::types::ApiCape) -> CapeItem {
+async fn offer_cape(trs: &ZensaiApi, cape: &super::types::ApiCape) -> CapeItem {
     let texture = trs.texture(&TextureSpec::of(cape), None).await;
     CapeItem::from_api(cape, false, false, None, texture)
 }
 
-async fn admin_item(trs: &TrsApi, entry: super::types::ApiAdminCape, token: Option<&str>) -> AdminCape {
+async fn admin_item(trs: &ZensaiApi, entry: super::types::ApiAdminCape, token: Option<&str>) -> AdminCape {
     let texture = trs.texture(&TextureSpec::of(&entry.cape), token).await;
     AdminCape {
         cape: CapeItem::from_api(&entry.cape, false, false, entry.reject_reason.as_deref(), texture),
@@ -146,7 +146,7 @@ async fn admin_item(trs: &TrsApi, entry: super::types::ApiAdminCape, token: Opti
     }
 }
 
-async fn player_item(trs: &TrsApi, player: super::types::ApiLookupPlayer) -> Option<PlayerCape> {
+async fn player_item(trs: &ZensaiApi, player: super::types::ApiLookupPlayer) -> Option<PlayerCape> {
     let uuid = validate::uuid(&player.uuid)?;
     let badges = super::halloween::clean_badges(player.badges);
     let fx = super::halloween::clean_fx(player.fx);
@@ -195,11 +195,11 @@ async fn player_item(trs: &TrsApi, player: super::types::ApiLookupPlayer) -> Opt
 }
 
 impl Launcher {
-    pub fn trs(&self) -> &TrsApi {
+    pub fn trs(&self) -> &ZensaiApi {
         &self.trs
     }
 
-    /// Aktiver Account – nur, wenn die TRS-Dienste eingeschaltet sind.
+    /// Aktiver Account – nur, wenn die Zensai-Dienste eingeschaltet sind.
     pub(super) async fn trs_account(&self) -> Result<String> {
         self.trs.ensure_enabled().await?;
         self.accounts().active_id().await?.ok_or_else(no_account)
@@ -229,19 +229,19 @@ impl Launcher {
 
     // --- Einwilligung & Konto -----------------------------------------------------------
 
-    pub async fn trs_status(&self) -> Result<TrsStatus> {
+    pub async fn trs_status(&self) -> Result<ZensaiStatus> {
         let account = self.accounts().active_id().await?;
         let signed_in = match &account {
             Some(a) if self.trs.enabled().await => self.trs.has_token(a).await,
             _ => false,
         };
-        Ok(TrsStatus { consent: self.trs.consent().await, account, signed_in })
+        Ok(ZensaiStatus { consent: self.trs.consent().await, account, signed_in })
     }
 
     /// Zustimmen schaltet die Dienste ein; Ablehnen meldet alle Accounts ab,
     /// nimmt die Präsenz zurück und löscht die lokalen Tokens. Danach geht
     /// keine Anfrage mehr an die API.
-    pub async fn trs_set_consent(&self, accepted: bool) -> Result<TrsStatus> {
+    pub async fn trs_set_consent(&self, accepted: bool) -> Result<ZensaiStatus> {
         if accepted {
             self.trs.store.set_consent(Consent::Accepted).await;
             self.trs.presence.kick();
@@ -284,10 +284,10 @@ impl Launcher {
         me_view(self.trs_get::<ApiMe>(Req::patch("/v1/me", body)).await?)
     }
 
-    /// Löscht alle TRS-Daten des aktiven Accounts beim Server (DSGVO Art. 17)
-    /// und schaltet die TRS-Dienste danach aus – sonst würde die nächste
+    /// Löscht alle Zensai-Daten des aktiven Accounts beim Server (DSGVO Art. 17)
+    /// und schaltet die Zensai-Dienste danach aus – sonst würde die nächste
     /// Präsenz-Meldung das Konto sofort neu anlegen.
-    pub async fn trs_delete_me(&self) -> Result<TrsStatus> {
+    pub async fn trs_delete_me(&self) -> Result<ZensaiStatus> {
         let account = self.trs_account().await?;
         self.trs.call_raw(self.accounts(), &account, &Req::delete("/v1/me")).await?;
         let _ = self.trs.store.take_token(&account).await;
@@ -413,7 +413,7 @@ impl Launcher {
         redeem_result(result)
     }
 
-    /// Eigene Kopf-Kosmetik, die der TRS Client zeichnen kann (freigeschaltet, auch v2), mit „aufgesetzt“.
+    /// Eigene Kopf-Kosmetik, die der Zensai Client zeichnen kann (freigeschaltet, auch v2), mit „aufgesetzt“.
     pub async fn trs_hats(&self) -> Result<Vec<super::types::HatItem>> {
         let catalog: super::types::ApiCosmeticCatalog = self.trs_get(Req::get("/v1/cosmetics")).await?;
         Ok(catalog
@@ -676,7 +676,7 @@ impl Launcher {
         let req = Req::get(format!("/v1/admin/users/{query}"));
         match self.trs.call::<ApiAdminUser>(self.accounts(), &account, &req).await {
             Ok(r) => clean_admin_user(r.user),
-            Err(Error::TrsApi { code, .. }) if code == "user_not_found" && validate::mc_name(&query) => {
+            Err(Error::ZensaiApi { code, .. }) if code == "user_not_found" && validate::mc_name(&query) => {
                 let uuid = self.trs.mojang_uuid(&query).await?.ok_or_else(user_not_found)?;
                 let req = Req::get(format!("/v1/admin/users/{uuid}"));
                 clean_admin_user(self.trs.call::<ApiAdminUser>(self.accounts(), &account, &req).await?.user)
@@ -695,14 +695,14 @@ impl Launcher {
         let req = Req::get(format!("/v1/admin/users/{target}"));
         match self.trs.call::<ApiAdminUser>(self.accounts(), &account, &req).await {
             Ok(r) => validate::uuid(&r.user.uuid).ok_or_else(bad_response),
-            Err(Error::TrsApi { code, .. }) if code == "user_not_found" && !must_be_known => {
+            Err(Error::ZensaiApi { code, .. }) if code == "user_not_found" && !must_be_known => {
                 self.trs.mojang_uuid(&target).await?.ok_or_else(user_not_found)
             }
             Err(e) => Err(e),
         }
     }
 
-    /// Umhang an einen Spieler vergeben (er muss TRS schon einmal benutzt haben).
+    /// Umhang an einen Spieler vergeben (er muss Zensai schon einmal benutzt haben).
     /// Liefert `true`, wenn er ihn schon hatte.
     pub async fn trs_admin_grant(&self, player: &str, cape_id: &str) -> Result<bool> {
         let cape_id = cape_arg(cape_id)?;
@@ -781,8 +781,8 @@ impl Launcher {
             self.trs.presence.mark_sent();
             match result {
                 Ok(_) => self.trs.presence.set_in_game(account, true),
-                // Nur das Rate-Limit bremst die ganze Schleife; sonst (z. B. Demo-Konto ohne TRS) weiter im Takt.
-                Err(e @ Error::TrsApi { kind: "trs_rate_limited", .. }) => wait = wait.max(presence_retry(Some(e))),
+                // Nur das Rate-Limit bremst die ganze Schleife; sonst (z. B. Demo-Konto ohne Zensai) weiter im Takt.
+                Err(e @ Error::ZensaiApi { kind: "trs_rate_limited", .. }) => wait = wait.max(presence_retry(Some(e))),
                 Err(e) => tracing::debug!("Präsenz (im Spiel) nicht gesendet: {e}"),
             }
         }
@@ -863,7 +863,7 @@ fn validate_new_codes(new: NewCodes) -> Result<NewCodes> {
     Ok(NewCodes { expires_at, note, ..new })
 }
 
-impl TrsApi {
+impl ZensaiApi {
     /// Minecraft-Name → UUID über die öffentliche Mojang-API (`None` = gibt es nicht).
     pub(crate) async fn mojang_uuid(&self, name: &str) -> Result<Option<String>> {
         #[derive(serde::Deserialize)]

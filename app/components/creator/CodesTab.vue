@@ -57,7 +57,7 @@ const saving = ref(false)
 
 function openDialog() {
   const main = props.self.codes.find((c) => c.kind === 'main')?.code ?? ''
-  form.code = cleanCodeInput(`${main.replace(/^TRS-/, '')}-`)
+  form.code = cleanCodeInput(`${main.replace(/^Zensai-/, '')}-`)
   form.maxUses = cap.value === null ? '' : Math.min(100, cap.value)
   form.until = ''
   formError.value = null

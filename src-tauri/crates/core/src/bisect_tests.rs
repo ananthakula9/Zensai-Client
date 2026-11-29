@@ -96,7 +96,7 @@ fn graph_uses_ids_provides_and_nested_jars() {
 #[test]
 fn trs_client_and_loader_libraries_are_never_suspects() {
     let jars = [
-        jar("trsclient.jar", "trsclient", &["fabric-api"]),
+        jar("zensaiclient.jar", "zensaiclient", &["fabric-api"]),
         jar("fabric-api.jar", "fabric-api", &["indium"]),
         jar("indium.jar", "indium", &[]),
         jar("kotlin.jar", "fabric-language-kotlin", &[]),
@@ -106,12 +106,12 @@ fn trs_client_and_loader_libraries_are_never_suspects() {
     let state = new_state(&jars);
     assert_eq!(
         state.protected.iter().map(String::as_str).collect::<Vec<_>>(),
-        ["fabric-api.jar", "indium.jar", "kotlin.jar", "trsclient.jar"]
+        ["fabric-api.jar", "indium.jar", "kotlin.jar", "zensaiclient.jar"]
     );
     assert_eq!(state.suspects.iter().map(String::as_str).collect::<Vec<_>>(), ["a.jar", "b.jar"]);
 
     // Nur eine Mod außer den Geschützten: nichts zu suchen.
-    let few = [jar("trsclient.jar", "trsclient", &[]), jar("a.jar", "a", &[])];
+    let few = [jar("zensaiclient.jar", "zensaiclient", &[]), jar("a.jar", "a", &[])];
     assert!(BisectState::new("test", all_on(&few), &few, Utc::now()).is_err());
     // Ursprünglich deaktivierte Mods sind nicht dabei.
     let mut original = all_on(&jars[4..]);
@@ -136,7 +136,7 @@ fn finds_every_single_culprit_in_log2_rounds() {
 /// Bibliotheken, Ketten, ein Kreis und Einzelgänger.
 fn mixed() -> Vec<JarInfo> {
     vec![
-        jar("trsclient.jar", "trsclient", &["fabric-api"]),
+        jar("zensaiclient.jar", "zensaiclient", &["fabric-api"]),
         jar("fabric-api.jar", "fabric-api", &[]),
         jar("lib-a.jar", "lib-a", &[]),
         jar("m1.jar", "m1", &["lib-a"]),
@@ -260,7 +260,7 @@ async fn setup() -> (tempfile::TempDir, Paths, std::path::PathBuf) {
     paths.ensure().await.unwrap();
     let mods = content::content_dir(&paths, "test", ContentKind::Mod);
     std::fs::create_dir_all(&mods).unwrap();
-    write_jar(&mods, "trsclient.jar", r#"{"version":"1.0.0","id":"trsclient","depends":{"fabric-api":"*"}}"#);
+    write_jar(&mods, "zensaiclient.jar", r#"{"version":"1.0.0","id":"zensaiclient","depends":{"fabric-api":"*"}}"#);
     write_jar(&mods, "fabric-api.jar", r#"{"version":"1.0.0","id":"fabric-api"}"#);
     write_jar(&mods, "lib.jar", r#"{"version":"1.0.0","id":"lib"}"#);
     write_jar(&mods, "a.jar", r#"{"version":"1.0.0","id":"a","depends":{"lib":"*","minecraft":"*"}}"#);
@@ -279,7 +279,7 @@ async fn start_answer_and_restore_exactly() {
     assert!(state_path(&paths, "test").is_file(), "Zustand liegt auf der Platte");
     let now = on_disk(&mods);
     assert_eq!(now, state.desired());
-    assert!(now["trsclient.jar"] && now["fabric-api.jar"] && !now["alt.jar"]);
+    assert!(now["zensaiclient.jar"] && now["fabric-api.jar"] && !now["alt.jar"]);
     assert!(now.values().filter(|on| !**on).count() > 1, "etwa die Hälfte ist aus");
     if now["a.jar"] {
         assert!(now["lib.jar"], "a braucht lib");

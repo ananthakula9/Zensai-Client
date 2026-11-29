@@ -2,10 +2,10 @@
 //!
 //! - **Adressen:** `localhost`, Heimnetz (LAN) und öffentliche IP (dann ist eine
 //!   Portfreigabe im Router nötig).
-//! - **TRS Relay:** Der Launcher legt über die TRS API (§21) einen Raum nur für
+//! - **Zensai Relay:** Der Launcher legt über die Zensai API (§21) einen Raum nur für
 //!   eingeladene Freunde an und ist selbst dessen Host: Er hält die Steuerverbindung
 //!   zum Relay und reicht jede Gast-Verbindung an `127.0.0.1:<Port>` weiter. Freunde
-//!   treten wie bei gehosteten Welten bei (Einladung → Instanz → TRS Client → Relay).
+//!   treten wie bei gehosteten Welten bei (Einladung → Instanz → Zensai Client → Relay).
 //!   Ohne Portfreigabe. Ein Konto hat höchstens einen Raum – also ein Server zur Zeit.
 //! - **e4mc:** öffentlicher Link `*.e4mc.link` über den fremden Dienst e4mc (jeder mit
 //!   der Adresse kann beitreten).
@@ -274,7 +274,7 @@ impl Launcher {
         Ok(self.server_shares.status(id))
     }
 
-    /// Über das TRS Relay teilen: Raum anlegen (nur auf Einladung) und Host-Seite starten.
+    /// Über das Zensai Relay teilen: Raum anlegen (nur auf Einladung) und Host-Seite starten.
     pub async fn local_server_share_relay(self: &Arc<Self>, id: &str) -> Result<ShareStatus> {
         crate::platform::desktop_only()?;
         let (meta, exit) = self.running_meta(id).await?;
@@ -321,7 +321,7 @@ impl Launcher {
                 if end != ShareEnd::Fatal("room_closed".into()) || renewals >= 5 || *stop_rx.borrow() || *exit.borrow() {
                     break end;
                 }
-                // Raum weg – z. B. räumt der TRS Client beim Start einen „übrig gebliebenen“ Raum
+                // Raum weg – z. B. räumt der Zensai Client beim Start einen „übrig gebliebenen“ Raum
                 // desselben Kontos auf. Neu anlegen, außer das Spiel hostet jetzt selbst eine Welt.
                 match launcher.hosting_my_rooms().await {
                     Ok(rooms) if rooms.is_empty() => {}
@@ -486,11 +486,11 @@ impl Launcher {
     #[cfg(any(target_os = "android", target_os = "ios"))]
     fn spawn_e4mc(self: &Arc<Self>, _id: String, _port: u16, _stop: watch::Receiver<bool>, _exit: watch::Receiver<bool>) {}
 
-    /// TRS-Freunde in den Relay-Raum des Servers einladen (mit Weltkarte im Chat).
+    /// Zensai-Freunde in den Relay-Raum des Servers einladen (mit Weltkarte im Chat).
     pub async fn local_server_invite(&self, id: &str, uuids: &[String]) -> Result<Vec<InviteOutcome>> {
         local_servers::validate_server_id(id)?;
         let room = self.server_shares.status(id).relay.room_id.ok_or_else(|| {
-            Error::validation(crate::msg!("localServer.relayOff", "Schalte zuerst „Über TRS Relay teilen“ ein."))
+            Error::validation(crate::msg!("localServer.relayOff", "Schalte zuerst „Über Zensai Relay teilen“ ein."))
         })?;
         let outcomes = self.hosting_invite(&room, uuids, true).await?;
         if let Some(entry) = self.server_shares.lock().get_mut(id) {

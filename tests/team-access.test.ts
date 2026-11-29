@@ -105,7 +105,7 @@ describe('Sichtbarkeit nach Rechten', () => {
     expect(permissions).toEqual(expect.arrayContaining(['blog.write', 'blog.publish']))
   })
 
-  it('serverrules.bypass (TRS Server Rules) wird erkannt, ist kein Bereich und hat Texte in allen Sprachen', async () => {
+  it('serverrules.bypass (Zensai Server Rules) wird erkannt, ist kein Bereich und hat Texte in allen Sprachen', async () => {
     const t = team(200, ['dashboard.view', 'serverrules.bypass'], {}, 'content')
     expect(t.permissions).toEqual(['dashboard.view', 'serverrules.bypass'])
     expect(teamCan(t, 'serverrules.bypass')).toBe(true)
@@ -253,7 +253,7 @@ const { useApplicationsStore } = await import('../app/stores/applications')
 
 describe('Hinweis `application_updated`', () => {
   beforeAll(() => {
-    vi.stubGlobal('useTrsStore', () => ({ enabled: true, status: { account: ME } }))
+    vi.stubGlobal('useZensaiStore', () => ({ enabled: true, status: { account: ME } }))
     vi.stubGlobal('document', { hasFocus: () => true, visibilityState: 'visible', documentElement: {} })
   })
   beforeEach(async () => {
@@ -285,7 +285,7 @@ describe('Hinweis `application_updated`', () => {
     expect(toasts.items).toHaveLength(0)
   })
 
-  it('läuft ein Spiel mit TRS Client, schweigt der Launcher (der Client zeigt es)', async () => {
+  it('läuft ein Spiel mit Zensai Client, schweigt der Launcher (der Client zeigt es)', async () => {
     const store = useApplicationsStore()
     const toasts = useSocialToasts()
     toasts.setGameClients(['survival'])

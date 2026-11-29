@@ -62,7 +62,7 @@ export interface HostingHandoff {
 // Welt-Hosting auf der Launcher-Seite: Welten von Freunden (Liste + Echtzeit),
 // die eigene Welt (nur lesen – verwaltet wird im Spiel), Beitreten bzw.
 // Anfragen, Warten auf die Zustimmung des Hosts und das Starten der passenden
-// Instanz mit der Anweisung „tritt dieser Welt bei“ über den TRS-Link.
+// Instanz mit der Anweisung „tritt dieser Welt bei“ über den Zensai-Link.
 export const useHostingStore = defineStore('hosting', () => {
   const rooms = ref<HostingRoom[]>([])
   /** Eigene offene Welt (wenn man gerade im Spiel hostet). */

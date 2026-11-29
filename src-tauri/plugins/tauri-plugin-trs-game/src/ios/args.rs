@@ -13,7 +13,7 @@ use crate::{Error, Result};
 use crate::models::{GameLaunchSpec, Renderer};
 
 /// Startklasse in `trs-boot.jar`: lädt den Spiel-Klassenpfad und ruft `main` auf.
-pub const BOOT_CLASS: &str = "dev.theredstonee.trs.ios.TrsBoot";
+pub const BOOT_CLASS: &str = "dev.theredstonee.trs.ios.ZensaiBoot";
 pub const ENGINE_LIB: &str = "libtrsengine.dylib";
 
 /// Bibliotheken, die die Engine selbst mitbringt (LWJGL-Fork) oder die auf iOS nicht laufen.
@@ -293,7 +293,7 @@ pub fn build(input: BuildInput<'_>) -> Result<EngineLaunch> {
     // Argumenten, damit ein eigener Wert ihn noch überschreiben kann.
     a.push("-Dsodium.checks.issue2561=false".into());
     a.extend(extra_jvm);
-    // Vertrag: das liest der TRS Client.
+    // Vertrag: das liest der Zensai Client.
     let [l, t, r, b] = probe.safe_insets_px;
     a.push("-Dtrs.mobile=ios".into());
     a.push("-Dtrs.touch=true".into());
@@ -360,7 +360,7 @@ mod tests {
             os_version: "18.2".into(),
             screen: ScreenProbe { width_px: 1179, height_px: 2556, scale: 3.0, max_fps: 120 },
             safe_insets_px: [177, 0, 177, 63],
-            bundle_path: "/app/TRS.app".into(),
+            bundle_path: "/app/Zensai.app".into(),
             home_dir: "/home/Documents".into(),
             time_zone: "Europe/Berlin".into(),
             ..Default::default()
@@ -386,7 +386,7 @@ mod tests {
     }
 
     fn layout() -> EngineLayout {
-        EngineLayout { bundle: "/app/TRS.app".into(), cacio8: vec!["/app/TRS.app/libs_caciocavallo/a.jar".into()], cacio17: vec!["/app/TRS.app/libs_caciocavallo17/b.jar".into()] }
+        EngineLayout { bundle: "/app/Zensai.app".into(), cacio8: vec!["/app/Zensai.app/libs_caciocavallo/a.jar".into()], cacio17: vec!["/app/Zensai.app/libs_caciocavallo17/b.jar".into()] }
     }
 
     fn input<'a>(spec: &'a GameLaunchSpec, probe: &'a DeviceProbe, layout: &'a EngineLayout, major: u8) -> BuildInput<'a> {
@@ -413,25 +413,25 @@ mod tests {
         assert!(argv.contains(&"-Xms128M".to_string()));
         assert!(!argv.iter().any(|a| a == "-Xmx8G" || a == "/x.jar" || a.starts_with("-Djava.library.path=/natives")));
         assert!(argv.contains(&"-Dfoo=bar".to_string()));
-        assert!(argv.contains(&"-Djava.library.path=/app/TRS.app/Frameworks".to_string()));
+        assert!(argv.contains(&"-Djava.library.path=/app/Zensai.app/Frameworks".to_string()));
         assert!(argv.contains(&"-Dcacio.managed.screensize=2556x1178".to_string()));
         assert!(argv.contains(&"-Dtrs.mobile=ios".to_string()));
         assert!(argv.contains(&"-Dtrs.touch=true".to_string()));
         assert!(argv.contains(&"-Dtrs.overlay.version=1".to_string()));
         assert!(argv.contains(&"-Dtrs.safeInsets=177,0,177,63".to_string()));
-        assert!(argv.contains(&"-Xbootclasspath/a:/app/TRS.app/libs_caciocavallo17/b.jar".to_string()));
+        assert!(argv.contains(&"-Xbootclasspath/a:/app/Zensai.app/libs_caciocavallo17/b.jar".to_string()));
         assert!(!argv.iter().any(|a| a.contains("MirrorMappedCodeCache")));
         let cp = argv.iter().find(|a| a.starts_with("-Dtrs.boot.classpath=")).unwrap();
         assert!(!cp.contains("lwjgl"));
         assert!(cp.contains("brigadier") && cp.ends_with("1.21.1.jar"));
         // Ende: -cp <libs>/* Boot Hauptklasse Spielargumente
         let n = argv.len();
-        assert_eq!(&argv[n - 6..], ["-cp", "/app/TRS.app/libs/*", BOOT_CLASS, "net.minecraft.client.main.Main", "--username", "Steve"]);
+        assert_eq!(&argv[n - 6..], ["-cp", "/app/Zensai.app/libs/*", BOOT_CLASS, "net.minecraft.client.main.Main", "--username", "Steve"]);
         // Profil-Argumente stehen vor den Vertragswerten (die gewinnen).
         let foo = argv.iter().position(|a| a == "-Dfoo=bar").unwrap();
         let touch = argv.iter().position(|a| a == "-Dtrs.touch=true").unwrap();
         assert!(foo < touch);
-        assert_eq!(launch.env["TRS_ENGINE_LIB"], "/app/TRS.app/Frameworks/libtrsengine.dylib");
+        assert_eq!(launch.env["TRS_ENGINE_LIB"], "/app/Zensai.app/Frameworks/libtrsengine.dylib");
         assert_eq!(launch.env["POJAV_RENDERER"], "auto");
         assert!(argv.contains(&"-Dorg.lwjgl.opengl.libname=libtinygl4angle.dylib".to_string()));
         assert!(launch.metal_layer);
@@ -442,7 +442,7 @@ mod tests {
         let (mut spec, probe, layout) = (spec(), probe(), layout());
         spec.renderer = Renderer::Gl4es;
         let launch = build(input(&spec, &probe, &layout, 8)).unwrap();
-        assert!(launch.argv.contains(&"-Xbootclasspath/p:/app/TRS.app/libs_caciocavallo/a.jar".to_string()));
+        assert!(launch.argv.contains(&"-Xbootclasspath/p:/app/Zensai.app/libs_caciocavallo/a.jar".to_string()));
         assert!(launch.argv.contains(&"-Dawt.toolkit=net.java.openjdk.cacio.ctc.CTCToolkit".to_string()));
         assert!(!launch.argv.iter().any(|a| a.starts_with("--add-exports")));
         assert!(launch.argv.contains(&"-Dorg.lwjgl.opengl.libname=libgl4es_114.dylib".to_string()));

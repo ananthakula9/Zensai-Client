@@ -38,7 +38,7 @@ pub fn app_info(launcher: State<'_, LauncherState>, location: State<'_, DataLoca
     }
 }
 
-/// TRS Client: mitgelieferte Version und ein bereits geladenes Update.
+/// Zensai Client: mitgelieferte Version und ein bereits geladenes Update.
 #[tauri::command]
 pub async fn client_mod_status(launcher: State<'_, LauncherState>) -> CommandResult<trs_core::client_mod::ClientModStatus> {
     trs_core::platform::desktop_only()?;

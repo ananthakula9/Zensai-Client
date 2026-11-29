@@ -237,19 +237,19 @@ impl ApiShare {
 /// Eigene Texte für die Fehler des Teilens
 /// (507 wäre sonst „offline“, 429 die allgemeine Ratenbegrenzung).
 fn share_error(e: Error) -> Error {
-    let Error::TrsApi { kind, code, msg } = e else { return e };
+    let Error::ZensaiApi { kind, code, msg } = e else { return e };
     let msg = match code.as_str() {
         "shared_image_limit" => crate::msg!(
             "shareLink.limit",
             "Du hast schon 50 geteilte Bilder – lösche zuerst ein altes unter „Meine geteilten Bilder“."
         ),
         "share_daily_limit" => crate::msg!("shareLink.dailyLimit", "Heute hast du schon 20 Bilder geteilt – morgen geht es weiter."),
-        "storage_full" => crate::msg!("shareLink.storageFull", "Der TRS-Server hat gerade keinen Platz – bitte später erneut versuchen."),
+        "storage_full" => crate::msg!("shareLink.storageFull", "Der Zensai-Server hat gerade keinen Platz – bitte später erneut versuchen."),
         "share_not_found" => crate::msg!("shareLink.notFound", "Dieses geteilte Bild gibt es nicht (mehr)."),
         _ => msg,
     };
     let kind = if code == "storage_full" || code == "share_daily_limit" { "trs_api" } else { kind };
-    Error::TrsApi { kind, code, msg }
+    Error::ZensaiApi { kind, code, msg }
 }
 
 fn share_arg(id: &str) -> Result<&str> {

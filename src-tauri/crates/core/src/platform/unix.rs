@@ -390,10 +390,10 @@ pub mod secret {
     use chacha20poly1305::aead::{Aead, KeyInit, Payload};
     use chacha20poly1305::{ChaCha20Poly1305, Key, Nonce};
 
-    const SERVICE: &str = "TRS-Launcher";
+    const SERVICE: &str = "Zensai-Launcher";
     const USER: &str = "token-key";
     const KEY_FILE: &str = ".token-key";
-    const AAD: &[u8] = b"TRS-Launcher/accounts/v1";
+    const AAD: &[u8] = b"Zensai-Launcher/accounts/v1";
     const NONCE_LEN: usize = 12;
 
     struct Keys {
@@ -449,7 +449,7 @@ pub mod secret {
     fn keyring_entry() -> Result<keyring_core::Entry, String> {
         use keyring_core::api::CredentialStoreApi;
         let store = zbus_secret_service_keyring_store::Store::new().map_err(|e| e.to_string())?;
-        let label = std::collections::HashMap::from([("label", "TRS Launcher – Anmeldeschlüssel")]);
+        let label = std::collections::HashMap::from([("label", "Zensai Launcher – Anmeldeschlüssel")]);
         store.build(SERVICE, USER, Some(&label)).map_err(|e| e.to_string())
     }
 

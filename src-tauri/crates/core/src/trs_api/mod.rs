@@ -1,4 +1,4 @@
-//! Anbindung an die TRS API (`trs-launcher.theredstonee.de`, früher nur
+//! Anbindung an die Zensai API (`trs-launcher.theredstonee.de`, früher nur
 //! `api.theredstonee.de` – beide Adressen bleiben gültig; Vertrag: `api/API.md`).
 //!
 //! - **Anmeldung je Minecraft-Account** wie bei einem Minecraft-Server:
@@ -12,7 +12,7 @@
 //!   abgelehnt hat), geht keine einzige Anfrage an die API.
 //! - **Präsenz:** Der Launcher meldet alle 60 s `online` – aber nur, solange
 //!   kein Spiel dieses Accounts läuft. Während eines Spiels meldet der
-//!   TRS Client im Spiel selbst `in-game` (mit Server, falls geteilt); nach
+//!   Zensai Client im Spiel selbst `in-game` (mit Server, falls geteilt); nach
 //!   dem Spielende übernimmt der Launcher sofort wieder. Der Launcher gibt
 //!   seinen Token nie an das Spiel weiter, der Mod meldet sich selbst an.
 
@@ -76,14 +76,14 @@ pub use store::Consent;
 use store::Store;
 use types::{ApiChallenge, ApiMe, ApiVerify};
 
-/// Adresse der TRS API (dort liegt auch die Website).
+/// Adresse der Zensai API (dort liegt auch die Website).
 pub const DEFAULT_BASE: &str = "https://trs-launcher.theredstonee.de";
 /// Bisherige Adresse – bleibt parallel erreichbar. Umhang-URLs mit diesem Host
 /// (z. B. aus älteren Antworten oder Caches) gelten weiter als vertrauenswürdig.
 pub const LEGACY_BASE: &str = "https://api.theredstonee.de";
-/// Anmeldeseite der Website (Microsoft §24.1 oder TRS Launcher §29, Bestätigung in `web_login`).
+/// Anmeldeseite der Website (Microsoft §24.1 oder Zensai Launcher §29, Bestätigung in `web_login`).
 pub const WEBSITE_LOGIN_URL: &str = "https://trs-launcher.theredstonee.de/login";
-/// Alle Adressen, unter denen die echte TRS API läuft.
+/// Alle Adressen, unter denen die echte Zensai API läuft.
 pub const KNOWN_BASES: [&str; 2] = [DEFAULT_BASE, LEGACY_BASE];
 pub const MOJANG_SESSION: &str = "https://sessionserver.mojang.com";
 pub const MOJANG_API: &str = "https://api.mojang.com";
@@ -101,7 +101,7 @@ pub trait SessionSource: Send + Sync {
 impl SessionSource for AccountStore {
     fn session<'a>(&'a self, account: &'a str, force_refresh: bool) -> BoxFuture<'a, Result<Option<Session>>> {
         Box::pin(async move {
-            // Offline-Konten haben kein Mojang-Token: für die TRS-Dienste zählt das
+            // Offline-Konten haben kein Mojang-Token: für die Zensai-Dienste zählt das
             // wie „nicht angemeldet“, statt mit einem ungültigen Token anzuklopfen.
             if self.is_offline(account).await? {
                 return Ok(None);
@@ -196,22 +196,22 @@ impl Failure {
             Self::Network => offline(),
             Self::Api { status, code, retry_after, detail, permission, params, .. } => {
                 let error = match api_error(status, &code, retry_after) {
-                    Error::TrsApi { kind, code, mut msg } if !params.is_empty() => {
+                    Error::ZensaiApi { kind, code, mut msg } if !params.is_empty() => {
                         msg.params.extend(params.into_vec());
-                        Error::TrsApi { kind, code, msg }
+                        Error::ZensaiApi { kind, code, msg }
                     }
                     other => other,
                 };
                 let error = match (error, permission) {
-                    (Error::TrsApi { kind, code, mut msg }, Some(permission)) => {
+                    (Error::ZensaiApi { kind, code, mut msg }, Some(permission)) => {
                         msg.params.push(("permission", permission));
-                        Error::TrsApi { kind, code, msg }
+                        Error::ZensaiApi { kind, code, msg }
                     }
                     (error, _) => error,
                 };
                 match (error, detail.and_then(|d| d.sanction)) {
-                    (Error::TrsApi { kind, code, msg }, Some(sanction)) => {
-                        Error::TrsApi { kind, code, msg: sanctions::with_sanction(msg, &sanction) }
+                    (Error::ZensaiApi { kind, code, msg }, Some(sanction)) => {
+                        Error::ZensaiApi { kind, code, msg: sanctions::with_sanction(msg, &sanction) }
                     }
                     (error, _) => error,
                 }
@@ -229,14 +229,14 @@ pub(crate) enum Outcome {
 }
 
 pub(crate) fn offline() -> Error {
-    trs_error("trs_offline", "", crate::msg!("trs.offline", "Der TRS-Server ist gerade nicht erreichbar."))
+    trs_error("trs_offline", "", crate::msg!("trs.offline", "Der Zensai-Server ist gerade nicht erreichbar."))
 }
 
 pub(crate) fn disabled() -> Error {
     trs_error(
         "trs_disabled",
         "",
-        crate::msg!("trs.disabled", "Die TRS-Dienste sind ausgeschaltet (Einstellungen → Datenschutz)."),
+        crate::msg!("trs.disabled", "Die Zensai-Dienste sind ausgeschaltet (Einstellungen → Datenschutz)."),
     )
 }
 
@@ -249,7 +249,7 @@ pub(crate) fn no_account() -> Error {
 }
 
 pub(crate) fn bad_response() -> Error {
-    trs_error("trs_api", "bad_response", crate::msg!("trs.badResponse", "Die TRS API hat unerwartet geantwortet."))
+    trs_error("trs_api", "bad_response", crate::msg!("trs.badResponse", "Die Zensai API hat unerwartet geantwortet."))
 }
 
 fn auth_failed(msg: Msg) -> Error {
@@ -257,13 +257,13 @@ fn auth_failed(msg: Msg) -> Error {
 }
 
 fn trs_error(kind: &'static str, code: &str, msg: Msg) -> Error {
-    Error::TrsApi { kind, code: code.to_owned(), msg }
+    Error::ZensaiApi { kind, code: code.to_owned(), msg }
 }
 
 /// API-Fehler → stabiler `kind` + Meldung mit Übersetzungs-Code.
 pub(crate) fn api_error(status: u16, code: &str, retry_after: Option<u64>) -> Error {
     let (kind, msg): (&'static str, Msg) = match (status, code) {
-        (_, "banned") => ("trs_banned", crate::msg!("trs.banned", "Dein Konto ist für die TRS-Dienste gesperrt.")),
+        (_, "banned") => ("trs_banned", crate::msg!("trs.banned", "Dein Konto ist für die Zensai-Dienste gesperrt.")),
         (429, _) => (
             "trs_rate_limited",
             crate::msg!(
@@ -281,7 +281,7 @@ pub(crate) fn api_error(status: u16, code: &str, retry_after: Option<u64>) -> Er
             crate::msg!("trs.challengeExpired", "Die Anmeldung hat zu lange gedauert – bitte erneut versuchen."),
         ),
         (401, _) => {
-            ("trs_auth", crate::msg!("trs.sessionExpired", "Die TRS-Anmeldung ist abgelaufen – bitte erneut versuchen."))
+            ("trs_auth", crate::msg!("trs.sessionExpired", "Die Zensai-Anmeldung ist abgelaufen – bitte erneut versuchen."))
         }
         (403, "forbidden") => ("trs_forbidden", crate::msg!("trs.forbidden", "Dafür fehlen dir die Rechte.")),
         // Anmeldung per Launcher-Code gibt es nicht mehr (§24.1) – Hinweis auf die Website.
@@ -299,11 +299,11 @@ pub(crate) fn api_error(status: u16, code: &str, retry_after: Option<u64>) -> Er
         (_, "push_unavailable") => ("trs_api", message_for(code)),
         // Empfohlene Modpacks: CurseForge fehlt auf dem Server bzw. Modrinth/CurseForge antwortet nicht – kein „offline“.
         (_, "curseforge_unavailable" | "upstream_failed") => ("trs_api", message_for(code)),
-        // CraftingHosting nicht eingerichtet, in Wartung oder nicht erreichbar – der TRS-Server selbst läuft.
+        // CraftingHosting nicht eingerichtet, in Wartung oder nicht erreichbar – der Zensai-Server selbst läuft.
         (_, "craftinghosting_unavailable" | "craftinghosting_maintenance" | "craftinghosting_upstream" | "dns_unavailable" | "feature_unavailable" | "hosting_maintenance") => {
             ("trs_api", message_for(code))
         }
-        (500..=599, _) => ("trs_offline", crate::msg!("trs.offline", "Der TRS-Server ist gerade nicht erreichbar.")),
+        (500..=599, _) => ("trs_offline", crate::msg!("trs.offline", "Der Zensai-Server ist gerade nicht erreichbar.")),
         (_, code) => ("trs_api", message_for(code)),
     };
     trs_error(kind, code, msg)
@@ -319,7 +319,7 @@ fn message_for(code: &str) -> Msg {
         "code_used_up" => msg!("trsApi.code_used_up", "Dieser Code wurde bereits zu oft eingelöst."),
         "player_not_found" => msg!(
             "trsApi.player_not_found",
-            "Spieler nicht gefunden – er muss den TRS Launcher schon einmal benutzt haben."
+            "Spieler nicht gefunden – er muss den Zensai Launcher schon einmal benutzt haben."
         ),
         "cannot_target_self" => msg!("trsApi.cannot_target_self", "Das bist du selbst."),
         "blocked" => msg!("trsApi.blocked", "Du hast diesen Spieler blockiert – entsperre ihn zuerst."),
@@ -348,7 +348,7 @@ fn message_for(code: &str) -> Msg {
         "duplicate_cape" => msg!("trsApi.duplicate_cape", "Diesen Umhang hast du schon hochgeladen."),
         "payload_too_large" => msg!("trsApi.payload_too_large", "Die Datei ist zu groß."),
         "unsupported_media_type" => msg!("trsApi.unsupported_media_type", "Dieses Dateiformat wird nicht unterstützt."),
-        "user_not_found" => msg!("trsApi.user_not_found", "Dieser Spieler hat die TRS-Dienste noch nie benutzt."),
+        "user_not_found" => msg!("trsApi.user_not_found", "Dieser Spieler hat die Zensai-Dienste noch nie benutzt."),
         "builtin_cape" => msg!("trsApi.builtin_cape", "Standard-Umhänge können nicht gelöscht werden."),
         "cape_is_free" => msg!("trsApi.cape_is_free", "Für freie Umhänge braucht es keinen Code."),
         "grant_not_found" => msg!("trsApi.grant_not_found", "Dieser Spieler hat den Umhang nicht."),
@@ -397,7 +397,7 @@ fn message_for(code: &str) -> Msg {
             msg!("trsApi.too_many_pending_attachments", "Zu viele Bilder warten aufs Senden – schick erst die vorigen ab.")
         }
         "storage_quota" => msg!("trsApi.storage_quota", "Dein Speicher für Chat-Bilder ist voll – lösch ein paar alte Bilder."),
-        "storage_full" => msg!("trsApi.storage_full", "Der TRS-Server nimmt gerade keine Bilder an – bitte später erneut versuchen."),
+        "storage_full" => msg!("trsApi.storage_full", "Der Zensai-Server nimmt gerade keine Bilder an – bitte später erneut versuchen."),
         // --- Meldungen und Moderation (§20) ---
         "already_reported" => msg!("trsApi.already_reported", "Das hast du schon gemeldet – wir schauen es uns an."),
         "too_many_open_reports" => msg!("trsApi.too_many_open_reports", "Du hast schon viele offene Meldungen – warte auf die Prüfung."),
@@ -419,7 +419,7 @@ fn message_for(code: &str) -> Msg {
         "cannot_join_own_world" => msg!("trsApi.cannot_join_own_world", "Das ist deine eigene Welt."),
         "not_accepted" => msg!("trsApi.not_accepted", "Der Host hat dich (noch) nicht in die Welt gelassen."),
         "hosting_unavailable" => {
-            msg!("trsApi.hosting_unavailable", "Welt-Hosting ist auf dem TRS-Server gerade nicht verfügbar.")
+            msg!("trsApi.hosting_unavailable", "Welt-Hosting ist auf dem Zensai-Server gerade nicht verfügbar.")
         }
         // --- Moderation v2 (§22) ---
         "sanction_not_found" => msg!("trsApi.sanction_not_found", "Diese Strafe gibt es nicht (mehr)."),
@@ -444,7 +444,7 @@ fn message_for(code: &str) -> Msg {
         "rank_too_low" => msg!("trsApi.rank_too_low", "Dafür ist dein Rang im Team zu niedrig."),
         "application_closed" => msg!("trsApi.application_closed", "Diese Bewerbung ist schon abgeschlossen."),
         "application_not_found" => msg!("trsApi.application_not_found", "Diese Bewerbung gibt es nicht (mehr)."),
-        "push_unavailable" => msg!("trsApi.push_unavailable", "Der TRS-Server kann gerade keine Push-Benachrichtigungen senden."),
+        "push_unavailable" => msg!("trsApi.push_unavailable", "Der Zensai-Server kann gerade keine Push-Benachrichtigungen senden."),
         "too_many_devices" => msg!("trsApi.too_many_devices", "Für dein Konto sind schon 10 Geräte für Benachrichtigungen angemeldet – entferne zuerst eins."),
         "endpoint_invalid" | "endpoint_not_allowed" | "endpoint_unresolvable" => msg!(
             "trsApi.endpoint_not_allowed",
@@ -506,13 +506,13 @@ fn message_for(code: &str) -> Msg {
         "project_not_found" => msg!("trsApi.project_not_found", "Dieses Projekt gibt es auf Modrinth bzw. CurseForge nicht."),
         "not_a_modpack" => msg!("trsApi.not_a_modpack", "Das Projekt ist kein Modpack."),
         "already_featured" => msg!("trsApi.already_featured", "Dieses Modpack ist schon empfohlen."),
-        "curseforge_unavailable" => msg!("trsApi.curseforge_unavailable", "CurseForge ist auf dem TRS-Server gerade nicht verfügbar."),
+        "curseforge_unavailable" => msg!("trsApi.curseforge_unavailable", "CurseForge ist auf dem Zensai-Server gerade nicht verfügbar."),
         "upstream_failed" => msg!("trsApi.upstream_failed", "Modrinth bzw. CurseForge antwortet gerade nicht – bitte später erneut versuchen."),
         "invalid_window" => msg!("trsApi.invalid_window", "Der Zeitraum passt nicht: Das Ende muss nach dem Beginn liegen."),
         "invalid_order" => msg!("trsApi.invalid_order", "Die Reihenfolge passt nicht – bitte die Liste neu laden."),
         // --- CraftingHosting (§43) ---
         "craftinghosting_unavailable" => {
-            msg!("trsApi.craftinghosting_unavailable", "Kostenlose Server sind auf dem TRS-Server gerade nicht verfügbar.")
+            msg!("trsApi.craftinghosting_unavailable", "Kostenlose Server sind auf dem Zensai-Server gerade nicht verfügbar.")
         }
         "craftinghosting_maintenance" => {
             msg!("trsApi.craftinghosting_maintenance", "CraftingHosting wird gerade gewartet – versuch es später noch einmal.")
@@ -536,26 +536,26 @@ fn message_for(code: &str) -> Msg {
         "file_not_found" => msg!("trsApi.file_not_found", "Die Datei gibt es auf dem Server nicht (mehr)."),
         "file_not_text" => msg!("trsApi.file_not_text", "Das ist keine Textdatei – sie lässt sich hier nicht bearbeiten."),
         "file_too_large" => msg!("trsApi.file_too_large", "Die Datei ist zu groß für den Editor (höchstens 1 MB)."),
-        "file_protected" => msg!("trsApi.file_protected", "Diese Datei verwaltet TRS – sie lässt sich nicht ändern oder löschen."),
+        "file_protected" => msg!("trsApi.file_protected", "Diese Datei verwaltet Zensai – sie lässt sich nicht ändern oder löschen."),
         "property_locked" => msg!("trsApi.property_locked", "Diese Einstellung ist fest vorgegeben und lässt sich nicht ändern."),
         "mods_unsupported" => msg!("trsApi.mods_unsupported", "Dieser Servertyp kann keine Mods oder Plugins laden."),
         "server_running" => msg!("trsApi.server_running", "Stoppe den Server zuerst – das geht nur, solange er aus ist."),
         "invalid_subdomain" => msg!("trsApi.invalid_subdomain", "Diese Adresse geht nicht – 3 bis 24 Zeichen aus a–z, 0–9 und -."),
         "subdomain_taken" => msg!("trsApi.subdomain_taken", "Diese Adresse ist schon vergeben – nimm eine andere."),
         "subdomain_reserved" => msg!("trsApi.subdomain_reserved", "Diese Adresse ist reserviert – nimm eine andere."),
-        "dns_unavailable" => msg!("trsApi.dns_unavailable", "Eigene Adressen sind auf dem TRS-Server gerade nicht verfügbar."),
+        "dns_unavailable" => msg!("trsApi.dns_unavailable", "Eigene Adressen sind auf dem Zensai-Server gerade nicht verfügbar."),
         "feature_unavailable" => msg!("trsApi.feature_unavailable", "Das ist noch nicht verfügbar – es kommt bald."),
         "hosting_maintenance" => msg!("trsApi.hosting_maintenance", "Das Hosting wird gerade gewartet – versuch es später noch einmal."),
-        "server_blocked" => msg!("trsApi.server_blocked", "Dein Server wurde vom TRS-Team gesperrt."),
+        "server_blocked" => msg!("trsApi.server_blocked", "Dein Server wurde vom Zensai-Team gesperrt."),
         "feature_disabled" => msg!("trsApi.feature_disabled", "Diese Funktion ist gerade abgeschaltet."),
         "invalid_request" | "invalid_json" => msg!("trsApi.invalid_request", "Die Anfrage war ungültig."),
         "not_found" => msg!("trsApi.not_found", "Nicht gefunden."),
-        _ => msg!("trsApi.rejected", "Die TRS API hat die Anfrage abgelehnt."),
+        _ => msg!("trsApi.rejected", "Die Zensai API hat die Anfrage abgelehnt."),
     }
 }
 
-/// Client der TRS API. Hält Einwilligung, Tokens und den Präsenz-Zustand.
-pub struct TrsApi {
+/// Client der Zensai API. Hält Einwilligung, Tokens und den Präsenz-Zustand.
+pub struct ZensaiApi {
     http: reqwest::Client,
     base: String,
     session_base: String,
@@ -565,7 +565,7 @@ pub struct TrsApi {
     /// Es läuft höchstens eine Anmeldung gleichzeitig.
     login_lock: tokio::sync::Mutex<()>,
     pub(crate) presence: Arc<PresenceState>,
-    /// Takt und Status der TRS-Synchronisation (siehe [`sync`]).
+    /// Takt und Status der Zensai-Synchronisation (siehe [`sync`]).
     pub(crate) sync: Arc<sync::SyncState>,
     pub(crate) sync_store: sync::SyncStore,
     /// Chat-Bilder: Zwischenspeicher, eigene Dateien, Favoriten.
@@ -595,7 +595,7 @@ pub struct TrsApi {
     pub(crate) craftinghosting: Arc<craftinghosting::SessionState>,
 }
 
-impl TrsApi {
+impl ZensaiApi {
     /// Events, die für den Spieler zuletzt als aktiv gemeldet wurden.
     pub(crate) fn active_events(&self) -> Vec<String> {
         self.events.lock().map(|e| e.clone()).unwrap_or_default()
@@ -740,11 +740,11 @@ impl TrsApi {
     /// Fremde Hosts nach einer Weiterleitung und zu große `Content-Length` werden verworfen.
     async fn send_open(&self, req: &Req, token: Option<&str>) -> std::result::Result<reqwest::Response, Failure> {
         let response = self.prepare(req, token).send().await.map_err(|e| {
-            tracing::debug!("TRS API nicht erreichbar ({} {}): {e}", req.method, req.path);
+            tracing::debug!("Zensai API nicht erreichbar ({} {}): {e}", req.method, req.path);
             Failure::Network
         })?;
         if !self.same_origin(response.url()) {
-            tracing::debug!("TRS API hat auf einen fremden Host weitergeleitet ({})", response.url());
+            tracing::debug!("Zensai API hat auf einen fremden Host weitergeleitet ({})", response.url());
             return Err(Failure::Network);
         }
         let status = response.status();
@@ -775,7 +775,7 @@ impl TrsApi {
         if code == "invalid_request"
             && let Some(fields) = error.and_then(|e| e.get("fields"))
         {
-            tracing::warn!("TRS API lehnt {} {} ab: {fields}", req.method, req.path);
+            tracing::warn!("Zensai API lehnt {} {} ab: {fields}", req.method, req.path);
         }
         let current = (status.as_u16() == 409 && code == "stale")
             .then(|| error.and_then(|e| e.get("current")).cloned())
@@ -854,7 +854,7 @@ impl TrsApi {
                 }
                 Err(Failure::Api { status: 401, .. }) => {
                     let _ = self.store.take_token_if(account, &token).await;
-                    return Err(auth_failed(crate::msg!("trs.loginRejected", "Die TRS-Anmeldung wurde abgelehnt – bitte später erneut versuchen.")));
+                    return Err(auth_failed(crate::msg!("trs.loginRejected", "Die Zensai-Anmeldung wurde abgelehnt – bitte später erneut versuchen.")));
                 }
                 Err(e) => return Err(e.into_error()),
             }
@@ -887,7 +887,7 @@ impl TrsApi {
                 }
                 Err(Failure::Api { status: 401, .. }) => {
                     let _ = self.store.take_token_if(account, &token).await;
-                    return Err(auth_failed(crate::msg!("trs.loginRejected", "Die TRS-Anmeldung wurde abgelehnt – bitte später erneut versuchen.")));
+                    return Err(auth_failed(crate::msg!("trs.loginRejected", "Die Zensai-Anmeldung wurde abgelehnt – bitte später erneut versuchen.")));
                 }
                 Err(e) => return Err(e.into_error()),
             }
@@ -916,7 +916,7 @@ impl TrsApi {
             "challenge",
         )?;
         if !validate::server_id(&challenge.server_id) {
-            return Err(auth_failed(crate::msg!("trs.badChallenge", "Die TRS API hat eine ungültige Anmelde-Aufgabe geschickt.")));
+            return Err(auth_failed(crate::msg!("trs.badChallenge", "Die Zensai API hat eine ungültige Anmelde-Aufgabe geschickt.")));
         }
 
         let name = match self.mojang_join(&session, &challenge.server_id).await {
@@ -948,17 +948,17 @@ impl TrsApi {
             }
         };
         if !validate::session_token(&verify.token) {
-            return Err(auth_failed(crate::msg!("trs.badToken", "Die TRS API hat einen ungültigen Token geschickt.")));
+            return Err(auth_failed(crate::msg!("trs.badToken", "Die Zensai API hat einen ungültigen Token geschickt.")));
         }
         if verify.user.uuid != account {
-            return Err(auth_failed(crate::msg!("trs.wrongAccount", "Die TRS-Anmeldung gehört zu einem anderen Account.")));
+            return Err(auth_failed(crate::msg!("trs.wrongAccount", "Die Zensai-Anmeldung gehört zu einem anderen Account.")));
         }
         let expires_at = chrono::DateTime::parse_from_rfc3339(&verify.expires_at)
             .map(|d| d.with_timezone(&chrono::Utc))
             .unwrap_or_else(|_| chrono::Utc::now() + chrono::Duration::days(1));
         self.store.put_token(account, &verify.token, expires_at).await?;
         self.appeal_tokens.forget(account);
-        tracing::info!("Bei der TRS API angemeldet: {}", verify.user.name);
+        tracing::info!("Bei der Zensai API angemeldet: {}", verify.user.name);
         Ok(verify.token)
     }
 
@@ -1055,7 +1055,7 @@ impl JoinError {
 fn parse<T: DeserializeOwned>(bytes: &[u8], context: &str) -> Result<T> {
     let bytes = if bytes.is_empty() { b"null".as_slice() } else { bytes };
     serde_json::from_slice(bytes).map_err(|e| {
-        tracing::warn!("Unerwartete Antwort der TRS API ({context}): {e}");
+        tracing::warn!("Unerwartete Antwort der Zensai API ({context}): {e}");
         bad_response()
     })
 }

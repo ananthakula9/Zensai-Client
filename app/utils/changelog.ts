@@ -305,7 +305,7 @@ export function postContent(
 function githubImages(markdown: string, version: string): string {
   return markdown.replace(
     /\]\((\/news\/[\w.-]+\/[\w.-]+\.(?:png|webp|jpe?g))\)/g,
-    (_, path: string) => `](https://raw.githubusercontent.com/theredstonee/TRS-Launcher/v${version}/public${path})`,
+    (_, path: string) => `](https://raw.githubusercontent.com/theredstonee/Zensai-Launcher/v${version}/public${path})`,
   )
 }
 

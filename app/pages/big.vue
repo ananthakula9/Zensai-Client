@@ -13,7 +13,7 @@ const store = useBigPictureStore()
 const instances = useInstancesStore()
 const accounts = useAccountsStore()
 const games = useGamesStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 
 const root = ref<HTMLElement | null>(null)
 const section = ref<BigSection>('home')
@@ -61,7 +61,7 @@ function onEntered() {
   if (mode.value === 'nav') focusFirst()
 }
 
-// Friends verschwinden, wenn die TRS-Dienste ausgehen.
+// Friends verschwinden, wenn die Zensai-Dienste ausgehen.
 watch(sections, (list) => {
   if (!list.includes(section.value)) section.value = 'home'
 })

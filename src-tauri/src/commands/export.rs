@@ -93,7 +93,7 @@ pub struct PickedPack {
 }
 
 /// Öffnet den Dateidialog für eine `.mrpack` bzw. ein CurseForge-Zip und
-/// liest das Pack (für die Frage „mit oder ohne TRS Client“). `None` = abgebrochen.
+/// liest das Pack (für die Frage „mit oder ohne Zensai Client“). `None` = abgebrochen.
 #[tauri::command]
 pub async fn pick_modpack_file(
     app: AppHandle,

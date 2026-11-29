@@ -69,7 +69,7 @@ function expiry(share: SharedImage): string {
 
 <template>
   <BaseDialog :title="t('shareLink.dialog.title')" wide @close="emit('close')">
-    <TrsGate what="shares">
+    <ZensaiGate what="shares">
       <p class="text-sm text-base-300">{{ t('shareLink.dialog.intro') }}</p>
       <p v-if="page" class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-base-400" data-testid="share-limits">
         <span>{{ t('shareLink.dialog.active', { n: page.limits.active, max: page.limits.maxActive }) }}</span>
@@ -106,7 +106,7 @@ function expiry(share: SharedImage): string {
           </div>
         </li>
       </ul>
-    </TrsGate>
+    </ZensaiGate>
     <template #actions>
       <button class="btn btn-ghost" @click="emit('close')">{{ t('common.actions.close') }}</button>
     </template>

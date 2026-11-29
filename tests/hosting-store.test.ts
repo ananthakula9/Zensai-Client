@@ -146,7 +146,7 @@ describe('Beitreten', () => {
     expect(launchInstance).toHaveBeenCalledWith('fabric-neu', null, expect.any(Function), null, null, expect.objectContaining({ roomId: ROOM_ID }))
   })
 
-  it('TRS Client zu alt: klare Meldung statt endlosem Warten', async () => {
+  it('Zensai Client zu alt: klare Meldung statt endlosem Warten', async () => {
     vi.useFakeTimers()
     hosting.delivery.mockResolvedValueOnce({ state: 'unsupported', roomId: ROOM_ID })
     const s = await store()

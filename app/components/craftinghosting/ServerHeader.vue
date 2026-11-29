@@ -36,7 +36,7 @@ const restarting = computed(() => server.value.setup === 'restarting')
 const stateLabel = computed(() => (restarting.value ? t('craftinghosting.state.setup') : t(`craftinghosting.state.${server.value.state}`)))
 const typeName = computed(() => info.value?.serverTypes.find((ty) => ty.id === server.value.serverType)?.name ?? server.value.serverType)
 const versionLabel = computed(() => (server.value.version === 'latest' ? t('craftinghosting.latest') : server.value.version))
-// Adresse: TRS-Adresse vorne, wahlweise IP & Port oder CraftingHosting-Adresse (Wahl bleibt lokal).
+// Adresse: Zensai-Adresse vorne, wahlweise IP & Port oder CraftingHosting-Adresse (Wahl bleibt lokal).
 function readView(): AddressView {
   try {
     return ADDRESS_VIEWS.find((v) => v === localStorage.getItem(ADDRESS_VIEW_KEY)) ?? 'domain'

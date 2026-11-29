@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, reactive, ref, watch } from 'vue'
-// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useTrsStore`,
+// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useZensaiStore`,
 // `useEventsStore` und `useToasts` bleiben Auto-Imports, im Test Attrappen).
 import { backend, errorMessage } from '../utils/backend'
 import {
@@ -67,7 +67,7 @@ export const useHalloweenStore = defineStore('halloween', () => {
       state.value ??= demoState()
       return
     }
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     if (!trs.enabled || !trs.status?.account) {
       state.value = null
       return
@@ -127,7 +127,7 @@ export const useHalloweenStore = defineStore('halloween', () => {
     if (outcome.reward?.kind === 'sticker') stickers.value = null
     if (!demo) {
       // Kosmetik/Umhänge neu laden, damit der neue Umhang sofort auftaucht.
-      useTrsStore().capesRevision++
+      useZensaiStore().capesRevision++
     }
     return outcome
   }
@@ -139,7 +139,7 @@ export const useHalloweenStore = defineStore('halloween', () => {
       return
     }
     state.value = await backend.halloween.chooseWings(id)
-    useTrsStore().capesRevision++
+    useZensaiStore().capesRevision++
   }
 
   async function setEffects(effects: { hits: boolean; trail: boolean }) {
@@ -224,7 +224,7 @@ export const useHalloweenStore = defineStore('halloween', () => {
   // Event an/aus oder Konto gewechselt → neu laden.
   if (typeof window !== 'undefined') {
     const events = useEventsStore()
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     watch(
       () => [events.halloween, trs.enabled, trs.status?.account] as const,
       () => void load(),

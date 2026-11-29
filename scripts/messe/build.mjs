@@ -2,10 +2,10 @@
 // Baut den Messe-Build als einzelne EXE (ohne Installer, ohne Updater) und legt sie mit Anleitung ab.
 // Aufruf: node scripts/messe/build.mjs [--pitch <Ordner>] [--out <Ordner>] [--pin <4–8 Ziffern>] [--debug] [--with-client-mod]
 //   --pitch            Präsentations-Paket (index.html + assets/) – sonst bleibt das zuletzt importierte bzw. der Platzhalter
-//   --out              Zielordner (Standard: release/messe) → TRS-Launcher-Messe.exe + README.txt
+//   --out              Zielordner (Standard: release/messe) → Zensai-Launcher-Messe.exe + README.txt
 //   --pin              eingebaute Personal-PIN (nur als Hash in der EXE; am Stand änderbar) – sonst beim ersten Öffnen festlegen
 //   --debug            Debug-Build (schneller gebaut, nur zum Testen)
-//   --with-client-mod  mitgelieferte TRS-Client-Jars (src-tauri/resources/client-mod, ~500 MB) daneben kopieren
+//   --with-client-mod  mitgelieferte Zensai-Client-Jars (src-tauri/resources/client-mod, ~500 MB) daneben kopieren
 // CARGO_TARGET_DIR wird beachtet.
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -53,7 +53,7 @@ if (!fs.existsSync(binary)) {
   process.exit(1)
 }
 fs.mkdirSync(out, { recursive: true })
-const exe = path.join(out, process.platform === 'win32' ? 'TRS-Launcher-Messe.exe' : 'trs-launcher-messe')
+const exe = path.join(out, process.platform === 'win32' ? 'Zensai-Launcher-Messe.exe' : 'trs-launcher-messe')
 fs.copyFileSync(binary, exe)
 fs.copyFileSync(path.join(here, 'README.txt'), path.join(out, 'README.txt'))
 if (args.includes('--with-client-mod')) {

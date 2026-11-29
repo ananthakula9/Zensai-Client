@@ -48,13 +48,13 @@ describe('Filter, Pfade und Arten', () => {
 
   it('Brotkrumen und Pfad-Helfer', () => {
     expect(breadcrumbs('')).toEqual([])
-    expect(breadcrumbs('config/trsclient')).toEqual([
+    expect(breadcrumbs('config/zensaiclient')).toEqual([
       { name: 'config', path: 'config' },
-      { name: 'trsclient', path: 'config/trsclient' },
+      { name: 'zensaiclient', path: 'config/zensaiclient' },
     ])
     expect(joinPath('', 'mods')).toBe('mods')
     expect(joinPath('config', 'a.json')).toBe('config/a.json')
-    expect(parentPath('config/trsclient')).toBe('config')
+    expect(parentPath('config/zensaiclient')).toBe('config')
     expect(parentPath('mods')).toBe('')
   })
 

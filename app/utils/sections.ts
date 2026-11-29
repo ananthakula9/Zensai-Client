@@ -66,7 +66,7 @@ export function useAppSettingsSections() {
   })
 }
 
-/** Messe-PC: Datenschutz/TRS-Konto, Speicher/Datenordner, Fernbedienung, Hooks/JVM, Java und Firewall nur fürs Personal. */
+/** Messe-PC: Datenschutz/Zensai-Konto, Speicher/Datenordner, Fernbedienung, Hooks/JVM, Java und Firewall nur fürs Personal. */
 const MESSE_HIDDEN_SECTIONS = ['privacy', 'storage', 'remote', 'defaults', 'java', 'network']
 
 /** Bereiche der Instanz-Einstellungen. */

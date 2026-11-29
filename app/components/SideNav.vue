@@ -15,7 +15,7 @@ interface NavItem {
   image?: string
   /** Seiten, die ein anderer Bereich baut – fehlen sie noch, bleibt der Punkt ruhig stehen. */
   optional?: boolean
-  /** Nur für das TRS-Team (Admins und Moderatoren). */
+  /** Nur für das Zensai-Team (Admins und Moderatoren). */
   admin?: boolean
   /** Nur wo es Spiel-Clips gibt (derzeit Windows). */
   clipsOnly?: boolean
@@ -25,7 +25,7 @@ interface NavItem {
   touchOnly?: boolean
   /** Nur am Handy (PC-Fernbedienung). */
   phoneOnly?: boolean
-  /** Nur mit eingeschalteten TRS-Diensten (Creator-Programm). */
+  /** Nur mit eingeschalteten Zensai-Diensten (Creator-Programm). */
   trsOnly?: boolean
   /** Abschaltbar in den Einstellungen. */
   minigames?: boolean
@@ -58,7 +58,7 @@ const games = useGamesStore()
 const instances = useInstancesStore()
 const settings = useSettingsStore()
 const ui = useUiStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const chat = useChatStore()
 const localServers = useLocalServersStore()
 /** Anfragen + Umhang-Angebote + ungelesene Nachrichten. */

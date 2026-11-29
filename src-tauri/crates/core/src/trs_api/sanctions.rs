@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use super::chat::chat_text;
-use super::{Failure, Req, TrsApi, validate};
+use super::{Failure, Req, ZensaiApi, validate};
 use crate::error::Msg;
 use crate::{Error, Launcher, Result};
 
@@ -261,7 +261,7 @@ impl AppealTokens {
     }
 }
 
-impl TrsApi {
+impl ZensaiApi {
     /// Anfrage mit dem Einspruch-Token (falls vorhanden). `None` = kein
     /// (gültiger) Token mehr – dann normal anmelden.
     async fn appeal_call(&self, account: &str, req: &Req) -> Option<Result<Vec<u8>>> {
@@ -284,7 +284,7 @@ impl TrsApi {
         }
         match self.call_raw(sessions, account, req).await {
             // Anmeldung gerade abgelehnt – dabei kam ggf. ein Einspruch-Token.
-            Err(Error::TrsApi { kind: "trs_banned", .. }) if self.appeal_tokens.get(account).is_some() => {
+            Err(Error::ZensaiApi { kind: "trs_banned", .. }) if self.appeal_tokens.get(account).is_some() => {
                 match self.appeal_call(account, req).await {
                     Some(result) => result,
                     None => self.call_raw(sessions, account, req).await,

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { TrsIncomingOffer, TrsOutgoingOffer } from '~/utils/trs'
+import type { ZensaiIncomingOffer, ZensaiOutgoingOffer } from '~/utils/trs'
 
 // Umhang-Angebote von Freunden: Vorschau + Annehmen/Ablehnen. Mit `outgoing`
 // auch die eigenen offenen Angebote (zurückziehen). Daten kommen aus dem Store
 // (der fragt nach, sobald `GET /v1/friends` neue Angebote meldet).
 const props = defineProps<{ outgoing?: boolean; compact?: boolean }>()
 
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 const busy = ref<string | null>(null)
 
@@ -30,20 +30,20 @@ async function run(key: string, action: () => Promise<void>) {
   }
 }
 
-const accept = (o: TrsIncomingOffer) =>
+const accept = (o: ZensaiIncomingOffer) =>
   run(`accept:${o.cape.id}`, async () => {
     await backend.trs.acceptCapeOffer(o.cape.id)
     toasts.ok(t('capeShare.toasts.accepted', { cape: o.cape.name }))
     await trs.capeSharesChanged()
   })
 
-const decline = (o: TrsIncomingOffer) =>
+const decline = (o: ZensaiIncomingOffer) =>
   run(`decline:${o.cape.id}`, async () => {
     await backend.trs.declineCapeOffer(o.cape.id)
     await trs.capeSharesChanged()
   })
 
-const withdraw = (o: TrsOutgoingOffer) =>
+const withdraw = (o: ZensaiOutgoingOffer) =>
   run(`withdraw:${o.cape.id}:${o.to.uuid}`, async () => {
     await backend.trs.revokeCapeShare(o.cape.id, o.to.uuid)
     toasts.ok(t('capeShare.toasts.withdrawn', { name: o.to.name }))

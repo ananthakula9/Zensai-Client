@@ -1,6 +1,6 @@
 {
 	"pack": {
-		"description": "TRS Client resources",
+		"description": "Zensai Client resources",
 		${packFields}
 	}
 }

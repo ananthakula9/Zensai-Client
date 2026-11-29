@@ -69,7 +69,7 @@ const clientModLine = computed(() => {
 // Darstellung sofort anwenden, gespeichert wird gleich danach.
 watch(() => form.value?.ui, (ui) => ui && applyAppearance(ui), { deep: true })
 
-// Theme/Akzent/Sprache kamen vom TRS-Konto: ins offene Formular übernehmen,
+// Theme/Akzent/Sprache kamen vom Zensai-Konto: ins offene Formular übernehmen,
 // ohne sie als eigene Änderung zurückzuspeichern.
 watch(
   () => store.syncRevision,
@@ -653,7 +653,7 @@ async function allowFirewall() {
           <button class="btn btn-ghost" :disabled="!form.allowLogUpload" @click="sharingLauncherLog = true">{{ t('settings.privacy.shareLauncherLog') }}</button>
         </div>
       </SettingRow>
-      <TrsPrivacySettings v-model:sync="form.trsSync" />
+      <ZensaiPrivacySettings v-model:sync="form.trsSync" />
       <LogShareDialog v-if="sharingLauncherLog" instance-id="" source="launcher" :label="t('settings.privacy.launcherLogTitle')" @close="sharingLauncherLog = false" />
     </div>
 
@@ -712,7 +712,7 @@ async function allowFirewall() {
         <ToggleSwitch v-model="form.highPriority" :label="t('settings.defaults.priorityTitle')" />
       </SettingRow>
       <SettingRow :title="t('trsChoice.settings.label')" :description="t('trsChoice.settings.hint')">
-        <select v-model="form.modpackTrsClient" class="field w-52 py-1.5" :aria-label="t('trsChoice.settings.label')">
+        <select v-model="form.modpackZensaiClient" class="field w-52 py-1.5" :aria-label="t('trsChoice.settings.label')">
           <option value="ask">{{ t('trsChoice.settings.ask') }}</option>
           <option value="always">{{ t('trsChoice.settings.always') }}</option>
           <option value="never">{{ t('trsChoice.settings.never') }}</option>

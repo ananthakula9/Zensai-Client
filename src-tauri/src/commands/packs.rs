@@ -86,7 +86,7 @@ pub async fn pack_by_code(launcher: State<'_, LauncherState>, code: String) -> C
     Ok(launcher.trs_pack_by_code(&code).await?)
 }
 
-/// Pack zu einem Code laden und prüfen (für „mit/ohne TRS Client“); bleibt für die Installation liegen.
+/// Pack zu einem Code laden und prüfen (für „mit/ohne Zensai Client“); bleibt für die Installation liegen.
 #[tauri::command]
 pub async fn preview_pack_code(launcher: State<'_, LauncherState>, code: String) -> CommandResult<PackCodePreview> {
     Ok(launcher.preview_pack_code(&code).await?)

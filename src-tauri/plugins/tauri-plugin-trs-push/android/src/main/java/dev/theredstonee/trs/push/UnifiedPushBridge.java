@@ -10,7 +10,7 @@ import java.util.List;
 import org.unifiedpush.android.connector.UnifiedPush;
 
 /**
- * Alle Aufrufe des UnifiedPush-Connectors (Java: siehe {@link TrsPushService}).
+ * Alle Aufrufe des UnifiedPush-Connectors (Java: siehe {@link ZensaiPushService}).
  * Eine Registrierung je App ({@link #INSTANCE}); die Konten wechseln nur beim Server.
  */
 public final class UnifiedPushBridge {
@@ -45,9 +45,9 @@ public final class UnifiedPushBridge {
         UnifiedPush.saveDistributor(context, pkg);
     }
 
-    /** Anmelden beim gewählten Verteiler; die Adresse kommt über {@link TrsPushService#onNewEndpoint}. */
+    /** Anmelden beim gewählten Verteiler; die Adresse kommt über {@link ZensaiPushService#onNewEndpoint}. */
     public static void register(Context context, String vapid) {
-        UnifiedPush.register(context, INSTANCE, "TRS Launcher", vapid);
+        UnifiedPush.register(context, INSTANCE, "Zensai Launcher", vapid);
     }
 
     public static void unregister(Context context) {

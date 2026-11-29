@@ -628,7 +628,7 @@ impl Launcher {
     }
 
     /// Lädt das Pack (für die Installation danach zwischengespeichert) und
-    /// sagt, was drin ist und ob der TRS Client dazu passt.
+    /// sagt, was drin ist und ob der Zensai Client dazu passt.
     pub async fn preview_curseforge_modpack(&self, project_id: &str, file_id: Option<&str>) -> Result<PackPreview> {
         let cf = self.curseforge()?;
         let (_, file, task) = self.curseforge_pack_task(cf, project_id, file_id).await?;
@@ -712,7 +712,7 @@ impl Launcher {
         crate::task::checkpoint().await?;
 
         let name = pack_name(&manifest);
-        // Mit oder ohne TRS Client – gewählt im Dialog, sonst Einstellung bzw. Vorauswahl.
+        // Mit oder ohne Zensai Client – gewählt im Dialog, sonst Einstellung bzw. Vorauswahl.
         let offer = self.trs_client_offer(&loader, &manifest.minecraft.version, &pack_hints(&manifest, bundled)).await;
         let instance = self
             .create_instance_with(

@@ -82,7 +82,7 @@ pub fn natives_classifier() -> &'static str {
 }
 
 /// Android oder iOS: Begleit-App ohne Java-Spielstart (Clips, Firewall,
-/// Discord, TRS-Link und Präsenz laufen dort nicht).
+/// Discord, Zensai-Link und Präsenz laufen dort nicht).
 pub const MOBILE: bool = cfg!(any(target_os = "android", target_os = "ios"));
 
 /// Für Funktionen, die es nur auf dem Desktop gibt: mobil ein klarer Fehler

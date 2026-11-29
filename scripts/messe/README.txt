@@ -1,8 +1,8 @@
-TRS Launcher – Messe-Ausgabe
+Zensai Launcher – Messe-Ausgabe
 ============================
 
 Was ist das?
-  Eine eigene Fassung des TRS Launchers für den Messestand. Im Leerlauf läuft eine
+  Eine eigene Fassung des Zensai Launchers für den Messestand. Im Leerlauf läuft eine
   Präsentation im Vollbild über dem Launcher. Ein Klick, Tipp oder Tastendruck beendet
   sie und zeigt den echten Launcher – Besucher können ihn live ausprobieren.
   Nach einer Weile ohne Eingabe (Standard 90 Sekunden) erscheint „Noch da? 10 …“.
@@ -10,9 +10,9 @@ Was ist das?
   Präsentation startet neu. Solange ein Spiel läuft, wartet die Präsentation.
 
 Starten
-  TRS-Launcher-Messe.exe doppelklicken. Keine Installation nötig.
+  Zensai-Launcher-Messe.exe doppelklicken. Keine Installation nötig.
   Voraussetzung: Microsoft Edge WebView2 (bei Windows 10/11 vorhanden).
-  Der normal installierte TRS Launcher bleibt unberührt und kann parallel laufen
+  Der normal installierte Zensai Launcher bleibt unberührt und kann parallel laufen
   (eigene Kennung, eigene Daten, kein Auto-Update, keine trs-launcher://-Links).
   Der Launcher startet im Vollbild, zuerst kommt die Start-Animation, danach die Präsentation.
   Minecraft ausprobieren: Ist kein Konto angemeldet, startet das Spiel im offiziellen
@@ -46,10 +46,10 @@ PIN vergessen?
 
 Wo liegen die Daten?
   Launcher-Daten (Konten, Instanzen, Einstellungen, Spiele):
-    %APPDATA%\TRS-Launcher-Messe
+    %APPDATA%\Zensai-Launcher-Messe
   Fenster, Logs und Browser-Speicher (PIN, Messe-Einstellungen):
     %LOCALAPPDATA%\dev.theredstonee.trslauncher.messe   bzw.   %APPDATA%\dev.theredstonee.trslauncher.messe
-  Die Daten des normalen Launchers (%APPDATA%\TRS-Launcher) werden nicht angefasst.
+  Die Daten des normalen Launchers (%APPDATA%\Zensai-Launcher) werden nicht angefasst.
   Liegt eine Datei „portable.txt“ neben der EXE, landen die Launcher-Daten stattdessen
   im Ordner „data“ neben der EXE.
 
@@ -57,7 +57,7 @@ Für Besucher gesperrt (außer im Personal-Modus)
   Microsoft-Konten anmelden/abmelden (auch im Einrichtungs-Assistenten), Instanzen löschen/verschieben/exportieren, Welten löschen,
   Teilen/Hochladen (Logs, Absturzberichte, Modpacks), Datenordner öffnen/umziehen,
   Ordner im Explorer und Links im Browser öffnen, Team-/Admin-Bereich, Creator-Dashboard,
-  TRS-Dienste abschalten/TRS-Daten löschen, Einstellungen „Datenschutz“, „Speicher“,
+  Zensai-Dienste abschalten/Zensai-Daten löschen, Einstellungen „Datenschutz“, „Speicher“,
   „Fernbedienung“, „Spiel-Standards“ (Hooks/JVM), „Java“, „Netzwerk“, Hooks je Instanz,
   Einrichtungs-Assistent neu starten. Updates gibt es in dieser Fassung keine.
 
@@ -72,6 +72,6 @@ Präsentation aktualisieren
   Die Präsentation steckt in der EXE. Neue Fassung = neu bauen (im Repository):
     node scripts/messe/build.mjs --pitch <Ordner mit index.html + assets/> --out <Zielordner> [--pin <PIN>]
   (ohne --pitch wird die zuletzt importierte Präsentation bzw. der Platzhalter genommen;
-   --debug für einen schnellen Test-Build, --with-client-mod legt die TRS-Client-Jars
+   --debug für einen schnellen Test-Build, --with-client-mod legt die Zensai-Client-Jars
    für Offline-Betrieb neben die EXE).
   Nur die Präsentation importieren: node scripts/messe/import-pitch.mjs <Ordner>

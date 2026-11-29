@@ -18,7 +18,7 @@ use crate::{Error, Result, fsutil};
 
 const STATE_FILE: &str = "firewall.json";
 #[cfg(windows)]
-const RULE_PREFIX: &str = "TRS Launcher - Java";
+const RULE_PREFIX: &str = "Zensai Launcher - Java";
 /// Startet den Launcher im Firewall-Hilfsmodus statt der App.
 pub const HELPER_FLAG: &str = "--trs-firewall-helper";
 const MAX_HELPER_PROGRAMS: usize = 64;
@@ -89,7 +89,7 @@ pub async fn remember_declined(paths: &Paths, programs: &[PathBuf]) -> Result<()
 
 #[cfg(windows)]
 fn rule_name(program: &Path) -> String {
-    // z. B. "TRS Launcher - Java (java-runtime-delta, javaw.exe)"
+    // z. B. "Zensai Launcher - Java (java-runtime-delta, javaw.exe)"
     let component = program
         .parent()
         .and_then(Path::parent)
@@ -305,11 +305,11 @@ mod tests {
 
     #[test]
     fn names_and_helper_params() {
-        let p = PathBuf::from(r"C:\Users\A B\AppData\Roaming\TRS-Launcher\java\java-runtime-delta\bin\javaw.exe");
-        assert_eq!(rule_name(&p), "TRS Launcher - Java (java-runtime-delta, javaw.exe)");
+        let p = PathBuf::from(r"C:\Users\A B\AppData\Roaming\Zensai-Launcher\java\java-runtime-delta\bin\javaw.exe");
+        assert_eq!(rule_name(&p), "Zensai Launcher - Java (java-runtime-delta, javaw.exe)");
         assert_eq!(
             helper_params(&[p]),
-            r#"--trs-firewall-helper "C:\Users\A B\AppData\Roaming\TRS-Launcher\java\java-runtime-delta\bin\javaw.exe""#
+            r#"--trs-firewall-helper "C:\Users\A B\AppData\Roaming\Zensai-Launcher\java\java-runtime-delta\bin\javaw.exe""#
         );
     }
 

@@ -370,7 +370,7 @@ async fn silent_stream_is_dropped_after_the_ping_timeout() {
     let mock = MockServer::start(|_| Response::error(404, "not_found")).await;
     let (_dir, mut launcher) = launcher(&mock, &[ACC]).await;
     let l = Arc::get_mut(&mut launcher).unwrap();
-    l.trs = TrsApi::with_endpoints(l.paths.clone(), &base, &base, &base).unwrap();
+    l.trs = ZensaiApi::with_endpoints(l.paths.clone(), &base, &base, &base).unwrap();
     l.trs.store.set_consent(Consent::Accepted).await;
     l.trs.store.put_token(ACC, &format!("trs_{}", "A".repeat(43)), chrono::Utc::now() + chrono::Duration::days(1)).await.unwrap();
     let cfg = test_config();
@@ -404,7 +404,7 @@ async fn live_launcher(base: &str, mojang: &str, uuid: &str, name: &str) -> (tem
     });
     std::fs::write(dir.path().join("accounts.json"), json!({ "active": uuid, "accounts": [account] }).to_string()).unwrap();
     let mut launcher = crate::Launcher::init(dir.path(), Arc::new(|_| {})).await.unwrap();
-    launcher.trs = TrsApi::with_endpoints(launcher.paths.clone(), base, mojang, mojang).unwrap();
+    launcher.trs = ZensaiApi::with_endpoints(launcher.paths.clone(), base, mojang, mojang).unwrap();
     launcher.trs.store.set_consent(Consent::Accepted).await;
     (dir, Arc::new(launcher))
 }
@@ -430,7 +430,7 @@ async fn expect_event<T>(log: &Arc<Mutex<Vec<LiveOut>>>, what: &str, pick: impl 
 /// Mit `TRS_LIVE_SAMPLES=<datei>` schreibt der Test die Ansichten (so wie sie
 /// ans Webview gehen) als JSON – damit prüft ein Vitest die zod-Schemas.
 #[tokio::test]
-#[ignore = "braucht eine lokal laufende TRS API"]
+#[ignore = "braucht eine lokal laufende Zensai API"]
 async fn live_local_api() {
     let (Ok(base), Ok(mojang)) = (std::env::var("TRS_LIVE_BASE"), std::env::var("TRS_LIVE_MOJANG")) else {
         eprintln!("TRS_LIVE_BASE/TRS_LIVE_MOJANG fehlen – übersprungen");
@@ -579,7 +579,7 @@ async fn live_local_api() {
     let muted = b.chat_my_moderation().await.unwrap();
     assert!(muted.mute.is_some());
     let err = b.chat_send(&dm.id, &OutgoingMessage { text: Some("still?".into()), ..Default::default() }).await.unwrap_err();
-    assert!(matches!(&err, crate::Error::TrsApi { code, .. } if code == "chat_muted"), "{err:?}");
+    assert!(matches!(&err, crate::Error::ZensaiApi { code, .. } if code == "chat_muted"), "{err:?}");
     a.admin_unmute(BOB).await.unwrap();
 
     let word = a

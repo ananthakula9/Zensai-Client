@@ -6,7 +6,7 @@ import type { AdminSanction, SanctionQuery } from '~/utils/team'
 // (System, API-Schlüssel, ich), Sortierung. Aufheben und Ende ändern direkt hier.
 const toasts = useToasts()
 const route = useRoute()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const status = ref<NonNullable<SanctionQuery['status']>>('active')
 const kind = ref<'all' | SanctionKind>((sanctionKinds as readonly string[]).includes(String(route.query.kind)) ? (route.query.kind as SanctionKind) : 'all')
 const actor = ref<'all' | 'me' | 'system' | 'api-key'>('all')

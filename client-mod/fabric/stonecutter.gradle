@@ -39,7 +39,7 @@ tasks.register('collectLauncherJars') {
 		distFile.mkdirs()
 		def builds = []
 		entries.each { e ->
-			def name = "trsclient-fabric-${e.minecraft}.jar"
+			def name = "zensaiclient-fabric-${e.minecraft}.jar"
 			def target = new File(distFile, name)
 			target.bytes = e.jar.get().asFile.bytes
 			def build = [loader: 'fabric', minecraft: [e.minecraft], file: name, requires: ['fabric-api']]

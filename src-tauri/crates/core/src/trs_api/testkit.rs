@@ -1,4 +1,4 @@
-//! Nachgebaute TRS API + Mojang für die Tests: ein kleiner HTTP-Server, der
+//! Nachgebaute Zensai API + Mojang für die Tests: ein kleiner HTTP-Server, der
 //! jede Anfrage an eine Routing-Funktion gibt und alle Anfragen mitschreibt.
 
 use std::sync::{Arc, Mutex};

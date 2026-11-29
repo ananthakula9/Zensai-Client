@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DetectedLauncher, ImportCandidate, ImportResult, ImportSource, LoaderKind, PickedPack } from '~/types'
-import type { TrsBulkState } from '~/utils/trsChoice'
+import type { ZensaiBulkState } from '~/utils/trsChoice'
 
 const emit = defineEmits<{ close: [] }>()
 
@@ -30,7 +30,7 @@ const source = ref<ImportSource | 'all'>('all')
 const overrides = ref<Record<string, { gameVersion: string; loader: LoaderKind }>>({})
 const highlighted = ref<Set<string>>(new Set())
 /** „Mit oder ohne Zensai Client“: eine Wahl für alle, Ausnahmen je Instanz. */
-const bulk = ref<TrsBulkState>({ all: true, exceptions: new Set() })
+const bulk = ref<ZensaiBulkState>({ all: true, exceptions: new Set() })
 const asking = computed(() => trsBulkAsking(candidates.value.filter((c) => !done.value.has(c.id))))
 const bulkAll = computed({
   get: () => bulk.value.all,
@@ -304,7 +304,7 @@ function loaderText(c: ImportCandidate) {
       <p class="mb-2 truncate text-xs text-base-400">
         {{ t('trsChoice.install.details', { version: picked.preview.gameVersion, loader: loaderLabels[picked.preview.loader.kind] }) }}<template v-if="picked.preview.modCount"> · {{ t('import.modCount', picked.preview.modCount) }}</template>
       </p>
-      <TrsClientChoice v-model="pickedChoice" :offer="picked.preview.trsClient" />
+      <ZensaiClientChoice v-model="pickedChoice" :offer="picked.preview.trsClient" />
       <div class="mt-3 flex justify-end gap-2">
         <button class="btn btn-ghost px-3 py-1.5 text-xs" @click="picked = null">{{ t('common.actions.cancel') }}</button>
         <button class="btn btn-primary px-3 py-1.5 text-xs" @click="confirmPack">{{ t('common.actions.import') }}</button>
@@ -319,7 +319,7 @@ function loaderText(c: ImportCandidate) {
         <h3 class="text-xs font-medium uppercase tracking-wide text-base-400">{{ t('trsChoice.import.title') }}</h3>
         <p class="text-xs text-base-400">{{ t('trsChoice.import.intro') }}</p>
       </div>
-      <TrsClientChoice v-model="bulkAll" :offer="null" compact class="w-full sm:w-80" />
+      <ZensaiClientChoice v-model="bulkAll" :offer="null" compact class="w-full sm:w-80" />
     </section>
 
     <div v-if="loading" class="space-y-2">

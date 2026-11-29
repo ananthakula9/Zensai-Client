@@ -19,9 +19,9 @@ dependencies {
 // Die beiden Schnittstellen kommen zur Laufzeit vom Mod (Eltern-ClassLoader) – nur zum Kompilieren.
 sourceSets.main.java {
 	srcDir '../common/src/main/java'
-	include 'dev/theredstonee/trsclient/e4mcbridge/**'
-	include 'dev/theredstonee/trsclient/core/hosting/e4mc/PublicTunnel.java'
-	include 'dev/theredstonee/trsclient/core/hosting/net/PeerStream.java'
+	include 'dev/theredstonee/zensaiclient/e4mcbridge/**'
+	include 'dev/theredstonee/zensaiclient/core/hosting/e4mc/PublicTunnel.java'
+	include 'dev/theredstonee/zensaiclient/core/hosting/net/PeerStream.java'
 }
 
 tasks.named('compileJava') {
@@ -32,7 +32,7 @@ tasks.named('compileJava') {
 
 jar {
 	archiveFileName = 'e4mc-bridge.jar'
-	exclude 'dev/theredstonee/trsclient/core/**'
+	exclude 'dev/theredstonee/zensaiclient/core/**'
 	from('LICENSE-e4mc') { into 'META-INF' }
 	// Reproduzierbar (gleicher Inhalt → gleiche Bytes).
 	preserveFileTimestamps = false
@@ -41,5 +41,5 @@ jar {
 
 tasks.register('publishBridge', Copy) {
 	from jar
-	into '../common/src/main/resources/assets/trsclient/e4mc'
+	into '../common/src/main/resources/assets/zensaiclient/e4mc'
 }

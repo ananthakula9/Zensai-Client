@@ -3,13 +3,13 @@
 // des Tauri-Updaters (wie client-mod.json), prüft die Signatur selbst nach und erzeugt die AltStore-/SideStore-Quelle.
 //
 //   node scripts/mobile-channel.mjs --version 0.18.0 --notes release-notes.md \
-//     [--apk out/TRS-Launcher_0.18.0.apk] [--ipa out/TRS-Launcher_0.18.0.ipa] [--out out/mobile] [--repo o/r] [--date ISO]
+//     [--apk out/Zensai-Launcher_0.18.0.apk] [--ipa out/Zensai-Launcher_0.18.0.ipa] [--out out/mobile] [--repo o/r] [--date ISO]
 //
 // Ergebnis in --out (Standard: out/mobile):
 //   mobile.json        { version, notes, pubDate, android: { url, sha256, size }, ios: { url, sha256, size, altstore } }
 //   mobile.json.sig    Minisign-Signatur (Base64, Format von `tauri signer sign`, Kommentar file:mobile.json)
 //   altstore.json      AltStore-/SideStore-Quelle (Source v2) mit der IPA
-//   TRS-Launcher-<version>.apk / .ipa   Kopien unter dem Namen, den mobile.json nennt
+//   Zensai-Launcher-<version>.apk / .ipa   Kopien unter dem Namen, den mobile.json nennt
 // Hochgeladen wird im Release-Workflow (gh release upload mobile … --clobber).
 //
 // Schlüssel: im CI TAURI_SIGNING_PRIVATE_KEY (+ _PASSWORD) aus den Secrets; lokal
@@ -41,7 +41,7 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  const args = { version: null, notes: null, apk: null, ipa: null, altstoreApp: null, out: join(ROOT, 'out', 'mobile'), repo: 'theredstonee/TRS-Launcher', date: null }
+  const args = { version: null, notes: null, apk: null, ipa: null, altstoreApp: null, out: join(ROOT, 'out', 'mobile'), repo: 'theredstonee/Zensai-Launcher', date: null }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     const value = () => argv[++i] ?? fail(`${a} braucht einen Wert`)
@@ -71,7 +71,7 @@ function asset(file, ext, args) {
   if (!existsSync(file)) fail(`${file} fehlt`)
   const size = statSync(file).size
   if (size === 0 || size > MAX_FILE_BYTES) fail(`${file}: Größe ${size} außerhalb der Grenzen`)
-  const name = `TRS-Launcher-${args.version}.${ext}`
+  const name = `Zensai-Launcher-${args.version}.${ext}`
   copyFileSync(file, join(args.out, name))
   return { url: `https://github.com/${args.repo}/releases/download/${TAG}/${name}`, sha256: sha256(file), size }
 }
@@ -142,10 +142,10 @@ function appPermissions(file) {
 function altstoreSource(args, notes, pubDate, ios) {
   const raw = `https://raw.githubusercontent.com/${args.repo}/main/src-tauri/icons/ios/AppIcon-512@2x.png`
   const description =
-    'TRS Launcher for iPhone and iPad: Minecraft Java Edition with your instances, modpacks and the TRS Client – plus friends, chat and your wardrobe. ' +
+    'Zensai Launcher for iPhone and iPad: Minecraft Java Edition with your instances, modpacks and the Zensai Client – plus friends, chat and your wardrobe. ' +
     'Playing needs JIT (SideStore + StikDebug, AltServer or TrollStore) and your own Minecraft account.'
   return {
-    name: 'TRS Launcher',
+    name: 'Zensai Launcher',
     identifier: `${BUNDLE_ID}.source`,
     subtitle: 'Minecraft launcher by TheRedstonee',
     description,
@@ -155,7 +155,7 @@ function altstoreSource(args, notes, pubDate, ios) {
     featuredApps: [BUNDLE_ID],
     apps: [
       {
-        name: 'TRS Launcher',
+        name: 'Zensai Launcher',
         bundleIdentifier: BUNDLE_ID,
         developerName: 'TheRedstonee',
         subtitle: 'Minecraft launcher companion',

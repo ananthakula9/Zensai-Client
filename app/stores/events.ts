@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
-// Relativ importiert, damit Tests den Store ohne Nuxt laden können (TRS- und Einstellungs-Store
+// Relativ importiert, damit Tests den Store ohne Nuxt laden können (Zensai- und Einstellungs-Store
 // kommen in der App über Nuxts Auto-Imports, im Test als Attrappen).
 import { backend } from '../utils/backend'
 import { applyEventTheme, EVENT_STORAGE_KEY, HALLOWEEN_EVENT } from '../utils/halloween'
@@ -24,7 +24,7 @@ function cleanList(list: readonly string[]): string[] {
  * Die gespeicherte Akzentfarbe bleibt immer unangetastet.
  */
 export const useEventsStore = defineStore('events', () => {
-  const trs = useTrsStore()
+  const trs = useZensaiStore()
   const settings = useSettingsStore()
   /** Nur Entwicklung: Events von Hand setzen (`?event=halloween`). */
   const override = ref<string[] | null>(null)

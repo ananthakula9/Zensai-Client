@@ -128,8 +128,8 @@ export function levelGroup(level: LogLevel): LevelKey {
 
 // Feste Muster: Zensai Client (Logger „Zensai Client“, Forge-Paketname, Fabric-Präfix „(Zensai Client)“) und
 // Minecraft-Chat („[CHAT] …“, auch „[System] [CHAT] …“ oder „[Not Secure] [CHAT] …“). Der alte Name
-// „TRS Client“ bleibt gültig, damit ältere Protokolle weiter erkannt werden.
-const TRS_MESSAGE = /^\((?:Zensai Client|TRS Client|trsclient)\)|^\[(?:Zensai|TRS)[ \]]/
+// „Zensai Client“ bleibt gültig, damit ältere Protokolle weiter erkannt werden.
+const TRS_MESSAGE = /^\((?:Zensai Client|Zensai Client|zensaiclient)\)|^\[(?:Zensai|Zensai)[ \]]/
 const CHAT_MESSAGE = /^(?:\[[^\]]{1,20}\] )?\[CHAT\] /
 
 /** Herkunft eines Eintrags: `trs`, `chat` oder `null`. */
@@ -137,7 +137,7 @@ export function entrySource(entry: LogEntry): SourceKey | null {
   if (entry.source !== undefined) return entry.source
   const logger = entry.logger ?? ''
   let src: SourceKey | null = null
-  if (logger === 'Zensai Client' || logger === 'TRS Client' || logger.startsWith('dev.theredstonee.trsclient') || TRS_MESSAGE.test(entry.message)) src = 'trs'
+  if (logger === 'Zensai Client' || logger === 'Zensai Client' || logger.startsWith('dev.theredstonee.zensaiclient') || TRS_MESSAGE.test(entry.message)) src = 'trs'
   else if (CHAT_MESSAGE.test(entry.message)) src = 'chat'
   entry.source = src
   return src

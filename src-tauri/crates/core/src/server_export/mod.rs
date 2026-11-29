@@ -48,7 +48,7 @@ pub struct ServerMod {
     pub source: SideSource,
     /// Ab Werk angehakt.
     pub included: bool,
-    /// Darf nicht mit (TRS Client).
+    /// Darf nicht mit (Zensai Client).
     pub locked: bool,
     pub size: u64,
 }
@@ -78,7 +78,7 @@ pub struct ServerExportPlan {
     pub config_dirs: Vec<String>,
     /// Modrinth/CurseForge waren nicht erreichbar – Einordnung nur aus den Jars.
     pub offline: bool,
-    /// Option „TRS Server Rules mitinstallieren“ (passender Jar aus dem Kanal `server-plugin`).
+    /// Option „Zensai Server Rules mitinstallieren“ (passender Jar aus dem Kanal `server-plugin`).
     pub server_rules: ServerRulesOffer,
 }
 
@@ -107,7 +107,7 @@ pub struct ServerExportOptions {
     /// Lokal anlegen und starten.
     #[serde(default)]
     pub local: bool,
-    /// Das Server-Plugin „TRS Server Rules“ mit in `mods/` legen.
+    /// Das Server-Plugin „Zensai Server Rules“ mit in `mods/` legen.
     #[serde(default)]
     pub server_rules: bool,
 }
@@ -274,7 +274,7 @@ fn classify_mods(
                 ids.push(id.clone());
                 ids.push(side.slug.clone());
             }
-            let trs = sides::is_trs_client_file(&m.file_name) || m.facts.ids.iter().any(|id| id == "trsclient");
+            let trs = sides::is_trs_client_file(&m.file_name) || m.facts.ids.iter().any(|id| id == "zensaiclient");
             let signals = SideSignals {
                 trs_client: trs,
                 known_client: sides::is_known_client(&ids),
@@ -455,13 +455,13 @@ impl Launcher {
 
         let mods_dir = game_dir.join("mods");
         let scanned = tokio::task::spawn_blocking(move || scan_mods(&mods_dir, true)).await.map_err(blocking_err)?;
-        // Kanal von TRS Server Rules gleichzeitig mit dem Mod-Abgleich fragen (Vanilla braucht ihn nicht).
+        // Kanal von Zensai Server Rules gleichzeitig mit dem Mod-Abgleich fragen (Vanilla braucht ihn nicht).
         let rules_manifest = async {
             server_rules::platform_for(instance.loader.kind)?;
             match self.server_rules.manifest().await {
                 Ok(m) => Some(m),
                 Err(e) => {
-                    tracing::info!("TRS Server Rules nicht verfügbar: {e}");
+                    tracing::info!("Zensai Server Rules nicht verfügbar: {e}");
                     None
                 }
             }
@@ -620,7 +620,7 @@ impl Launcher {
             Some(folder) => Some(worlds::world_dir(self.paths(), &instance.id, folder).map_err(|_| invalid_world())?),
             None => None,
         };
-        // TRS Server Rules: vor dem Bauen klären, ob es den passenden Jar gibt.
+        // Zensai Server Rules: vor dem Bauen klären, ob es den passenden Jar gibt.
         let rules_file = if options.server_rules {
             Some(self.server_rules_file(instance.loader.kind, &instance.game_version).await?)
         } else {
@@ -841,12 +841,12 @@ impl Launcher {
         Ok(result)
     }
 
-    /// Jar von TRS Server Rules für diesen Server – oder ein Fehler, der sagt, warum nicht.
+    /// Jar von Zensai Server Rules für diesen Server – oder ein Fehler, der sagt, warum nicht.
     async fn server_rules_file(&self, loader: LoaderKind, game_version: &str) -> Result<server_rules::PluginFile> {
         let unavailable = || {
             Error::validation(crate::msg!(
                 "serverRules.unavailable",
-                "TRS Server Rules gibt es für diesen Server (Minecraft {version}) nicht – bitte die Option abwählen.",
+                "Zensai Server Rules gibt es für diesen Server (Minecraft {version}) nicht – bitte die Option abwählen.",
                 version = game_version
             ))
         };
@@ -854,10 +854,10 @@ impl Launcher {
             return Err(unavailable());
         }
         let manifest = self.server_rules.manifest().await.map_err(|e| {
-            tracing::warn!("TRS Server Rules nicht abrufbar: {e}");
+            tracing::warn!("Zensai Server Rules nicht abrufbar: {e}");
             Error::validation(crate::msg!(
                 "serverRules.channelUnavailable",
-                "TRS Server Rules konnte gerade nicht geladen werden – bitte später erneut versuchen oder die Option abwählen."
+                "Zensai Server Rules konnte gerade nicht geladen werden – bitte später erneut versuchen oder die Option abwählen."
             ))
         })?;
         server_rules::select(&manifest, loader, game_version).cloned().map_err(|_| unavailable())

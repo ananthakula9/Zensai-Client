@@ -41,7 +41,7 @@ describe('Umhang-Werkstatt', () => {
     expect(detectTexture(512, 1024)).toEqual({ kind: 'full', frames: 4, frameHeight: 256, scale: 8 })
     expect(detectTexture(1024, 512)?.scale).toBe(16)
     expect(detectTexture(44, 34 * 3)).toEqual({ kind: 'cape-only', frames: 3, frameHeight: 34, scale: 2 })
-    // Mit Frame-Zahl aus dem TRS-Studio-JSON wird nur geprüft.
+    // Mit Frame-Zahl aus dem Zensai-Studio-JSON wird nur geprüft.
     expect(detectTexture(512, 1024, 4)?.frames).toBe(4)
     expect(detectTexture(512, 1024, 3)).toBeNull()
     expect(detectTexture(300, 400)).toBeNull()

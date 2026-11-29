@@ -172,7 +172,7 @@ group = rootProject.maven_group
 version = rootProject.mod_version
 
 base {
-	archivesName = "trsclient-neoforge-${mc}"
+	archivesName = "zensaiclient-neoforge-${mc}"
 }
 
 java {
@@ -210,24 +210,24 @@ neoForge {
 			gameDirectory = rootProject.file("../run/neoforge-${mc}")
 			// Mixin-Anwendung sichtbar im Log (Nachweis, dass alle Mixins greifen).
 			systemProperty 'mixin.debug.verbose', 'true'
-			// ./gradlew :<v>:runClient -PtrsAutotest → Startbildschirm, Menü, Testwelt, Screenshots, beendet sich.
-			if (project.hasProperty('trsAutotest')) {
-				systemProperty 'trsclient.autotest', 'true'
+			// ./gradlew :<v>:runClient -PzensaiAutotest → Startbildschirm, Menü, Testwelt, Screenshots, beendet sich.
+			if (project.hasProperty('zensaiAutotest')) {
+				systemProperty 'zensaiclient.autotest', 'true'
 			}
-			// -PtrsAutotestOnly=effects → nur ein Teil des Autotests
-			if (project.hasProperty('trsAutotestOnly')) {
-				systemProperty 'trsclient.autotest.only', project.trsAutotestOnly
+			// -PzensaiAutotestOnly=effects → nur ein Teil des Autotests
+			if (project.hasProperty('zensaiAutotestOnly')) {
+				systemProperty 'zensaiclient.autotest.only', project.zensaiAutotestOnly
 			}
-			// -PtrsApi=http://127.0.0.1:8787 → TRS API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
+			// -PtrsApi=http://127.0.0.1:8787 → Zensai API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
 			if (project.hasProperty('trsApi')) {
-				systemProperty 'trsclient.api.url', project.trsApi
-				systemProperty 'trsclient.session.url', project.trsApi
+				systemProperty 'zensaiclient.api.url', project.trsApi
+				systemProperty 'zensaiclient.session.url', project.trsApi
 			}
 		}
 	}
 
 	mods {
-		trsclient {
+		zensaiclient {
 			sourceSet sourceSets.main
 		}
 	}
@@ -252,7 +252,7 @@ test {
 def mixinClasses = ['CameraMixin', 'FovMixin', 'LightmapMixin', 'MouseHandlerMixin', 'OverlayTextureAccessor',
 		'TitleScreenMixin', 'AttackMixin', 'ChatComponentAccessor', 'ChatMixin', 'ChatScreenMixin',
 		'HurtCamMixin', 'OldAnimationsMixin', 'LowFireMixin', 'BlockOutlineMixin',
-		// TRS API: TRS-Umhang-Textur, Umhang-Physik, Abzeichen in Tabliste und über dem Namen
+		// Zensai API: Zensai-Umhang-Textur, Umhang-Physik, Abzeichen in Tabliste und über dem Namen
 		'CapeTextureMixin', 'CapeLayerMixin', 'HatLayerMixin', 'WingsLayerMixin', 'PetWorldMixin', 'TabBadgeMixin', 'NameTagBadgeMixin',
 		// Emotes: Pose auf HumanoidModel#setupAnim; ab 1.21.2 Spieler über den Render-State zuordnen.
 		'EmoteModelMixin',
@@ -271,7 +271,7 @@ mixinClasses += ['MenuScreenMixin', 'MenuButtonMixin', 'MenuEditBoxMixin', 'Serv
 if (stonecutter.eval(mc, '>=1.20.5')) mixinClasses << 'MenuListMixin'
 // Partner-Server über den eigenen Servern der Serverliste (Platz, Zeichnen, Klicks).
 mixinClasses += ['PartnerListMixin', 'PartnerClickMixin']
-// Ladebildschirm mit RRLS: TRS-Fläche über ein eigenes Zeichenziel (ab 1.21.6 auf dem Oberflächen-Zustand des
+// Ladebildschirm mit RRLS: Zensai-Fläche über ein eigenes Zeichenziel (ab 1.21.6 auf dem Oberflächen-Zustand des
 // Bildes), die Ladeleiste von RRLS bleibt dann weg (require = 0 – ohne RRLS ohne Wirkung).
 if (stonecutter.eval(mc, '>=1.20')) mixinClasses << 'RrlsOverlayMixin'
 if (stonecutter.eval(mc, '>=1.21.6') && stonecutter.eval(mc, '<26.1')) mixinClasses << 'GuiStateAccessor'
@@ -327,7 +327,7 @@ processResources {
 			required       : stonecutter.eval(mc, '>=1.20.4') ? 'type = "required"' : 'mandatory = true',
 	]
 	inputs.properties(props)
-	filesMatching(['META-INF/neoforge.mods.toml', 'trsclient.mixins.json']) {
+	filesMatching(['META-INF/neoforge.mods.toml', 'zensaiclient.mixins.json']) {
 		expand props
 	}
 	if (!newModsToml) {
@@ -337,10 +337,10 @@ processResources {
 
 tasks.withType(Jar).configureEach {
 	from(rootProject.file('../LICENSE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../../NOTICE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../licenses/chat-heads-MPL-2.0.txt')) {
 		into 'META-INF'

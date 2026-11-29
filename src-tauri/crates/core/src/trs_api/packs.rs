@@ -30,18 +30,18 @@ pub fn pack_id(input: &str) -> bool {
 /// Crockford-Base32 ohne I, L, O, U.
 const ALPHABET: &str = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
-/// Eingabe → `TRS-XXXX-XXXX` (Groß/klein egal, mit oder ohne `TRS-`/Striche/Leerzeichen, O→0, I/L→1).
+/// Eingabe → `Zensai-XXXX-XXXX` (Groß/klein egal, mit oder ohne `Zensai-`/Striche/Leerzeichen, O→0, I/L→1).
 pub fn normalize_code(input: &str) -> Option<String> {
     let mut s: String = input.trim().to_ascii_uppercase().chars().filter(|c| !matches!(c, ' ' | '-')).collect();
-    if s.len() == 11 && s.starts_with("TRS") {
+    if s.len() == 11 && s.starts_with("Zensai") {
         s.drain(..3);
     }
     let s: String = s.chars().map(|c| match c { 'O' => '0', 'I' | 'L' => '1', c => c }).collect();
-    (s.len() == 8 && s.chars().all(|c| ALPHABET.contains(c))).then(|| format!("TRS-{}-{}", &s[..4], &s[4..]))
+    (s.len() == 8 && s.chars().all(|c| ALPHABET.contains(c))).then(|| format!("Zensai-{}-{}", &s[..4], &s[4..]))
 }
 
 fn invalid_code() -> Error {
-    Error::validation(crate::msg!("packShare.invalidCode", "Das ist kein gültiger Modpack-Code (Form: TRS-XXXX-XXXX)."))
+    Error::validation(crate::msg!("packShare.invalidCode", "Das ist kein gültiger Modpack-Code (Form: Zensai-XXXX-XXXX)."))
 }
 
 fn id_arg(id: &str) -> Result<&str> {
@@ -63,9 +63,9 @@ pub struct PackLoaderView {
 #[serde(rename_all = "camelCase")]
 pub struct SharedPack {
     pub id: String,
-    /// `TRS-XXXX-XXXX`.
+    /// `Zensai-XXXX-XXXX`.
     pub code: String,
-    /// `https://…/p/TRS-XXXX-XXXX`.
+    /// `https://…/p/Zensai-XXXX-XXXX`.
     pub url: String,
     pub name: String,
     pub summary: Option<String>,
@@ -279,11 +279,11 @@ struct ApiSend {
 
 /// Eigene Texte für die Fehler rund ums Teilen.
 fn pack_error(e: Error) -> Error {
-    let Error::TrsApi { kind, code, msg } = e else { return e };
+    let Error::ZensaiApi { kind, code, msg } = e else { return e };
     let msg = match code.as_str() {
         "pack_limit" => crate::msg!("packShare.limit", "Du teilst schon 10 Modpacks – lösche zuerst eins unter „Meine Modpacks“."),
         "pack_daily_limit" => crate::msg!("packShare.dailyLimit", "Heute hast du schon 30 Modpacks hochgeladen – morgen geht es weiter."),
-        "storage_full" => crate::msg!("packShare.storageFull", "Der TRS-Server hat gerade keinen Platz – bitte später erneut versuchen."),
+        "storage_full" => crate::msg!("packShare.storageFull", "Der Zensai-Server hat gerade keinen Platz – bitte später erneut versuchen."),
         "pack_not_found" => crate::msg!("packShare.notFound", "Dieses Modpack gibt es nicht (mehr)."),
         "pack_unchanged" => crate::msg!("packShare.unchanged", "Seit der letzten Version hat sich nichts geändert."),
         // Den Grund des Servers mitgeben (z. B. „Too many files in the pack“) – sonst rät der Spieler.
@@ -298,7 +298,7 @@ fn pack_error(e: Error) -> Error {
         _ => msg,
     };
     let kind = if matches!(code.as_str(), "storage_full" | "pack_daily_limit") { "trs_api" } else { kind };
-    Error::TrsApi { kind, code, msg }
+    Error::ZensaiApi { kind, code, msg }
 }
 
 impl Launcher {
@@ -602,7 +602,7 @@ pub(crate) fn upload_expired(expires_at: &str) -> bool {
 pub(crate) fn chunk_retryable(err: &Error) -> bool {
     match err {
         Error::Cancelled | Error::Validation(_) => false,
-        Error::TrsApi { kind, code, .. } => {
+        Error::ZensaiApi { kind, code, .. } => {
             if matches!(code.as_str(), "chunk_hash" | "payload_too_large" | "invalid_pack" | "upload_expired" | "upload_not_found") {
                 return false;
             }
@@ -619,19 +619,19 @@ mod tests {
 
     #[test]
     fn codes_are_normalized() {
-        assert_eq!(normalize_code("TRS-AB12-CD34").as_deref(), Some("TRS-AB12-CD34"));
-        assert_eq!(normalize_code(" trs ab12 cd34 ").as_deref(), Some("TRS-AB12-CD34"));
-        assert_eq!(normalize_code("ab12cd34").as_deref(), Some("TRS-AB12-CD34"));
-        assert_eq!(normalize_code("Ab1O-CDl4").as_deref(), Some("TRS-AB10-CD14"));
+        assert_eq!(normalize_code("Zensai-AB12-CD34").as_deref(), Some("Zensai-AB12-CD34"));
+        assert_eq!(normalize_code(" trs ab12 cd34 ").as_deref(), Some("Zensai-AB12-CD34"));
+        assert_eq!(normalize_code("ab12cd34").as_deref(), Some("Zensai-AB12-CD34"));
+        assert_eq!(normalize_code("Ab1O-CDl4").as_deref(), Some("Zensai-AB10-CD14"));
         assert_eq!(normalize_code("AB12CD3"), None);
         assert_eq!(normalize_code("AB12CD3U"), None);
         assert_eq!(normalize_code("../../etc"), None);
-        assert_eq!(normalize_code("TRS-ÄB12-CD34"), None);
+        assert_eq!(normalize_code("Zensai-ÄB12-CD34"), None);
     }
 
     fn raw(over: serde_json::Value) -> ApiPack {
         let mut v = json!({
-            "id": "Qm9vLWJhei1xdXV4LTEyMw", "code": "TRS-7K2M-Q9XA", "url": "https://trs-launcher.theredstonee.de/p/TRS-7K2M-Q9XA",
+            "id": "Qm9vLWJhei1xdXV4LTEyMw", "code": "Zensai-7K2M-Q9XA", "url": "https://trs-launcher.theredstonee.de/p/Zensai-7K2M-Q9XA",
             "name": "Redstone\u{0007} Pack", "summary": "Tech", "packVersion": "1.0.0", "revision": 2, "mcVersion": "1.21.1",
             "loader": { "kind": "fabric", "version": "0.16.9" }, "modrinthFiles": 3, "ownJars": 1, "otherFiles": 4, "bytes": 1000,
             "sha256": "A".repeat(64), "owner": { "uuid": "0123456789abcdef0123456789abcdef", "name": "Alex" },
@@ -655,8 +655,8 @@ mod tests {
         assert_eq!((duration.as_deref(), installs, sent), (Some("forever"), 5, 2));
         assert_eq!(p.expires_at, None);
         // Fremde Links werden ersetzt, kaputte Felder verwerfen das Pack.
-        let (p, ..) = raw(json!({ "url": "https://evil.example/p/TRS-7K2M-Q9XA" })).cleaned(&bases, own).unwrap();
-        assert_eq!(p.url, "https://trs-launcher.theredstonee.de/p/TRS-7K2M-Q9XA");
+        let (p, ..) = raw(json!({ "url": "https://evil.example/p/Zensai-7K2M-Q9XA" })).cleaned(&bases, own).unwrap();
+        assert_eq!(p.url, "https://trs-launcher.theredstonee.de/p/Zensai-7K2M-Q9XA");
         assert!(raw(json!({ "id": "../x" })).cleaned(&bases, own).is_none());
         assert!(raw(json!({ "loader": { "kind": "evil" } })).cleaned(&bases, own).is_none());
         assert!(raw(json!({ "mcVersion": "1.21 && rm" })).cleaned(&bases, own).is_none());
@@ -672,14 +672,14 @@ mod tests {
         assert_eq!(removed, LiveEvent::PackRemoved { pack_id: "Qm9vLWJhei1xdXV4LTEyMw".into() });
         assert!(decode("pack_removed", r#"{"packId":"../x"}"#).is_none());
         let pack = json!({
-            "id": "Qm9vLWJhei1xdXV4LTEyMw", "code": "TRS-7K2M-Q9XA", "name": "P", "revision": 2, "mcVersion": "1.21.1",
+            "id": "Qm9vLWJhei1xdXV4LTEyMw", "code": "Zensai-7K2M-Q9XA", "name": "P", "revision": 2, "mcVersion": "1.21.1",
             "loader": { "kind": "fabric" }, "sha256": "a".repeat(64), "owner": { "uuid": "0123456789abcdef0123456789abcdef", "name": "Alex" }
         });
         let shared = decode("pack_shared", &json!({ "pack": pack, "from": { "uuid": "0123456789abcdef0123456789abcdef", "name": "Alex" } }).to_string()).unwrap();
         let out = serde_json::to_value(&shared).unwrap();
         assert_eq!(out["type"], "pack_shared");
-        assert_eq!(out["pack"]["code"], "TRS-7K2M-Q9XA");
-        assert_eq!(out["pack"]["url"], "https://trs-launcher.theredstonee.de/p/TRS-7K2M-Q9XA");
+        assert_eq!(out["pack"]["code"], "Zensai-7K2M-Q9XA");
+        assert_eq!(out["pack"]["url"], "https://trs-launcher.theredstonee.de/p/Zensai-7K2M-Q9XA");
         assert!(decode("pack_updated", r#"{"pack":{"id":"x"}}"#).is_none());
     }
 }

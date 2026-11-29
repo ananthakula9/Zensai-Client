@@ -1,4 +1,4 @@
-//! UI-unabhängiger Kern des TRS Launchers.
+//! UI-unabhängiger Kern des Zensai Launchers.
 //!
 //! Alles, was nicht Tauri-spezifisch ist, lebt hier: Verzeichnisstruktur,
 //! Einstellungen, Instanzen, Mojang-Metadaten, Downloads, Accounts und der
@@ -105,11 +105,11 @@ use servers::ServerStore;
 use prepare::{ProgressFn, Stage, StageProgress};
 use settings::Settings;
 
-pub const LAUNCHER_NAME: &str = "TRS-Launcher";
+pub const LAUNCHER_NAME: &str = "Zensai-Launcher";
 pub const LAUNCHER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Modrinth & Co. blocken generische User-Agents – immer diesen verwenden.
-pub const USER_AGENT: &str = concat!("theredstonee/TRS-Launcher/", env!("CARGO_PKG_VERSION"));
+pub const USER_AGENT: &str = concat!("theredstonee/Zensai-Launcher/", env!("CARGO_PKG_VERSION"));
 
 pub struct Launcher {
     paths: Paths,
@@ -121,15 +121,15 @@ pub struct Launcher {
     servers: ServerStore,
     /// Lokale Minecraft-Server (Server-Export „lokal anlegen und starten“).
     local_servers: Arc<local_servers::LocalServers>,
-    /// Lokale Server teilen (TRS Relay, e4mc).
+    /// Lokale Server teilen (Zensai Relay, e4mc).
     server_shares: Arc<server_share::ServerShares>,
     /// Von Hand gewählte Import-Ordner (nur für diese Sitzung).
     import_folders: Mutex<Vec<PathBuf>>,
-    /// Mitgelieferte TRS-Client-Jars (Tauri-Ressourcen).
+    /// Mitgelieferte Zensai-Client-Jars (Tauri-Ressourcen).
     client_mod_dir: std::sync::RwLock<Option<PathBuf>>,
-    /// Update-Kanal für den TRS Client (GitHub-Release `client-mod`).
+    /// Update-Kanal für den Zensai Client (GitHub-Release `client-mod`).
     client_mod_updates: client_mod_update::ClientModUpdater,
-    /// Kanal für das Server-Plugin „TRS Server Rules“ (GitHub-Release `server-plugin`).
+    /// Kanal für das Server-Plugin „Zensai Server Rules“ (GitHub-Release `server-plugin`).
     server_rules: server_rules::ServerRulesChannel,
     /// Instanzen, die gerade vorbereitet werden (Schutz vor Doppelklicks).
     preparing: Mutex<HashSet<String>>,
@@ -139,16 +139,16 @@ pub struct Launcher {
     skin_sync: skin_sync::SkinSync,
     /// Geprüfte Skins, die auf „Übernehmen“ im Import-Dialog warten.
     skin_imports: skin_import::Staging,
-    /// TRS API (Umhänge, Freunde, Präsenz) – nur mit Einwilligung.
-    trs: trs_api::TrsApi,
+    /// Zensai API (Umhänge, Freunde, Präsenz) – nur mit Einwilligung.
+    trs: trs_api::ZensaiApi,
     /// CurseForge – nur, wenn der Build einen API-Schlüssel hat.
     curseforge: Option<curseforge::CurseForge>,
     /// Clips & Aufnahme (nimmt das Spielfenster auf, die Mod meldet nur Tasten).
     clips: Arc<clips::ClipService>,
-    /// Discord-Status („Spielt TRS Launcher“) über die lokale Discord-App.
+    /// Discord-Status („Spielt Zensai Launcher“) über die lokale Discord-App.
     discord: Arc<discord::DiscordPresence>,
     /// Kanal zur Mod (Clips, Kontowechsel im Spiel) – nur 127.0.0.1.
-    link: Arc<link::TrsLink>,
+    link: Arc<link::ZensaiLink>,
     /// Öffnet Links im Browser (setzt die App; Konto aus dem Spiel hinzufügen).
     url_opener: std::sync::RwLock<Option<UrlOpener>>,
     /// Meldet der Oberfläche geänderte Accounts (Tauri: `accounts-changed`).
@@ -222,7 +222,7 @@ impl Launcher {
             events(event);
         });
 
-        let link = Arc::new(link::TrsLink::new(Some(paths.root().join("link-sessions.json"))));
+        let link = Arc::new(link::ZensaiLink::new(Some(paths.root().join("link-sessions.json"))));
         let clips = Arc::new(clips::ClipService::new(&paths, link.clone()));
         let discord = Arc::new(discord::DiscordPresence::from_build());
         discord.configure(settings.discord_presence, settings.ui.language);
@@ -249,7 +249,7 @@ impl Launcher {
             safe_memory: Mutex::default(),
             skin_sync: skin_sync::SkinSync::default(),
             skin_imports: skin_import::Staging::default(),
-            trs: trs_api::TrsApi::new(paths.clone())?,
+            trs: trs_api::ZensaiApi::new(paths.clone())?,
             curseforge: curseforge::CurseForge::from_build()?,
             settings: RwLock::new(settings),
             paths,
@@ -358,7 +358,7 @@ impl Launcher {
         curseforge::CurseForgeStatus { available: self.curseforge.is_some() }
     }
 
-    /// Ordner mit den mitgelieferten TRS-Client-Jars.
+    /// Ordner mit den mitgelieferten Zensai-Client-Jars.
     pub fn set_client_mod_dir(&self, dir: PathBuf) {
         *self.client_mod_dir.write().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(dir);
     }
@@ -367,7 +367,7 @@ impl Launcher {
         self.client_mod_dir.read().unwrap_or_else(std::sync::PoisonError::into_inner).clone()
     }
 
-    /// Sieht im Update-Kanal des TRS Clients nach (beim Launcher-Start und vor
+    /// Sieht im Update-Kanal des Zensai Clients nach (beim Launcher-Start und vor
     /// jedem Spielstart, höchstens alle 30 Minuten). Offline passiert nichts.
     pub async fn check_client_mod_updates(&self) -> client_mod_update::CheckOutcome {
         let bundled = self.bundled_client_mod_dir().as_deref().map(client_mod::load_manifest).unwrap_or_default();
@@ -375,38 +375,38 @@ impl Launcher {
         self.client_mod_updates.check_if_due(bundled_version).await
     }
 
-    /// Welche TRS-Client-Version gerade gilt (für die Einstellungen).
+    /// Welche Zensai-Client-Version gerade gilt (für die Einstellungen).
     pub async fn client_mod_status(&self) -> client_mod::ClientModStatus {
         let dir = self.bundled_client_mod_dir();
         client_mod::Catalog::load(dir.as_deref(), Some(&self.client_mod_updates)).await.status()
     }
 
-    /// Grafik-Modus des TRS Clients einer Instanz (`None` = noch nicht gewählt).
+    /// Grafik-Modus des Zensai Clients einer Instanz (`None` = noch nicht gewählt).
     pub async fn fps_mode(&self, id: &str) -> Result<Option<client_mod::FpsMode>> {
         let instance = self.instances.get(id).await?;
         Ok(client_mod::fps_mode(&self.paths, &instance.id).await)
     }
 
-    /// Grafik-Modus setzen – der TRS Client wendet ihn beim nächsten Start an.
+    /// Grafik-Modus setzen – der Zensai Client wendet ihn beim nächsten Start an.
     pub async fn set_fps_mode(&self, id: &str, mode: client_mod::FpsMode) -> Result<()> {
         let instance = self.instances.get(id).await?;
         client_mod::set_fps_mode(&self.paths, &instance.id, mode).await
     }
 
-    /// TRS-Client-Builds, die gerade gelten (Update-Kanal oder Launcher-Paket) –
-    /// z. B. damit Presets die im TRS Client eingebauten Mods weglassen.
+    /// Zensai-Client-Builds, die gerade gelten (Update-Kanal oder Launcher-Paket) –
+    /// z. B. damit Presets die im Zensai Client eingebauten Mods weglassen.
     pub async fn client_mod_builds(&self) -> Vec<client_mod::Build> {
         self.client_mod_catalog().await.1.builds().to_vec()
     }
 
-    /// „Mit oder ohne TRS Client?“ für ein Pack bzw. eine Instanz mit diesem
+    /// „Mit oder ohne Zensai Client?“ für ein Pack bzw. eine Instanz mit diesem
     /// Loader, dieser Version und diesen Dateien (siehe [`trs_choice`]).
     pub async fn trs_client_offer(
         &self,
         loader: &instance::Loader,
         game_version: &str,
         hints: &[trs_choice::ModHint],
-    ) -> trs_choice::TrsOffer {
+    ) -> trs_choice::ZensaiOffer {
         let (_, catalog) = self.client_mod_catalog().await;
         let policy = self.settings().await.modpack_trs_client;
         trs_choice::offer(catalog.builds(), loader, game_version, hints, policy)
@@ -451,7 +451,7 @@ impl Launcher {
             let running = self.running_for_clips().await;
             self.clips.settings_changed(&new.clips, running).await;
         }
-        // TRS-Synchronisation: Theme/Akzent/Sprache merken, Schalter an → gleich abgleichen.
+        // Zensai-Synchronisation: Theme/Akzent/Sprache merken, Schalter an → gleich abgleichen.
         self.trs_ui_changed(&old_ui, &new.ui).await;
         if sync_switched_on {
             self.trs_sync_kick();
@@ -459,7 +459,7 @@ impl Launcher {
         Ok(new)
     }
 
-    /// Theme, Akzentfarbe und Sprache vom TRS-Konto übernehmen (ohne sie als
+    /// Theme, Akzentfarbe und Sprache vom Zensai-Konto übernehmen (ohne sie als
     /// lokale Änderung zu zählen). Die Oberfläche lädt danach neu.
     pub(crate) async fn apply_synced_ui(
         &self,
@@ -504,7 +504,7 @@ impl Launcher {
         games
     }
 
-    /// Nach einem Launcher-Neustart: TRS-Link-Sitzungen übernommener Spiele
+    /// Nach einem Launcher-Neustart: Zensai-Link-Sitzungen übernommener Spiele
     /// wiederherstellen (neuer Port in clips.json – die Mod liest ihn beim
     /// nächsten Verbindungsversuch) und die Aufnahme wieder aufnehmen.
     pub async fn resume_clips(self: Arc<Self>) {
@@ -513,14 +513,14 @@ impl Launcher {
         if running.is_empty() {
             // Nichts läuft: alte Sicherungen verwerfen.
             if let Err(e) = self.link.restore(&[]).await {
-                tracing::warn!("TRS-Link-Sitzungen konnten nicht gelesen werden: {e}");
+                tracing::warn!("Zensai-Link-Sitzungen konnten nicht gelesen werden: {e}");
             }
             return;
         }
         self.link_attach_accounts();
         let pairs: Vec<(String, u32)> = running.iter().map(|g| (g.instance_id.clone(), g.pid)).collect();
         if let Err(e) = self.link.restore(&pairs).await {
-            tracing::warn!("TRS-Link-Sitzungen konnten nicht übernommen werden: {e}");
+            tracing::warn!("Zensai-Link-Sitzungen konnten nicht übernommen werden: {e}");
         }
         for game in &running {
             // Ohne gesicherte Sitzung hilft ein neuer Schlüssel nur alten Mods (Token in clips.json).
@@ -561,7 +561,7 @@ impl Launcher {
         }
     }
 
-    /// Instanzen, in denen gerade ein Spiel mit verbundenem TRS Client läuft, der
+    /// Instanzen, in denen gerade ein Spiel mit verbundenem Zensai Client läuft, der
     /// Sozial-Hinweise selbst zeigt – dann schweigt der Launcher dazu.
     pub async fn social_game_clients(&self) -> Vec<String> {
         let mut clients = Vec::new();
@@ -589,7 +589,7 @@ impl Launcher {
     }
 
     /// Accounts im Launcher geändert (hinzugefügt, entfernt, aktiver gewechselt):
-    /// laufende Spiele mit TRS Client laden ihre Kontenliste neu.
+    /// laufende Spiele mit Zensai Client laden ihre Kontenliste neu.
     pub fn link_accounts_changed(&self) {
         self.link.notify_accounts_changed();
     }
@@ -620,7 +620,7 @@ impl Launcher {
         Ok(())
     }
 
-    /// Clips auf Wunsch des Spiels einschalten (`clips.enable` über den TRS-Link):
+    /// Clips auf Wunsch des Spiels einschalten (`clips.enable` über den Zensai-Link):
     /// wie der Schalter in den Einstellungen – gespeichert, die Oberfläche lädt
     /// neu, und die Aufnahme des laufenden Spiels startet sofort (Ringpuffer).
     /// Liefert die Länge eines Sofort-Clips in Sekunden bzw. einen Fehlercode.
@@ -799,7 +799,7 @@ impl Launcher {
     }
 
     /// Wie [`Self::launch`], aber mit Optionen: `extra` startet die Instanz noch einmal, obwohl sie
-    /// schon läuft (eigener Prozess, eigene Log-Dateien, kein TRS-Link/Clips/Discord/Online-Status –
+    /// schon läuft (eigener Prozess, eigene Log-Dateien, kein Zensai-Link/Clips/Discord/Online-Status –
     /// die gehören dem ersten Prozess); `account_id` startet mit einem anderen Konto als dem aktiven.
     pub async fn launch_with(
         self: &Arc<Self>,
@@ -890,7 +890,7 @@ impl Launcher {
         };
         let settings = self.settings().await;
         // Für Discord zählt, was der Nutzer gewählt hat (Vanilla bleibt Vanilla,
-        // auch wenn die TRS-Optimierung unter der Haube Fabric nutzt).
+        // auch wenn die Zensai-Optimierung unter der Haube Fabric nutzt).
         let discord_game = discord::GameInfo {
             instance_id: instance.id.clone(),
             game_version: instance.game_version.clone(),
@@ -898,14 +898,14 @@ impl Launcher {
             started_at: 0,
         };
 
-        // Neuer TRS Client im Update-Kanal? (kurzer Timeout, offline egal)
+        // Neuer Zensai Client im Update-Kanal? (kurzer Timeout, offline egal)
         self.check_client_mod_updates().await;
-        // Vanilla mit TRS-Optimierung läuft unter der Haube als Fabric.
+        // Vanilla mit Zensai-Optimierung läuft unter der Haube als Fabric.
         let (client_mod_dir, catalog) = self.client_mod_catalog().await;
         let effective = boost::effective_instance(&self.http, &self.paths, catalog.builds(), instance).await;
         // Mods laden/prüfen als eigene Stufe – sonst sähe der erste Start wie hängengeblieben aus.
         let mods_progress = |p: presets::ApplyProgress| on_progress(mods_stage(&p));
-        // Performance-Mods gibt es nur für Fabric; Forge-Boost (1.8.9) bekommt nur den TRS Client.
+        // Performance-Mods gibt es nur für Fabric; Forge-Boost (1.8.9) bekommt nur den Zensai Client.
         // Zweite Kopie: Die Jars gehören dem laufenden Spiel.
         if !extra && effective.loader.kind == LoaderKind::Fabric && instance.loader.kind != LoaderKind::Fabric {
             if boost::needs_performance(&self.paths, &effective).await {
@@ -914,7 +914,7 @@ impl Launcher {
             boost::ensure_performance(&self.http, &self.paths, catalog.builds(), &effective, &mods_progress).await?;
         }
         let instance = &effective;
-        // Gehostete Welt: Ohne TRS Client kann das Spiel weder verbinden noch die Anweisung lesen.
+        // Gehostete Welt: Ohne Zensai Client kann das Spiel weder verbinden noch die Anweisung lesen.
         if world.is_some()
             && (instance.loader.kind == LoaderKind::Vanilla
                 || instance.overrides.trs_client == Some(false)
@@ -922,21 +922,21 @@ impl Launcher {
         {
             return Err(Error::launch(crate::msg!(
                 "hosting.needsClient",
-                "Diese Instanz startet ohne TRS Client – gehosteten Welten kann nur ein Spiel mit TRS Client beitreten."
+                "Diese Instanz startet ohne Zensai Client – gehosteten Welten kann nur ein Spiel mit Zensai Client beitreten."
             )));
         }
 
         let updates = Some(&self.client_mod_updates);
-        // Der Mod liest daraus, ob er die TRS API benutzen darf (nur feste Werte, kein Token).
+        // Der Mod liest daraus, ob er die Zensai API benutzen darf (nur feste Werte, kein Token).
         let trs_enabled = self.trs.enabled().await;
         let (events, look) = (self.trs.active_events(), self.trs.look_events());
-        // Zweite Kopie: trsclient.jar ist vom laufenden Spiel belegt.
+        // Zweite Kopie: zensaiclient.jar ist vom laufenden Spiel belegt.
         if !extra
             && let Err(e) =
                 client_mod::sync(&self.http, &self.paths, client_mod_dir.as_deref(), updates, instance, &settings.ui, trs_enabled, &events, &look)
                     .await
         {
-            tracing::warn!("TRS Client konnte nicht eingerichtet werden: {e}");
+            tracing::warn!("Zensai Client konnte nicht eingerichtet werden: {e}");
         }
         // Passen die Mod-Versionen nicht zusammen (Iris will Sodium 0.9.x, da liegt 0.8.9),
         // werden passende getauscht – sonst bricht Fabric mit „Incompatible mods“ ab.
@@ -1054,14 +1054,14 @@ impl Launcher {
             self.games.sink()(GameEvent::notice(instance.id.clone(), &memory_safe_notice()));
         }
 
-        // Eingebaute Optimierungen des TRS Clients im Menü abgeschaltet: Fabric lässt sie weg.
+        // Eingebaute Optimierungen des Zensai Clients im Menü abgeschaltet: Fabric lässt sie weg.
         let client_build = client_mod::build_for(catalog.builds(), instance.loader.kind, &instance.game_version)
             .filter(|_| instance.overrides.trs_client != Some(false));
         if let Some(build) = client_build {
             let extra = client_mod::bundled_jvm_args(&self.paths, build, instance).await;
             launch::insert_jvm_args(&mut command, &prepared, extra);
         }
-        // Vorab aufgelöste Server für den TRS Client (wie trs-api.json: nur mit TRS Client).
+        // Vorab aufgelöste Server für den Zensai Client (wie trs-api.json: nur mit Zensai Client).
         self.write_connect_hints(&instance.id, client_build.is_some(), hints_join.as_deref(), hints_task).await;
 
         let launcher = Arc::clone(self);
@@ -1107,18 +1107,18 @@ impl Launcher {
             hooks::apply_wrapper(&mut command, wrapper);
         }
         let log_dir = self.paths.instance_dir(&instance.id).join("launcher-logs");
-        // TRS-Link: Schlüssel nur über die Umgebung des Spielprozesses (nie auf die Platte).
+        // Zensai-Link: Schlüssel nur über die Umgebung des Spielprozesses (nie auf die Platte).
         self.link_attach_accounts();
         let legacy_mod = client_mod::installed_is_legacy(&self.paths, &instance.id).await;
         if world.is_some() && legacy_mod {
             return Err(Error::launch(client_too_old()));
         }
         let mut secrets = vec![session.access_token.clone()];
-        // Ein weiterer Prozess läuft ohne TRS-Link: Die Sitzung gehört dem ersten (Schlüssel = Instanz-ID).
+        // Ein weiterer Prozess läuft ohne Zensai-Link: Die Sitzung gehört dem ersten (Schlüssel = Instanz-ID).
         if extra {
             command.env.retain(|(k, _)| k != link::ENV_VAR);
             // Zweitfenster: Es teilt sich Config + Sync-Stand mit dem ersten Prozess (gleicher Spielordner, evtl.
-            // anderes Konto). Der TRS Client schreibt dort nichts und synchronisiert nicht – sonst landen die
+            // anderes Konto). Der Zensai Client schreibt dort nichts und synchronisiert nicht – sonst landen die
             // Einstellungen des anderen Kontos in der gemeinsamen Datei und im Sync des Hauptkontos.
             command.env.retain(|(k, _)| k != SECONDARY_ENV);
             command.env.push((SECONDARY_ENV.to_owned(), "1".to_owned()));
@@ -1127,7 +1127,7 @@ impl Launcher {
             // Clips: Port (bzw. altes Token für Mods ≤ 0.5.0) und Status für die Mod.
             self.clips.prepare(&instance.id, &game_dir, &settings.clips).await;
             // Vor dem Start eintragen: Der Launcher meldet für dieses Konto ab jetzt `in-game`
-            // statt `online` (Live-TRS-Abzeichen), bis das Spiel beendet ist.
+            // statt `online` (Live-Zensai-Abzeichen), bis das Spiel beendet ist.
             let presence_game = serde_json::to_value(instance.loader.kind)
                 .ok()
                 .and_then(|v| v.as_str().and_then(|loader| trs_api::PresenceGame::checked(&instance.game_version, loader)));
@@ -1174,7 +1174,7 @@ impl Launcher {
         Ok(pid)
     }
 
-    /// TRS-Link-Sitzung für den ersten Prozess: Schlüssel nur über die Umgebung des Spielprozesses
+    /// Zensai-Link-Sitzung für den ersten Prozess: Schlüssel nur über die Umgebung des Spielprozesses
     /// (nie auf die Platte); ein Welt-Beitritt wird vorgemerkt und geht gleich nach der Anmeldung ans Spiel.
     async fn link_open_for(
         &self,
@@ -1194,7 +1194,7 @@ impl Launcher {
                 }
             }
             Err(e) if world.is_some() => return Err(e),
-            Err(e) => tracing::warn!("TRS-Link startet nicht: {e}"),
+            Err(e) => tracing::warn!("Zensai-Link startet nicht: {e}"),
         }
         Ok(())
     }
@@ -1323,7 +1323,7 @@ impl Launcher {
     }
 
     /// Wie [`Self::repair_instance`], lädt aber auch die Spielversion komplett
-    /// neu und prüft die TRS-Optimierung beim nächsten Start neu.
+    /// neu und prüft die Zensai-Optimierung beim nächsten Start neu.
     pub async fn reinstall_instance(&self, instance_id: &str, on_progress: &ProgressFn) -> Result<()> {
         platform::desktop_only()?;
         let instance = self.instances.get(instance_id).await?;
@@ -1398,7 +1398,7 @@ pub struct LaunchOptions {
 }
 
 /// Direkt beitreten: Server aus der Launcher-Liste (ID), freie Adresse oder
-/// eine gehostete Welt (die Anweisung geht über den TRS-Link ans Spiel).
+/// eine gehostete Welt (die Anweisung geht über den Zensai-Link ans Spiel).
 #[derive(Debug, Clone, Copy)]
 pub enum Join<'a> {
     Server(&'a str),
@@ -1491,7 +1491,7 @@ impl Launcher {
 fn client_too_old() -> error::Msg {
     crate::msg!(
         "hosting.clientTooOld",
-        "Der TRS Client dieser Instanz ist zu alt für gehostete Welten – starte sie einmal normal, damit er sich aktualisiert."
+        "Der Zensai Client dieser Instanz ist zu alt für gehostete Welten – starte sie einmal normal, damit er sich aktualisiert."
     )
 }
 
@@ -1587,7 +1587,7 @@ fn sync_items(settings: &Settings, instance: &Instance) -> Vec<sync::SyncItem> {
 }
 
 /// Spielende: Link-Sitzung schließen und `clips.json` leeren (kein Port, kein Token).
-fn link_game_exited(link: &Arc<link::TrsLink>, paths: &Paths, instance_id: &str) {
+fn link_game_exited(link: &Arc<link::ZensaiLink>, paths: &Paths, instance_id: &str) {
     link.close_session(instance_id);
     let game_dir = paths.instance_game_dir(instance_id);
     if let Ok(runtime) = tokio::runtime::Handle::try_current() {
@@ -1633,9 +1633,9 @@ pub fn allow_demo_without_account() {
     DEMO_WITHOUT_ACCOUNT.store(true, std::sync::atomic::Ordering::Relaxed);
 }
 
-/// Umgebungsvariable für ein Zweitfenster derselben Instanz („Erneut starten“): Der TRS Client speichert dann
+/// Umgebungsvariable für ein Zweitfenster derselben Instanz („Erneut starten“): Der Zensai Client speichert dann
 /// weder seine Config noch den Sync-Stand und synchronisiert nicht (siehe `ConfigStore.readOnly()` im Mod).
-pub const SECONDARY_ENV: &str = "TRS_CLIENT_SECONDARY";
+pub const SECONDARY_ENV: &str = "ZENSAI_CLIENT_SECONDARY";
 
 /// Ohne Account startet nur ein Entwicklungs-Build oder der Messe-Build – und dann im
 /// offiziellen Demo-Modus des Spiels. Release-Builds verlangen sonst immer eine Anmeldung.
@@ -1680,7 +1680,7 @@ mod tests {
             "roomId": "r1", "name": "Welt", "mcVersion": "1.21.1", "loader": "fabric"
         }))
         .unwrap();
-        // Gehostete Welt: kein `join` (die Verbindung läuft über den TRS-Link).
+        // Gehostete Welt: kein `join` (die Verbindung läuft über den Zensai-Link).
         assert_eq!(connect_join(Some(Join::World(&world)), Some("play.example.net")), None);
         assert_eq!(connect_join(None, None), None);
         assert_eq!(connect_join(Some(Join::Server("id")), Some("play.example.net")).as_deref(), Some("play.example.net"));

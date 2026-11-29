@@ -102,7 +102,7 @@ pub async fn scan_launcher_skins(launcher: State<'_, LauncherState>) -> CommandR
     Ok(launcher.scan_launcher_skins().await?)
 }
 
-/// Übernimmt vorgemerkte Skins in die Sammlung (und stößt den TRS-Abgleich an).
+/// Übernimmt vorgemerkte Skins in die Sammlung (und stößt den Zensai-Abgleich an).
 #[tauri::command]
 pub async fn import_staged_skins(
     launcher: State<'_, LauncherState>,

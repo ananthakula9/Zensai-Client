@@ -122,7 +122,7 @@ pub async fn local_server_delete(launcher: State<'_, LauncherState>, id: String)
     Ok(launcher.delete_local_server(&id).await?)
 }
 
-// --- Teilen (Adressen, TRS Relay, e4mc, Freunde einladen) ----------------------------
+// --- Teilen (Adressen, Zensai Relay, e4mc, Freunde einladen) ----------------------------
 
 /// Wie man den Server erreicht (`refresh` = öffentliche IP neu abfragen).
 #[tauri::command]
@@ -150,7 +150,7 @@ pub async fn local_server_unshare(launcher: State<'_, LauncherState>, id: String
     Ok(launcher.local_server_unshare(&id, kind).await?)
 }
 
-/// TRS-Freunde in den Relay-Raum einladen (höchstens 20 auf einmal).
+/// Zensai-Freunde in den Relay-Raum einladen (höchstens 20 auf einmal).
 #[tauri::command]
 pub async fn local_server_invite(launcher: State<'_, LauncherState>, id: String, friends: Vec<String>) -> CommandResult<Vec<InviteOutcome>> {
     Ok(launcher.local_server_invite(&id, &friends).await?)

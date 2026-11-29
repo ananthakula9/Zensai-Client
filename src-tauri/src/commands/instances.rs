@@ -67,7 +67,7 @@ pub async fn update_instance(
     Ok(view(&app, &launcher, updated))
 }
 
-/// Grafik-Modus des TRS Clients („pretty“/„max“, `null` = noch nicht gewählt).
+/// Grafik-Modus des Zensai Clients („pretty“/„max“, `null` = noch nicht gewählt).
 #[tauri::command]
 pub async fn get_fps_mode(
     launcher: State<'_, LauncherState>,

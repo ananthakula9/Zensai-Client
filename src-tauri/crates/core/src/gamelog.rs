@@ -36,7 +36,7 @@ pub struct LogLine {
     pub time: i64,
     pub level: Level,
     pub thread: Option<String>,
-    /// Logger-Name (log4j-XML `logger`), z. B. „TRS Client“ – für Filter in der Log-Ansicht.
+    /// Logger-Name (log4j-XML `logger`), z. B. „Zensai Client“ – für Filter in der Log-Ansicht.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub logger: Option<String>,
     pub message: String,

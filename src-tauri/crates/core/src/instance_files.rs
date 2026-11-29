@@ -8,7 +8,7 @@
 //! liegen. Einzige Ausnahme: die Links auf gemeinsame Ordner an ihren festen
 //! Stellen (`saves`, `screenshots` …, siehe [`crate::shared_folders`]) – darin
 //! bleibt alles im gemeinsamen Ordner eingesperrt. Dateien mit Geheimnissen
-//! (z. B. der Clip-Schlüssel des TRS Clients) sind weder sichtbar noch bearbeitbar.
+//! (z. B. der Clip-Schlüssel des Zensai Clients) sind weder sichtbar noch bearbeitbar.
 
 use std::path::{Path, PathBuf};
 
@@ -116,8 +116,8 @@ pub fn is_sensitive(parts: &[String]) -> bool {
     let Some(last) = parts.last() else { return false };
     let name = last.to_ascii_lowercase();
     let joined = parts.iter().map(|p| p.to_ascii_lowercase()).collect::<Vec<_>>().join("/");
-    // Clip-Schlüssel für den TRS Client (127.0.0.1-Token).
-    joined == "config/trsclient/clips.json"
+    // Clip-Schlüssel für den Zensai Client (127.0.0.1-Token).
+    joined == "config/zensaiclient/clips.json"
         // Konto-Dateien anderer Launcher, falls jemand sie hineinkopiert hat.
         || (name.contains("account") && name.ends_with(".json"))
         || name == "launcher_profiles.json"
@@ -719,12 +719,12 @@ mod tests {
     fn jail() -> (tempfile::TempDir, Jail) {
         let dir = tempfile::tempdir().unwrap();
         let game = dir.path().join("game");
-        std::fs::create_dir_all(game.join("config/trsclient")).unwrap();
+        std::fs::create_dir_all(game.join("config/zensaiclient")).unwrap();
         std::fs::create_dir_all(game.join("mods")).unwrap();
         std::fs::write(game.join("options.txt"), b"fov:70").unwrap();
         std::fs::write(game.join("mods/a.jar"), b"jar").unwrap();
-        std::fs::write(game.join("config/trsclient/clips.json"), b"{\"token\":\"x\"}").unwrap();
-        std::fs::write(game.join("config/trsclient/launcher-theme.json"), b"{}").unwrap();
+        std::fs::write(game.join("config/zensaiclient/clips.json"), b"{\"token\":\"x\"}").unwrap();
+        std::fs::write(game.join("config/zensaiclient/launcher-theme.json"), b"{}").unwrap();
         std::fs::write(dir.path().join("outside.txt"), b"geheim").unwrap();
         let jail = Jail::new(&game).unwrap();
         (dir, jail)
@@ -761,14 +761,14 @@ mod tests {
         assert!(root.entries[0].dir && !root.entries[2].dir);
         assert_eq!(root.entries[2].size, 6);
 
-        let trs = jail.list("config/trsclient").unwrap();
-        assert_eq!(trs.path, "config/trsclient");
+        let trs = jail.list("config/zensaiclient").unwrap();
+        assert_eq!(trs.path, "config/zensaiclient");
         assert_eq!(trs.entries.iter().map(|e| e.name.as_str()).collect::<Vec<_>>(), ["launcher-theme.json"]);
-        assert!(jail.resolve("config/trsclient/clips.json").is_err());
-        assert!(jail.resolve("config\\TRSCLIENT\\Clips.json").is_err());
-        assert!(jail.rename("config/trsclient/launcher-theme.json", "clips.json").is_err());
-        assert!(jail.create_file("config/trsclient", "clips.json").is_err());
-        assert!(jail.trash(&["config/trsclient/clips.json".into()]).is_err());
+        assert!(jail.resolve("config/zensaiclient/clips.json").is_err());
+        assert!(jail.resolve("config\\ZENSAICLIENT\\Clips.json").is_err());
+        assert!(jail.rename("config/zensaiclient/launcher-theme.json", "clips.json").is_err());
+        assert!(jail.create_file("config/zensaiclient", "clips.json").is_err());
+        assert!(jail.trash(&["config/zensaiclient/clips.json".into()]).is_err());
         assert!(jail.list("mods/a.jar").is_err());
         assert!(jail.list("fehlt").is_err());
     }
@@ -922,10 +922,10 @@ mod tests {
         let jail = jail.with_backups(dir.path().join(BACKUP_DIR));
         let root = jail.root().to_path_buf();
         // Geheimnisse: weder lesen noch schreiben (auch bei anderer Schreibweise).
-        assert!(jail.read_text("config/trsclient/clips.json").is_err());
-        assert!(jail.read_text("config\\TRSCLIENT\\Clips.json").is_err());
-        assert!(jail.write_text("config/trsclient/clips.json", "{}", None, false).is_err());
-        assert_eq!(std::fs::read(root.join("config/trsclient/clips.json")).unwrap(), b"{\"token\":\"x\"}");
+        assert!(jail.read_text("config/zensaiclient/clips.json").is_err());
+        assert!(jail.read_text("config\\ZENSAICLIENT\\Clips.json").is_err());
+        assert!(jail.write_text("config/zensaiclient/clips.json", "{}", None, false).is_err());
+        assert_eq!(std::fs::read(root.join("config/zensaiclient/clips.json")).unwrap(), b"{\"token\":\"x\"}");
         std::fs::write(root.join("my_accounts.json"), b"{}").unwrap();
         assert!(jail.read_text("my_accounts.json").is_err());
         // Ausbruch, Ordner und fremde Endungen.

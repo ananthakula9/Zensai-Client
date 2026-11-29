@@ -14,7 +14,7 @@ group = rootProject.maven_group
 version = rootProject.mod_version
 
 base {
-	archivesName = "trsclient-forge-${mc}"
+	archivesName = "zensaiclient-forge-${mc}"
 }
 
 java {
@@ -47,7 +47,7 @@ loom {
 		// Kein Mixin-Annotationsprozessor/Refmap: Loom (Forge-Modus) schreibt beim remapJar die Ziele in den
 		// Mixin-Annotationen direkt auf SRG-Namen um (tiny-remapper-Mixin-Erweiterung, useLegacyMixinAp = false).
 		forge {
-			mixinConfig 'trsclient.mixins.json'
+			mixinConfig 'zensaiclient.mixins.json'
 		}
 	}
 	runConfigs {
@@ -58,18 +58,18 @@ loom {
 				// Mixin-Anwendung sichtbar im Log (Nachweis, dass alle Mixins greifen).
 				vmArg '-Dmixin.debug.verbose=true'
 			}
-			// ./gradlew :<v>:runClient -PtrsAutotest → Menü, Testwelt, Screenshots, beendet sich selbst.
-			if (rootProject.hasProperty('trsAutotest')) {
-				vmArg '-Dtrsclient.autotest=true'
+			// ./gradlew :<v>:runClient -PzensaiAutotest → Menü, Testwelt, Screenshots, beendet sich selbst.
+			if (rootProject.hasProperty('zensaiAutotest')) {
+				vmArg '-Dzensaiclient.autotest=true'
 			}
-			// -PtrsAutotestOnly=effects → nur ein Teil des Autotests
-			if (rootProject.hasProperty('trsAutotestOnly')) {
-				vmArg "-Dtrsclient.autotest.only=${rootProject.trsAutotestOnly}"
+			// -PzensaiAutotestOnly=effects → nur ein Teil des Autotests
+			if (rootProject.hasProperty('zensaiAutotestOnly')) {
+				vmArg "-Dzensaiclient.autotest.only=${rootProject.zensaiAutotestOnly}"
 			}
-			// -PtrsApi=http://127.0.0.1:8787 → TRS API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
+			// -PtrsApi=http://127.0.0.1:8787 → Zensai API + Mojang-Join gegen eine lokale Attrappe (Umhang-/Abzeichen-Tests)
 			if (rootProject.hasProperty('trsApi')) {
-				vmArg "-Dtrsclient.api.url=${rootProject.trsApi}"
-				vmArg "-Dtrsclient.session.url=${rootProject.trsApi}"
+				vmArg "-Dzensaiclient.api.url=${rootProject.trsApi}"
+				vmArg "-Dzensaiclient.session.url=${rootProject.trsApi}"
 			}
 		}
 		remove(server)
@@ -130,19 +130,19 @@ def props = [
 ]
 processResources {
 	inputs.properties(props)
-	filesMatching(['META-INF/mods.toml', 'pack.mcmeta', 'trsclient.mixins.json']) {
+	filesMatching(['META-INF/mods.toml', 'pack.mcmeta', 'zensaiclient.mixins.json']) {
 		expand props
 	}
-	if (!withMixins) exclude 'trsclient.mixins.json'
+	if (!withMixins) exclude 'zensaiclient.mixins.json'
 }
 
 tasks.withType(Jar).configureEach {
-	if (!withMixins) exclude 'dev/theredstonee/trsclient/mixin/**'
+	if (!withMixins) exclude 'dev/theredstonee/zensaiclient/mixin/**'
 	from(rootProject.file('../LICENSE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../../NOTICE')) {
-		rename { "${it}_trsclient" }
+		rename { "${it}_zensaiclient" }
 	}
 	from(rootProject.file('../licenses/chat-heads-MPL-2.0.txt')) {
 		into 'META-INF'

@@ -28,7 +28,7 @@ const title = computed(() => {
 })
 
 function openRelease() {
-  if (updater.version) backend.openExternalUrl(`https://github.com/theredstonee/TRS-Launcher/releases/tag/v${updater.version}`).catch(() => {})
+  if (updater.version) backend.openExternalUrl(`https://github.com/theredstonee/Zensai-Launcher/releases/tag/v${updater.version}`).catch(() => {})
 }
 </script>
 

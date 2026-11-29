@@ -72,7 +72,7 @@ export const hostingJoinResultSchema = z.object({
   room: hostingRoomSchema,
 })
 
-/** Stand der Übergabe ans Spiel (TRS-Link `hostingJoin`). */
+/** Stand der Übergabe ans Spiel (Zensai-Link `hostingJoin`). */
 export const hostingDeliverySchema = z.discriminatedUnion('state', [
   z.object({ state: z.literal('none') }),
   z.object({ state: z.literal('pending'), roomId }),
@@ -141,7 +141,7 @@ export type HostingJoinResult = z.infer<typeof hostingJoinResultSchema>
 export type HostingDelivery = z.infer<typeof hostingDeliverySchema>
 export type HostingCloseReason = (typeof hostingCloseReasons)[number]
 
-/** Was der Launcher dem Spiel mitgibt (TRS-Link `hostingJoin`) – keine Tokens. */
+/** Was der Launcher dem Spiel mitgibt (Zensai-Link `hostingJoin`) – keine Tokens. */
 export interface HostedWorld {
   roomId: string
   code: string | null
@@ -223,7 +223,7 @@ export interface HostingInstanceLike {
 
 /**
  * Loader-Verträglichkeit wie im Kern: gleicher Loader – Vanilla und Fabric
- * gelten als gleich (Vanilla läuft mit der TRS-Optimierung als Fabric).
+ * gelten als gleich (Vanilla läuft mit der Zensai-Optimierung als Fabric).
  */
 export function loadersCompatible(room: LoaderKind, instance: LoaderKind): boolean {
   if (room === instance) return true

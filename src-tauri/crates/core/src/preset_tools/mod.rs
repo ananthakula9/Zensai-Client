@@ -2,7 +2,7 @@
 //!
 //! - „Aus Modpack übernehmen“: Inhalte einer eigenen Instanz, eines Modrinth-/
 //!   CurseForge-Modpacks (nur Index bzw. `manifest.json` lesen, nichts
-//!   installieren) oder eines TRS-Pack-Codes als Auswahlliste.
+//!   installieren) oder eines Zensai-Pack-Codes als Auswahlliste.
 //! - Prüfen: welche Pflicht-Abhängigkeiten ein Eintrag mitbringt (versionsunabhängig,
 //!   je Loader der neuesten Version) und welche Einträge sich bekanntermaßen beißen.
 
@@ -321,7 +321,7 @@ impl Launcher {
         Ok(list)
     }
 
-    /// Inhalt eines mit TRS geteilten Packs (Code).
+    /// Inhalt eines mit Zensai geteilten Packs (Code).
     pub async fn preset_pick_pack_code(&self, code: &str) -> Result<PickList> {
         let (path, pack) = self.fetch_pack(code, &|_, _| {}).await?;
         let mut list = read_mrpack(path).await?;
@@ -633,8 +633,8 @@ pub enum ConflictReason {
     Nvidium,
     /// Das Projekt selbst nennt den anderen Eintrag „unverträglich“.
     Declared,
-    /// Verträgt sich nicht mit dem TRS Client (z. B. Essential).
-    TrsClient,
+    /// Verträgt sich nicht mit dem Zensai Client (z. B. Essential).
+    ZensaiClient,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -649,7 +649,7 @@ pub struct ItemRef {
 #[serde(rename_all = "camelCase")]
 pub struct KnownConflict {
     pub a: ItemRef,
-    /// `None` bei [`ConflictReason::TrsClient`].
+    /// `None` bei [`ConflictReason::ZensaiClient`].
     pub b: Option<ItemRef>,
     pub reason: ConflictReason,
 }
@@ -720,7 +720,7 @@ fn item_ref(item: &PresetItem) -> ItemRef {
 }
 
 /// Bekannte Paare, vom Projekt selbst erklärte Unverträglichkeiten und Mods,
-/// die sich nicht mit dem TRS Client vertragen.
+/// die sich nicht mit dem Zensai Client vertragen.
 pub(crate) fn conflicts(items: &[&PresetItem], infos: &HashMap<(PresetSource, String), ProjectDeps>) -> Vec<KnownConflict> {
     let mods: Vec<&PresetItem> = items.iter().copied().filter(|i| i.kind == ContentKind::Mod).collect();
     let keys: Vec<Option<&str>> = mods.iter().map(|i| known_key(i)).collect();
@@ -748,7 +748,7 @@ pub(crate) fn conflicts(items: &[&PresetItem], infos: &HashMap<(PresetSource, St
             }
         }
     }
-    // Wissen aus „mit oder ohne TRS Client“: nur die harten Fälle (eigene Client-Mods).
+    // Wissen aus „mit oder ohne Zensai Client“: nur die harten Fälle (eigene Client-Mods).
     for item in &mods {
         let hint = ModHint {
             file_name: None,
@@ -756,7 +756,7 @@ pub(crate) fn conflicts(items: &[&PresetItem], infos: &HashMap<(PresetSource, St
             curseforge: (item.source == PresetSource::Curseforge).then(|| item.project_id.parse().ok()).flatten(),
         };
         if trs_choice::detect(&[hint]).iter().any(|c| c.kind == ConflictKind::ClientMod) {
-            out.push(KnownConflict { a: item_ref(item), b: None, reason: ConflictReason::TrsClient });
+            out.push(KnownConflict { a: item_ref(item), b: None, reason: ConflictReason::ZensaiClient });
         }
     }
     out

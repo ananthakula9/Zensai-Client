@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import type { TrsCape, TrsUserRef } from '~/utils/trs'
+import type { ZensaiCape, ZensaiUserRef } from '~/utils/trs'
 
 // Von der Freunde-Seite aus: einem Freund einen eigenen (freigegebenen) oder
 // selbst geteilt bekommenen Umhang anbieten.
-const props = defineProps<{ friend: TrsUserRef }>()
+const props = defineProps<{ friend: ZensaiUserRef }>()
 const emit = defineEmits<{ close: [] }>()
 
 const toasts = useToasts()
-const capes = ref<TrsCape[] | null>(null)
+const capes = ref<ZensaiCape[] | null>(null)
 const busy = ref<string | null>(null)
 const done = ref<Set<string>>(new Set())
 
@@ -23,7 +23,7 @@ onMounted(async () => {
   }
 })
 
-async function share(cape: TrsCape) {
+async function share(cape: ZensaiCape) {
   if (busy.value) return
   busy.value = cape.id
   try {

@@ -863,7 +863,7 @@ impl Launcher {
 
     /// Übernimmt vorgemerkte Skins in die Sammlung (jeder für sich – ein
     /// Fehler bricht die übrigen nicht ab). Jede Aufnahme stößt den Abgleich
-    /// mit dem TRS-Konto an (über `add_skin_bytes`).
+    /// mit dem Zensai-Konto an (über `add_skin_bytes`).
     pub async fn import_staged_skins(&self, requests: Vec<ImportRequest>) -> Result<ImportReport> {
         if requests.len() > MAX_STAGED {
             return Err(Error::validation(crate::msg!(

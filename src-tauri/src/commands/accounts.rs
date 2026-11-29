@@ -19,9 +19,9 @@ pub async fn login_browser(app: AppHandle, launcher: State<'_, LauncherState>) -
         }
     };
     let account = launcher.accounts().login_browser(&open).await?;
-    // Neuer (aktiver) Account: gleich mit seinem TRS-Konto abgleichen (nur mit Einwilligung).
+    // Neuer (aktiver) Account: gleich mit seinem Zensai-Konto abgleichen (nur mit Einwilligung).
     launcher.trs_sync_kick();
-    // Laufende Spiele mit TRS Client laden ihre Kontenliste neu.
+    // Laufende Spiele mit Zensai Client laden ihre Kontenliste neu.
     launcher.link_accounts_changed();
     Ok(account)
 }
@@ -57,7 +57,7 @@ pub async fn add_offline_account(
     name: String,
 ) -> CommandResult<Account> {
     let account = launcher.accounts().add_offline(&name).await?;
-    // Präsenz auf das neue Konto umstellen; Offline-Konten haben keine TRS-Dienste,
+    // Präsenz auf das neue Konto umstellen; Offline-Konten haben keine Zensai-Dienste,
     // der Kern überspringt den Abgleich dann selbst.
     launcher.trs().presence_kick();
     launcher.trs_sync_kick();
@@ -74,7 +74,7 @@ pub async fn cancel_login(launcher: State<'_, LauncherState>) -> CommandResult<(
 #[tauri::command]
 pub async fn set_active_account(launcher: State<'_, LauncherState>, id: String) -> CommandResult<()> {
     launcher.accounts().set_active(&id).await?;
-    // Präsenz sofort auf den neuen Account umstellen, Sammlung mit dessen TRS-Konto abgleichen.
+    // Präsenz sofort auf den neuen Account umstellen, Sammlung mit dessen Zensai-Konto abgleichen.
     launcher.trs().presence_kick();
     launcher.trs_sync_kick();
     launcher.link_accounts_changed();
@@ -83,7 +83,7 @@ pub async fn set_active_account(launcher: State<'_, LauncherState>, id: String) 
 
 #[tauri::command]
 pub async fn remove_account(launcher: State<'_, LauncherState>, id: String) -> CommandResult<()> {
-    // Vorher bei der TRS API abmelden (Präsenz zurück, Token widerrufen).
+    // Vorher bei der Zensai API abmelden (Präsenz zurück, Token widerrufen).
     launcher.trs_forget_account(&id).await;
     launcher.accounts().remove(&id).await?;
     launcher.link_accounts_changed();

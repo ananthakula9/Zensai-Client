@@ -1,8 +1,8 @@
 //! „Schnell verbinden“: Der Launcher löst Server-Adressen vorab auf (SRV, alle
 //! A/AAAA-Adressen samt TTL), misst per Happy Eyeballs (RFC 8305), welche
 //! Adresse am schnellsten eine TCP-Verbindung annimmt, und legt das Ergebnis
-//! vor dem Spielstart als `config/trsclient/connect-hints.json` in die Instanz.
-//! Der TRS Client füllt damit nur seinen DNS-Zwischenspeicher – Namen aus der
+//! vor dem Spielstart als `config/zensaiclient/connect-hints.json` in die Instanz.
+//! Der Zensai Client füllt damit nur seinen DNS-Zwischenspeicher – Namen aus der
 //! Datei nimmt er nie zum Verbinden, und der Handshake-Name bleibt unverändert.
 //!
 //! Die Messung baut nur Verbindungen auf und schließt sie sofort wieder – es
@@ -22,7 +22,7 @@ use tokio::sync::Semaphore;
 use crate::platform::dns::{self, AddrLookup, SrvLookup};
 
 /// Datei relativ zum `config`-Ordner der Instanz.
-pub const FILE: &str = "trsclient/connect-hints.json";
+pub const FILE: &str = "zensaiclient/connect-hints.json";
 const MAX_HOSTS: usize = 64;
 const MAX_IPS: usize = 16;
 const MAX_FILE_BYTES: usize = 64 * 1024;

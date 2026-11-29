@@ -6,7 +6,7 @@
 //!   Clip-Auflösung, bis [`STRIP_FRAME_MAX`] je Kante), das ganze Raster bleibt
 //!   dabei unter [`STRIP_MAX_SHEET`] je Seite (eine GPU-Textur in der Mod). Der
 //!   Launcher zeigt daraus die Vorschau beim Überfahren der Zeitleiste, die Mod
-//!   spielt sie im Spiel scharf als Animation ab (`clips.preview` über den TRS-Link).
+//!   spielt sie im Spiel scharf als Animation ab (`clips.preview` über den Zensai-Link).
 //! - **Zuschneiden** (`trim`): immer als *neuer* Clip, das Original bleibt.
 //!   Beginnt der Schnitt auf einem Keyframe, kopiert FFmpeg die Daten nur
 //!   (`-c copy`, Sekundenbruchteile). Sonst müsste der Clip ab dem vorherigen

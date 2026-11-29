@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { TrsHeadCosmetic } from '~/utils/trs'
+import type { ZensaiHeadCosmetic } from '~/utils/trs'
 
 // Belohnung der Kürbis-Suche: Nach allen 13 Kürbissen darf man genau EINE der vier
 // Halloween-Flügel wählen (endgültig, mit Bestätigung). Karten-Bilder kommen aus dem
 // Kosmetik-Katalog; anprobieren geht auf der Skins-Seite (Reiter Kosmetik → Flügel).
 const halloween = useHalloweenStore()
 const toasts = useToasts()
-const catalog = ref<TrsHeadCosmetic[]>([])
+const catalog = ref<ZensaiHeadCosmetic[]>([])
 const confirm = ref<string | null>(null)
 const busy = ref(false)
 

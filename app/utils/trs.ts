@@ -4,7 +4,7 @@ import { t } from './i18n'
 import { compareText, formatRelative, formatShortDate, loaderLabels } from './format'
 import { myTeamSchema } from './teamAccess'
 
-// TRS-Dienste (Umhänge, Freunde, Verwaltung): Schemas für das, was der Kern
+// Zensai-Dienste (Umhänge, Freunde, Verwaltung): Schemas für das, was der Kern
 // liefert (wird beim Empfang geprüft), und für Eingaben, bevor sie rausgehen.
 // Alle Netzwerkzugriffe laufen im Rust-Kern – hier gibt es nur Daten.
 
@@ -130,11 +130,11 @@ export const trsCosmeticOptionsSchema = z
   .catch({})
   .default({})
 export const trsHatSchema = z.object({ id: capeId, name: text(48), slot: trsCosmeticSlotSchema, template: text(32), equipped: z.boolean() })
-export type TrsHat = z.infer<typeof trsHatSchema>
+export type ZensaiHat = z.infer<typeof trsHatSchema>
 
 /** Wie man an ein Kosmetik-Teil kommt (unbekannte Arten → `other`). */
 export const trsCosmeticUnlockSchema = z.enum(['free', 'code', 'admin', 'achievement', 'owner', 'event', 'reward', 'other']).catch('other')
-export type TrsCosmeticUnlock = z.infer<typeof trsCosmeticUnlockSchema>
+export type ZensaiCosmeticUnlock = z.infer<typeof trsCosmeticUnlockSchema>
 
 /** Größe eines Begleiters am Boden (Standard 1; Kaiserpinguin 1,25). */
 export const trsPetScaleSchema = z.number().min(0.5).max(2).catch(1).default(1)
@@ -146,7 +146,7 @@ export const trsPetExtraSchema = z.object({
   hash: z.string().regex(/^[A-Za-z0-9]{1,64}$/).nullable().catch(null).default(null),
   preview: z.boolean().catch(false).default(false),
 })
-export type TrsPetExtra = z.infer<typeof trsPetExtraSchema>
+export type ZensaiPetExtra = z.infer<typeof trsPetExtraSchema>
 
 /** Kopf-Kosmetik für die Skins-Seite: besessen oder gesperrt, v2 = 3D-Modell mit Vorschau. */
 export const trsHeadCosmeticSchema = z.object({
@@ -178,7 +178,7 @@ export const trsHeadCosmeticSchema = z.object({
   /** Gefolge am getragenen Begleiter (höchstens 4); ältere Kerne kennen es nicht. */
   extras: z.array(trsPetExtraSchema).max(4).catch([]).default([]),
 })
-export type TrsHeadCosmetic = z.infer<typeof trsHeadCosmeticSchema>
+export type ZensaiHeadCosmetic = z.infer<typeof trsHeadCosmeticSchema>
 
 /** v2-Modell (grob im Kern geprüft, vollständig vor dem Bauen) + Texturen als PNG-Data-URLs. */
 export const trsHeadCosmeticModelSchema = z.object({
@@ -188,7 +188,7 @@ export const trsHeadCosmeticModelSchema = z.object({
   texture: z.string().startsWith('data:image/png;base64,'),
   glow: pngDataUrl,
 })
-export type TrsHeadCosmeticModel = z.infer<typeof trsHeadCosmeticModelSchema>
+export type ZensaiHeadCosmeticModel = z.infer<typeof trsHeadCosmeticModelSchema>
 
 export const trsPlayerCapeSchema = z.object({
   uuid,
@@ -306,7 +306,7 @@ export const trsCapeVideoSchema = z.object({
   width: z.number().int().min(1).max(16_384),
   height: z.number().int().min(1).max(16_384),
 })
-export type TrsCapeVideo = z.infer<typeof trsCapeVideoSchema>
+export type ZensaiCapeVideo = z.infer<typeof trsCapeVideoSchema>
 
 export const trsCodeSchema = z.object({
   id: z.number().int().positive(),
@@ -343,7 +343,7 @@ export const trsAdminUserSchema = z.object({
   online: z.boolean(),
 })
 
-/** Stand der TRS-Synchronisation (Skins, Presets, Theme/Sprache). */
+/** Stand der Zensai-Synchronisation (Skins, Presets, Theme/Sprache). */
 export const trsSyncStatusSchema = z.object({
   active: z.boolean(),
   syncing: z.boolean(),
@@ -358,8 +358,8 @@ export const trsSyncEventSchema = z.object({
   status: trsSyncStatusSchema,
 })
 
-export type TrsStatus = z.infer<typeof trsStatusSchema>
-export type TrsPrivacy = z.infer<typeof trsPrivacySchema>
+export type ZensaiStatus = z.infer<typeof trsStatusSchema>
+export type ZensaiPrivacy = z.infer<typeof trsPrivacySchema>
 /** Event in der Team-Verwaltung (`GET /v1/admin/events`). */
 const adminEventPlayers = z
   .array(
@@ -381,33 +381,33 @@ export const trsAdminEventSchema = z.object({
   /** Spieler, für die das Team den Look des Events abgeschaltet hat (Features bleiben). */
   lookBlocked: adminEventPlayers,
 })
-export type TrsAdminEvent = z.infer<typeof trsAdminEventSchema>
-export type TrsCosmeticSlot = z.infer<typeof trsCosmeticSlotSchema>
+export type ZensaiAdminEvent = z.infer<typeof trsAdminEventSchema>
+export type ZensaiCosmeticSlot = z.infer<typeof trsCosmeticSlotSchema>
 
-export type TrsMe = z.infer<typeof trsMeSchema>
-export type TrsCape = z.infer<typeof trsCapeSchema>
-export type TrsIncomingOffer = z.infer<typeof trsIncomingOfferSchema>
-export type TrsOutgoingOffer = z.infer<typeof trsOutgoingOfferSchema>
-export type TrsCapeOffers = z.infer<typeof trsCapeOffersSchema>
-export type TrsCapeHolder = z.infer<typeof trsCapeHolderSchema>
-export type TrsCapeHolders = z.infer<typeof trsCapeHoldersSchema>
-export type TrsRedeem = z.infer<typeof trsRedeemSchema>
-export type TrsPlayerCape = z.infer<typeof trsPlayerCapeSchema>
-export type TrsGame = z.infer<typeof trsGameSchema>
-export type TrsPresence = z.infer<typeof trsPresenceSchema>
-export type TrsFriend = z.infer<typeof trsFriendSchema>
-export type TrsFriends = z.infer<typeof trsFriendsSchema>
-export type TrsUserRef = z.infer<typeof trsUserRefSchema>
-export type TrsBlocked = z.infer<typeof trsBlockedSchema>
-export type TrsAdminStats = z.infer<typeof trsAdminStatsSchema>
-export type TrsAdminCape = z.infer<typeof trsAdminCapeSchema>
-export type TrsCode = z.infer<typeof trsCodeSchema>
-export type TrsCapeSource = z.infer<typeof trsCapeSourceSchema>
-export type TrsAdminUser = z.infer<typeof trsAdminUserSchema>
-export type TrsSyncStatus = z.infer<typeof trsSyncStatusSchema>
-export type TrsSyncEvent = z.infer<typeof trsSyncEventSchema>
-export type TrsReportReason = 'inappropriate' | 'copyright' | 'impersonation' | 'other'
-export type TrsReviewList = 'pending' | 'approved' | 'rejected' | 'reported'
+export type ZensaiMe = z.infer<typeof trsMeSchema>
+export type ZensaiCape = z.infer<typeof trsCapeSchema>
+export type ZensaiIncomingOffer = z.infer<typeof trsIncomingOfferSchema>
+export type ZensaiOutgoingOffer = z.infer<typeof trsOutgoingOfferSchema>
+export type ZensaiCapeOffers = z.infer<typeof trsCapeOffersSchema>
+export type ZensaiCapeHolder = z.infer<typeof trsCapeHolderSchema>
+export type ZensaiCapeHolders = z.infer<typeof trsCapeHoldersSchema>
+export type ZensaiRedeem = z.infer<typeof trsRedeemSchema>
+export type ZensaiPlayerCape = z.infer<typeof trsPlayerCapeSchema>
+export type ZensaiGame = z.infer<typeof trsGameSchema>
+export type ZensaiPresence = z.infer<typeof trsPresenceSchema>
+export type ZensaiFriend = z.infer<typeof trsFriendSchema>
+export type ZensaiFriends = z.infer<typeof trsFriendsSchema>
+export type ZensaiUserRef = z.infer<typeof trsUserRefSchema>
+export type ZensaiBlocked = z.infer<typeof trsBlockedSchema>
+export type ZensaiAdminStats = z.infer<typeof trsAdminStatsSchema>
+export type ZensaiAdminCape = z.infer<typeof trsAdminCapeSchema>
+export type ZensaiCode = z.infer<typeof trsCodeSchema>
+export type ZensaiCapeSource = z.infer<typeof trsCapeSourceSchema>
+export type ZensaiAdminUser = z.infer<typeof trsAdminUserSchema>
+export type ZensaiSyncStatus = z.infer<typeof trsSyncStatusSchema>
+export type ZensaiSyncEvent = z.infer<typeof trsSyncEventSchema>
+export type ZensaiReportReason = 'inappropriate' | 'copyright' | 'impersonation' | 'other'
+export type ZensaiReviewList = 'pending' | 'approved' | 'rejected' | 'reported'
 
 /** Antwort des Kerns prüfen; kaputte Daten werden zu einem verständlichen Fehler. */
 export function trsParse<S extends z.ZodType>(schema: S, value: unknown): z.output<S> {
@@ -490,7 +490,7 @@ export function trsFrameIndex(now: number, frames: number, frameTimeMs: number |
 }
 
 /** Kurzlabel, wie man an den Umhang kommt. */
-export function trsUnlockLabel(cape: Pick<TrsCape, 'unlock' | 'kind'> & { shared?: TrsCape['shared']; rewardOf?: string | null }): string {
+export function trsUnlockLabel(cape: Pick<ZensaiCape, 'unlock' | 'kind'> & { shared?: ZensaiCape['shared']; rewardOf?: string | null }): string {
   if (cape.shared) return t('trs.unlock.shared')
   if (cape.kind === 'upload') return t('trs.unlock.own')
   switch (cape.unlock) {
@@ -510,14 +510,14 @@ export function trsUnlockLabel(cape: Pick<TrsCape, 'unlock' | 'kind'> & { shared
 }
 
 /** Status eines eigenen Uploads in Worten. */
-export function trsStatusLabel(status: TrsCape['status']): string | null {
+export function trsStatusLabel(status: ZensaiCape['status']): string | null {
   if (status === 'pending') return t('trs.status.pending')
   if (status === 'rejected') return t('trs.status.rejected')
   return null
 }
 
 /** „Spielt 1.21.1 (Fabric) auf play.example.net“ usw. */
-export function trsPresenceText(presence: TrsPresence | null): string {
+export function trsPresenceText(presence: ZensaiPresence | null): string {
   if (!presence) return t('common.status.offline')
   if (presence.state === 'online') return t('trs.presence.online')
   const game = presence.game
@@ -534,7 +534,7 @@ export function trsPresenceText(presence: TrsPresence | null): string {
 }
 
 /** Sortierung: im Spiel, online, offline – innerhalb nach Name. */
-export function trsSortFriends<T extends { name: string; presence: TrsPresence | null }>(list: T[]): T[] {
+export function trsSortFriends<T extends { name: string; presence: ZensaiPresence | null }>(list: T[]): T[] {
   const rank = (f: T) => (f.presence?.state === 'in-game' ? 0 : f.presence ? 1 : 2)
   return [...list].sort((a, b) => rank(a) - rank(b) || compareText(a.name, b.name))
 }
@@ -549,7 +549,7 @@ interface InstanceLike {
  * Passende Instanz zum Beitreten: gleiche Version + gleicher Loader, sonst
  * gleiche Version, sonst die zuletzt gespielte (die Liste ist danach sortiert).
  */
-export function trsJoinInstance<T extends InstanceLike>(instances: T[], game: TrsGame | null): T | null {
+export function trsJoinInstance<T extends InstanceLike>(instances: T[], game: ZensaiGame | null): T | null {
   if (!instances.length) return null
   if (game) {
     const exact = instances.find((i) => i.gameVersion === game.version && i.loader.kind === game.loader)
@@ -566,10 +566,10 @@ export function trsIsQuiet(kind: string | undefined): boolean {
 }
 
 /**
- * Dezenter Hinweis zur Synchronisation („Mit TRS-Konto synchronisiert · vor 2 Minuten“).
+ * Dezenter Hinweis zur Synchronisation („Mit Zensai-Konto synchronisiert · vor 2 Minuten“).
  * `null` = aus (keine Einwilligung, Schalter aus oder kein Account).
  */
-export function trsSyncLabel(status: TrsSyncStatus | null): string | null {
+export function trsSyncLabel(status: ZensaiSyncStatus | null): string | null {
   if (!status?.active) return null
   if (status.syncing) return t('trsSync.syncing')
   if (status.problem) return t('trsSync.offline')
@@ -588,4 +588,4 @@ export function trsDate(iso: string | null | undefined): string {
  */
 export const TRS_HOST = 'trs-launcher.theredstonee.de'
 
-export const TRS_PRIVACY_URL ='https://github.com/theredstonee/TRS-Launcher/blob/main/PRIVACY.md#trs-services'
+export const TRS_PRIVACY_URL ='https://github.com/theredstonee/Zensai-Launcher/blob/main/PRIVACY.md#trs-services'

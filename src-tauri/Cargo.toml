@@ -10,7 +10,7 @@ publish = false
 
 [package]
 name = "trs-launcher"
-description = "TRS Launcher – Minecraft-Launcher"
+description = "Zensai Launcher – Minecraft-Launcher"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

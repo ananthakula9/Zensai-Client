@@ -1,4 +1,4 @@
-// TRS Client für Minecraft 1.7.10 (Forge) – eigenständiger Gradle-Build.
+// Zensai Client für Minecraft 1.7.10 (Forge) – eigenständiger Gradle-Build.
 // Absichtlich NICHT Teil des Builds in client-mod/: 1.7.10 braucht RetroFuturaGradle (GTNH) und Java 8.
 pluginManagement {
 	repositories {
@@ -21,4 +21,4 @@ plugins {
 	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'trsclient-legacy-1.7.10'
+rootProject.name = 'zensaiclient-legacy-1.7.10'

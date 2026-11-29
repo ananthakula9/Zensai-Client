@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { backend } from '../utils/backend'
 import type { GameId } from '../utils/minigames/replay'
 import type { FinishedRun } from '../utils/minigames/session'
-import { useTrsStore } from './trs'
+import { useZensaiStore } from './trs'
 
 export interface LeaderboardEntry { rank: number, uuid: string, name: string, score: number, at: string }
 export interface Leaderboard { entries: LeaderboardEntry[], me: { rank: number, score: number } | null, total: number }
@@ -47,7 +47,7 @@ export const useMinigamesStore = defineStore('minigames', () => {
 
   /** Holt einen Startwert vom Server. Ohne Dienste oder Verbindung läuft die Partie lokal, nur ohne Wertung. */
   async function nextSeed(game: GameId): Promise<number> {
-    if (useTrsStore().enabled) {
+    if (useZensaiStore().enabled) {
       try {
         const { runId, seed } = await backend.minigames.start(game)
         pending.set(seed, runId)

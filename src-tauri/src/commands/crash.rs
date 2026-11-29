@@ -1,6 +1,6 @@
 //! Absturz-Helfer: gespeicherte Analysen lesen, Log-Dateien analysieren und
 //! die Behebungen, die es nicht schon als eigene Befehle gibt (RAM, Java,
-//! TRS Client). Mods deaktivieren/installieren laufen über die bestehenden
+//! Zensai Client). Mods deaktivieren/installieren laufen über die bestehenden
 //! Inhalts-Befehle. Alles lokal – gesendet wird nichts.
 
 use tauri::State;

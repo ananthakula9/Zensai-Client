@@ -78,7 +78,7 @@ describe('Clip-Overlay', () => {
   it('richtet sich nach dem Anker des Clips-Elements', () => {
     const place = (anchorX: number, anchorY: number, offsetX = 0, offsetY = 0) => ({ anchorX, anchorY, offsetX, offsetY })
     expect(overlayAlign(null)).toEqual({ x: 'start', y: 'start', noteAbove: false })
-    // Standard des TRS Client: rechts Mitte, 20 % höher → rechtsbündig, Meldung darunter.
+    // Standard des Zensai Client: rechts Mitte, 20 % höher → rechtsbündig, Meldung darunter.
     expect(overlayAlign(place(1000, 500, 0, -200))).toEqual({ x: 'end', y: 'center', noteAbove: false })
     expect(overlayAlign(place(500, 0))).toEqual({ x: 'center', y: 'start', noteAbove: false })
     // Unten (unteres Drittel) → Meldung über der Pille.

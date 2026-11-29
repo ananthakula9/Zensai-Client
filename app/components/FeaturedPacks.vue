@@ -11,11 +11,11 @@ import {
   type FeaturedPack,
 } from '~/utils/featured'
 
-// Empfohlene Modpacks auf der Startseite: das TRS-Team wählt sie im Team-Bereich, die Liste kommt live von der
+// Empfohlene Modpacks auf der Startseite: das Zensai-Team wählt sie im Team-Bereich, die Liste kommt live von der
 // Zensai API (über den Kern, geprüft). Großes Karussell: Banner im Hintergrund, Icon, Titel, Text des Teams, Abzeichen,
 // Loader/Version/Downloads/Autor, „Installieren“ direkt auf der Folie, sonst Klick → Projektseite. Blättert alle 7 s
-// weiter – nicht bei Hover, Fokus, verstecktem Fenster oder reduzierter Bewegung. Leer oder ohne TRS-Dienste: unsichtbar.
-const trs = useTrsStore()
+// weiter – nicht bei Hover, Fokus, verstecktem Fenster oder reduzierter Bewegung. Leer oder ohne Zensai-Dienste: unsichtbar.
+const trs = useZensaiStore()
 const tasks = useTasksStore()
 const curseforge = useCurseForgeStore()
 const toasts = useToasts()
@@ -38,7 +38,7 @@ async function load(force = false) {
     if (seq !== loadSeq) return
     packs.value = list
   } catch {
-    // Ohne Netz oder TRS-Dienste: nichts zeigen (keine Fehlermeldung auf der Startseite).
+    // Ohne Netz oder Zensai-Dienste: nichts zeigen (keine Fehlermeldung auf der Startseite).
     // Beim Aktualisieren bleibt der bisherige Stand stehen.
     if (seq !== loadSeq) return
     if (!force) packs.value = []

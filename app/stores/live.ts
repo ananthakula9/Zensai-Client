@@ -36,7 +36,7 @@ export const useLiveStore = defineStore('live', () => {
     if (fallbackTimers.length || graceTimer) return
     graceTimer = setTimeout(() => {
       graceTimer = null
-      const trs = useTrsStore()
+      const trs = useZensaiStore()
       const chat = useChatStore()
       const visible = () => document.visibilityState === 'visible'
       fallbackTimers = [
@@ -66,7 +66,7 @@ export const useLiveStore = defineStore('live', () => {
 
   /** Alles per REST neu laden (nach `resync` oder einer Lücke). */
   async function resyncAll() {
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     const hosting = useHostingStore()
     await Promise.allSettled([
       trs.loadMe(),
@@ -87,7 +87,7 @@ export const useLiveStore = defineStore('live', () => {
 
   async function dispatch(e: LiveEvent) {
     const chat = useChatStore()
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     if (e.type === 'hello') {
       // Erste Verbindung: kurz abgleichen (seit dem Laden kann etwas passiert sein).
       // Neue Verbindung ohne Wiederaufnahme: alles neu.
@@ -160,7 +160,7 @@ export const useLiveStore = defineStore('live', () => {
       }
       case 'friend_request': {
         const from = e.from
-        const trs = useTrsStore()
+        const trs = useZensaiStore()
         void toasts.notify('friendRequest', {
           key: `fr:${from.uuid}`,
           title: from.name,
@@ -221,13 +221,13 @@ export const useLiveStore = defineStore('live', () => {
         // Creator-Programm (§35.7/§35.9): Symbol/Umhang geprüft, Stufe, Status, Meilensteine, Helfer.
         useCreatorStore().onLiveEvent(e)
         // Fans/Status ändern die Pinguin-Stufe (Anhang D): Kosmetik-Liste samt Anzahl neu laden.
-        if (e.type === 'creator_updated' || e.type === 'creator_milestone') useTrsStore().capesRevision++
+        if (e.type === 'creator_updated' || e.type === 'creator_milestone') useZensaiStore().capesRevision++
         return
       case 'partner_support_changed':
       case 'partner_updated':
         // Partner-Programm (§44.8): eigener Partner oder Mitgliedschaft geändert.
         usePartnerStore().onLiveEvent(e)
-        if (e.type === 'partner_support_changed') useTrsStore().capesRevision++
+        if (e.type === 'partner_support_changed') useZensaiStore().capesRevision++
         return
       case 'remote_command':
       case 'remote_command_update':

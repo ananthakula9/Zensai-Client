@@ -1,4 +1,4 @@
-//! Konten des Launchers für den TRS-Link (Kontowechsel im Spiel).
+//! Konten des Launchers für den Zensai-Link (Kontowechsel im Spiel).
 
 use std::sync::Weak;
 
@@ -104,7 +104,7 @@ impl AccountsHandler for AccountsBridge {
                 tracing::info!("Kontowechsel im Spiel ('{instance_id}') → {}", session.player_name);
             }
             // In diesem Spiel spielt jetzt dieses Konto (Präsenz des Launchers).
-            // Offline-Konten haben keine TRS-Dienste – dann gibt es nichts zu melden.
+            // Offline-Konten haben keine Zensai-Dienste – dann gibt es nichts zu melden.
             if !session.offline {
                 launcher.trs.presence.game_account_changed(&instance_id, &session.uuid);
             }

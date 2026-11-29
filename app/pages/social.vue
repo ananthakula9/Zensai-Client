@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { TrsUserRef } from '~/utils/trs'
+import type { ZensaiUserRef } from '~/utils/trs'
 import type { ReportTarget } from '~/utils/chat'
 
 // „Sozial“: Chat (Direktnachrichten und Gruppen), Freunde (Liste, Anfragen,
 // Blockiert) und Welten (gehostete Welten von Freunden). Alles aktualisiert sich über den Echtzeit-Kanal des Kerns –
 // ohne Neuladen. Oben: Freund hinzufügen, Gruppe erstellen, Spieler
 // blockieren, eigene Meldungen und Suche.
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const chat = useChatStore()
 const live = useLiveStore()
 const accounts = useAccountsStore()
@@ -112,7 +112,7 @@ function toggleSearch() {
   else void nextTick(() => searchInput.value?.focus())
 }
 
-function reportPlayer(friend: TrsUserRef) {
+function reportPlayer(friend: ZensaiUserRef) {
   reporting.value = { target: { kind: 'player', uuid: friend.uuid }, label: friend.name }
 }
 
@@ -201,7 +201,7 @@ async function refreshChat() {
       <span class="flex-1">{{ t('social.offlineNotice') }}</span>
     </div>
 
-    <TrsGate what="friends">
+    <ZensaiGate what="friends">
       <!-- Verbindung unterbrochen: Rückfall läuft, Hinweis mit „Jetzt verbinden“ -->
       <div v-if="live.status.state === 'down'" class="card flex items-center gap-3 px-4 py-2 text-xs text-base-400" role="status" data-testid="live-down">
         <span class="size-2 rounded-full bg-base-600" />
@@ -238,7 +238,7 @@ async function refreshChat() {
 
       <!-- Welten (gehostete Welten von Freunden) -->
       <SocialWorldsPanel v-else-if="worldsTab" :search="search" />
-    </TrsGate>
+    </ZensaiGate>
 
     <SocialPlayerDialog v-if="dialog === 'add' || dialog === 'block'" :mode="dialog" @close="dialog = null" />
     <SocialGroupDialog v-if="dialog === 'group'" @close="dialog = null" @created="(id) => { tab = 'chat'; openConversation(id) }" />

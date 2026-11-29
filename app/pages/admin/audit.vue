@@ -4,7 +4,7 @@ import type { AuditEntry } from '~/utils/moderation'
 // Audit-Log: jede Team-Aktion mit wer/was/wann. Filter nach Bereich (Präfix),
 // Handelndem und Zeitraum; ältere Einträge seitenweise.
 const toasts = useToasts()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const groups = ['all', 'sanction', 'chat', 'user', 'report', 'appeal', 'role', 'cape', 'cosmetic', 'codes', 'player', 'hosting'] as const
 const group = ref<(typeof groups)[number]>('all')
 const actor = ref<'all' | 'me' | 'system' | 'api-key'>('all')

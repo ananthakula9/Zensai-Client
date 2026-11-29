@@ -179,7 +179,7 @@ describe('Quelle speichern/laden', () => {
   })
 })
 
-describe('TRS-Symbole', () => {
+describe('Zensai-Symbole', () => {
   it('sind 40 saubere 16×16-Zeichnungen', () => {
     expect(TRS_ICON_IDS.length).toBe(40)
     for (const id of TRS_ICON_IDS) {

@@ -26,7 +26,7 @@ export interface CapeRegion extends CapeRect {
 
 /**
  * Würfel-UV wie in Minecraft: Umhang `texOffs(0, 0)` mit 10×16×1. Außen = die
- * Seite, die man von hinten sieht. Der Elytra-Bereich gehört nicht dazu: TRS-Umhänge
+ * Seite, die man von hinten sieht. Der Elytra-Bereich gehört nicht dazu: Zensai-Umhänge
  * werden nie als Elytra genutzt (im Spiel bleibt immer die Vanilla-Elytra).
  */
 export const CAPE_REGIONS: readonly CapeRegion[] = [

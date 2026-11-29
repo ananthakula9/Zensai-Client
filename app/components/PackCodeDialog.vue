@@ -8,7 +8,7 @@ import type { SharedPack } from '~/utils/packs'
 const props = defineProps<{ initialCode: string }>()
 const emit = defineEmits<{ close: [] }>()
 
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const packs = usePacksStore()
 const tasks = useTasksStore()
 const input = ref(props.initialCode)
@@ -87,7 +87,7 @@ function install() {
           v-model="input"
           class="field display flex-1 tracking-wider uppercase"
           maxlength="120"
-          placeholder="TRS-XXXX-XXXX"
+          placeholder="Zensai-XXXX-XXXX"
           spellcheck="false"
           autocomplete="off"
           :aria-label="t('packs.code.label')"
@@ -123,7 +123,7 @@ function install() {
       </div>
       <template v-if="showChoice">
         <h3 class="mt-4 mb-1.5 text-xs font-medium tracking-wide text-base-400 uppercase">{{ t('trsChoice.title') }}</h3>
-        <TrsClientChoice v-model="choice" :offer="offer" :loading="false" :failed="false" />
+        <ZensaiClientChoice v-model="choice" :offer="offer" :loading="false" :failed="false" />
       </template>
       <TaskTransfer v-if="installing" class="mt-4" :task-key="installKey" />
     </template>

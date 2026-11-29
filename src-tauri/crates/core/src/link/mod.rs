@@ -1,4 +1,4 @@
-//! TRS Link: lokaler Kanal zwischen TRS Client (Mod) und Launcher – Clips
+//! Zensai Link: lokaler Kanal zwischen Zensai Client (Mod) und Launcher – Clips
 //! und Kontowechsel im Spiel.
 //!
 //! Der Launcher lauscht nur auf `127.0.0.1:<zufälliger Port>`. Zeilenbasiertes
@@ -7,8 +7,8 @@
 //! ## Übergabe an das Spiel (Protokoll v2)
 //! Je Spielstart ein neuer Schlüssel `K` (32 Zufallsbytes) und eine Sitzungs-ID
 //! `sid` (8 Zufallsbytes). Beides geht **nur** über die Umgebungsvariable
-//! `TRS_CLIENT_LINK=2:<port>:<sid>:<hex K>` an den Spielprozess – nie auf die
-//! Platte, nie in die Befehlszeile, nie ins Log. `config/trsclient/clips.json`
+//! `ZENSAI_CLIENT_LINK=2:<port>:<sid>:<hex K>` an den Spielprozess – nie auf die
+//! Platte, nie in die Befehlszeile, nie ins Log. `config/zensaiclient/clips.json`
 //! enthält nur noch `{"version":2,"enabled":…,"port":…}` (kein Geheimnis; der
 //! Port hilft der Mod, den Launcher nach einem Neustart wiederzufinden).
 //! Mods ≤ 0.5.0 kennen nur das alte Format mit Token – für sie schreibt der
@@ -58,8 +58,8 @@ use crate::trs_api::hosting::HostedWorld;
 use crate::{Error, Result, fsutil};
 
 /// Umgebungsvariable des Spielprozesses mit Port, Sitzungs-ID und Schlüssel.
-pub const ENV_VAR: &str = "TRS_CLIENT_LINK";
-pub const CONFIG_FILE: &str = "trsclient/clips.json";
+pub const ENV_VAR: &str = "ZENSAI_CLIENT_LINK";
+pub const CONFIG_FILE: &str = "zensaiclient/clips.json";
 /// Neueste Mod-Version, die nur das alte Token in clips.json kennt.
 pub const LEGACY_MOD_MAX: &str = "0.5.0";
 const MAX_LINE: usize = 1024;
@@ -180,7 +180,7 @@ impl Default for LinkHud {
     }
 }
 
-/// Lage des HUD-Elements „Clips“ wie im HUD-Editor des TRS Client: Anker (0 = links/oben,
+/// Lage des HUD-Elements „Clips“ wie im HUD-Editor des Zensai Client: Anker (0 = links/oben,
 /// 1 = rechts/unten, 0,5 = Mitte) und Versatz als Anteil der Bildschirmbreite/-höhe – alles in
 /// Promille. Unabhängig von Fenstergröße und GUI-Skala: Das Overlay legt sich mit derselben
 /// Formel wie das HUD (`Anker × (Fläche − eigene Größe) + Versatz × Fläche`) in den Spielbereich.
@@ -243,7 +243,7 @@ pub enum HostingDelivery {
     Pending { room_id: String },
     /// Ans Spiel übergeben – ab hier verbindet die Mod selbst.
     Delivered { room_id: String },
-    /// Das Spiel hat sich gemeldet, kann aber keine Welten betreten (TRS Client zu alt).
+    /// Das Spiel hat sich gemeldet, kann aber keine Welten betreten (Zensai Client zu alt).
     Unsupported { room_id: String },
     /// Das Spiel hat sich nicht rechtzeitig gemeldet.
     Expired { room_id: String },
@@ -264,14 +264,14 @@ pub struct LinkPreview {
     pub duration_ms: u64,
 }
 
-/// Clips des Launchers für den TRS-Link. `clip` ist immer ein bloßer
+/// Clips des Launchers für den Zensai-Link. `clip` ist immer ein bloßer
 /// Dateiname aus dem Clip-Ordner *dieser* Instanz – nie ein Pfad.
 pub trait ClipsHandler: Send + Sync {
     fn preview(&self, instance_id: String, clip: String) -> BoxFuture<'static, HandlerResult<LinkPreview>>;
     fn open(&self, instance_id: String, clip: String) -> BoxFuture<'static, HandlerResult<()>>;
 }
 
-/// Inhalt von `config/trsclient/clips.json`.
+/// Inhalt von `config/zensaiclient/clips.json`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LinkConfig {
     pub version: u32,
@@ -322,7 +322,7 @@ pub struct LinkModSource {
     pub fingerprint: Option<u32>,
 }
 
-/// Welt-Hosting des Launchers für den TRS-Link.
+/// Welt-Hosting des Launchers für den Zensai-Link.
 pub trait HostingHandler: Send + Sync {
     /// Mods der Instanz dieses Spiels erkennen (der Launcher liest die Dateien selbst).
     fn identify_mods(&self, instance_id: String) -> BoxFuture<'static, HandlerResult<Vec<LinkModSource>>>;
@@ -523,7 +523,7 @@ struct Session {
     hosting_state: HostingDelivery,
     /// Hat das angemeldete Spiel `hosting.join` genannt? (`None` = noch nicht angemeldet)
     hosting_capable: Option<bool>,
-    /// Offene, angemeldete v2-Verbindungen des Spiels (TRS Client verbunden).
+    /// Offene, angemeldete v2-Verbindungen des Spiels (Zensai Client verbunden).
     live: usize,
     /// Davon: Verbindungen, die `clips.overlay` genannt haben.
     overlay_live: usize,
@@ -637,7 +637,7 @@ impl Shared {
             session.hosting_state = HostingDelivery::Delivered { room_id };
             Some(world)
         } else {
-            tracing::info!("TRS-Link: Spiel ('{instance_id}') kann keine gehosteten Welten betreten (TRS Client zu alt)");
+            tracing::info!("Zensai-Link: Spiel ('{instance_id}') kann keine gehosteten Welten betreten (Zensai Client zu alt)");
             session.hosting_state = HostingDelivery::Unsupported { room_id };
             None
         }
@@ -724,7 +724,7 @@ pub struct Handoff {
 }
 
 impl Handoff {
-    /// `(TRS_CLIENT_LINK, "2:<port>:<sid>:<schlüssel>")` für die Umgebung des Spiels.
+    /// `(ZENSAI_CLIENT_LINK, "2:<port>:<sid>:<schlüssel>")` für die Umgebung des Spiels.
     pub fn env(&self) -> (String, String) {
         (ENV_VAR.to_owned(), self.env_value.clone())
     }
@@ -736,12 +736,12 @@ impl Handoff {
 }
 
 /// Der Link-Server. Startet beim ersten Bedarf und läuft dann weiter.
-pub struct TrsLink {
+pub struct ZensaiLink {
     shared: Arc<Shared>,
     port: tokio::sync::OnceCell<u16>,
 }
 
-impl TrsLink {
+impl ZensaiLink {
     /// `persist_file`: wohin laufende Sitzungen (verschlüsselt) gesichert werden.
     pub fn new(persist_file: Option<PathBuf>) -> Self {
         Self::with_ttl(persist_file, FIRST_AUTH_TTL)
@@ -820,10 +820,10 @@ impl TrsLink {
         self.port
             .get_or_try_init(|| async {
                 let addr = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), 0);
-                let listener = TcpListener::bind(addr).await.map_err(|e| Error::Internal(format!("TRS-Link: {e}")))?;
-                let port = listener.local_addr().map_err(|e| Error::Internal(format!("TRS-Link: {e}")))?.port();
+                let listener = TcpListener::bind(addr).await.map_err(|e| Error::Internal(format!("Zensai-Link: {e}")))?;
+                let port = listener.local_addr().map_err(|e| Error::Internal(format!("Zensai-Link: {e}")))?.port();
                 tokio::spawn(accept_loop(listener, self.shared.clone(), port));
-                tracing::info!("TRS-Link lauscht auf 127.0.0.1:{port}");
+                tracing::info!("Zensai-Link lauscht auf 127.0.0.1:{port}");
                 Ok::<_, Error>(port)
             })
             .await
@@ -910,7 +910,7 @@ impl TrsLink {
         let mut hub = self.shared.hub();
         let Some(session) = hub.get_mut(instance_id).filter(|s| !s.legacy) else { return false };
         if session.hosting_capable == Some(false) {
-            // Das laufende Spiel hat sich ohne `hosting.join` angemeldet: TRS Client zu alt.
+            // Das laufende Spiel hat sich ohne `hosting.join` angemeldet: Zensai Client zu alt.
             session.hosting = None;
             session.hosting_state = HostingDelivery::Unsupported { room_id: world.room_id };
             return true;
@@ -929,7 +929,7 @@ impl TrsLink {
         session.hosting_state.clone()
     }
 
-    /// Instanzen, deren Spiel gerade mit dem TRS Client verbunden ist
+    /// Instanzen, deren Spiel gerade mit dem Zensai Client verbunden ist
     /// (angemeldete v2-Verbindung offen; alte v1-Mods zählen nicht).
     pub fn linked(&self) -> Vec<String> {
         self.shared.linked.borrow().clone()
@@ -1148,7 +1148,7 @@ async fn handshake(
                 .find(|(_, s)| s.legacy_token.as_deref().is_some_and(|t| proto::ct_eq(t.as_bytes(), token.as_bytes())))
                 .map(|(id, s)| (id.clone(), s.state.subscribe(), s.push.subscribe(), s.limits.clone()))
         };
-        tracing::debug!("TRS-Link: v1-Anmeldung {}", if found.is_some() { "ok" } else { "abgewiesen" });
+        tracing::debug!("Zensai-Link: v1-Anmeldung {}", if found.is_some() { "ok" } else { "abgewiesen" });
         let Some((instance_id, state_rx, push_rx, limits)) = found else { return deny(write).await };
         let conn =
             Conn { instance_id, marker: token, v2: false, peer: None, seal_key: None, limits, hosting: false, overlay: false };
@@ -1167,12 +1167,12 @@ async fn handshake(
             .map(|(id, s)| (id.clone(), s.key.clone(), s.pid))
     };
     let Some((instance_id, key, pid)) = found else {
-        tracing::debug!("TRS-Link: unbekannte oder abgelaufene Sitzung");
+        tracing::debug!("Zensai-Link: unbekannte oder abgelaufene Sitzung");
         return deny(write).await;
     };
     let peer_ok = tokio::task::spawn_blocking(move || peer::verify(peer.port(), port, pid)).await.ok().flatten();
     if peer_ok == Some(false) {
-        tracing::warn!("TRS-Link: Verbindung kommt nicht vom Spielprozess – abgewiesen");
+        tracing::warn!("Zensai-Link: Verbindung kommt nicht vom Spielprozess – abgewiesen");
         return deny(write).await;
     }
 
@@ -1194,7 +1194,7 @@ async fn handshake(
     let proof_ok = auth.kind == "auth"
         && auth.proof.as_deref().and_then(proto::unhex).is_some_and(|p| proto::ct_eq(&p, &expected));
     if !proof_ok {
-        tracing::debug!("TRS-Link: falscher Beweis – abgewiesen");
+        tracing::debug!("Zensai-Link: falscher Beweis – abgewiesen");
         return deny(write).await;
     }
     let subscribed = {
@@ -1206,7 +1206,7 @@ async fn handshake(
         })
     };
     let Some((state_rx, push_rx, limits)) = subscribed else { return deny(write).await };
-    tracing::debug!("TRS-Link: v2-Anmeldung ok ('{instance_id}', Gegenstelle geprüft: {peer_ok:?})");
+    tracing::debug!("Zensai-Link: v2-Anmeldung ok ('{instance_id}', Gegenstelle geprüft: {peer_ok:?})");
     let conn = Conn {
         instance_id,
         marker: sid,
@@ -1339,7 +1339,7 @@ fn enable_clips(conn: &Conn, shared: &Arc<Shared>, id: u64, now: Instant, out: &
         return reply(error_response(id, "rate_limited"));
     }
     let (instance_id, out) = (conn.instance_id.clone(), out.clone());
-    tracing::info!("TRS-Link: Clips einschalten aus dem Spiel ('{instance_id}')");
+    tracing::info!("Zensai-Link: Clips einschalten aus dem Spiel ('{instance_id}')");
     tokio::spawn(async move {
         let value = match enabler(instance_id).await {
             Ok(clip_seconds) => json!({ "type": "res", "id": id, "ok": true, "clipSeconds": clip_seconds }),
@@ -1492,7 +1492,7 @@ async fn deliver_hosting(write: &mut tokio::net::tcp::OwnedWriteHalf, conn: &Con
         shared.requeue_hosting(&conn.instance_id, &conn.marker, world);
         return None;
     }
-    tracing::info!("TRS-Link: Welt-Beitritt an das Spiel übergeben ('{}')", conn.instance_id);
+    tracing::info!("Zensai-Link: Welt-Beitritt an das Spiel übergeben ('{}')", conn.instance_id);
     Some(())
 }
 
@@ -1503,7 +1503,7 @@ async fn serve(stream: TcpStream, peer: SocketAddr, port: u16, shared: Arc<Share
     let mut buf = Vec::with_capacity(256);
 
     let (conn, mut state_rx, mut push_rx) = handshake(&mut reader, &mut write, &mut buf, peer, port, &shared).await?;
-    // Solange diese (v2-)Verbindung steht, gilt das Spiel als „mit TRS Client verbunden“.
+    // Solange diese (v2-)Verbindung steht, gilt das Spiel als „mit Zensai Client verbunden“.
     let _live = conn.v2.then(|| LiveGuard::new(shared.clone(), &conn));
     let conn = Arc::new(conn);
     let (out_tx, mut out_rx) = mpsc::unbounded_channel::<serde_json::Value>();
@@ -1520,10 +1520,10 @@ async fn serve(stream: TcpStream, peer: SocketAddr, port: u16, shared: Arc<Share
                         let command = if msg.kind == "clip" { LinkCommand::SaveClip } else { LinkCommand::ToggleRecording };
                         if last_command.elapsed() >= COMMAND_COOLDOWN && conn.valid(&shared) {
                             last_command = Instant::now();
-                            tracing::debug!("TRS-Link: {command:?} von '{}'", conn.instance_id);
+                            tracing::debug!("Zensai-Link: {command:?} von '{}'", conn.instance_id);
                             shared.command(&conn.instance_id, command);
                         } else {
-                            tracing::debug!("TRS-Link: {command:?} verworfen (Sperrzeit)");
+                            tracing::debug!("Zensai-Link: {command:?} verworfen (Sperrzeit)");
                         }
                     }
                     "req" => {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Veröffentlicht den TRS Client im eigenen Update-Kanal (GitHub-Release `client-mod`).
+// Veröffentlicht den Zensai Client im eigenen Update-Kanal (GitHub-Release `client-mod`).
 //
 //   node scripts/publish-client-mod.mjs --dry-run      nur lokal: Manifest + Signatur schreiben und prüfen
 //   node scripts/publish-client-mod.mjs                 zusätzlich hochladen (gh release upload --clobber)
@@ -17,7 +17,7 @@
 //   --out <ordner>    Ausgabe für client-mod.json(.sig) (Standard: client-mod/dist/channel)
 //   --no-bundle       src-tauri/resources/client-mod nicht anfassen
 //   --force           auch veröffentlichen, wenn die Version nicht neuer ist als im Kanal
-//   --repo <o/r>      Standard: theredstonee/TRS-Launcher
+//   --repo <o/r>      Standard: theredstonee/Zensai-Launcher
 //
 // Schlüssel: %USERPROFILE%\.tauri\trs-launcher.key (+ .password). Beides wird nur hier
 // gelesen und nur per Umgebungsvariable an den Signierer gegeben – nie ausgegeben.
@@ -54,7 +54,7 @@ function parseArgs(argv) {
     bump: null,
     dist: join(ROOT, 'client-mod', 'dist'),
     out: null,
-    repo: 'theredstonee/TRS-Launcher',
+    repo: 'theredstonee/Zensai-Launcher',
   }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
@@ -334,8 +334,8 @@ async function upload(repo, dist, out, builds) {
   if (gh(['release', 'view', TAG, '-R', repo], { allowFail: true }).status !== 0) {
     gh([
       'release', 'create', TAG, '-R', repo, '--prerelease', '--latest=false',
-      '--title', 'TRS Client – Update-Kanal',
-      '--notes', 'Wird automatisch gepflegt: neue Versionen des TRS Clients (In-Game-Mod) für den TRS Launcher. ' +
+      '--title', 'Zensai Client – Update-Kanal',
+      '--notes', 'Wird automatisch gepflegt: neue Versionen des Zensai Clients (In-Game-Mod) für den Zensai Launcher. ' +
         'client-mod.json ist mit dem Launcher-Schlüssel signiert, der Launcher lädt die Jars selbst – nichts davon von Hand installieren.',
     ])
     console.log(`Release "${TAG}" angelegt.`)
@@ -348,7 +348,7 @@ async function upload(repo, dist, out, builds) {
   const batchCount = Math.ceil(jars.length / batchSize)
   let uploadedFiles = 0
   let uploadedBytes = 0
-  console.log(`\n${ANSI.bold}TRS Client · GitHub Upload${ANSI.reset} · ${jars.length} JARs · ${formatMiB(totalBytes)} gesamt`)
+  console.log(`\n${ANSI.bold}Zensai Client · GitHub Upload${ANSI.reset} · ${jars.length} JARs · ${formatMiB(totalBytes)} gesamt`)
   for (let i = 0; i < jars.length; i += batchSize) {
     const batch = jars.slice(i, i + batchSize)
     const batchBytes = batch.reduce((sum, file) => sum + statSync(file).size, 0)
@@ -402,7 +402,7 @@ if (args.bump) {
 const version = readModVersion()
 const builds = readBuilds(args.dist)
 const manifestText = `${JSON.stringify({ version, builds }, null, 2)}\n`
-console.log(`TRS Client ${version}: ${builds.length} Builds aus ${args.dist}`)
+console.log(`Zensai Client ${version}: ${builds.length} Builds aus ${args.dist}`)
 
 const current = await channelVersion(args.repo)
 if (current === undefined) console.log('Kanal: aktueller Stand nicht abrufbar (offline?)')

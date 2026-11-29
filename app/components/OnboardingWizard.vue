@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Locale } from '~/utils/i18n'
-import type { TrsBulkState } from '~/utils/trsChoice'
+import type { ZensaiBulkState } from '~/utils/trsChoice'
 import type { DeviceCode, ImportCandidate, Instance, LoaderKind } from '~/types'
 
 // Einrichtung beim ersten Start: anmelden, andere Launcher übernehmen, erste Instanz.
@@ -81,7 +81,7 @@ const importError = ref<string | null>(null)
 const importing = ref<{ id: string; percent: number } | null>(null)
 const imported = ref<Set<string>>(new Set())
 /** „Mit oder ohne Zensai Client“ – eine Wahl für alle, Ausnahmen je Instanz. */
-const trsBulk = ref<TrsBulkState>({ all: true, exceptions: new Set() })
+const trsBulk = ref<ZensaiBulkState>({ all: true, exceptions: new Set() })
 const trsAll = computed({
   get: () => trsBulk.value.all,
   set: (all: boolean) => (trsBulk.value = trsBulkSetAll(candidates.value, all)),
@@ -453,7 +453,7 @@ onBeforeUnmount(() => {
           </p>
           <section v-if="!scanning && trsBulkAsking(candidates).length" class="mt-6 max-w-lg" :aria-label="t('trsChoice.import.title')">
             <h3 class="mb-1.5 text-xs font-medium uppercase tracking-wide text-base-400">{{ t('trsChoice.import.title') }}</h3>
-            <TrsClientChoice v-model="trsAll" :offer="null" compact />
+            <ZensaiClientChoice v-model="trsAll" :offer="null" compact />
           </section>
           <ul v-if="!scanning && candidates.length" class="-mr-2 mt-4 max-h-80 space-y-1.5 overflow-y-auto pr-2">
             <li v-for="c in candidates" :key="c.id" class="flex items-center gap-3 rounded-md border border-base-700 bg-base-900 px-3 py-2">

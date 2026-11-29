@@ -10,7 +10,7 @@ const props = defineProps<{ server: LocalServer; addresses: ServerAddresses | nu
 const emit = defineEmits<{ close: [] }>()
 
 const servers = useLocalServersStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 
 const share = computed(() => servers.shareOf(props.server.id))

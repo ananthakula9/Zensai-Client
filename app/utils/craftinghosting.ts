@@ -122,7 +122,7 @@ export const craftingInfoSchema = z.object({
   features: featuresSchema,
   /** Hinweis oben im Hosting-Reiter (Markdown; alte API: Klartext). */
   notice: noticeSchema,
-  /** Wartung durch das TRS-Team: Anlegen, Starten und Beitreten sind aus. */
+  /** Wartung durch das Zensai-Team: Anlegen, Starten und Beitreten sind aus. */
   maintenance: z.object({ active: z.boolean(), message: z.string().max(500).nullable() }).catch({ active: false, message: null }),
   /** Laufzeit-Regeln der Zensai API (`null` = aus bzw. alte API). */
   rules: z
@@ -175,7 +175,7 @@ export const craftingServerSchema = z.object({
   deleteAt: time,
   /** Ersteinrichtung nach dem ersten Start (Plugin, MOTD); `restarting` = startet dafür einmal neu. */
   setup: z.enum(['pending', 'restarting', 'done']).catch('done'),
-  /** Vom TRS-Team gesperrt: Starten und Beitreten sind aus. */
+  /** Vom Zensai-Team gesperrt: Starten und Beitreten sind aus. */
   blocked: z.object({ reason: z.string().max(300), since: time }).nullish().catch(null),
   /** Laufzeit-Kontingent (Regeln der Zensai API); alte API: fehlt. */
   quota: z
@@ -195,7 +195,7 @@ export const craftingServerSchema = z.object({
   display: displaySchema.nullish().catch(null),
 })
 
-/** Feste zweite MOTD-Zeile, setzt die TRS-API. */
+/** Feste zweite MOTD-Zeile, setzt die Zensai-API. */
 export const MOTD_FOOTER = 'Free by craftinghosting.free × trs-launcher.de'
 export const MOTD_MAX = 58
 
@@ -451,7 +451,7 @@ export const ADDRESS_VIEWS = ['domain', 'ip', 'node'] as const
 export type AddressView = (typeof ADDRESS_VIEWS)[number]
 export const ADDRESS_VIEW_KEY = 'trs.craftinghosting.addressView'
 
-/** Anzeigbare Adressen in fester Reihenfolge: TRS-Adresse, IP & Port, CraftingHosting-Adresse. */
+/** Anzeigbare Adressen in fester Reihenfolge: Zensai-Adresse, IP & Port, CraftingHosting-Adresse. */
 export function addressOptions(
   server: Pick<CraftingServer, 'domain' | 'ip' | 'address'> | null | undefined,
 ): { view: AddressView; value: string }[] {

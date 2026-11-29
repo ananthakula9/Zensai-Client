@@ -95,7 +95,7 @@ pub type StopFn = Arc<dyn Fn() -> bool + Send + Sync>;
 /// Höchstens so viele Engine-Sitzungen merkt sich der Launcher (eine läuft, ältere sind Reste).
 const MAX_ENGINE_RECORDS: usize = 8;
 /// Beginn des Ende-Berichts der Android-Engine (Grund + nativer Stack, `CrashInfo.kt`).
-const ENGINE_EXIT_MARKER: &str = "[TRS] Spielprozess beendet";
+const ENGINE_EXIT_MARKER: &str = "[Zensai] Spielprozess beendet";
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -1341,7 +1341,7 @@ More details:
         let raw = "Setting user: Steve\n(Session ID is token:abcdefghijklmnop:1234)\n\
                    args --accessToken eyJhbGciOi.xyz.abc --version 1.8.9\n\
                    Loading C:\\Users\\Max Mustermann\\AppData\\x.jar and /Users/max/y.jar\n\
-                   Linux: /home/max/.local/share/TRS-Launcher/z.jar\n\
+                   Linux: /home/max/.local/share/Zensai-Launcher/z.jar\n\
                    geheim-token-12345 im Text";
         let out = redact(raw, &["geheim-token-12345".into()]);
         assert!(!out.contains("abcdefghijklmnop"));
@@ -1350,7 +1350,7 @@ More details:
         assert!(out.contains("--version 1.8.9"));
         assert!(out.contains("C:\\Users\\<user>\\AppData"), "{out}");
         assert!(out.contains("/Users/<user>/y.jar"));
-        assert!(out.contains("/home/<user>/.local/share/TRS-Launcher/z.jar"), "{out}");
+        assert!(out.contains("/home/<user>/.local/share/Zensai-Launcher/z.jar"), "{out}");
     }
 
     #[test]
@@ -1504,7 +1504,7 @@ More details:
         let tail: Vec<String> = vec![
             "[12:00:00] [Render thread/INFO]: hello".into(),
             format!("{ENGINE_EXIT_MARKER}: nativer Absturz (Status 11)"),
-            "[TRS] signal 11 (SIGSEGV)".into(),
+            "[Zensai] signal 11 (SIGSEGV)".into(),
         ];
         manager.engine_exited("s3", Some(-1), true, &tail);
         assert_eq!(manager.logs("c").len(), before + 2);

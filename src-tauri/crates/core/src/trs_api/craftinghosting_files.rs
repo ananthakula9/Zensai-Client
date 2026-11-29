@@ -446,7 +446,7 @@ mod tests {
 
     #[test]
     fn names() {
-        assert!(file_name("TRS-Server-Rules-1.1.0.jar"));
+        assert!(file_name("Zensai-Server-Rules-1.1.0.jar"));
         for bad in ["", ".", "..", "a/b", "a\\b", "a\u{0}"] {
             assert!(!file_name(bad), "{bad:?}");
         }

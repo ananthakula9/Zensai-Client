@@ -1,7 +1,7 @@
 {
   "format": 2,
   "id": "trs_cap",
-  "name": "TRS-Cap",
+  "name": "Zensai-Cap",
   "slot": "hat",
   "attach": "head",
   "texture": {
@@ -632,7 +632,7 @@
     }
   ],
   "meta": {
-    "generator": "TRS Studio 3D-Werkbank",
+    "generator": "Zensai Studio 3D-Werkbank",
     "palette": "trs-32",
     "builtAt": "2026-09-29T14:41:05.426Z",
     "exportedAt": "2026-09-29T14:50:30.408Z"

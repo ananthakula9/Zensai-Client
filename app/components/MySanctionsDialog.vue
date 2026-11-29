@@ -14,7 +14,7 @@ import {
 // aktive Strafe einmal Einspruch (20–1000 Zeichen), danach Status und Antwort
 // des Teams. Geht auch mit gesperrtem Konto (Einspruch-Token im Kern).
 const sanctions = useSanctionsStore()
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 
 const writing = ref<number | null>(null)

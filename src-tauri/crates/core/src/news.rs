@@ -1,6 +1,6 @@
 //! Neuigkeiten für die Startseite: Minecraft-Patchnotes und -News von Mojangs
-//! Launcher-Inhalten, gerade beliebte Modrinth-Projekte, TRS-Launcher-Releases und die
-//! News-Beiträge des TRS-Teams (Website-Blog, `api/API.md` §30 – nur mit eingeschalteten TRS-Diensten).
+//! Launcher-Inhalten, gerade beliebte Modrinth-Projekte, Zensai-Launcher-Releases und die
+//! News-Beiträge des Zensai-Teams (Website-Blog, `api/API.md` §30 – nur mit eingeschalteten Zensai-Diensten).
 //!
 //! Alles wird hier im Kern geholt, geprüft, gekürzt und mit kurzer Lebensdauer
 //! auf der Platte zwischengespeichert. Offline liefert der Cache weiter Inhalte
@@ -19,8 +19,8 @@ use crate::paths::Paths;
 use crate::{Error, Launcher, Result, fsutil};
 
 const LAUNCHER_CONTENT: &str = "https://launchercontent.mojang.com";
-const GITHUB_RELEASES: &str = "https://api.github.com/repos/theredstonee/TRS-Launcher/releases?per_page=10";
-pub const RELEASES_PAGE: &str = "https://github.com/theredstonee/TRS-Launcher/releases";
+const GITHUB_RELEASES: &str = "https://api.github.com/repos/theredstonee/Zensai-Launcher/releases?per_page=10";
+pub const RELEASES_PAGE: &str = "https://github.com/theredstonee/Zensai-Launcher/releases";
 
 /// So lange gilt ein Cache-Eintrag als frisch.
 const TTL_MINUTES: i64 = 30;
@@ -29,7 +29,7 @@ const MAX_ITEMS: usize = 8;
 /// „Gerade beliebt“ = Projekte aus den letzten 90 Tagen, nach Downloads.
 const TRENDING_DAYS: i64 = 90;
 const MAX_IMAGE_BYTES: u64 = 4 * 1024 * 1024;
-/// Größte Antwort des TRS-News-Feeds.
+/// Größte Antwort des Zensai-News-Feeds.
 const MAX_TRS_NEWS_BYTES: u64 = 2 * 1024 * 1024;
 
 // --- Datenmodell fürs Webview ---------------------------------------------------
@@ -43,7 +43,7 @@ pub enum NewsSource {
     Mojang,
     Modrinth,
     Launcher,
-    /// News-Beiträge des TRS-Teams (Website-Blog).
+    /// News-Beiträge des Zensai-Teams (Website-Blog).
     Trs,
 }
 
@@ -74,15 +74,15 @@ pub struct NewsItem {
     /// Pfad der Patchnotes bei Mojang – für den vollen Text im Launcher.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub content_path: Option<String>,
-    /// TRS-News: Texte je Sprache (`en` immer, `de`/`es` wenn übersetzt) – `title`/`summary` oben sind Englisch.
+    /// Zensai-News: Texte je Sprache (`en` immer, `de`/`es` wenn übersetzt) – `title`/`summary` oben sind Englisch.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub texts: Option<BTreeMap<String, NewsTexts>>,
-    /// TRS-News: Autor (Spielername) oder `None` = TRS-Team.
+    /// Zensai-News: Autor (Spielername) oder `None` = Zensai-Team.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub author: Option<String>,
 }
 
-/// Texte eines TRS-News-Beitrags in einer Sprache. `markdown` ist gesäubert: Bilder nur aus dem Blog der eigenen
+/// Texte eines Zensai-News-Beitrags in einer Sprache. `markdown` ist gesäubert: Bilder nur aus dem Blog der eigenen
 /// Website (absolute Adressen), alles andere wird im Webview nur über den DOMPurify-Weg gezeigt.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NewsTexts {
@@ -445,7 +445,7 @@ fn thousands(value: u64) -> String {
     out
 }
 
-// --- TRS-Launcher-Releases ---------------------------------------------------------
+// --- Zensai-Launcher-Releases ---------------------------------------------------------
 
 #[derive(Debug, Deserialize)]
 struct GithubRelease {
@@ -498,20 +498,20 @@ fn parse_releases(json: &str) -> Result<Vec<NewsItem>> {
         .collect())
 }
 
-// --- TRS-News (Website-Blog) ---------------------------------------------------------
+// --- Zensai-News (Website-Blog) ---------------------------------------------------------
 
 const MAX_MARKDOWN_CHARS: usize = 40_000;
 const TRS_NEWS_LANGS: [&str; 3] = ["en", "de", "es"];
 
 #[derive(Debug, Deserialize)]
-struct TrsNewsFeed {
+struct ZensaiNewsFeed {
     #[serde(default)]
-    posts: Vec<TrsNewsPost>,
+    posts: Vec<ZensaiNewsPost>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct TrsNewsPost {
+struct ZensaiNewsPost {
     #[serde(default)]
     slug: String,
     #[serde(default)]
@@ -523,19 +523,19 @@ struct TrsNewsPost {
     #[serde(default)]
     markdown: BTreeMap<String, String>,
     #[serde(default)]
-    cover: Option<TrsNewsCover>,
+    cover: Option<ZensaiNewsCover>,
     #[serde(default)]
-    author: Option<TrsNewsAuthor>,
+    author: Option<ZensaiNewsAuthor>,
 }
 
 #[derive(Debug, Deserialize)]
-struct TrsNewsCover {
+struct ZensaiNewsCover {
     #[serde(default)]
     url: String,
 }
 
 #[derive(Debug, Deserialize)]
-struct TrsNewsAuthor {
+struct ZensaiNewsAuthor {
     #[serde(default)]
     name: String,
 }
@@ -546,7 +546,7 @@ fn is_news_slug(slug: &str) -> bool {
         && slug.split('-').all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit()))
 }
 
-/// `/v1/site/blog/media/<id>.<jpg|png>` (oder Vorschau `<id>.t.<ext>`) – die einzigen Bilder der TRS-News.
+/// `/v1/site/blog/media/<id>.<jpg|png>` (oder Vorschau `<id>.t.<ext>`) – die einzigen Bilder der Zensai-News.
 fn is_blog_media_path(path: &str) -> bool {
     let Some(file) = path.strip_prefix("/v1/site/blog/media/") else { return false };
     let (stem, ext) = match file.rsplit_once('.') {
@@ -557,7 +557,7 @@ fn is_blog_media_path(path: &str) -> bool {
     matches!(ext, "jpg" | "png") && id.len() == 22 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
 }
 
-/// Markdown der TRS-News: Bilder nur aus dem eigenen Blog (werden absolut), fremde Bilder fallen weg (ihr Alt-Text
+/// Markdown der Zensai-News: Bilder nur aus dem eigenen Blog (werden absolut), fremde Bilder fallen weg (ihr Alt-Text
 /// bleibt), Steuerzeichen raus, Länge begrenzt. Den Rest säubert das Webview (DOMPurify) wie bei Modrinth.
 pub fn clean_trs_markdown(markdown: &str, base: &str) -> String {
     let text: String = markdown
@@ -598,7 +598,7 @@ pub fn clean_trs_markdown(markdown: &str, base: &str) -> String {
 }
 
 fn parse_trs_news(json: &str, base: &str) -> Result<Vec<NewsItem>> {
-    let feed: TrsNewsFeed = serde_json::from_str(json).map_err(|e| Error::json("TRS-News", e))?;
+    let feed: ZensaiNewsFeed = serde_json::from_str(json).map_err(|e| Error::json("Zensai-News", e))?;
     let base = base.trim_end_matches('/');
     Ok(feed
         .posts
@@ -745,8 +745,8 @@ impl Launcher {
         .await
     }
 
-    /// News-Beiträge des TRS-Teams von der eigenen Website – nur mit eingeschalteten TRS-Diensten (ohne Einwilligung
-    /// geht keine Anfrage an den TRS-Server). Öffentliche Daten, ohne Token.
+    /// News-Beiträge des Zensai-Teams von der eigenen Website – nur mit eingeschalteten Zensai-Diensten (ohne Einwilligung
+    /// geht keine Anfrage an den Zensai-Server). Öffentliche Daten, ohne Token.
     pub async fn trs_news(&self, force: bool) -> Result<NewsFeed> {
         if !self.trs().enabled().await {
             return Ok(NewsFeed { items: Vec::new(), fetched_at: Utc::now(), stale: false });
@@ -794,7 +794,7 @@ impl Launcher {
         Ok(body.body.chars().take(200_000).collect())
     }
 
-    /// Bild eines TRS-News-Beitrags: nur `/v1/site/blog/media/…` auf einer der eigenen TRS-Adressen.
+    /// Bild eines Zensai-News-Beitrags: nur `/v1/site/blog/media/…` auf einer der eigenen Zensai-Adressen.
     fn is_trs_news_image(&self, url: &str) -> bool {
         self.trs().trusted_bases().iter().any(|base| url.strip_prefix(*base).is_some_and(is_blog_media_path))
     }
@@ -904,15 +904,15 @@ mod tests {
     #[test]
     fn parses_releases_and_skips_updater_channel() {
         let json = r#"[
-            {"tag_name":"v0.2.1","name":"TRS Launcher v0.2.1","body":"Neue Version","draft":false,"prerelease":true,
-             "published_at":"2026-09-22T17:21:25Z","html_url":"https://github.com/theredstonee/TRS-Launcher/releases/tag/v0.2.1"},
+            {"tag_name":"v0.2.1","name":"Zensai Launcher v0.2.1","body":"Neue Version","draft":false,"prerelease":true,
+             "published_at":"2026-09-22T17:21:25Z","html_url":"https://github.com/theredstonee/Zensai-Launcher/releases/tag/v0.2.1"},
             {"tag_name":"updater","name":"updater","body":"latest.json","draft":false,"prerelease":false,
-             "published_at":"2026-09-22T17:22:00Z","html_url":"https://github.com/theredstonee/TRS-Launcher/releases/tag/updater"}]"#;
+             "published_at":"2026-09-22T17:22:00Z","html_url":"https://github.com/theredstonee/Zensai-Launcher/releases/tag/updater"}]"#;
         let items = parse_releases(json).unwrap();
         assert_eq!(items.len(), 1);
         assert_eq!(items[0].tag.as_deref(), Some("Vorschau"));
         assert_eq!(items[0].tag_info.as_ref().map(|t| t.code.as_str()), Some("news.tagPreview"));
-        assert_eq!(items[0].title, "TRS Launcher v0.2.1");
+        assert_eq!(items[0].title, "Zensai Launcher v0.2.1");
     }
 
     #[test]

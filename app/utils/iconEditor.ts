@@ -43,7 +43,7 @@ export function pxToRgba(px: Px): [number, number, number, number] {
   return [(px >>> 24) & 255, (px >>> 16) & 255, (px >>> 8) & 255, px & 255]
 }
 
-/** TRS-Farben: Redstone, Deepslate, Gold, Akzente. */
+/** Zensai-Farben: Redstone, Deepslate, Gold, Akzente. */
 export const TRS_PALETTE = [
   '#ff5a45', '#d42a1f', '#7a1410', '#ff9c8a', '#f2c230', '#ffe27a', '#e8862a',
   '#1b1420', '#2a2630', '#4a4652', '#8b8b95', '#c7c7cf', '#ffffff', '#8e4fd6',

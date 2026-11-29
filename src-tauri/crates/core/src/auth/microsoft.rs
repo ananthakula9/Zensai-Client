@@ -183,15 +183,15 @@ fn pkce_challenge(verifier: &str) -> String {
     URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes()))
 }
 
-const DONE_PAGE: &str = "<!doctype html><html lang=\"de\"><meta charset=\"utf-8\"><title>TRS Launcher</title>\
+const DONE_PAGE: &str = "<!doctype html><html lang=\"de\"><meta charset=\"utf-8\"><title>Zensai Launcher</title>\
 <body style=\"font-family:Segoe UI,sans-serif;background:#0b0c0f;color:#f2f4f8;display:grid;place-items:center;height:100vh;margin:0\">\
 <div style=\"text-align:center\"><h1 style=\"font-size:20px\">Anmeldung abgeschlossen</h1>\
-<p style=\"color:#7d8699\">Du kannst dieses Fenster schlie&szlig;en und zum TRS Launcher zur&uuml;ckkehren.</p></div>";
+<p style=\"color:#7d8699\">Du kannst dieses Fenster schlie&szlig;en und zum Zensai Launcher zur&uuml;ckkehren.</p></div>";
 
-const FAILED_PAGE: &str = "<!doctype html><html lang=\"de\"><meta charset=\"utf-8\"><title>TRS Launcher</title>\
+const FAILED_PAGE: &str = "<!doctype html><html lang=\"de\"><meta charset=\"utf-8\"><title>Zensai Launcher</title>\
 <body style=\"font-family:Segoe UI,sans-serif;background:#0b0c0f;color:#f2f4f8;display:grid;place-items:center;height:100vh;margin:0\">\
 <div style=\"text-align:center\"><h1 style=\"font-size:20px\">Anmeldung fehlgeschlagen</h1>\
-<p style=\"color:#7d8699\">Bitte im TRS Launcher erneut versuchen.</p></div>";
+<p style=\"color:#7d8699\">Bitte im Zensai Launcher erneut versuchen.</p></div>";
 
 async fn respond(stream: &mut tokio::net::TcpStream, status: &str, body: &str) {
     let response = format!(

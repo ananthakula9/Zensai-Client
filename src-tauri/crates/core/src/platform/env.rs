@@ -84,7 +84,7 @@ mod tests {
     fn strips_appimage_paths() {
         let env = vars(&[
             ("APPDIR", "/tmp/.mount_TRSabc"),
-            ("APPIMAGE", "/home/a/TRS.AppImage"),
+            ("APPIMAGE", "/home/a/Zensai.AppImage"),
             ("XDG_DATA_DIRS", "/tmp/.mount_TRSabc/usr/share:/usr/local/share:/usr/share"),
             ("LD_LIBRARY_PATH", "/tmp/.mount_TRSabc/usr/lib"),
             ("GTK_PATH", "/tmp/.mount_TRSabc/usr/lib/gtk-3.0"),

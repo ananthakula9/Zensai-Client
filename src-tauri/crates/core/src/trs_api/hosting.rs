@@ -1,10 +1,10 @@
-//! Welt-Hosting über die TRS API (Vertrag: `api/API.md` §21) – die Seite des
+//! Welt-Hosting über die Zensai API (Vertrag: `api/API.md` §21) – die Seite des
 //! Launchers.
 //!
-//! Gehostet wird im Spiel (TRS Client). Der Launcher zeigt nur an und hilft
+//! Gehostet wird im Spiel (Zensai Client). Der Launcher zeigt nur an und hilft
 //! beim Beitreten: offene Welten von Freunden, Weltkarten im Chat, Einladungen
 //! und Anfragen (`POST /v1/hosting/join`). Ist man drin, startet er die
-//! passende Instanz und reicht dem Spiel über den TRS-Link **nur** Raum-ID und
+//! passende Instanz und reicht dem Spiel über den Zensai-Link **nur** Raum-ID und
 //! Code weiter ([`HostedWorld`]); die Verbindung (P2P/Relay) baut die Mod
 //! selbst mit ihrer eigenen Anmeldung auf.
 //!
@@ -387,7 +387,7 @@ impl JoinTarget {
     }
 }
 
-/// Die Anweisung „tritt dieser Welt bei“ an das Spiel (TRS-Link `hostingJoin`,
+/// Die Anweisung „tritt dieser Welt bei“ an das Spiel (Zensai-Link `hostingJoin`,
 /// `docs/hosting-link.md`). Enthält **keine** Tokens – nur, was die Mod braucht,
 /// um selbst `POST /v1/hosting/rooms/{roomId}/connect` aufzurufen.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -429,7 +429,7 @@ impl HostedWorld {
 }
 
 /// Passt eine Instanz (Loader, wie der Nutzer ihn gewählt hat) zu einer Welt?
-/// Vanilla-Instanzen laufen mit der TRS-Optimierung unter der Haube als Fabric –
+/// Vanilla-Instanzen laufen mit der Zensai-Optimierung unter der Haube als Fabric –
 /// Vanilla- und Fabric-Welten gelten deshalb untereinander als passend.
 pub fn loaders_compatible(room_loader: &str, instance_loader: &str) -> bool {
     room_loader == instance_loader
@@ -439,7 +439,7 @@ pub fn loaders_compatible(room_loader: &str, instance_loader: &str) -> bool {
 /// Fehler der Hosting-Endpunkte, deren Code anderswo etwas anderes heißt.
 fn hosting_error(e: Error) -> Error {
     match e {
-        Error::TrsApi { kind: "trs_api", code, .. } if code == "too_many_requests" => Error::TrsApi {
+        Error::ZensaiApi { kind: "trs_api", code, .. } if code == "too_many_requests" => Error::ZensaiApi {
             kind: "trs_api",
             msg: crate::msg!(
                 "trsApi.world_too_many_requests",
@@ -447,7 +447,7 @@ fn hosting_error(e: Error) -> Error {
             ),
             code,
         },
-        Error::TrsApi { kind: "trs_api", code, .. } if code == "not_found" => Error::TrsApi {
+        Error::ZensaiApi { kind: "trs_api", code, .. } if code == "not_found" => Error::ZensaiApi {
             kind: "trs_api",
             msg: crate::msg!("trsApi.room_not_found", "Diese Welt gibt es nicht (mehr) oder du kannst sie nicht sehen."),
             code,
@@ -477,7 +477,7 @@ impl Launcher {
         let id = room_arg(id)?;
         match self.trs_get::<ApiRoomEnvelope>(Req::get(format!("/v1/hosting/rooms/{id}"))).await {
             Ok(envelope) => Ok(envelope.room.cleaned().filter(|r| r.id == id)),
-            Err(Error::TrsApi { code, .. }) if code == "room_not_found" => Ok(None),
+            Err(Error::ZensaiApi { code, .. }) if code == "room_not_found" => Ok(None),
             Err(e) => Err(hosting_error(e)),
         }
     }
@@ -521,7 +521,7 @@ impl Launcher {
         let id = room_arg(id)?;
         match self.trs_do(Req::post_empty(format!("/v1/hosting/rooms/{id}/leave"))).await {
             // Schon weg – Ziel erreicht.
-            Err(Error::TrsApi { code, .. }) if code == "room_not_found" => Ok(()),
+            Err(Error::ZensaiApi { code, .. }) if code == "room_not_found" => Ok(()),
             other => other.map_err(hosting_error),
         }
     }
@@ -610,7 +610,7 @@ impl Launcher {
     pub(crate) async fn hosting_close_room(&self, id: &str) -> Result<()> {
         let id = room_arg(id)?;
         match self.trs_do(Req::delete(format!("/v1/hosting/rooms/{id}"))).await {
-            Err(Error::TrsApi { code, .. }) if code == "room_not_found" => Ok(()),
+            Err(Error::ZensaiApi { code, .. }) if code == "room_not_found" => Ok(()),
             other => other.map_err(hosting_error),
         }
     }
@@ -629,7 +629,7 @@ impl Launcher {
                 Ok(()) => out.push(InviteOutcome { uuid, ok: true, code: None }),
                 // Der Raum ist weg: weitere Versuche sind sinnlos.
                 Err(e) if e.code() == Some("room_not_found") => return Err(e),
-                Err(Error::TrsApi { kind: "trs_api", code, .. }) => {
+                Err(Error::ZensaiApi { kind: "trs_api", code, .. }) => {
                     let code = if code.is_empty() || code.len() > 40 { "error".into() } else { code };
                     out.push(InviteOutcome { uuid, ok: false, code: Some(code) });
                 }

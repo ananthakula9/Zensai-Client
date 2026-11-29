@@ -21,7 +21,7 @@ export interface InstanceOverrides {
   resolution: Resolution | null
   /** Zensai Client in dieser Instanz; null = an */
   trsClient: boolean | null
-  /** TRS-Optimierung für Vanilla (Fabric + Performance-Mods); null = an */
+  /** Zensai-Optimierung für Vanilla (Fabric + Performance-Mods); null = an */
   boost: boolean | null
   /** FPS-Boost beim Start (JVM-Abstimmung); null = global */
   performanceTuning: boolean | null
@@ -241,12 +241,12 @@ export interface Settings {
   discordPresence: boolean
   java: JavaPaths
   clips: ClipSettings
-  /** Eigene Skins, eigene Presets, Theme, Akzentfarbe und Sprache mit dem TRS-Konto abgleichen – ab Werk an */
+  /** Eigene Skins, eigene Presets, Theme, Akzentfarbe und Sprache mit dem Zensai-Konto abgleichen – ab Werk an */
   trsSync: boolean
   /** Benachrichtigungen aus „Sozial“ (nur lokal) */
   social: SocialSettings
   /** Zensai Client bei Modpacks/Importen mit Mods: fragen (Standard) oder immer mit/ohne */
-  modpackTrsClient: ModpackTrsPolicy
+  modpackZensaiClient: ModpackZensaiPolicy
   /** „Minecraft Bedrock“ in der Bibliothek zeigen, wenn installiert (nur Windows) – ab Werk an */
   showBedrock: boolean
   /** Ordner, die neue Instanzen von Anfang an teilen */
@@ -668,13 +668,13 @@ export type CrashAction =
   | { type: 'removeDuplicates'; files: string[]; keep: string[] }
   | { type: 'setMemory'; fromMb: number; toMb: number }
   | { type: 'switchJava'; major: number | null }
-  | { type: 'updateTrsClient' }
+  | { type: 'updateZensaiClient' }
   | { type: 'fixConflict'; modId: string }
   | { type: 'repair' }
 
 export interface CrashFinding {
   kind: CrashKind
-  /** Genauere Art für den Text, z. B. `trsclient_essential`, `amd`, `reserve`. */
+  /** Genauere Art für den Text, z. B. `zensaiclient_essential`, `amd`, `reserve`. */
   variant?: string
   score: number
   params?: Record<string, string>
@@ -934,27 +934,27 @@ export interface PackProgress {
 }
 
 /** Einstellung „Bei Modpacks: Zensai Client“. */
-export type ModpackTrsPolicy = 'ask' | 'always' | 'never'
+export type ModpackZensaiPolicy = 'ask' | 'always' | 'never'
 
 /** Wie stark sich eine Mod mit dem Zensai Client überschneidet (`zoom` = nur Hinweis). */
-export type TrsConflictKind = 'clientMod' | 'minimap' | 'hud' | 'zoom'
+export type ZensaiConflictKind = 'clientMod' | 'minimap' | 'hud' | 'zoom'
 
-export interface TrsConflict {
+export interface ZensaiConflict {
   name: string
-  kind: TrsConflictKind
+  kind: ZensaiConflictKind
 }
 
 /** „Mit oder ohne Zensai Client?“ – vom Kern für ein Pack bzw. eine Instanz berechnet. */
-export interface TrsOffer {
+export interface ZensaiOffer {
   /** `false` = keine Frage (Vanilla bleibt wie bisher). */
   applies: boolean
-  /** Es gibt einen TRS-Client-Build für Loader + Version. */
+  /** Es gibt einen Zensai-Client-Build für Loader + Version. */
   supported: boolean
   unsupported: { kind: 'noBuild'; loader: LoaderKind; gameVersion: string } | null
   /** Vorauswahl: `true` = „Mit Zensai Client“. */
   recommended: boolean
-  conflicts: TrsConflict[]
-  policy: ModpackTrsPolicy
+  conflicts: ZensaiConflict[]
+  policy: ModpackZensaiPolicy
 }
 
 /** Vorschau eines Modpacks vor der Installation. */
@@ -965,7 +965,7 @@ export interface PackPreview {
   modCount: number
   /** Genau diese Version wird installiert. */
   versionId: string | null
-  trsClient: TrsOffer
+  trsClient: ZensaiOffer
 }
 
 /** Gewählte Modpack-Datei (Pfad bleibt im Kern). */
@@ -1135,7 +1135,7 @@ export interface ImportCandidate {
   notes: ImportNote[]
   versionGuessed: boolean
   /** „Mit oder ohne Zensai Client“ für diese Instanz. */
-  trsClient: TrsOffer | null
+  trsClient: ZensaiOffer | null
 }
 
 /** Ein Launcher, dessen Daten auf diesem PC liegen. */
@@ -1414,7 +1414,7 @@ export interface SkinSyncStatus {
 
 export type NewsSource = 'patchNotes' | 'mojang' | 'modrinth' | 'launcher' | 'trs'
 
-/** TRS-News: Texte einer Sprache (Markdown im Kern gesäubert, Bilder nur von der eigenen Website). */
+/** Zensai-News: Texte einer Sprache (Markdown im Kern gesäubert, Bilder nur von der eigenen Website). */
 export interface NewsTexts {
   title: string
   summary: string
@@ -1437,9 +1437,9 @@ export interface NewsItem {
   link?: string
   /** Pfad für den vollen Patchnotes-Text. */
   contentPath?: string
-  /** TRS-News: Texte je Sprache (`en` immer). */
+  /** Zensai-News: Texte je Sprache (`en` immer). */
   texts?: Record<string, NewsTexts>
-  /** TRS-News: Autor, sonst TRS-Team. */
+  /** Zensai-News: Autor, sonst Zensai-Team. */
   author?: string
 }
 
@@ -1579,7 +1579,7 @@ export interface PresetItem {
 }
 
 /**
- * Fertige TRS-Presets (Name/Beschreibung: `presets.builtin.<key>`). `fpsBoost`,
+ * Fertige Zensai-Presets (Name/Beschreibung: `presets.builtin.<key>`). `fpsBoost`,
  * `fpsShaderLite` und `fpsShader` sind die drei Stufen des FPS-Boosts
  * (Max FPS / Shader leicht / Shader schön) – höchstens eine davon ist gewählt.
  */

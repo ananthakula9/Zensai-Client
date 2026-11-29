@@ -17,19 +17,19 @@ fn launcher_only_shows_idle_status_with_logo_and_button() {
     let presence = DiscordPresence::new(APP_ID);
     presence.configure(true, Language::De);
     let a = presence.activity().unwrap();
-    assert_eq!(a.details, "Im TRS Launcher");
+    assert_eq!(a.details, "Im Zensai Launcher");
     assert_eq!((a.state, a.timestamps), (None, None));
-    assert_eq!((a.assets.large_image.as_str(), a.assets.large_text.as_str()), ("logo", "TRS Launcher"));
+    assert_eq!((a.assets.large_image.as_str(), a.assets.large_text.as_str()), ("logo", "Zensai Launcher"));
     assert_eq!(a.assets.small_image, None);
-    assert_eq!(a.buttons, vec![Button { label: "TRS Launcher holen".into(), url: DOWNLOAD_URL.into() }]);
+    assert_eq!(a.buttons, vec![Button { label: "Zensai Launcher holen".into(), url: DOWNLOAD_URL.into() }]);
 
     presence.configure(true, Language::En);
     let a = presence.activity().unwrap();
-    assert_eq!(a.details, "In the TRS Launcher");
-    assert_eq!(a.buttons[0].label, "Get TRS Launcher");
+    assert_eq!(a.details, "In the Zensai Launcher");
+    assert_eq!(a.buttons[0].label, "Get Zensai Launcher");
     // Andere Sprachen: Englisch.
     presence.configure(true, Language::Fr);
-    assert_eq!(presence.activity().unwrap().buttons[0].label, "Get TRS Launcher");
+    assert_eq!(presence.activity().unwrap().buttons[0].label, "Get Zensai Launcher");
     for lang in Language::ALL {
         presence.configure(true, lang);
         assert!(presence.activity().unwrap().buttons[0].label.chars().count() <= MAX_BUTTON_LABEL);
@@ -85,7 +85,7 @@ fn latest_game_wins_and_launcher_returns_when_all_exit() {
 
     presence.game_exited("a");
     presence.game_exited("b");
-    assert_eq!(presence.activity().unwrap().details, "In the TRS Launcher");
+    assert_eq!(presence.activity().unwrap().details, "In the Zensai Launcher");
 }
 
 #[test]
@@ -202,12 +202,12 @@ async fn loop_connects_later_follows_games_and_clears_on_shutdown() {
 
     // Discord startet später → nach dem nächsten Versuch erscheint der Status.
     fake.online.store(true, Ordering::SeqCst);
-    until("Status im Launcher", || fake.last().flatten().is_some_and(|a| a.details == "Im TRS Launcher")).await;
+    until("Status im Launcher", || fake.last().flatten().is_some_and(|a| a.details == "Im Zensai Launcher")).await;
 
     presence.game_started(game("a", "1.21.5", LoaderKind::Fabric, 99));
     until("Spielstatus", || fake.last().flatten().is_some_and(|a| a.details == "Minecraft 1.21.5")).await;
     presence.game_exited("a");
-    until("zurück im Launcher", || fake.last().flatten().is_some_and(|a| a.details == "Im TRS Launcher")).await;
+    until("zurück im Launcher", || fake.last().flatten().is_some_and(|a| a.details == "Im Zensai Launcher")).await;
 
     // Discord beendet und neu gestartet → neu verbinden, Status wieder da.
     fake.online.store(false, Ordering::SeqCst);

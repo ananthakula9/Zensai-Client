@@ -863,20 +863,20 @@ mod tests {
         std::fs::create_dir_all(current.join("instances")).unwrap();
         let full = dir.path().join("full");
         write(&full.join("x.txt"), b"x");
-        let target = |raw: &Path| check_target(&raw.display().to_string(), &current, "TRS-Launcher", &[], &[]);
+        let target = |raw: &Path| check_target(&raw.display().to_string(), &current, "Zensai-Launcher", &[], &[]);
 
         // Neu oder leer: genau dieser Ordner.
         assert_eq!(target(&dir.path().join("neu")).unwrap(), dir.path().join("neu"));
         std::fs::create_dir_all(dir.path().join("leer")).unwrap();
         assert_eq!(target(&dir.path().join("leer")).unwrap(), dir.path().join("leer"));
         // Nicht leer: Unterordner darin.
-        assert_eq!(target(&full).unwrap(), full.join("TRS-Launcher"));
-        write(&full.join("TRS-Launcher").join("a"), b"a");
+        assert_eq!(target(&full).unwrap(), full.join("Zensai-Launcher"));
+        write(&full.join("Zensai-Launcher").join("a"), b"a");
         assert_eq!(target(&full).unwrap_err().to_user().code, "relocate.notEmpty");
         // Datei statt Ordner.
         write(&dir.path().join("datei"), b"x");
         std::fs::create_dir_all(dir.path().join("hat-datei")).unwrap();
-        write(&dir.path().join("hat-datei").join("TRS-Launcher"), b"x");
+        write(&dir.path().join("hat-datei").join("Zensai-Launcher"), b"x");
         assert_eq!(target(&dir.path().join("hat-datei")).unwrap_err().to_user().code, "relocate.notADirectory");
 
         // Ineinander verschachtelt.
@@ -987,9 +987,9 @@ mod tests {
     #[test]
     fn rewrites_paths_only_at_path_boundaries() {
         let (old, new) = if cfg!(windows) {
-            (PathBuf::from(r"C:\Users\A\AppData\Roaming\TRS-Launcher"), PathBuf::from(r"D:\Spiele\TRS"))
+            (PathBuf::from(r"C:\Users\A\AppData\Roaming\Zensai-Launcher"), PathBuf::from(r"D:\Spiele\Zensai"))
         } else {
-            (PathBuf::from("/home/a/.local/share/TRS-Launcher"), PathBuf::from("/mnt/spiele/TRS"))
+            (PathBuf::from("/home/a/.local/share/Zensai-Launcher"), PathBuf::from("/mnt/spiele/Zensai"))
         };
         let o = old.display().to_string();
         let n = new.display().to_string();
@@ -1003,14 +1003,14 @@ mod tests {
             rewrite_path_text(&format!("-Xmx2G -javaagent:{o}{sep}agent.jar"), &old, &new),
             Some(format!("-Xmx2G -javaagent:{n}{sep}agent.jar"))
         );
-        // Nur ganze Pfade: „TRS-Launcher2“ oder ein längerer Pfad bleiben unverändert.
+        // Nur ganze Pfade: „Zensai-Launcher2“ oder ein längerer Pfad bleiben unverändert.
         assert_eq!(rewrite_path_text(&format!("{o}2{sep}x"), &old, &new), None);
         assert_eq!(rewrite_path_text(&format!("{sep}vorne{o}"), &old, &new), None);
         assert_eq!(rewrite_path_text("nichts", &old, &new), None);
         if cfg!(windows) {
             assert_eq!(
                 rewrite_path_text(r"c:/users/a/appdata/roaming/trs-launcher/java/x.exe", &old, &new).as_deref(),
-                Some(r"D:\Spiele\TRS/java/x.exe")
+                Some(r"D:\Spiele\Zensai/java/x.exe")
             );
         }
     }

@@ -18,7 +18,7 @@ pub async fn list_presets(launcher: State<'_, LauncherState>) -> CommandResult<V
     Ok(presets::list(launcher.paths()).await?)
 }
 
-/// Nach einer erfolgreichen Änderung: mit dem TRS-Konto abgleichen (entprellt).
+/// Nach einer erfolgreichen Änderung: mit dem Zensai-Konto abgleichen (entprellt).
 fn synced<T>(launcher: &LauncherState, result: trs_core::Result<T>) -> CommandResult<T> {
     let value = result?;
     launcher.trs_sync_touch();
@@ -35,7 +35,7 @@ pub async fn update_preset(launcher: State<'_, LauncherState>, id: String, prese
     synced(&launcher, presets::update(launcher.paths(), &id, preset).await)
 }
 
-/// „Immer automatisch“ an/aus – auch für die fertigen TRS-Presets.
+/// „Immer automatisch“ an/aus – auch für die fertigen Zensai-Presets.
 #[tauri::command]
 pub async fn set_preset_auto(launcher: State<'_, LauncherState>, id: String, auto: bool) -> CommandResult<Preset> {
     synced(&launcher, presets::set_auto(launcher.paths(), &id, auto).await)
@@ -117,7 +117,7 @@ pub async fn apply_presets(
     let report = move |progress| {
         let _ = on_progress.send(progress);
     };
-    // Was der TRS Client in der Instanz schon eingebaut hat, lädt das Preset nicht noch einmal.
+    // Was der Zensai Client in der Instanz schon eingebaut hat, lädt das Preset nicht noch einmal.
     let builds = launcher.client_mod_builds().await;
     // CurseForge-Einträge eigener Presets: nur mit eingebautem Schlüssel (sonst „nicht verfügbar“).
     let curseforge = launcher.curseforge().ok();
@@ -147,7 +147,7 @@ pub async fn preset_pick_modpack(
     Ok(launcher.preset_pick_modpack(platform, &project_id).await?)
 }
 
-/// „Aus Modpack übernehmen“: ein mit TRS geteiltes Pack (Code).
+/// „Aus Modpack übernehmen“: ein mit Zensai geteiltes Pack (Code).
 #[tauri::command]
 pub async fn preset_pick_pack_code(launcher: State<'_, LauncherState>, code: String) -> CommandResult<PickList> {
     Ok(launcher.preset_pick_pack_code(&code).await?)

@@ -66,7 +66,7 @@ pub fn escape_property(value: &str) -> String {
 
 /// Nur die Werte, die der Nutzer gewählt hat – den Rest ergänzt der Server beim ersten Start.
 pub fn server_properties(props: &ServerProperties, has_world: bool) -> String {
-    let mut out = String::from("# Minecraft server properties (TRS Launcher)\n");
+    let mut out = String::from("# Minecraft server properties (Zensai Launcher)\n");
     out.push_str(&format!("server-port={}\n", props.port));
     out.push_str(&format!("query.port={}\n", props.port));
     out.push_str(&format!("motd={}\n", escape_property(&props.motd)));
@@ -83,7 +83,7 @@ pub fn server_properties(props: &ServerProperties, has_world: bool) -> String {
 pub fn eula_txt(accepted_at: &str) -> String {
     format!(
         "# By changing the setting below to TRUE you are indicating your agreement to our EULA \
-         (https://aka.ms/MinecraftEULA).\n# Accepted in the TRS Launcher on {accepted_at}\neula=true\n"
+         (https://aka.ms/MinecraftEULA).\n# Accepted in the Zensai Launcher on {accepted_at}\neula=true\n"
     )
 }
 
@@ -92,7 +92,7 @@ pub fn start_bat(spec: &LaunchSpec, ram_mb: u32, java_major: u32) -> String {
     let args = [memory_args(ram_mb), spec.args(true)].concat().join(" ");
     format!(
         "@echo off\r\n\
-         rem Minecraft server - created with the TRS Launcher\r\n\
+         rem Minecraft server - created with the Zensai Launcher\r\n\
          rem Needs Java {java_major}. Set MC_JAVA to the full path of java.exe to use a specific Java.\r\n\
          cd /d \"%~dp0\"\r\n\
          if not defined MC_JAVA set \"MC_JAVA=java\"\r\n\
@@ -110,7 +110,7 @@ pub fn start_sh(spec: &LaunchSpec, ram_mb: u32, java_major: u32) -> String {
     let args = [memory_args(ram_mb), spec.args(false)].concat().join(" ");
     format!(
         "#!/usr/bin/env sh\n\
-         # Minecraft server - created with the TRS Launcher\n\
+         # Minecraft server - created with the Zensai Launcher\n\
          # Needs Java {java_major}. Set MC_JAVA to the full path of java to use a specific Java.\n\
          cd \"$(dirname \"$0\")\" || exit 1\n\
          exec \"${{MC_JAVA:-java}}\" {args}\n"
@@ -142,7 +142,7 @@ pub struct ReadmeInfo<'a> {
     pub left_out: &'a [String],
     /// Fabric lädt seine Bibliotheken erst beim ersten Start.
     pub needs_internet_first_start: bool,
-    /// Jar von TRS Server Rules in `mods/` (falls mitinstalliert).
+    /// Jar von Zensai Server Rules in `mods/` (falls mitinstalliert).
     pub server_rules: Option<&'a str>,
 }
 
@@ -175,12 +175,12 @@ pub fn readme(info: &ReadmeInfo<'_>) -> String {
     let (rules_en, rules_de) = match info.server_rules {
         Some(file) => (
             format!(
-                "TRS Server Rules: mods/{file} – locks or forces TRS Client features. The config is created on the\n\
+                "Zensai Server Rules: mods/{file} – locks or forces Zensai Client features. The config is created on the\n\
                  \x20      first start (config/trs-server-rules.yml); reload it with /trsrules reload. More: {url}\n",
                 url = crate::server_rules::INFO_URL
             ),
             format!(
-                "TRS Server Rules: mods/{file} – sperrt oder erzwingt TRS-Client-Funktionen. Die Config entsteht beim\n\
+                "Zensai Server Rules: mods/{file} – sperrt oder erzwingt Zensai-Client-Funktionen. Die Config entsteht beim\n\
                  \x20      ersten Start (config/trs-server-rules.yml); neu laden mit /trsrules reload. Mehr: {url}\n",
                 url = crate::server_rules::INFO_URL
             ),
@@ -189,7 +189,7 @@ pub fn readme(info: &ReadmeInfo<'_>) -> String {
     };
     format!(
         "{name} – Minecraft {game} server ({loader})\n\
-         Created with the TRS Launcher\n\
+         Created with the Zensai Launcher\n\
          =====================================================================\n\n\
          ENGLISH\n\
          -------\n\

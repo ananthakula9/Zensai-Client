@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Vorderseite eines Umhangs als kleines Bild. TRS-Umhänge können animiert
+// Vorderseite eines Umhangs als kleines Bild. Zensai-Umhänge können animiert
 // sein (senkrechter Streifen, Frame = floor(jetzt / frameTimeMs) % frames)
 // und in höherer Auflösung (scale 1–16) vorliegen. Große HD-Umhänge werden im
 // kleinen Bild gemittelt verkleinert (kein Pixel-Flimmern), kleine bleiben scharf.

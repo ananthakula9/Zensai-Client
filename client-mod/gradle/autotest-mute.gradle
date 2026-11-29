@@ -26,7 +26,7 @@ def gameDirs = { task ->
 	dirs
 }
 
-// runProdClient (Fabric, Start wie beim Spieler) ist kein JavaExec: ALSOFT_DRIVERS setzt dort TrsProdClientTask.
+// runProdClient (Fabric, Start wie beim Spieler) ist kein JavaExec: ALSOFT_DRIVERS setzt dort ZensaiProdClientTask.
 tasks.matching { it.name == 'runClient' || it.name == 'runProdClient' }.configureEach { task ->
 	if (!autotest) return
 	// OpenAL Soft (LWJGL 2 und 3) ganz ohne Ausgabegerät – stumm, auch wenn options.txt überschrieben wird.

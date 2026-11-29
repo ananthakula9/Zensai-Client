@@ -11,7 +11,7 @@
 //!   Absturz behoben, Import aus einem anderen Launcher). Meldungen landen in einer
 //!   Warteschlange im Speicher, werden zusammengefasst (`count`) und gehen im
 //!   Hintergrund raus – nie blockierend, nur mit Einwilligung und vorhandener
-//!   TRS-Anmeldung; bei „offline“ später erneut, ein `429` wird nicht wiederholt.
+//!   Zensai-Anmeldung; bei „offline“ später erneut, ein `429` wird nicht wiederholt.
 //! - Ereignis `achievement_unlocked` (in [`super::live`]).
 
 use std::collections::{BTreeMap, HashSet, VecDeque};
@@ -596,7 +596,7 @@ impl Launcher {
         let later = if batch.len() > MAX_REQUESTS_PER_FLUSH { batch.split_off(MAX_REQUESTS_PER_FLUSH) } else { Vec::new() };
         let mut rest = batch.into_iter();
         while let Some(item) = rest.next() {
-            // Nur mit bestehender TRS-Anmeldung – für eine Meldung meldet der Launcher niemanden neu an.
+            // Nur mit bestehender Zensai-Anmeldung – für eine Meldung meldet der Launcher niemanden neu an.
             if !self.trs.has_token(&item.account).await {
                 continue;
             }
@@ -604,12 +604,12 @@ impl Launcher {
             match self.trs.call_raw(self.accounts(), &item.account, &req).await {
                 Ok(_) => {}
                 // Offline: nichts geht verloren, später erneut.
-                Err(Error::TrsApi { kind: "trs_offline", .. }) => {
+                Err(Error::ZensaiApi { kind: "trs_offline", .. }) => {
                     queue.put_back(std::iter::once(item).chain(rest).chain(later).collect());
                     return Flush::Retry(REPORT_RETRY);
                 }
                 // Grenze erreicht: diese Meldung nicht wiederholen (§31.4), den Rest später.
-                Err(Error::TrsApi { kind: "trs_rate_limited", .. }) => {
+                Err(Error::ZensaiApi { kind: "trs_rate_limited", .. }) => {
                     queue.put_back(rest.chain(later).collect());
                     return Flush::Retry(REPORT_PACE);
                 }

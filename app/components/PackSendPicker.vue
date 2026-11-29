@@ -3,7 +3,7 @@
 // Wer es schon bekommen hat, bleibt markiert (für diesen Dialog).
 const props = defineProps<{ packId: string; packName: string }>()
 
-const trs = useTrsStore()
+const trs = useZensaiStore()
 const toasts = useToasts()
 const picked = ref<Set<string>>(new Set())
 const sent = ref<Set<string>>(new Set())

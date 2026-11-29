@@ -228,7 +228,7 @@ mod tests {
             let (op, set) = read(&mut server).await;
             assert_eq!(op, OP_FRAME);
             assert_eq!(set["cmd"], "SET_ACTIVITY");
-            assert_eq!(set["args"]["activity"]["details"], "Im TRS Launcher");
+            assert_eq!(set["args"]["activity"]["details"], "Im Zensai Launcher");
             server.write_all(&encode(OP_PING, &json!({ "x": 1 })).unwrap()).await.unwrap();
             let (op, _) = read(&mut server).await;
             assert_eq!(op, OP_PONG);

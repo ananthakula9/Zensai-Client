@@ -55,7 +55,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .await?,
     );
-    if let Ok(dir) = std::env::var("TRS_CLIENT_MOD_DIR") {
+    if let Ok(dir) = std::env::var("ZENSAI_CLIENT_MOD_DIR") {
         launcher.set_client_mod_dir(dir.into());
     }
     let builds = launcher.client_mod_builds().await;

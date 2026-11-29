@@ -21,7 +21,7 @@ plugins {
 	id 'dev.kikugie.stonecutter' version '0.9.8'
 }
 
-rootProject.name = 'trs-client'
+rootProject.name = 'zensai-client'
 
 // Versionsunabhängige Logik (Module, Config, HUD-Mathe) – reines Java, ohne Minecraft.
 include 'common'
@@ -41,13 +41,13 @@ def fabricVersions = ['1.14.4', '1.15.2', '1.16.2', '1.16.3', '1.16.4', '1.16.5'
 		'26.1', '26.1.1', '26.1.2', '26.2', '26.3']
 // Version, in deren Zustand fabric/src eingecheckt ist.
 def fabricVcsVersion = '1.21.1'
-// Nur einzelne Versionen einrichten (CI: -PtrsVersions=1.21.11) – spart das Einrichten aller 39 Minecraft-Versionen.
+// Nur einzelne Versionen einrichten (CI: -PzensaiVersions=1.21.11) – spart das Einrichten aller 39 Minecraft-Versionen.
 // Die eingecheckte Version bleibt immer dabei (Stonecutter braucht sie). Ohne die Eigenschaft: alle Versionen.
-def onlyVersions = providers.gradleProperty('trsVersions').orNull
+def onlyVersions = providers.gradleProperty('zensaiVersions').orNull
 if (onlyVersions) {
 	def wanted = onlyVersions.split(',')*.trim().findAll { it }
 	def unknown = wanted - fabricVersions
-	if (unknown) throw new GradleException("trsVersions: unknown Fabric version(s) ${unknown}, known: ${fabricVersions}")
+	if (unknown) throw new GradleException("zensaiVersions: unknown Fabric version(s) ${unknown}, known: ${fabricVersions}")
 	fabricVersions = fabricVersions.findAll { it == fabricVcsVersion || it in wanted }
 }
 stonecutter {

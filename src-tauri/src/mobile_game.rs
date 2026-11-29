@@ -7,7 +7,7 @@
 use std::sync::{Arc, Mutex};
 
 use tauri::{AppHandle, Listener, Runtime};
-use tauri_plugin_trs_game::{GameLogEvent, GameState, GameStateEvent, JavaRunSpec, TrsGameExt};
+use tauri_plugin_trs_game::{GameLogEvent, GameState, GameStateEvent, JavaRunSpec, ZensaiGameExt};
 use trs_core::Launcher;
 use trs_core::forge::{ProcessorCall, ProcessorOutput, ProcessorRunner};
 use trs_core::mobile_launch::{MobileLaunch, engine_java};

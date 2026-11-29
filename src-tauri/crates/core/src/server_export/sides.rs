@@ -28,7 +28,7 @@ pub enum ModSide {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SideSource {
-    /// Der TRS Client (immer nur im Spiel).
+    /// Der Zensai Client (immer nur im Spiel).
     Trs,
     /// Liste bekannter Client-Mods.
     List,
@@ -165,10 +165,10 @@ pub fn is_known_client(ids: &[String]) -> bool {
     })
 }
 
-/// Ist das der TRS Client (wird vom Launcher selbst verwaltet, nie auf dem Server)?
+/// Ist das der Zensai Client (wird vom Launcher selbst verwaltet, nie auf dem Server)?
 pub fn is_trs_client_file(file_name: &str) -> bool {
     let lower = file_name.to_ascii_lowercase();
-    lower == "trsclient.jar" || lower.starts_with("trsclient-") && lower.ends_with(".jar")
+    lower == "zensaiclient.jar" || lower.starts_with("zensaiclient-") && lower.ends_with(".jar")
 }
 
 fn modrinth_known(value: &str) -> bool {

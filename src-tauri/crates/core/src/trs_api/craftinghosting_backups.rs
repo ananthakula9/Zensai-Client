@@ -1,5 +1,5 @@
 //! Version wechseln und Backups des Partner-Servers (Vertrag: `docs/craftinghosting.md`, „Feature switches“).
-//! Beides schaltet die TRS API frei; bis dahin antwortet sie `501 feature_unavailable`.
+//! Beides schaltet die Zensai API frei; bis dahin antwortet sie `501 feature_unavailable`.
 
 use std::io::Write;
 use std::path::Path;
@@ -27,7 +27,7 @@ fn backup_id(id: &str) -> Result<&str> {
 }
 
 fn download_failed() -> Error {
-    Error::TrsApi {
+    Error::ZensaiApi {
         kind: "trs_api",
         code: "download_failed".into(),
         msg: crate::msg!("craftinghosting.downloadFailed", "Die Welt konnte nicht heruntergeladen werden – bitte erneut versuchen."),
@@ -163,7 +163,7 @@ impl Launcher {
         self.ch_send(Req::delete(format!("{BASE}/server/backups/{id}"))).await.map(|_| ())
     }
 
-    /// Backup direkt von CraftingHosting nach `dest` laden (nur `https://*.craftinghosting.free`, ohne TRS-Token).
+    /// Backup direkt von CraftingHosting nach `dest` laden (nur `https://*.craftinghosting.free`, ohne Zensai-Token).
     pub async fn craftinghosting_download_backup(
         &self,
         id: &str,

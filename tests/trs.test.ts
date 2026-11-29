@@ -37,7 +37,7 @@ beforeEach(async () => {
 
 const cape = {
   id: 'team',
-  name: 'TRS Team',
+  name: 'Zensai Team',
   kind: 'builtin',
   unlock: 'admin',
   status: 'approved',
@@ -58,7 +58,7 @@ const cape = {
 const ALEX = { uuid: '75c1a6f3112240abbdb57b9d21c64232', name: 'Alex' }
 const BOB = { uuid: 'b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0', name: 'Bob' }
 
-describe('TRS-Daten aus dem Kern', () => {
+describe('Zensai-Daten aus dem Kern', () => {
   it('prüft Status und Umhänge', () => {
     expect(trsStatusSchema.safeParse({ consent: null, account: '75c1a6f3112240abbdb57b9d21c64232', signedIn: false }).success).toBe(true)
     expect(trsStatusSchema.safeParse({ consent: 'vielleicht', account: null, signedIn: false }).success).toBe(false)
@@ -203,7 +203,7 @@ describe('Eingaben', () => {
     expect(trsRedeemCodeSchema.safeParse('7K3QF-M2XPA-9RTVB-C4HJN').success).toBe(true)
   })
 
-  it('kennt die neue Adresse der TRS API', () => {
+  it('kennt die neue Adresse der Zensai API', () => {
     expect(TRS_HOST).toBe('trs-launcher.theredstonee.de')
   })
 
@@ -287,7 +287,7 @@ describe('Freunde', () => {
   })
 })
 
-describe('TRS-Synchronisation', () => {
+describe('Zensai-Synchronisation', () => {
   const status = { active: true, syncing: false, lastSyncAt: null, problem: null }
 
   it('prüft Status und Event aus dem Kern', () => {
@@ -316,7 +316,7 @@ describe('TRS-Synchronisation', () => {
 
 describe('Kosmetik-Codes und Kopf-Kosmetik', () => {
   it('liest Umhang- und Kosmetik-Ergebnisse beim Einlösen', () => {
-    expect(trsRedeemSchema.parse({ kind: 'cape', capeId: 'team', cosmeticId: null, name: 'TRS Team', alreadyOwned: false, wearableHat: false }).kind).toBe('cape')
+    expect(trsRedeemSchema.parse({ kind: 'cape', capeId: 'team', cosmeticId: null, name: 'Zensai Team', alreadyOwned: false, wearableHat: false }).kind).toBe('cape')
     const duck = trsRedeemSchema.parse({ kind: 'cosmetic', capeId: null, cosmeticId: 'rubber_duck', name: 'Quietscheente', alreadyOwned: false, wearableHat: true })
     expect(duck.wearableHat).toBe(true)
     expect(() => trsRedeemSchema.parse({ kind: 'other', capeId: null, cosmeticId: null, name: 'x', alreadyOwned: false, wearableHat: false })).toThrow()

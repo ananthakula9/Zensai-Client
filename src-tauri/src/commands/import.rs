@@ -2,7 +2,7 @@ use tauri::ipc::Channel;
 use tauri::{AppHandle, State};
 use trs_core::import::{ImportCandidate, ImportOverview, ImportProgress, ImportResult};
 use trs_core::instance::Loader;
-use trs_core::trs_choice::TrsOffer;
+use trs_core::trs_choice::ZensaiOffer;
 
 use crate::LauncherState;
 use crate::dialog_text::{self, DialogText};
@@ -42,14 +42,14 @@ pub async fn pick_import_folder(
     }
 }
 
-/// „Mit oder ohne TRS Client“ für Loader und Version (ohne Blick auf Mods) –
+/// „Mit oder ohne Zensai Client“ für Loader und Version (ohne Blick auf Mods) –
 /// etwa, wenn beim Import eines Ordners Version oder Loader geändert werden.
 #[tauri::command]
 pub async fn trs_client_offer(
     launcher: State<'_, LauncherState>,
     game_version: String,
     loader: Loader,
-) -> CommandResult<TrsOffer> {
+) -> CommandResult<ZensaiOffer> {
     trs_core::platform::desktop_only()?;
     loader.validate()?;
     Ok(launcher.trs_client_offer(&loader, &game_version, &[]).await)

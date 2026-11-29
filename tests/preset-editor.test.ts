@@ -155,7 +155,7 @@ describe('look', () => {
     for (const c of PRESET_COLORS) expect(presetColorHex[c]).toMatch(/^#[0-9a-f]{6}$/)
     expect(presetColor('neon')).toBe(presetColorHex.redstone)
     expect(presetIconPath('nope')).toBe(icons.presets)
-    // Feste Symbole der TRS-Presets gibt es auch.
+    // Feste Symbole der Zensai-Presets gibt es auch.
     for (const fixed of ['bolt', 'monitor', 'chat', 'record']) expect(presetIconPath(fixed)).toBe(icons[fixed as keyof typeof icons])
   })
 

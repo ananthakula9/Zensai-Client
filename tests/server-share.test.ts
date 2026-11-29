@@ -16,7 +16,7 @@ import {
 } from '../app/utils/serverExport'
 
 // Lokale Server teilen: Einladungswege und -karten, Prüfung der Kern-Antworten
-// und der Teilen-Stand im Store (TRS Relay, e4mc).
+// und der Teilen-Stand im Store (Zensai Relay, e4mc).
 
 const localServers = {
   shareStatus: vi.fn(async (): Promise<ShareStatus> => offShare),

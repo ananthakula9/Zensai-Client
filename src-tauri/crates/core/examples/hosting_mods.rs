@@ -5,7 +5,7 @@
 //!
 //! `cargo run -p trs-core --example hosting_mods -- <api-basis> <token-datei> <raum-id> <ziel-ordner> [ergebnis.json]`
 //!
-//! Das TRS-Token liest es aus einer Datei (nie von der Befehlszeile).
+//! Das Zensai-Token liest es aus einer Datei (nie von der Befehlszeile).
 
 use std::path::PathBuf;
 
@@ -28,7 +28,7 @@ async fn main() {
     let room = args[3].clone();
     let out = PathBuf::from(&args[4]);
     let result_file = args.get(5).map(PathBuf::from);
-    let http = reqwest::Client::builder().user_agent("TRS-Launcher-E2E/hosting-mods").build().unwrap();
+    let http = reqwest::Client::builder().user_agent("Zensai-Launcher-E2E/hosting-mods").build().unwrap();
 
     let content_json: serde_json::Value = http
         .get(format!("{base}/v1/hosting/rooms/{room}/content"))

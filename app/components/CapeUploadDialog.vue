@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import type { TrsCape } from '~/utils/trs'
+import type { ZensaiCape } from '~/utils/trs'
 import { FRAME_TIME_DEFAULT } from '~/utils/capeImage'
 import { reduceTimeline, type CapeDoc, type CapeImportResult } from '~/utils/capeEditor'
 
 // Umhang-Werkstatt: eigener Umhang in drei Schritten – 1. Quelle (Bilder, GIF/APNG,
-// Sprite-Sheet, Video, TRS-Studio) zuschneiden, 2. im Editor bearbeiten (Zeitleiste,
+// Sprite-Sheet, Video, Zensai-Studio) zuschneiden, 2. im Editor bearbeiten (Zeitleiste,
 // Pixel-Werkzeuge, Live-3D-Vorschau), 3. Auflösung wählen und hochladen (bis 1024×512
 // je Frame, bis 32 Frames, bis 20 MB). Am Handy geht es vom Import direkt zum Hochladen.
 // `fanCape`: aus dem Creator-Dashboard – „Hochladen“ reicht den Fan-Umhang ein (§35.3).
 const props = defineProps<{ fanCape?: boolean }>()
-const emit = defineEmits<{ close: []; uploaded: [cape: TrsCape]; fanUploaded: [] }>()
+const emit = defineEmits<{ close: []; uploaded: [cape: ZensaiCape]; fanUploaded: [] }>()
 
 type Step = 'import' | 'edit' | 'upload'
 const step = ref<Step>('import')

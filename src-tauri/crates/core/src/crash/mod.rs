@@ -31,7 +31,7 @@ pub use store::{CrashContext, CrashSummary, analyze_after_exit, installed_mod_li
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CrashKind {
-    /// Bekanntes Kombi-Problem (z. B. Sodium + OptiFine, TRS Client 0.9.0 + Essential).
+    /// Bekanntes Kombi-Problem (z. B. Sodium + OptiFine, Zensai Client 0.9.0 + Essential).
     KnownIssue,
     DuplicateMod,
     WrongGameVersion,
@@ -82,8 +82,8 @@ pub enum CrashAction {
     /// Java wechseln: `major` = diese Hauptversion installieren und für die
     /// Instanz einstellen; `None` = eigenen Java-Pfad entfernen (automatisch).
     SwitchJava { major: Option<u32> },
-    /// TRS Client sofort aus dem Update-Kanal holen.
-    UpdateTrsClient,
+    /// Zensai Client sofort aus dem Update-Kanal holen.
+    UpdateZensaiClient,
     /// Unverträgliche Version gegen eine passende tauschen (modcompat).
     FixConflict { mod_id: String },
     /// „Dateien prüfen & reparieren“.
@@ -95,7 +95,7 @@ pub enum CrashAction {
 #[serde(rename_all = "camelCase")]
 pub struct Finding {
     pub kind: CrashKind,
-    /// Genauere Art für den Text, z. B. `trsclient_essential`, `amd`, `reserve`.
+    /// Genauere Art für den Text, z. B. `zensaiclient_essential`, `amd`, `reserve`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub variant: Option<String>,
     /// 0–100: Wie sicher/wichtig. Der höchste ist die Hauptursache.

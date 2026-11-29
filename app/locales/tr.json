@@ -884,7 +884,7 @@
       "tooLarge": "Modpack 1 GB’tan büyük – daha az klasör seç (örneğin kaynak paketleri olmadan).",
       "changed": "Modpack az önce değişti – lütfen tekrar dene.",
       "notFound": "Bu modpack yok (artık yok).",
-      "invalidCode": "Bu geçerli bir modpack kodu değil (TRS-XXXX-XXXX gibi).",
+      "invalidCode": "Bu geçerli bir modpack kodu değil (Zensai-XXXX-XXXX gibi).",
       "limit": "Zaten 10 modpack paylaşıyorsun – önce “Modpacklerim” altından birini sil.",
       "dailyLimit": "Bugün zaten 30 modpack yükledin – yarın tekrar dene.",
       "storageFull": "Zensai sunucusunda şu an yer yok – lütfen daha sonra tekrar dene.",
@@ -2132,7 +2132,7 @@
       "lowerMemory": "RAM’i {to} olarak ayarla",
       "useJava": "Java {major} kullan",
       "autoJava": "Java’yı otomatik seç",
-      "updateTrsClient": "Zensai Client’ı güncelle"
+      "updateZensaiClient": "Zensai Client’ı güncelle"
     },
     "confirm": {
       "disable": "{name} devre dışı bırakılır (dosya .disabled uzantısı alır). Bunu istediğin zaman burada veya İçerik sekmesinde geri alabilirsin.",
@@ -2141,7 +2141,7 @@
       "memory": "Bu kurulumun belleği {from} değerinden {to} değerine değişir.",
       "java": "Java {major} gerekirse indirilir ve bu kurulum için ayarlanır.",
       "autoJava": "Bu kurulumun özel Java yolu kaldırılır – başlatıcı doğru Java sürümünü kendisi seçer.",
-      "updateTrsClient": "Başlatıcı güncelleme kanalından en yeni Zensai Client’ı alır ve bu kuruluma koyar.",
+      "updateZensaiClient": "Başlatıcı güncelleme kanalından en yeni Zensai Client’ı alır ve bu kuruluma koyar.",
       "fixConflict": "Başlatıcı {name} için uyumlu bir sürüm arar ve değiştirir.",
       "repair": "Başlatıcı tüm oyun dosyalarını kontrol eder ve bozuk olanları yeniden indirir."
     },
@@ -2163,7 +2163,7 @@
           "title": "Bilinen sorun",
           "text": "Bu mod birleşiminin çöktüğü biliniyor."
         },
-        "trsclient_essential": {
+        "zensaiclient_essential": {
           "title": "Zensai Client {version}, Essential ile çakışıyor",
           "text": "Zensai Client {version} ve Essential (MixinExtras 0.5 ile) oyunun aynı kısmını – tek oyunculu sunucuyu – değiştirir ve bir dünya açılırken oyun çöker. Zensai Client {fixed} bunu düzeltir: güncelle ya da şimdilik Essential’ı devre dışı bırak."
         },
@@ -2912,7 +2912,7 @@
     "previewLabel": "Önizleme ve taslak",
     "previewHint": "Döndürmek için sürükle · Yakınlaştırmak için kaydır",
     "unapplied": "Uygulanmadı",
-    "endTrsPreview": "Zensai önizlemesini bitir",
+    "endZensaiPreview": "Zensai önizlemesini bitir",
     "endHeadPreview": "Kozmetik önizlemesini bitir",
     "animation": {
       "walk": "Yürü",
@@ -6397,11 +6397,11 @@
       "openPage": "Sayfayı aç",
       "open": "Kodla modpack",
       "title": "Kodla modpack yükle",
-      "intro": "Kodu gir (TRS-XXXX-XXXX) ya da seninle paylaşılan bağlantıyı yapıştır.",
+      "intro": "Kodu gir (Zensai-XXXX-XXXX) ya da seninle paylaşılan bağlantıyı yapıştır.",
       "check": "Kontrol et",
       "checking": "Kontrol ediliyor …",
       "loadingHint": "Paket indiriliyor ve kontrol ediliyor – bu biraz sürebilir.",
-      "invalid": "Bu bir modpack kodu değil. Şöyle görünür: TRS-XXXX-XXXX.",
+      "invalid": "Bu bir modpack kodu değil. Şöyle görünür: Zensai-XXXX-XXXX.",
       "by": "{name} tarafından",
       "mods": "Modrinth’ten {n} mod | Modrinth’ten {n} mod",
       "files": "{n} ayar veya başka dosya | {n} ayar ve başka dosya",
@@ -7204,7 +7204,7 @@
       "allowLaunch": "Oyunları başlat ve kapat",
       "allowLaunchHint": "Telefonun örnekleri başlatıp kapatabilir. Her seferinde bu bilgisayarda bir bildirim görünür.",
       "allowInstall": "Kodla modpack kur",
-      "allowInstallHint": "Telefonun paylaşılan bir modpack (TRS-XXXX-XXXX) kurabilir. Kendi mod dosyalarını getiren paketler yine de burada onayını gerektirir.",
+      "allowInstallHint": "Telefonun paylaşılan bir modpack (Zensai-XXXX-XXXX) kurabilir. Kendi mod dosyalarını getiren paketler yine de burada onayını gerektirir.",
       "pairTitle": "Telefon eşleştir",
       "pairSteps": "Telefonunda Zensai Launcher → “PC” bölümünü aç ve bu QR kodunu tara ya da kodu yaz.",
       "expiresIn": "{time} daha geçerli",
@@ -7286,7 +7286,7 @@
     "none": "Artık tüm modlar uyumlu.",
     "or": " veya ",
     "anyVersion": "herhangi bir sürüm",
-    "inTrsClient": "{name} (Zensai Client ile gelir)",
+    "inZensaiClient": "{name} (Zensai Client ile gelir)",
     "inBundle": "{name} ({bundle} içinde)",
     "text": {
       "game": "{name} {version}, Minecraft {present} sürümünü desteklemiyor ({required} gerekiyor).",

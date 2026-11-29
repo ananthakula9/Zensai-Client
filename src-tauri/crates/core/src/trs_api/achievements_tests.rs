@@ -221,7 +221,7 @@ async fn achievements_are_loaded_and_reports_are_batched() {
     let server = MockServer::start(api(Arc::clone(&reports), Arc::clone(&fail))).await;
     let (_dir, launcher) = launcher(&server, &[ACC]).await;
 
-    // Ohne bestehende TRS-Anmeldung wird für eine Meldung niemand angemeldet – sie fällt weg.
+    // Ohne bestehende Zensai-Anmeldung wird für eine Meldung niemand angemeldet – sie fällt weg.
     launcher.trs_achievement_event(ReportKind::ModInstalled { count: 1 }, None).await;
     assert_eq!(launcher.flush_achievement_reports().await, Flush::Done);
     assert!(server.hits("POST", "/v1/auth/challenge").is_empty());

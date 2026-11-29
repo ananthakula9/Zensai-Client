@@ -15,9 +15,9 @@ import {
   trsStrongConflicts,
 } from '../app/utils/trsChoice'
 import { settingsSchema } from '../app/utils/schemas'
-import type { TrsOffer } from '../app/types'
+import type { ZensaiOffer } from '../app/types'
 
-function offer(patch: Partial<TrsOffer> = {}): TrsOffer {
+function offer(patch: Partial<ZensaiOffer> = {}): ZensaiOffer {
   return {
     applies: true,
     supported: true,
@@ -137,8 +137,8 @@ describe('Sammel-Import: eine Frage für alle, Ausnahmen je Instanz', () => {
   })
 })
 
-describe('Einstellung „Bei Modpacks: TRS Client“', () => {
-  const field = settingsSchema.shape.modpackTrsClient
+describe('Einstellung „Bei Modpacks: Zensai Client“', () => {
+  const field = settingsSchema.shape.modpackZensaiClient
 
   it('fehlt sie, gilt „immer fragen“; unbekannte Werte werden abgelehnt', () => {
     expect(field.parse(undefined)).toBe('ask')

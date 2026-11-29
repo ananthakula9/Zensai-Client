@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 use super::chat::{chat_text, one_line};
 use super::live::LiveEvent;
 use super::types::{UserRef, clean_user};
-use super::{Req, TrsApi, encode_query, png, validate};
+use super::{Req, ZensaiApi, encode_query, png, validate};
 use crate::{Error, Launcher, Result};
 
 /// Stufen, Zustände und Meilensteine (§35.1).
@@ -68,7 +68,7 @@ pub(super) fn invalid(msg: crate::error::Msg) -> Error {
 fn invalid_code() -> Error {
     invalid(crate::msg!(
         "creator.invalidCode",
-        "Creator-Codes haben 5 bis 20 Zeichen: Buchstaben, Ziffern und Bindestriche (z. B. TRS-PIXEL)."
+        "Creator-Codes haben 5 bis 20 Zeichen: Buchstaben, Ziffern und Bindestriche (z. B. Zensai-PIXEL)."
     ))
 }
 
@@ -1232,7 +1232,7 @@ fn data_url(bytes: &[u8]) -> String {
     format!("data:image/png;base64,{}", STANDARD.encode(bytes))
 }
 
-impl TrsApi {
+impl ZensaiApi {
     fn symbol_dir(&self) -> PathBuf {
         self.paths.root().join("cache").join("trs-creator-symbols")
     }
@@ -1500,7 +1500,7 @@ impl Launcher {
     /// Eigenes geteiltes Pack als Creator-Pack listen bzw. zurückziehen.
     pub async fn creator_set_pack_listed(&self, code: &str, listed: bool, as_creator: Option<&str>) -> Result<()> {
         let code = super::packs::normalize_code(code).ok_or_else(|| {
-            invalid(crate::msg!("packShare.invalidCode", "Das ist kein gültiger Modpack-Code (Form: TRS-XXXX-XXXX)."))
+            invalid(crate::msg!("packShare.invalidCode", "Das ist kein gültiger Modpack-Code (Form: Zensai-XXXX-XXXX)."))
         })?;
         self.trs_do(Req::put(acting(format!("/v1/creator/packs/{code}"), as_creator)?, json!({ "listed": listed }))).await
     }
@@ -1656,7 +1656,7 @@ mod tests {
 
     #[test]
     fn creator_codes_follow_the_pattern() {
-        assert_eq!(creator_code(" trs-pixel ").as_deref(), Some("TRS-PIXEL"));
+        assert_eq!(creator_code(" trs-pixel ").as_deref(), Some("Zensai-PIXEL"));
         assert_eq!(creator_code("PIXEL").as_deref(), Some("PIXEL"));
         assert!(creator_code("ABCD").is_none(), "zu kurz");
         assert!(creator_code(&"A".repeat(21)).is_none(), "zu lang");
@@ -1725,7 +1725,7 @@ mod tests {
             "uuid": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0", "name": "Pixelmaus", "tier": "partner", "state": "active", "reason": null, "since": "2026-10-03T00:00:00.000Z",
             "codes": [
                 { "code": "pixel-yt", "kind": "extra", "uses": 1000, "maxUses": 1000, "expiresAt": null, "active": false, "createdAt": "2026-10-05T00:00:00.000Z" },
-                { "code": "TRS-PIXEL", "kind": "main", "uses": 1284, "maxUses": null, "active": true, "createdAt": "2026-10-03T00:00:00.000Z" },
+                { "code": "Zensai-PIXEL", "kind": "main", "uses": 1284, "maxUses": null, "active": true, "createdAt": "2026-10-03T00:00:00.000Z" },
                 { "code": "x", "kind": "extra" }
             ],
             "limits": { "extraCodes": 5, "maxUsesPerCode": 1000, "symbolFrames": 8, "fanCape": "standard" },
@@ -1737,14 +1737,14 @@ mod tests {
             "packs": [{ "code": "trs-ab12-cd34", "name": "Redstone Pack", "installs": 7, "listed": true }]
         });
         let me = clean_self(&raw).unwrap();
-        assert_eq!(me.codes.iter().map(|c| c.code.as_str()).collect::<Vec<_>>(), ["TRS-PIXEL", "PIXEL-YT"], "Haupt-Code zuerst");
+        assert_eq!(me.codes.iter().map(|c| c.code.as_str()).collect::<Vec<_>>(), ["Zensai-PIXEL", "PIXEL-YT"], "Haupt-Code zuerst");
         assert_eq!(me.limits, CreatorLimits { extra_codes: Some(5), max_uses_per_code: Some(1000), symbol_frames: 8, fan_cape: Some("standard".into()) });
         assert_eq!(me.stats.daily.len(), 30, "höchstens 30 Tage");
         assert_eq!(me.stats.daily[0].day, "2026-09-06", "älteste zuerst");
         assert_eq!(me.symbol.rejected.as_ref().unwrap().reason.as_deref(), Some("Fremdes Logo"));
         assert!(me.symbol.pending.is_some());
         assert_eq!(me.requests.len(), 1);
-        assert_eq!(me.packs[0].code, "TRS-AB12-CD34");
+        assert_eq!(me.packs[0].code, "Zensai-AB12-CD34");
 
         // Top ohne Grenzen (null = unbegrenzt), Starter ohne Angaben → Grenzen der Stufe.
         let top = clean_limits(Some(&json!({ "extraCodes": null, "maxUsesPerCode": null, "symbolFrames": 8, "fanCape": "hd" })), "top");
@@ -1776,7 +1776,7 @@ mod tests {
         assert_eq!(cape.body().unwrap()["text"], "lila Drache\nmit Logo");
         assert!(serde_json::from_value::<NewRequest>(json!({ "kind": "nuke" })).is_err());
 
-        assert_eq!(NewCreator { player: "Pixelmaus".into(), tier: "starter".into(), main_code: Some("trs-pixel".into()) }.body().unwrap()["mainCode"], "TRS-PIXEL");
+        assert_eq!(NewCreator { player: "Pixelmaus".into(), tier: "starter".into(), main_code: Some("trs-pixel".into()) }.body().unwrap()["mainCode"], "Zensai-PIXEL");
         assert!(NewCreator { player: "Pixelmaus".into(), tier: "gold".into(), main_code: None }.body().is_err());
         assert!(CreatorPatch::default().body().is_err());
         assert_eq!(CreatorPatch { tier: Some("top".into()), main_code: None }.body().unwrap(), json!({ "tier": "top" }));

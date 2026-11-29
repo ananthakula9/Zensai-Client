@@ -1,4 +1,4 @@
-//! Kryptografie des TRS-Link v2: HMAC-SHA256-Beweise für den gegenseitigen
+//! Kryptografie des Zensai-Link v2: HMAC-SHA256-Beweise für den gegenseitigen
 //! Handschlag und das Versiegeln des Minecraft-Tokens auf dem Weg ins Spiel.
 //!
 //! - Beweis des Launchers: `HMAC(K, "trs-link/2/launcher\n" + sid + "\n" + nc + "\n" + nl)`

@@ -1,4 +1,4 @@
-//! Datentypen der TRS API (Vertrag: `api/API.md`) und was davon ans Webview geht.
+//! Datentypen der Zensai API (Vertrag: `api/API.md`) und was davon ans Webview geht.
 //!
 //! Alles, was von der API kommt, wird hier noch einmal geprüft: UUIDs müssen
 //! 32 Hex-Zeichen sein, Namen verlieren Steuerzeichen, Server-Adressen müssen
@@ -24,7 +24,7 @@ pub enum Visibility {
     Nobody,
 }
 
-/// Datenschutz-Einstellungen des TRS-Kontos (liegen auf dem Server).
+/// Datenschutz-Einstellungen des Zensai-Kontos (liegen auf dem Server).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PrivacySettings {
@@ -106,7 +106,7 @@ fn present<'de, D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Option
     serde_json::Value::deserialize(d).map(Some)
 }
 
-/// Eigenes TRS-Profil fürs Webview.
+/// Eigenes Zensai-Profil fürs Webview.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Me {
@@ -516,7 +516,7 @@ pub(crate) struct ApiCosmeticRef {
     /// Inhalts-Hash (12 Hex) von Modell + Textur + Glow – Cache-Schlüssel.
     #[serde(default)]
     pub hash: Option<String>,
-    /// Begleiter am Boden (`slot: "pet"`): so viele zeigt der TRS Client (1…4, Creator-Stufe nach Fans).
+    /// Begleiter am Boden (`slot: "pet"`): so viele zeigt der Zensai Client (1…4, Creator-Stufe nach Fans).
     #[serde(default)]
     pub count: Option<serde_json::Value>,
     /// Wahl der abschaltbaren Teile (`{ "beard": false }`) – nur bei getragenen Teilen.
@@ -688,7 +688,7 @@ pub(crate) struct ApiCosmeticCatalog {
     pub cosmetics: Vec<ApiCosmeticRef>,
 }
 
-/// Kopf-Kosmetik, die der TRS Client zeichnen kann (Quietscheente und alle v2-Modelle).
+/// Kopf-Kosmetik, die der Zensai Client zeichnen kann (Quietscheente und alle v2-Modelle).
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct HatItem {
@@ -712,7 +712,7 @@ pub struct RedeemResult {
     pub cosmetic_id: Option<String>,
     pub name: String,
     pub already_owned: bool,
-    /// Kopf-Kosmetik, die der TRS Client zeichnet (z. B. die Quietscheente) – kann gleich aufgesetzt werden.
+    /// Kopf-Kosmetik, die der Zensai Client zeichnet (z. B. die Quietscheente) – kann gleich aufgesetzt werden.
     pub wearable_hat: bool,
     /// Fach des Teils (`hat`, `companion`, `wings`, `pet`), damit „Jetzt aufsetzen?“ das richtige Fach trifft.
     pub slot: Option<String>,
@@ -1213,14 +1213,14 @@ pub(crate) struct ApiVerify {
     pub user: ApiMe,
 }
 
-/// Zustand der TRS-Dienste fürs Webview (nie mit Token).
+/// Zustand der Zensai-Dienste fürs Webview (nie mit Token).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TrsStatus {
+pub struct ZensaiStatus {
     /// `null` = noch nicht gefragt, sonst die Entscheidung des Nutzers.
     pub consent: Option<super::store::Consent>,
     /// Aktiver Minecraft-Account (UUID ohne Bindestriche).
     pub account: Option<String>,
-    /// Für diesen Account liegt ein gültiger TRS-Token vor.
+    /// Für diesen Account liegt ein gültiger Zensai-Token vor.
     pub signed_in: bool,
 }

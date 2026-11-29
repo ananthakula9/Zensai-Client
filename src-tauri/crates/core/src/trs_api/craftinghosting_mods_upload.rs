@@ -1,5 +1,5 @@
 //! Mods einer Instanz 1:1 auf den Partner-Server: die Jar-Dateien aus `mods/` gehen unverändert über
-//! Upload-Links der TRS API direkt zu CraftingHosting. Vorher räumt die API die alten Jars weg.
+//! Upload-Links der Zensai API direkt zu CraftingHosting. Vorher räumt die API die alten Jars weg.
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -32,7 +32,7 @@ struct ApiModsUpload {
 }
 
 fn upload_failed() -> Error {
-    Error::TrsApi {
+    Error::ZensaiApi {
         kind: "trs_api",
         code: "upload_failed".into(),
         msg: crate::msg!("craftinghosting.modsUploadFailed", "Die Mods konnten nicht hochgeladen werden – bitte erneut versuchen."),
@@ -84,7 +84,7 @@ pub(crate) fn batches<T: Clone>(files: &[(String, T, u64)]) -> Vec<Vec<(String, 
 
 impl Launcher {
     /// Alle aktiven Mod-Dateien der Instanz unverändert auf den Server (Server muss aus sein).
-    /// Ersetzt die vorhandenen Jars; TRS Server Rules bleibt.
+    /// Ersetzt die vorhandenen Jars; Zensai Server Rules bleibt.
     pub async fn craftinghosting_upload_mods(&self, instance_id: &str, on_progress: impl Fn(WorldProgress) + Send + Sync) -> Result<ModsUploaded> {
         crate::instance::validate_id(instance_id)?;
         let dir = self.paths().instance_game_dir(instance_id).join("mods");

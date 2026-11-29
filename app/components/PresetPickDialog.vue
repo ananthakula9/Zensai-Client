@@ -2,7 +2,7 @@
 import type { ContentKind, ModrinthHit, Platform, PresetItem, PresetPickItem, PresetPickList } from '~/types'
 
 // „Aus Modpack übernehmen“: Inhalte einer eigenen Instanz, eines Modrinth-/CurseForge-
-// Modpacks (nur gelesen, nichts installiert) oder eines TRS-Pack-Codes als Checkliste.
+// Modpacks (nur gelesen, nichts installiert) oder eines Zensai-Pack-Codes als Checkliste.
 // Einträge ohne Modrinth-/CurseForge-Projekt sind sichtbar, aber nicht wählbar.
 const props = defineProps<{ items: PresetItem[] }>()
 const emit = defineEmits<{ close: []; pick: [items: PresetPickItem[]] }>()
@@ -205,7 +205,7 @@ function back() {
       <form v-else class="space-y-3" @submit.prevent="loadCode">
         <p class="text-sm text-base-400">{{ t('presets.pick.codeHint') }}</p>
         <div class="flex gap-2">
-          <input v-model="codeInput" class="field flex-1 font-mono uppercase" maxlength="80" placeholder="TRS-XXXX-XXXX" :aria-label="t('presets.pick.codeLabel')" spellcheck="false" autocomplete="off" />
+          <input v-model="codeInput" class="field flex-1 font-mono uppercase" maxlength="80" placeholder="Zensai-XXXX-XXXX" :aria-label="t('presets.pick.codeLabel')" spellcheck="false" autocomplete="off" />
           <button type="submit" class="btn btn-primary" :disabled="!code || loading">{{ t('presets.pick.read') }}</button>
         </div>
         <p v-if="codeInput && !code" class="text-xs text-redstone-300">{{ t('packs.code.invalid') }}</p>

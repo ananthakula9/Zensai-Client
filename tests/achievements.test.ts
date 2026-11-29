@@ -208,7 +208,7 @@ describe('achievement_unlocked in the launcher', () => {
   const navigate = vi.fn()
   const veteran = { achievement: core().achievements[0], reward: { kind: 'cape', id: 'veteran' } }
   beforeAll(() => {
-    vi.stubGlobal('useTrsStore', () => trsStore)
+    vi.stubGlobal('useZensaiStore', () => trsStore)
     vi.stubGlobal('useToasts', () => ({ ok, error: vi.fn() }))
     vi.stubGlobal('navigateTo', navigate)
     vi.stubGlobal('document', { hasFocus: () => true, visibilityState: 'visible', documentElement: {} })
@@ -281,7 +281,7 @@ describe('achievement_unlocked in the launcher', () => {
     expect(trsApi.setHat).not.toHaveBeenCalledWith('test-pet')
   })
 
-  it('stays quiet in game with the TRS Client', async () => {
+  it('stays quiet in game with the Zensai Client', async () => {
     const store = useAchievementsStore()
     const toasts = useSocialToasts()
     toasts.setGameClients(['survival'])

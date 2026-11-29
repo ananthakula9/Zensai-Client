@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TrsCape } from '~/utils/trs'
+import type { ZensaiCape } from '~/utils/trs'
 import { CAPE_MAX_BYTES, CAPE_MAX_SCALE, FRAME_TIME_MAX, FRAME_TIME_MIN, capeVisible } from '~/utils/capeImage'
 import { expandTimeline, type CapeDoc } from '~/utils/capeEditor'
 import {
@@ -21,7 +21,7 @@ import {
 const props = defineProps<{ doc: CapeDoc; sourceFrames: number; fanCape?: boolean }>()
 const frameTime = defineModel<number>('frameTime', { required: true })
 const name = defineModel<string>('name', { required: true })
-const emit = defineEmits<{ reduce: [frames: number]; uploaded: [cape: TrsCape]; fanUploaded: [] }>()
+const emit = defineEmits<{ reduce: [frames: number]; uploaded: [cape: ZensaiCape]; fanUploaded: [] }>()
 
 const toasts = useToasts()
 const creator = useCreatorStore()

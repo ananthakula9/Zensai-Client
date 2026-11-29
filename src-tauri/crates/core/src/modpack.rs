@@ -10,7 +10,7 @@ use crate::content::ContentKind;
 use crate::download::{self, Task};
 use crate::instance::{Instance, Loader, LoaderKind, NewInstance};
 use crate::modrinth::{self, CDN_PREFIX};
-use crate::trs_choice::{self, ModHint, TrsOffer};
+use crate::trs_choice::{self, ModHint, ZensaiOffer};
 use crate::{Error, Launcher, Result, fsutil};
 
 const MAX_INDEX_BYTES: u64 = 16 << 20;
@@ -313,7 +313,7 @@ pub(crate) fn download_tasks(index: &PackIndex, game_dir: &Path, strict_size: bo
 }
 
 /// Was der Installations- bzw. Import-Dialog über ein Pack zeigt, bevor es
-/// eine Instanz wird – vor allem die Frage „mit oder ohne TRS Client“.
+/// eine Instanz wird – vor allem die Frage „mit oder ohne Zensai Client“.
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PackPreview {
@@ -325,7 +325,7 @@ pub struct PackPreview {
     /// Gelesene Version (Modrinth-Versions- bzw. CurseForge-Datei-ID) – die
     /// Installation nimmt genau diese.
     pub version_id: Option<String>,
-    pub trs_client: TrsOffer,
+    pub trs_client: ZensaiOffer,
 }
 
 /// Was über die Mods eines `.mrpack` bekannt ist: Dateiname + Modrinth-Projekt
@@ -439,7 +439,7 @@ impl Launcher {
     }
 
     /// Lädt das Pack (für die Installation danach zwischengespeichert) und
-    /// sagt, was drin ist und ob der TRS Client dazu passt.
+    /// sagt, was drin ist und ob der Zensai Client dazu passt.
     pub async fn preview_modpack(&self, project_id: &str, version_id: Option<&str>) -> Result<PackPreview> {
         let (version, task) = self.modrinth_pack_task(project_id, version_id).await?;
         prune_pack_cache(&pack_cache_dir(self.paths())).await;
@@ -566,7 +566,7 @@ impl Launcher {
         crate::task::checkpoint().await?;
         let name: String = index.name.chars().filter(|c| !c.is_control()).take(64).collect();
         let new = NewInstance { name: name.clone(), game_version: index.game_version()?.to_owned(), loader: index.loader()? };
-        // Mit oder ohne TRS Client – gewählt im Dialog, sonst Einstellung bzw. Vorauswahl.
+        // Mit oder ohne Zensai Client – gewählt im Dialog, sonst Einstellung bzw. Vorauswahl.
         let offer = self.trs_client_offer(&new.loader, &new.game_version, &pack_hints(&index, bundled)).await;
         let instance = self
             .create_instance_with(

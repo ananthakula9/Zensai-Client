@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useTrsStore`, `useToasts`, `navigateTo` bleiben Auto-Imports).
+// Relativ importiert, damit Tests den Store ohne Nuxt laden können (`useZensaiStore`, `useToasts`, `navigateTo` bleiben Auto-Imports).
 import {
   achievementRewardAction,
   achievementRewardName,
@@ -15,7 +15,7 @@ import {
 } from '../utils/achievements'
 import { backend, errorMessage } from '../utils/backend'
 import { t, tKey } from '../utils/i18n'
-import type { TrsCosmeticSlot } from '../utils/trs'
+import type { ZensaiCosmeticSlot } from '../utils/trs'
 import type { SocialToastAction } from '../utils/socialToasts'
 import { useSocialToasts } from './socialToasts'
 
@@ -54,7 +54,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
   }
 
   async function load(force = false) {
-    const trs = useTrsStore()
+    const trs = useZensaiStore()
     const account = trs.status?.account ?? null
     if (!trs.enabled || !account) {
       reset()
@@ -91,7 +91,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
   }
 
   /** Fach je eigener Kosmetik (Hut, Begleiter, Flügel, Begleiter am Boden) – für „Jetzt tragen“. */
-  const hatSlots = new Map<string, TrsCosmeticSlot>()
+  const hatSlots = new Map<string, ZensaiCosmeticSlot>()
 
   /** Umhänge (Katalog mit Namen, eigene) und eigene Kopf-Kosmetik holen – Fehler lassen die Listen leer. */
   async function loadRewards(kinds: { capes: boolean; hats: boolean } = { capes: true, hats: true }): Promise<Owned> {
@@ -134,14 +134,14 @@ export const useAchievementsStore = defineStore('achievements', () => {
       if (action === 'cape') {
         await backend.trs.setCape(reward.id)
         toasts.ok(t('capes.toasts.worn', { name }))
-        useTrsStore().capesRevision++
+        useZensaiStore().capesRevision++
       } else if (action === 'hat') {
         // Ins richtige Fach: Flügel, Begleiter und Begleiter am Boden nicht als Hut aufsetzen.
         const slot = hatSlots.get(reward.id) ?? 'hat'
         if (slot === 'hat') await backend.trs.setHat(reward.id)
         else await backend.trs.equipCosmetic(slot, reward.id)
         toasts.ok(slot === 'hat' ? t('capes.toasts.hatOn', { name }) : tKey(`headCosmetics.${slot}.toasts.on`, { name }))
-        useTrsStore().capesRevision++
+        useZensaiStore().capesRevision++
       } else if (action === 'emote') {
         toasts.ok(t('achievements.reward.emoteHint', { name }))
       }
